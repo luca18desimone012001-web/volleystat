@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"JP8u/V//67uOEpOsUCTfJQ==","iv":"0eKgDH0CuCVzVDl7","c":"GM+3ABmtjdNlnKhL4w2Fia0yZoqbq4phcAisSO+QVYCVRIdtqH+znP1kXWceIJxFkgsJn23ix0v2t+n3tTOmXD1ErWTmnjALIC+4G+F5DH3PTVo/eiOByCJuLBUAKmhmd5MNReHdTRtn7WjRftENJNEbTNxq6xv326+Re3Mn38I=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"1v7OeVd+mz7WJk2IOA1pcw==","iv":"pDdkzfX3jtuFjKb6","c":"D81yqPrnRIKxcqJb53kCK9QNGkaXZGbUj3N1zC0KsLXIPgvaGsmaI6eiAuadZ2QDXkYd2mFqPlYu+ZUFJPJCuSrtz6UUmj/OE8fzvU7bQUyCAXWAZD5blFBaxUNsNf4s4B8+sDZR6j9fc/Dar2pwG50u5o5fGt3dnRao44taBb8=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -3875,6 +3875,79 @@ html.rosa-aperta, html.rosa-aperta body{ overflow:hidden }
   .smp #smpPlayers .smpg>.av{ width:26px; height:26px; flex-basis:26px; border-radius:8px }
   .smp #smpPlayers .smpg>.av.vuota{ font-size:14px }
   .smp #smpPlayers .smpg>.nome{ font-size:12px }
+}
+/* 8 dicembre notte: la sezione dell'atleta come un'app */
+body.mq-on #navBasso, body.mq-on #tabs{ display:none !important }
+body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-shadow:none; padding:0 }
+.mq{ --mq-line:var(--line2,#2a3852); max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:12px }
+.mq-s{ display:flex; flex-direction:column; gap:12px }
+.mq h2{ margin:0; font-size:22px; font-weight:800; letter-spacing:-.02em; line-height:1.2 }
+.mq-h3{ margin:6px 2px 0; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted) }
+.mq-card{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0 }
+.mq-sub{ font-size:12.5px; color:var(--muted); line-height:1.4 }
+.mq-lab{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--muted) }
+.mq-occ{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:#ff8a55 }
+.mq-big{ font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.1 }
+.mq-hd{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.mq-hd b{ font-size:15px }
+.mq-link{ border:0; background:none; color:#ff8a55; font:inherit; font-size:13px; font-weight:600; cursor:pointer; padding:6px 2px; min-height:32px; align-self:flex-start }
+.mq-bt{ min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line2,#2c3a57); background:var(--panel2); color:var(--txt); font:inherit; font-weight:600; font-size:14px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; text-decoration:none }
+.mq-bt.pri{ background:var(--orange); border-color:var(--orange); color:#1a0c00; font-weight:700 }
+.mq-az{ display:flex; gap:8px; flex-wrap:wrap } .mq-az .mq-bt{ flex:1 1 auto } .mq-az.col{ flex-direction:column }
+.mq-top{ display:flex; align-items:center; gap:12px }
+.mq-chi{ flex:1; min-width:0; display:flex; flex-direction:column }
+.mq-foto{ width:56px; height:56px; flex:0 0 56px; border-radius:18px; overflow:hidden; background:var(--panel2); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; color:var(--muted) }
+.mq-foto img{ width:100%; height:100%; object-fit:cover } .mq-foto.gr{ width:96px; height:96px; flex-basis:96px; border-radius:28px; font-size:28px }
+.mq-bell{ position:relative; width:44px; height:44px; border-radius:14px; border:1px solid var(--line); background:var(--panel); color:var(--txt); display:flex; align-items:center; justify-content:center; cursor:pointer }
+.mq-pin{ position:absolute; top:4px; right:4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--orange); color:#1a0c00; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center }
+.mq-gara{ box-shadow:inset 0 3px 0 var(--orange) }
+.mq-gr{ display:flex; align-items:baseline; justify-content:space-between; gap:8px } .mq-gr b{ font-size:20px; font-weight:800 }
+.mq-g2{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.mq-g3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:4px } .mq-g3>div{ background:var(--panel2); border-radius:12px; padding:8px 10px } .mq-g3 b{ display:block; font-size:19px; font-weight:800 }
+.mq-g4{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px } .mq-g4 .mq-card{ padding:10px 6px; text-align:center; gap:2px } .mq-g4 b{ font-size:21px; font-weight:800 } .mq-g4 span{ font-size:11px; color:var(--muted) }
+.mq-tile{ text-align:left; font:inherit; color:inherit } button.mq-tile{ cursor:pointer } .mq-tile[data-on]{ border-color:#2a4a7a; background:#13243f }
+.mq-ring{ display:flex; align-items:center; gap:10px } .mq-ring .mq-sub{ display:block; font-size:11.5px }
+.mq-pres{ display:flex; gap:3px } .mq-pres i{ flex:1; height:18px; border-radius:4px; background:var(--mq-line) } .mq-pres i.si{ background:var(--blue) }
+.mq-bars{ display:flex; align-items:flex-end; gap:8px; height:110px }
+.mq-bars>div{ flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; min-width:0 }
+.mq-bars i{ display:block; width:100%; max-height:70%; border-radius:6px 6px 2px 2px; background:#2a3f66 } .mq-bars i.on{ background:var(--blue) }
+.mq-bars em{ font-style:normal; font-size:10.5px; color:var(--muted) } .mq-bars span{ font-size:10.5px; color:var(--muted) } .mq-bars span.on{ color:var(--txt); font-weight:700 }
+.mq-delta{ font-size:12.5px; font-weight:600 } .mq-delta.su{ color:#8ff5c0 } .mq-delta.giu{ color:#ffb08a }
+.mq-nuovo{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:#13243f; border:1px solid #2a4a7a; color:var(--txt); font:inherit; text-align:left; cursor:pointer }
+.mq-nuovo>span{ flex:1; min-width:0; display:flex; flex-direction:column } .mq-nuovo b{ font-size:14px } .mq-nuovo>i{ font-style:normal; color:#6fb0ff; font-size:20px }
+.mq-sosp{ background:#2a1a10; border-color:#5a3a2a } .mq-sosp b{ font-size:16px } .mq-sosp span{ color:#ffcfae }
+.mq-seg{ display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; padding:4px; border-radius:14px; background:var(--panel) }
+.mq-seg button{ min-height:44px; border:0; border-radius:10px; font:inherit; font-size:13.5px; font-weight:600; background:transparent; color:var(--muted); cursor:pointer }
+.mq-seg button.on{ background:var(--orange); color:#1a0c00; font-weight:700 }
+.mq-line{ width:100%; height:120px; display:block } .mq-ax{ display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted) }
+.mq-ob{ font-size:11.5px; color:#8ff5c0 }
+.mq-cf{ display:grid; grid-template-columns:78px minmax(0,1fr) 40px; gap:8px; align-items:center; font-size:13px }
+.mq-cf>div{ display:flex; flex-direction:column; gap:3px } .mq-cf i{ display:block; height:8px; border-radius:4px } .mq-cf i.io,.mq-leg i.io{ background:var(--orange) } .mq-cf i.sq,.mq-leg i.sq{ background:#3b4a6b } .mq-cf>b{ text-align:right }
+.mq-leg{ font-size:11.5px; color:var(--muted) } .mq-leg i{ display:inline-block; width:10px; height:8px; border-radius:2px; margin-left:6px }
+.mq-list{ display:flex; flex-direction:column } .mq-list button{ display:grid; grid-template-columns:minmax(0,1fr) auto 64px 14px; gap:10px; align-items:center; min-height:46px; padding:4px 2px; border:0; border-bottom:1px solid var(--line); background:none; color:var(--txt); font:inherit; font-size:13.5px; text-align:left; cursor:pointer }
+.mq-list button:last-child{ border-bottom:0 } .mq-list b.v{ color:#8ff5c0 } .mq-list b.p{ color:#ffb08a } .mq-list i{ font-style:normal; color:var(--muted) } .mq-list span{ overflow-wrap:anywhere }
+.mq-back{ align-self:flex-start; border:0; background:none; color:#ff8a55; font:inherit; font-size:14px; font-weight:600; min-height:40px; cursor:pointer; padding:0 }
+.mq-esito{ flex-direction:row; align-items:center; gap:12px } .mq-esito.si{ background:#0f3d28; border-color:#1d5c3e } .mq-esito.no{ background:#3a2312; border-color:#5a3a2a }
+.mq-esito>span{ display:flex; flex-direction:column } .mq-esito b{ font-size:14.5px } .mq-esito span span{ font-size:12.5px; opacity:.9 }
+.mq-dist{ display:flex; height:16px; border-radius:8px; overflow:hidden; gap:2px } .mq-dist i{ display:block }
+.mq-dl{ display:grid; grid-template-columns:24px minmax(0,1fr) 30px; gap:8px; align-items:center; font-size:13px }
+.mq-dl b:first-child{ width:24px; height:24px; border-radius:7px; color:#06090f; display:flex; align-items:center; justify-content:center } .mq-dl b:last-child{ text-align:right }
+.mq-ris.v{ box-shadow:inset 0 3px 0 #39d98a } .mq-ris.p{ box-shadow:inset 0 3px 0 #ffb08a }
+.mq-sc{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:center } .mq-sc b{ font-size:16px; overflow-wrap:anywhere } .mq-sc b:last-child{ text-align:right }
+.mq-num{ font-size:26px !important; font-weight:800 } .mq-ris.v .mq-num{ color:#8ff5c0 } .mq-ris.p .mq-num{ color:#ffb08a }
+.mq-tb{ width:100%; border-collapse:collapse; font-size:13.5px } .mq-tb th{ text-align:left; color:var(--muted); font-size:11.5px; font-weight:600; padding:4px } .mq-tb td{ padding:7px 4px; border-top:1px solid var(--line) }
+.mq-prof{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:8px 0 }
+.mq-av .av-box h4{ margin-top:10px }
+.mq-nav{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:4px; border-radius:16px; background:var(--panel); border:1px solid var(--line); position:sticky; top:64px; z-index:4 }
+.mq-nav button{ position:relative; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border:0; border-radius:12px; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:650; cursor:pointer }
+.mq-nav button.on{ background:var(--panel2); color:#ff8a55 } .mq-nav .mq-pin{ top:3px; right:auto; left:calc(50% + 2px) }
+@media (max-width:719px){
+  .mq-nav{ position:fixed; left:0; right:0; bottom:0; top:auto; z-index:40; border-radius:0; border:0; border-top:1px solid var(--line); background:rgba(10,14,24,.97);
+    padding:0 0 env(safe-area-inset-bottom,0px); height:calc(62px + env(safe-area-inset-bottom,0px)); gap:0 }
+  .mq-nav button{ flex-direction:column; gap:3px; font-size:10.5px; border-radius:0; background:transparent !important }
+  .mq-nav button.on::before{ content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:26px; height:3px; border-radius:0 0 3px 3px; background:var(--orange) }
+  .mq-nav .mq-pin{ top:6px; left:calc(50% + 4px) }
+  .mq-g4{ grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
 /* 8 dicembre: notifiche */
 .av-box{ display:flex; flex-direction:column; gap:6px }
@@ -23405,7 +23478,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.14.0';
+var APP_VER = '2.15.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24337,6 +24410,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.15.0','8 dic 2026','La pagina dell’atleta diventa una piccola app, come nelle simulazioni: Home (prossima gara, obiettivo, presenze, andamento, novità), Statistiche (allenamento e partite, andamento, io e la squadra), dettaglio della seduta e della partita, Avvisi e Profilo, con la barra in basso. Le regole di privacy dell’allenatore valgono ovunque.'],
   ['2.14.0','8 dic 2026','Notifiche sul telefono (app installata): cambi di calendario, statistiche a fine partita, rilevazioni dell’allenamento, comunicazioni dello staff. Voce anche in allenamento. Formazione: tendine divise per ruolo e, con i sei numeri scritti a mano, scelta del palleggiatore con i ruoli degli altri dal giro. Telefono: niente più testi sovrapposti. Dispositivo senza foglio: si collega col codice della società.'],
   ['2.13.2','8 dic 2026','Nuova icona dell’app (VSP) su telefono, tablet e PC, e nella scheda del browser.'],
   ['2.13.1','8 dic 2026','App installata da internet: la prima volta su un dispositivo si entra con nome, PIN e codice della società (niente più codice d’invito); il codice va anche sui biglietti delle atlete.'],
@@ -24366,6 +24440,335 @@ function apriNovita(){
 }
 
 /* ---------- la pagina dell'atleta ---------- */
+/* =========================================================
+   8 dicembre notte — LA SEZIONE DELL'ATLETA, COME UN'APP
+   Dalle simulazioni approvate da Luca: quattro voci in basso
+   (Home, Statistiche, Avvisi, Profilo) e due schede di dettaglio
+   (la seduta di allenamento, la partita). Le regole di privacy
+   dell'allenatore (Obiettivi.nascosto) valgono ovunque.
+   ========================================================= */
+var MiaApp = {
+  sez:'home', dett:null, fonte:'', fsel:'',
+  K_VISTI:'vsp.avvisi.visti',
+  ICO:{
+    home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>',
+    stat:'<path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path>',
+    avvisi:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
+    profilo:'<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>',
+    grafico:'<path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path>',
+    palla:'<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18M3.5 9h17M5 16h14"></path>',
+    bersaglio:'<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle>'
+  },
+  svg:function(k, px, col){ return '<svg width="'+(px||22)+'" height="'+(px||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+this.ICO[k]+'</svg>'; },
+  dd:function(d){ return String(d||'').slice(8,10)+'/'+String(d||'').slice(5,7); },
+  giorno:function(d, opz){ var x=new Date(String(d).slice(0,10)+'T12:00:00'); return isNaN(x) ? '' : x.toLocaleDateString('it-IT', opz||{weekday:'long', day:'numeric', month:'long'}); },
+  giorniDa:function(d){ return Math.round((new Date(oggiLocale()+'T12:00:00')-new Date(String(d).slice(0,10)+'T12:00:00'))/864e5); },
+  nasc:function(c){ return Obiettivi.nascosto(c); },
+
+  /* ---------- i dati ---------- */
+  dati:function(){
+    var m=Atlete.mia(); if(!m) return null;
+    var t=DbTeams.trova(m.sq), p=t ? (t.rosa||[]).filter(function(x){ return x.id===m.pid; })[0] : null;
+    return {sq:m.sq, pid:m.pid, t:t, p:p};
+  },
+  sedute:function(D){ return Allena.diAtleta(D.sq, D.pid); },
+  /** tutti i tocchi della squadra per un fondamentale (la media di squadra) */
+  squadraF:function(D, f, soloSeduta){
+    var T=[];
+    Allena.list().forEach(function(s){
+      if(!Allena.stessa(s.squadraId, D.sq) || (soloSeduta && s.id!==soloSeduta)) return;
+      s.tocchi.forEach(function(x){ if(x.f===f && x.a) T.push(x); });
+    });
+    return Allena.conta(T);
+  },
+  partite:function(D){
+    var kg=D.p ? Atlete.chiaveGara(D.p) : '';
+    return {kg:kg, R:kg ? SchedaAtleta.righe(kg) : []};
+  },
+  pc:function(v){ return v==null ? null : Math.round(v*100); },
+  visti:function(){ return Store.get(this.K_VISTI, [])||[]; },
+  nuoviAvvisi:function(){ var v=this.visti(); return (Avvisi.ultimi||[]).filter(function(a){ return v.indexOf(a.id)<0; }).length; },
+  segnaVisti:function(){ Store.set(this.K_VISTI, (Avvisi.ultimi||[]).map(function(a){ return a.id; }).concat(this.visti()).slice(0,300)); },
+
+  /* ---------- l'insieme ---------- */
+  html:function(){
+    var D=this.dati();
+    if(!D || !D.p) return null;
+    document.body.classList.add('mq-on');
+    /* gli avvisi nuovi per il campanello, al massimo una volta al minuto */
+    if(Cfg.scriptUrl && (!this._ta || Date.now()-this._ta>60000)){ this._ta=Date.now(); setTimeout(function(){ Avvisi.carica(function(){ if(App.view==='atlete' && MiaApp.sez!=='avvisi') Atlete.render(); }); }, 400); }
+    var corpo;
+    if(this.dett && this.dett.t==='seduta') corpo=this.seduta(D, this.dett.id);
+    else if(this.dett && this.dett.t==='partita') corpo=this.partita(D, this.dett.i);
+    else corpo=this[{home:'home', stat:'stat', avvisi:'avvisi', profilo:'profilo'}[this.sez]||'home'](D);
+    var n=this.nuoviAvvisi(), self=this;
+    var nav='<nav class="mq-nav" aria-label="La mia pagina">'+[['home','Home'],['stat','Statistiche'],['avvisi','Avvisi'],['profilo','Profilo']].map(function(x){
+      var on=self.sez===x[0] && !self.dett;
+      return '<button type="button" data-mqsez="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+self.svg(x[0])+
+        (x[0]==='avvisi' && n ? '<b class="mq-pin">'+n+'</b>' : '')+'<span>'+x[1]+'</span></button>';
+    }).join('')+'</nav>';
+    return '<div class="mq">'+nav+'<div class="mq-s">'+corpo+'</div></div>';
+  },
+  vai:function(sez, dett){
+    this.sez=sez||this.sez; this.dett=dett||null;
+    if(this.sez==='avvisi' && !this.dett){ var self=this; Avvisi.carica(function(){ self.segnaVisti(); Atlete.render(); }); }
+    Atlete.render(); window.scrollTo(0,0);
+  },
+  clic:function(e){
+    var t=e.target, b;
+    if((b=t.closest('[data-mqsez]'))){ this.vai(b.dataset.mqsez); return true; }
+    if(t.closest('[data-mqback]')){ this.vai(this.sez); return true; }
+    if((b=t.closest('[data-mqsed]'))){ this.vai(this.sez, {t:'seduta', id:b.dataset.mqsed}); return true; }
+    if((b=t.closest('[data-mqpar]'))){ this.vai(this.sez, {t:'partita', i:+b.dataset.mqpar}); return true; }
+    if((b=t.closest('[data-mqfonte]'))){ this.fonte=b.dataset.mqfonte; Atlete.render(); return true; }
+    if((b=t.closest('[data-mqf]'))){ this.fsel=b.dataset.mqf; Atlete.render(); return true; }
+    if((b=t.closest('[data-mqics]'))){ var D=this.dati(), pg=D && Atlete.prossimaGara(D.t); if(pg) scaricaFile('gara-'+pg.g.num+'.ics', Calendario.ics(pg.c, [pg.g]), 'text/calendar'); return true; }
+    return false;
+  },
+
+  /* ---------- pezzi ---------- */
+  sospese:function(){ return '<div class="mq-card mq-sosp"><b>Statistiche sospese oggi</b><span>Le ritrovi domani. Concentrati sul campo!</span></div>'; },
+  tile:function(lab, val, sub, extra, attr){
+    return '<'+(attr?'button type="button" '+attr:'div')+' class="mq-card mq-tile"><span class="mq-lab">'+lab+'</span><b class="mq-big">'+val+'</b>'+(sub?'<span class="mq-sub">'+sub+'</span>':'')+(extra||'')+'</'+(attr?'button':'div')+'>';
+  },
+  anello:function(pc, soglia){
+    var C=97.4, d=Math.max(0, Math.min(100, pc||0))*C/100, ok=pc!=null && soglia!=null && pc>=soglia;
+    return '<svg width="56" height="56" viewBox="0 0 36 36" role="img" aria-label="'+(pc==null?'nessun dato':pc+' per cento')+(soglia!=null?', obiettivo '+soglia:'')+'"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--mq-line)" stroke-width="4"></circle>'+
+      '<circle cx="18" cy="18" r="15.5" fill="none" stroke="'+(ok?'#39d98a':'#6fb0ff')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+' 98" transform="rotate(-90 18 18)"></circle></svg>';
+  },
+  barre:function(vals, etich, ultimaOn){
+    if(!vals.length) return '';
+    return '<div class="mq-bars" role="img" aria-label="'+esc(vals.map(function(v,i){ return etich[i]+' '+v+'%'; }).join(', '))+'">'+vals.map(function(v,i){
+      var ult=i===vals.length-1 && ultimaOn;
+      return '<div><em>'+v+'%</em><i class="'+(ult?'on':'')+'" style="height:'+Math.max(6, v)+'%"></i><span'+(ult?' class="on"':'')+'>'+esc(etich[i])+'</span></div>';
+    }).join('')+'</div>';
+  },
+  linea:function(vals, etich, soglia){
+    if(vals.length<2) return '<p class="mq-sub">Servono almeno due sedute per vedere l’andamento.</p>';
+    var W=330, H=120, mn=Math.min.apply(null, vals.concat(soglia!=null?[soglia]:[])), mx=Math.max.apply(null, vals.concat(soglia!=null?[soglia]:[]));
+    mn=Math.max(0, Math.floor((mn-10)/10)*10); mx=Math.min(100, Math.ceil((mx+10)/10)*10); if(mx===mn) mx=mn+10;
+    var x=function(i){ return 10+i*(W-20)/(vals.length-1); }, y=function(v){ return H-10-(v-mn)/(mx-mn)*(H-20); };
+    var pts=vals.map(function(v,i){ return x(i).toFixed(0)+','+y(v).toFixed(0); });
+    return '<svg class="mq-line" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Andamento: '+esc(vals.join(', '))+' per cento'+(soglia!=null?'; obiettivo '+soglia:'')+'">'+
+      (soglia!=null?'<line x1="0" x2="'+W+'" y1="'+y(soglia).toFixed(0)+'" y2="'+y(soglia).toFixed(0)+'" stroke="#39d98a" stroke-width="1.5" stroke-dasharray="5 5"></line>':'')+
+      '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#6fb0ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>'+
+      pts.map(function(q,i){ var c=q.split(','); return '<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(i===pts.length-1?4:3)+'" fill="'+(i===pts.length-1?'#ff6b2c':'#6fb0ff')+'"></circle>'; }).join('')+
+      '</svg><div class="mq-ax"><span>'+esc(etich[0])+'</span><span>'+esc(etich[etich.length-1])+'</span></div>';
+  },
+  confronto:function(righe){
+    return righe.map(function(r){
+      return '<div class="mq-cf"><span>'+esc(r[0])+'</span><div><i class="io" style="width:'+Math.min(100,r[1]||0)+'%"></i><i class="sq" style="width:'+Math.min(100,r[2]||0)+'%"></i></div><b>'+(r[1]==null?'—':r[1]+'%')+'</b></div>';
+    }).join('');
+  },
+  legenda:function(){ return '<span class="mq-leg"><i class="io"></i> io <i class="sq"></i> media squadra</span>'; },
+  indietro:function(){ return '<button type="button" class="mq-back" data-mqback="1">← '+({home:'Home', stat:'Statistiche', avvisi:'Avvisi', profilo:'Profilo'}[this.sez]||'Indietro')+'</button>'; },
+
+  /* ---------- Home ---------- */
+  home:function(D){
+    var p=D.p, t=D.t, self=this, h='';
+    var nome=[p.firstName, p.surname].filter(Boolean).join(' ') || ('#'+p.number);
+    var n=this.nuoviAvvisi();
+    h+='<div class="mq-top">'+(p.foto?'<span class="mq-foto"><img src="'+p.foto+'" alt=""></span>':'<span class="mq-foto vuota">#'+esc(p.number||'')+'</span>')+
+      '<div class="mq-chi"><span class="mq-sub">Ciao,</span><h2>'+esc(nome)+'</h2><span class="mq-sub">#'+esc(p.number||'')+' · '+esc(ruoliDi(p))+(t?' · '+esc(t.nome):'')+'</span></div>'+
+      '<button type="button" class="mq-bell" data-mqsez="avvisi" aria-label="Avvisi'+(n?', '+n+' nuovi':'')+'">'+this.svg('avvisi', 20)+(n?'<b class="mq-pin">'+n+'</b>':'')+'</button></div>';
+    /* prossima gara */
+    var pg=Atlete.prossimaGara(t);
+    if(pg){
+      var g=pg.g, avv=pg.lato==='casa' ? g.ospite : g.casa, gg=-this.giorniDa(g.data), mappa=Calendario.mappa(g);
+      h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':'fra '+gg+' giorni'))+'</span>'+
+        '<div class="mq-gr"><b>con '+esc(avv)+'</b><span class="mq-sub">'+(pg.lato==='casa'?'in casa':'in trasferta')+'</span></div>'+
+        '<span class="mq-sub">'+esc(this.giorno(g.data))+(g.ora?' · '+esc(g.ora):'')+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
+        '<div class="mq-az">'+(mappa?'<a class="mq-bt pri" href="'+esc(mappa)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+
+        '<button type="button" class="mq-bt" data-mqics="1">Nel mio calendario</button></div></div>';
+    } else h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara</span><span class="mq-sub">Nessuna gara in calendario per la tua squadra.</span></div>';
+    if(this.nasc('oggi')) return h+this.sospese();
+    var S=this.nasc('allena') ? [] : this.sedute(D);
+    /* obiettivo e presenze */
+    var tiles=[];
+    if(!this.nasc('obiettivi')){
+      var ob=null;
+      FOND_ALL.forEach(function(f){ if(ob) return; var o=Obiettivi.di(D.sq, D.pid, f[0]); if(o) ob={f:f, o:o}; });
+      if(ob){
+        var st=Obiettivi.storia(D.sq, D.pid, ob.f[0], ob.o), ult=st[st.length-1], soglia=Obiettivi.soglia(ob.o);
+        tiles.push('<div class="mq-card mq-tile"><span class="mq-lab">Obiettivo '+esc(ob.f[1].toLowerCase())+'</span><div class="mq-ring">'+this.anello(ult?ult.e.pc:null, soglia)+
+          '<div><b class="mq-big">'+(ult&&ult.e.pc!=null?ult.e.pc+'%':'—')+'</b><span class="mq-sub">'+esc(Obiettivi.testo(ob.o))+'</span></div></div>'+(ult?Obiettivi.badge(ult.e):'<span class="ob-b ob-corso">da provare</span>')+'</div>');
+      }
+    }
+    if(!this.nasc('allena')){
+      var conAp=Allena.list().filter(function(x){ return x.presenti && Allena.stessa(x.squadraId, D.sq); }).sort(function(a,b){ return String(a.data).localeCompare(String(b.data)); }).slice(-8);
+      if(conAp.length){
+        var pres=conAp.filter(function(x){ return x.presenti.indexOf(D.pid)>=0; }).length;
+        tiles.push(this.tile('Presenze', pres+' su '+conAp.length, 'ultime '+conAp.length+(conAp.length===1?' seduta':' sedute'),
+          '<div class="mq-pres" aria-hidden="true">'+conAp.map(function(x){ return '<i class="'+(x.presenti.indexOf(D.pid)>=0?'si':'')+'"></i>'; }).join('')+'</div>'));
+      }
+    }
+    if(tiles.length) h+='<div class="mq-g2">'+tiles.join('')+'</div>';
+    /* come sto andando */
+    if(!this.nasc('allena')){
+      var U=S.slice(-6);
+      if(U.length){
+        var v=U.map(function(x){ return Allena.conta(x.T).pcPos; }), et=U.map(function(x){ return self.dd(x.s.data); });
+        var dlt=v.length>1 ? v[v.length-1]-v[0] : null;
+        h+='<div class="mq-card"><div class="mq-hd"><b>Come sto andando</b><button type="button" class="mq-link" data-mqsez="stat">Tutto →</button></div>'+
+          this.barre(v, et, true)+'<span class="mq-sub">% di tocchi positivi (# e +), tutti i fondamentali</span>'+
+          (dlt!=null?'<span class="mq-delta '+(dlt>=0?'su':'giu')+'">'+(dlt>=0?'▲ +':'▼ ')+dlt+' punti dalla prima di queste sedute</span>':'')+'</div>';
+      } else h+='<div class="mq-card"><b>Come sto andando</b><span class="mq-sub">Ancora nessuna seduta rilevata: dopo il primo allenamento rilevato qui vedi il tuo andamento.</span></div>';
+      /* l'ultima seduta, se recente */
+      var ls=S[S.length-1];
+      if(ls && this.giorniDa(ls.s.data)<=3){
+        var fl=FOND_ALL.filter(function(f){ return ls.T.some(function(x){ return x.f===f[0]; }); })[0];
+        var cl=fl ? Allena.conta(ls.T.filter(function(x){ return x.f===fl[0]; })) : null;
+        h+='<button type="button" class="mq-nuovo" data-mqsed="'+esc(ls.s.id)+'">'+this.svg('grafico', 22, '#6fb0ff')+'<span><b>Rilevazioni dell’allenamento del '+esc(this.dd(ls.s.data))+'</b>'+
+          '<span class="mq-sub">'+(cl?esc(fl[1])+' '+cl.pcPos+'% positive':'')+'</span></span><i aria-hidden="true">›</i></button>';
+      }
+    }
+    if(!this.nasc('gara')){
+      var P=this.partite(D).R, lp=P[P.length-1];
+      if(lp && this.giorniDa(lp.ts)<=7){
+        var lt=SchedaAtleta.somma([lp.g]), vinta=Stagione.lat(lp.m)==='home' ? lp.m.setH>lp.m.setA : lp.m.setA>lp.m.setH;
+        h+='<button type="button" class="mq-nuovo" data-mqpar="'+(P.length-1)+'">'+this.svg('palla', 22, vinta?'#8ff5c0':'#ffb08a')+'<span><b>'+(vinta?'Vittoria':'Partita')+' '+(Stagione.lat(lp.m)==='home'?lp.m.setH+'–'+lp.m.setA:lp.m.setA+'–'+lp.m.setH)+' con '+esc(lp.avv)+'</b>'+
+          '<span class="mq-sub">'+lt.pt+(lt.pt===1?' punto':' punti')+' · la tua partita nel dettaglio</span></span><i aria-hidden="true">›</i></button>';
+      }
+    }
+    return h;
+  },
+
+  /* ---------- Statistiche ---------- */
+  stat:function(D){
+    var self=this, h='<div class="mq-hd"><h2>Le mie statistiche</h2>'+(Cfg.season?'<span class="mq-sub">stagione '+esc(Cfg.season)+'</span>':'')+'</div>';
+    if(this.nasc('oggi')) return h+this.sospese();
+    var F=[]; if(!this.nasc('allena')) F.push(['allena','Allenamento']); if(!this.nasc('gara')) F.push(['gare','Partite']); if(F.length===2) F.push(['tutto','Tutto']);
+    if(!F.length) return h+'<div class="mq-card"><span class="mq-sub">Il tuo allenatore ha scelto di non mostrare le statistiche.</span></div>';
+    if(!F.some(function(x){ return x[0]===self.fonte; })) this.fonte=F[0][0];
+    if(F.length>1) h+='<div class="mq-seg" role="tablist" aria-label="Fonte dei dati">'+F.map(function(x){ return '<button type="button" role="tab" aria-selected="'+(self.fonte===x[0])+'" class="'+(self.fonte===x[0]?'on':'')+'" data-mqfonte="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
+    if(this.fonte!=='gare') h+=this.statAllena(D);
+    if(this.fonte!=='allena') h+=this.statGare(D);
+    if(!this.nasc('allena') || !this.nasc('gara')) h+='<button type="button" class="mq-bt" data-atanalisi="1">Analisi a scelta: sedute e partite</button>';
+    return h;
+  },
+  statAllena:function(D){
+    var self=this, S=this.sedute(D), h=this.fonte==='tutto'?'<h3 class="mq-h3">In allenamento</h3>':'';
+    if(!S.length) return h+'<div class="mq-card"><span class="mq-sub">Ancora nessuna seduta rilevata.</span></div>';
+    var tutti=[]; S.forEach(function(x){ tutti=tutti.concat(x.T); });
+    var usati=FOND_ALL.filter(function(f){ return tutti.some(function(x){ return x.f===f[0]; }); });
+    if(!usati.some(function(f){ return f[0]===self.fsel; })) this.fsel=usati[0][0];
+    h+='<div class="mq-g2">'+usati.map(function(f){
+      var c=Allena.conta(tutti.filter(function(x){ return x.f===f[0]; }));
+      var serie=S.map(function(x){ var q=x.T.filter(function(y){ return y.f===f[0]; }); return q.length ? Allena.conta(q).pcPos : null; }).filter(function(v){ return v!=null; }).slice(-6);
+      var dl=serie.length>1 ? serie[serie.length-1]-serie[0] : null;
+      return self.tile(esc(f[1]), Soglie.pc('allena', f[0], c.pcPos), 'positive su '+c.n+' · errori '+c.pcErr+'%',
+        dl!=null?(dl===0?'<span class="mq-delta">= stabile nelle ultime sedute</span>':'<span class="mq-delta '+(dl>0?'su':'giu')+'">'+(dl>0?'▲ +':'▼ ')+dl+' nelle ultime sedute</span>'):'',
+        'data-mqf="'+f[0]+'" aria-pressed="'+(self.fsel===f[0])+'"'+(self.fsel===f[0]?' data-on="1"':''));
+    }).join('')+'</div>';
+    var fn=Allena.nomeFond(this.fsel), Q=S.map(function(x){ return {d:x.s.data, T:x.T.filter(function(y){ return y.f===self.fsel; })}; }).filter(function(x){ return x.T.length; }).slice(-10);
+    var ob=this.nasc('obiettivi') ? null : Obiettivi.di(D.sq, D.pid, this.fsel), so=ob ? Obiettivi.soglia(ob) : null;
+    h+='<div class="mq-card"><div class="mq-hd"><b>'+esc(fn)+', seduta per seduta</b>'+(so!=null?'<span class="mq-ob">- - obiettivo '+so+'%</span>':'')+'</div>'+
+      this.linea(Q.map(function(x){ return Allena.conta(x.T).pcPos; }), Q.map(function(x){ return self.dd(x.d); }), so)+'</div>';
+    h+='<div class="mq-card"><div class="mq-hd"><b>Io e la squadra</b>'+this.legenda()+'</div>'+
+      this.confronto(usati.map(function(f){ return [f[1], Allena.conta(tutti.filter(function(x){ return x.f===f[0]; })).pcPos, self.squadraF(D, f[0]).pcPos]; }))+'</div>';
+    h+='<div class="mq-card"><b>Le sedute</b><div class="mq-list">'+S.slice().reverse().slice(0,12).map(function(x){
+      var c=Allena.conta(x.T);
+      return '<button type="button" data-mqsed="'+esc(x.s.id)+'"><span>'+esc(self.giorno(x.s.data, {weekday:'short', day:'numeric', month:'short'}))+'</span><b>'+c.pcPos+'%</b><span class="mq-sub">'+c.n+' tocchi</span><i aria-hidden="true">›</i></button>';
+    }).join('')+'</div></div>';
+    return h;
+  },
+  statGare:function(D){
+    var self=this, X=this.partite(D), R=X.R, h=this.fonte==='tutto'?'<h3 class="mq-h3">In partita</h3>':'';
+    if(!R.length) return h+'<div class="mq-card"><span class="mq-sub">Nessuna partita rilevata con te in campo, per ora.</span></div>';
+    var T=SchedaAtleta.somma(R.map(function(r){ return r.g; })), Sq=SchedaAtleta.squadra();
+    h+='<div class="mq-g2">'+
+      this.tile('Punti', T.pt, (Math.round(T.pt/R.length*10)/10)+' a partita · '+R.length+(R.length===1?' gara':' gare'))+
+      this.tile('Attacco', Soglie.pc('gara','atkP', this.pc(T.atkP)), 'punti su '+T.atkN+' attacchi')+
+      this.tile('Ricezione', Soglie.pc('gara','ric', this.pc(T.ric)), 'positive su '+T.ricN)+
+      this.tile('Ace · muri', T.ace+' · '+T.muri, 'in tutte le gare')+'</div>';
+    var U=R.slice(-8);
+    h+='<div class="mq-card"><div class="mq-hd"><b>Punti, partita per partita</b></div>'+this.barreNum(U.map(function(r){ return SchedaAtleta.somma([r.g]).pt; }), U.map(function(r){ return self.dd(r.ts); }))+'</div>';
+    h+='<div class="mq-card"><div class="mq-hd"><b>Io e la squadra</b>'+this.legenda()+'</div>'+
+      this.confronto([['Attacco', this.pc(T.atkP), this.pc(Sq.atkP)], ['Ricezione', this.pc(T.ric), this.pc(Sq.ric)]])+'</div>';
+    h+='<div class="mq-card"><b>Le partite</b><div class="mq-list">'+R.map(function(r, i){ return {r:r, i:i}; }).reverse().slice(0,12).map(function(x){
+      var m=x.r.m, l=Stagione.lat(m), noi=l==='home'?m.setH:m.setA, loro=l==='home'?m.setA:m.setH;
+      return '<button type="button" data-mqpar="'+x.i+'"><span>'+esc(self.dd(x.r.ts))+' · '+esc(x.r.avv)+'</span><b class="'+(noi>loro?'v':'p')+'">'+noi+'–'+loro+'</b><span class="mq-sub">'+SchedaAtleta.somma([x.r.g]).pt+' pt</span><i aria-hidden="true">›</i></button>';
+    }).join('')+'</div>'+(X.kg?'<button type="button" class="mq-link" data-atgara="'+esc(X.kg)+'">La mia scheda di gara completa →</button>':'')+'</div>';
+    return h;
+  },
+  barreNum:function(vals, etich){
+    var mx=Math.max.apply(null, vals.concat([1]));
+    return '<div class="mq-bars" role="img" aria-label="'+esc(vals.map(function(v,i){ return etich[i]+' '+v+' punti'; }).join(', '))+'">'+vals.map(function(v,i){
+      var ult=i===vals.length-1;
+      return '<div><em>'+v+'</em><i class="'+(ult?'on':'')+'" style="height:'+Math.max(6, Math.round(v/mx*100))+'%"></i><span'+(ult?' class="on"':'')+'>'+esc(etich[i])+'</span></div>';
+    }).join('')+'</div>';
+  },
+
+  /* ---------- Dopo l'allenamento ---------- */
+  COLORI:{'#':'#39d98a','+':'#7dd3a8','!':'#c7cfdd','-':'#ffb08a','=':'#ff6b6b'},
+  seduta:function(D, id){
+    var self=this, h=this.indietro();
+    if(this.nasc('oggi')) return h+this.sospese();
+    var s=Allena.list().filter(function(x){ return x.id===id; })[0];
+    if(!s || this.nasc('allena')) return h+'<div class="mq-card"><span class="mq-sub">Seduta non disponibile.</span></div>';
+    var T=s.tocchi.filter(function(x){ return x.a===D.pid; });
+    var usati=FOND_ALL.filter(function(f){ return T.some(function(x){ return x.f===f[0]; }); });
+    h+='<div><span class="mq-occ">Allenamento · '+esc(this.giorno(s.data))+'</span>';
+    if(!usati.length) return h+'<h2>Nessun tocco rilevato</h2></div>';
+    var p0=Allena.conta(T.filter(function(x){ return x.f===usati[0][0]; }));
+    h+='<h2>'+esc(usati[0][1])+': '+p0.pcPos+'% positive</h2><span class="mq-sub">'+T.length+(T.length===1?' tocco':' tocchi')+(s.nota?' · '+esc(s.nota):'')+'</span></div>';
+    usati.forEach(function(f){
+      var Tf=T.filter(function(x){ return x.f===f[0]; }), c=Allena.conta(Tf), sq=self.squadraF(D, f[0], s.id);
+      var ob=self.nasc('obiettivi') ? null : Obiettivi.di(D.sq, D.pid, f[0]), e=ob && (!ob.dal || s.data>=ob.dal) ? Obiettivi.esito(ob, Tf) : null;
+      if(e && e.stato!=='corso') h+='<div class="mq-card mq-esito '+e.stato+'">'+self.svg('bersaglio', 26, e.stato==='si'?'#8ff5c0':'#ffb08a')+'<span><b>'+(e.stato==='si'?'Obiettivo raggiunto':'Obiettivo non raggiunto')+'</b><span>'+esc(f[1])+' · '+esc(Obiettivi.testo(ob))+'</span></span></div>';
+      var conta={}; VOTI_ALL.forEach(function(v){ conta[v[0]]=0; }); Tf.forEach(function(x){ if(conta[x.v]!=null) conta[x.v]++; });
+      var V=VOTI_ALL.filter(function(v){ return conta[v[0]]; });
+      h+='<div class="mq-card"><b>'+esc(f[1])+' · '+c.n+(c.n===1?' tocco':' tocchi')+'</b>'+
+        '<div class="mq-dist" role="img" aria-label="'+esc(V.map(function(v){ return conta[v[0]]+' '+Allena.dice(f[0], v[0]); }).join(', '))+'">'+V.map(function(v){ return '<i style="flex:'+conta[v[0]]+' 1 0;background:'+self.COLORI[v[0]]+'"></i>'; }).join('')+'</div>'+
+        V.map(function(v){ return '<div class="mq-dl"><b style="background:'+self.COLORI[v[0]]+'">'+esc(v[0])+'</b><span>'+esc(Allena.dice(f[0], v[0]))+'</span><b>'+conta[v[0]]+'</b></div>'; }).join('')+
+        '<div class="mq-g3"><div><span class="mq-lab">Io</span><b>'+c.pcPos+'%</b></div><div><span class="mq-lab">Squadra</span><b>'+(sq.pcPos==null?'—':sq.pcPos+'%')+'</b></div><div><span class="mq-lab">Errori</span><b>'+c.pcErr+'%</b></div></div></div>';
+    });
+    return h;
+  },
+
+  /* ---------- La mia partita ---------- */
+  partita:function(D, i){
+    var self=this, h=this.indietro();
+    if(this.nasc('oggi')) return h+this.sospese();
+    var X=this.partite(D), r=X.R[i];
+    if(!r || this.nasc('gara')) return h+'<div class="mq-card"><span class="mq-sub">Partita non disponibile.</span></div>';
+    var m=r.m, l=Stagione.lat(m), noi=l==='home'?m.setH:m.setA, loro=l==='home'?m.setA:m.setH, T=SchedaAtleta.somma([r.g]);
+    var tutte=SchedaAtleta.somma(Stagione.giocMiei(m));
+    h+='<div class="mq-card mq-ris '+(noi>loro?'v':'p')+'"><span class="mq-occ">'+esc([m.campionato, this.giorno(r.ts, {day:'numeric', month:'long'})].filter(Boolean).join(' · '))+'</span>'+
+      '<div class="mq-sc"><b>'+esc(m.casa)+'</b><b class="mq-num">'+m.setH+'–'+m.setA+'</b><b>'+esc(m.ospite)+'</b></div></div>';
+    h+='<span class="mq-lab">La mia partita</span><div class="mq-g4">'+
+      [[T.pt,'punti'],[this.pc(T.atkP)==null?'—':this.pc(T.atkP)+'%','attacco'],[this.pc(T.ric)==null?'—':this.pc(T.ric)+'%','ricezione'],[T.ace,'ace']].map(function(k){ return '<div class="mq-card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'; }).join('')+'</div>';
+    h+='<div class="mq-card"><div class="mq-hd"><b>Io e la squadra, in questa partita</b>'+this.legenda()+'</div>'+
+      this.confronto([['Attacco', this.pc(T.atkP), this.pc(tutte.atkP)], ['Ricezione', this.pc(T.ric), this.pc(tutte.ric)]])+
+      '<span class="mq-sub">'+T.atkPt+(T.atkPt===1?' punto':' punti')+' su '+T.atkN+' attacchi ('+T.atkEr+(T.atkEr===1?' errore':' errori')+') · '+T.ricPos+(T.ricPos===1?' ricezione positiva':' ricezioni positive')+' su '+T.ricN+' · '+T.muri+(T.muri===1?' muro':' muri')+'</span></div>';
+    if((m.sets||[]).length) h+='<div class="mq-card"><b>Set per set</b><table class="mq-tb"><thead><tr><th>Set</th><th>Punteggio</th></tr></thead><tbody>'+
+      m.sets.map(function(s, k){ return '<tr><td>'+(s.n||k+1)+'</td><td>'+s.h+'–'+s.a+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    if(X.kg) h+='<button type="button" class="mq-bt" data-atgara="'+esc(X.kg)+'">La mia scheda di gara completa</button>';
+    return h;
+  },
+
+  /* ---------- Avvisi ---------- */
+  avvisi:function(){
+    return '<div class="mq-hd"><h2>Avvisi</h2></div><div class="mq-card mq-av"><div id="avvisiAtl">'+Avvisi.html(true)+'</div></div>';
+  },
+
+  /* ---------- Profilo ---------- */
+  profilo:function(D){
+    var p=D.p, t=D.t, puo=false;
+    var dett=[ruoliDi(p)]; if(p.height) dett.push(p.height+' cm'); if(p.birthYear) dett.push('classe '+p.birthYear); if(p.mano==='S') dett.push('mancina'); if(p.stacco) dett.push('stacco '+p.stacco+' cm');
+    var h='<div class="mq-prof">'+(p.foto?'<span class="mq-foto gr"><img src="'+p.foto+'" alt=""></span>':'<span class="mq-foto gr vuota">#'+esc(p.number||'')+'</span>')+
+      '<h2>'+esc([p.firstName, p.surname].filter(Boolean).join(' '))+'</h2><span class="mq-sub">#'+esc(p.number||'')+' · '+esc(dett.join(' · '))+'</span>'+(t?'<span class="mq-sub">'+esc(t.nome)+'</span>':'')+'</div>';
+    h+='<div class="mq-az col">'+(Cfg.utenteId?'<button type="button" class="mq-bt" data-atpin="1">Cambia PIN</button>':'')+'<button type="button" class="mq-bt" data-atesci="1">Esci</button></div>';
+    if(!this.nasc('misure') && !this.nasc('oggi')){
+      var k=Atlete.chiave(DbTeams.chiave(t), D.pid), M=((Parametri.di(k)||Parametri.di(Atlete.chiave(t.id, D.pid))||{}).misure)||[];
+      h+='<div class="mq-card"><b>Misure e parametri</b>'+(M.length ? '<div class="tblwrap"><table class="tbl"><thead><tr><th>Data</th>'+Parametri.CAMPI.map(function(c){ return '<th'+(c[2]?' class="n"':'')+'>'+esc(c[1])+'</th>'; }).join('')+'</tr></thead><tbody>'+
+        M.slice().reverse().map(function(m){ return '<tr><td>'+esc(m.data)+'</td>'+Parametri.CAMPI.map(function(c){ return '<td'+(c[2]?' class="n"':'')+'>'+esc(m[c[0]]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+
+        '</tbody></table></div>' : '<span class="mq-sub">Nessuna misura ancora: le inserisce il tuo allenatore.</span>')+'</div>';
+    }
+    return h;
+  }
+};
+
 var Atlete = {
   sq:'', pid:'', inited:false,
   chiave:function(sq, pid){ return sq+':'+pid; },
@@ -24389,6 +24792,7 @@ var Atlete = {
     if(!this.inited){
       this.inited=true;
       $('#atBox').addEventListener('click', function(e){
+        if(MiaApp.clic(e)) return;
         var b=e.target.closest('[data-atp]'); if(b){ self.pid=b.dataset.atp; self.render(); window.scrollTo(0,0); return; }
         if(e.target.closest('[data-atindietro]')){ self.pid=''; self.render(); return; }
         var m=e.target.closest('[data-atmis]'); if(m){ Parametri.aggiungi(self.chiave(DbTeams.chiave(DbTeams.trova(self.sq))||self.sq,self.pid), m.dataset.atmis); return; }
@@ -24415,6 +24819,9 @@ var Atlete = {
       b.innerHTML='<div class="empty">Il tuo profilo non è ancora legato alla tua scheda: chiedi all’amministratore di sceglierti nella rosa.</div>';
       return;
     }
+    /* 8 dicembre: l'atleta col suo profilo ha la sua app (MiaApp) */
+    if(mia && this.pid===mia.pid){ var x=MiaApp.html(); if(x!==null){ b.innerHTML=x; return; } }
+    document.body.classList.remove('mq-on');
     if(this.pid){ b.innerHTML=this.pagina(this.sq, this.pid, !mia); return; }
     var l=Allena.squadre();
     var R=Allena.rosa(this.sq);
