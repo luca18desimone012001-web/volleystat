@@ -3,7 +3,7 @@
    e l'app deve aprirsi lo stesso. I dati restano in localStorage come sempre;
    qui si mette al sicuro solo il programma. */
 
-const VERSIONE = 'volleystat-2.13.1-cf65f72f';
+const VERSIONE = 'volleystat-2.13.2-9f8d7f44';
 const GUSCIO = [
   './',
   './index.html',
@@ -63,3 +63,5 @@ self.addEventListener('fetch', (e) => {
 self.addEventListener('message', (e) => {
   if (e.data === 'aggiorna') self.skipWaiting();
 });
+
+// prova aggiornamento
