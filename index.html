@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"1v7OeVd+mz7WJk2IOA1pcw==","iv":"pDdkzfX3jtuFjKb6","c":"D81yqPrnRIKxcqJb53kCK9QNGkaXZGbUj3N1zC0KsLXIPgvaGsmaI6eiAuadZ2QDXkYd2mFqPlYu+ZUFJPJCuSrtz6UUmj/OE8fzvU7bQUyCAXWAZD5blFBaxUNsNf4s4B8+sDZR6j9fc/Dar2pwG50u5o5fGt3dnRao44taBb8=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"3kWX7lfcDYW+T/vFkOaC/w==","iv":"1RmLNTFAx8rbN7bw","c":"+2tCnSc8cV9mPVDdCRJ/c5e+X1Dorl0dxa5MDGLgiA0YFghs5U5ZZj9tg0V5ygnd/ca1KRGiY5Ena2A/eUBDIil3dfJPnOrmclO/L4uB8CPrBZC8axMIJ1snaymr0OPRDoL1TkDhkElyseOAYDbDPhKcdTR9IyPjZKt7IgqytTQ=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -12857,7 +12857,9 @@ var Banca = {
 var AutoDb = {
   timer:null,
   puo:function(){
-    return !!(Cfg.scriptUrl && (Cfg.adminKey || (window.Ruoli && Ruoli.puo('anagrafica'))));
+    /* 9 dicembre: anche lo staff che gestisce le rose (non solo l'admin):
+       altrimenti la rosa scritta da un allenatore restava sul suo tablet */
+    return !!(Cfg.scriptUrl && (Cfg.adminKey || (window.Ruoli && (Ruoli.puo('anagrafica') || Ruoli.puo('rose')))));
   },
   presto:function(){
     clearTimeout(this.timer);
@@ -20639,6 +20641,31 @@ var Archivio = {
     for(var k=1;k<=pz;k++) this.via(id+'~'+k, tipo);
     delete inv[id]; delete inv['~'+id]; Store.set(this.K, inv);
   },
+  /** 9 dicembre: unione di due copie della stessa cosa (null = vince la piu' recente) */
+  unisci:function(tipo, loc, rem){
+    var nuovo = String(rem.agg||'') > String(loc.agg||'') ? rem : loc, altro = nuovo===rem ? loc : rem;
+    var u=JSON.parse(JSON.stringify(nuovo));
+    if(tipo==='allenamento'){
+      var chiave=function(t){ return [t.a||'', t.f||'', t.v||'', t.t||''].join('|'); }, visti={};
+      u.tocchi=(u.tocchi||[]).slice();
+      u.tocchi.forEach(function(t){ visti[chiave(t)]=1; });
+      (altro.tocchi||[]).forEach(function(t){ if(!visti[chiave(t)]){ visti[chiave(t)]=1; u.tocchi.push(t); } });
+      u.tocchi.sort(function(a,b){ return (a.t||0)-(b.t||0); });
+      if(!u.nota && altro.nota) u.nota=altro.nota;
+      if(!u.presenti && altro.presenti) u.presenti=altro.presenti;
+      return u;
+    }
+    if(tipo==='campionato'){
+      if(altro.rose){ u.rose=u.rose||{}; Object.keys(altro.rose).forEach(function(k){ if(!u.rose[k]) u.rose[k]=altro.rose[k]; }); }
+      if(!u.mia && altro.mia) u.mia=altro.mia;
+      var V=(u.variazioni||[]).slice(), kv={};
+      V.forEach(function(x){ kv[x.num+'|'+x.cosa]=x; });
+      (altro.variazioni||[]).forEach(function(x){ var y=kv[x.num+'|'+x.cosa]; if(!y) V.push(x); else if(x.visto) y.visto=true; });
+      if(V.length) u.variazioni=V.slice(-30);
+      return u;
+    }
+    return null;
+  },
   /** porta qui le partite che altri dispositivi hanno archiviato */
   scarica:function(poi){
     var self=this, fine=function(ok){ if(poi) poi(ok); };
@@ -20662,13 +20689,34 @@ var Archivio = {
         if(self.GENERICI[x.tipo]){
           var L=liste[x.tipo]; if(!L) return;
           var v=L.filter(function(y){ return String(y.id)===String(m.id); })[0];
-          if(v && String(v.agg||'')>=String(m.agg||'')) return;
-          if(v) L[L.indexOf(v)]=m; else L.push(m);
-          inv[m.id]=self.firma(m, x.tipo); gen[x.tipo]=1; nuove++;
+          if(!v){ L.push(m); inv[m.id]=self.firma(m, x.tipo); gen[x.tipo]=1; nuove++; return; }
+          /* 9 dicembre: sedute e campionati si UNISCONO (i tocchi di due
+             dispositivi, i collegamenti delle rose); il resto: vince il piu' recente */
+          var u=self.unisci(x.tipo, v, m);
+          if(!u){ if(String(v.agg||'')>=String(m.agg||'')) return; u=m; }
+          if(self.firma(u, x.tipo)!==self.firma(v, x.tipo)){ L[L.indexOf(v)]=u; gen[x.tipo]=1; nuove++; }
+          /* se l'unione e' diversa da quella del foglio, alla prossima passata risale */
+          if(self.firma(u, x.tipo)===self.firma(m, x.tipo)) inv[m.id]=self.firma(m, x.tipo);
           return;
         }
         var l=liste[x.tipo==='database'?'database':'stagione'];
-        if(l.some(function(y){ return String(y.id)===String(m.id); })) return;
+        var gia=l.filter(function(y){ return String(y.id)===String(m.id); })[0];
+        if(gia){
+          /* 9 dicembre: un tabellino corretto altrove arriva corretto anche qui */
+          if(String(m.modificata||'')>String(gia.modificata||'')){ l[l.indexOf(gia)]=m; inv[m.id]=self.firma(m); nuove++; }
+          return;
+        }
+        /* 9 dicembre: la stessa partita archiviata da due dispositivi (stessa
+           sessione, id diversi) conta una volta sola: resta la piu' completa */
+        if(m.sessione && x.tipo!=='database'){
+          var gem=l.filter(function(y){ return y.sessione && y.sessione===m.sessione; })[0];
+          if(gem){
+            var peso=function(z){ var n=0; ['home','away'].forEach(function(s){ ((z.gioc||{})[s]||[]).forEach(function(g){ n+=(g.atkN||0)+(g.ricN||0); }); }); return n; };
+            if(peso(m)>peso(gem)){ l[l.indexOf(gem)]=m; nuove++; }
+            inv[m.id]=self.firma(m);
+            return;
+          }
+        }
         l.push(m); inv[m.id]=self.firma(m); nuove++;
       });
       (r.tolte||[]).forEach(function(id){
@@ -23478,7 +23526,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.15.0';
+var APP_VER = '2.15.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24410,6 +24458,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.15.1','9 dic 2026','Controllo dei dati fra dispositivi: le rose scritte dallo staff (non solo dall’admin) arrivano a tutti; un tabellino corretto arriva corretto ovunque; la stessa seduta rilevata da due dispositivi non perde tocchi; il collegamento delle rose ai campionati non si perde quando un altro dispositivo aggiorna dal sito; la stessa partita archiviata da due dispositivi conta una volta.'],
   ['2.15.0','8 dic 2026','La pagina dell’atleta diventa una piccola app, come nelle simulazioni: Home (prossima gara, obiettivo, presenze, andamento, novità), Statistiche (allenamento e partite, andamento, io e la squadra), dettaglio della seduta e della partita, Avvisi e Profilo, con la barra in basso. Le regole di privacy dell’allenatore valgono ovunque.'],
   ['2.14.0','8 dic 2026','Notifiche sul telefono (app installata): cambi di calendario, statistiche a fine partita, rilevazioni dell’allenamento, comunicazioni dello staff. Voce anche in allenamento. Formazione: tendine divise per ruolo e, con i sei numeri scritti a mano, scelta del palleggiatore con i ruoli degli altri dal giro. Telefono: niente più testi sovrapposti. Dispositivo senza foglio: si collega col codice della società.'],
   ['2.13.2','8 dic 2026','Nuova icona dell’app (VSP) su telefono, tablet e PC, e nella scheda del browser.'],
@@ -24575,7 +24624,7 @@ var MiaApp = {
     var pg=Atlete.prossimaGara(t);
     if(pg){
       var g=pg.g, avv=pg.lato==='casa' ? g.ospite : g.casa, gg=-this.giorniDa(g.data), mappa=Calendario.mappa(g);
-      h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':'fra '+gg+' giorni'))+'</span>'+
+      h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':(gg<=60?'fra '+gg+' giorni':'in calendario')))+'</span>'+
         '<div class="mq-gr"><b>con '+esc(avv)+'</b><span class="mq-sub">'+(pg.lato==='casa'?'in casa':'in trasferta')+'</span></div>'+
         '<span class="mq-sub">'+esc(this.giorno(g.data))+(g.ora?' · '+esc(g.ora):'')+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
         '<div class="mq-az">'+(mappa?'<a class="mq-bt pri" href="'+esc(mappa)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+
