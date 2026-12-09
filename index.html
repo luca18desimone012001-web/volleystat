@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"SMuowmJMer0hl2paV2u2KQ==","iv":"jiIldJLZzHCzBvzN","c":"kyQE8xwYIh3zZn3+OjSajcUycJGJnYkvAByl46azL/PrM7+8jF9tTjZ+dp3iaFVXGe7rzxp48zkTAWsgJOEAGPMABZGGYEPaiqXx/qBA+RDsCJ5XC3h1+F523wYULF9rJaH3TtFy5iQCyVm/VE0wkQJVZM89dTZnnQsPzysYAeo=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"5rKypAf2B7TsnasynPJkew==","iv":"KVqfkX8zE7KfQq9O","c":"LyE9yExBbaz44mzVsI9a93Xh2Z8gWG0gIyDfnlCRcBzpY9xNFGFvLufcBuShgfsCEw9wTvAZBvspAhO2ePcK2mr02KhVKCjmUXjRzDybkL0nsCDIUuA3C1Txlt5CEskTP0xDgor7auMlYZ1H6DRMsSZ7d5ip69rzDOzLhnGKjI0=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -3977,6 +3977,7 @@ body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-s
 .mq-tb{ width:100%; border-collapse:collapse; font-size:13.5px } .mq-tb th{ text-align:left; color:var(--muted); font-size:11.5px; font-weight:600; padding:4px } .mq-tb td{ padding:7px 4px; border-top:1px solid var(--line) }
 .mq-prof{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:8px 0 }
 .mq-av .av-box h4{ margin-top:10px }
+body.mq-on .hdscore, body.mq-on #hdScore{ display:none !important }
 .mq-nav{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:4px; border-radius:16px; background:var(--panel); border:1px solid var(--line); position:sticky; top:64px; z-index:4 }
 .mq-nav button{ position:relative; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border:0; border-radius:12px; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:650; cursor:pointer }
 .mq-nav button.on{ background:var(--panel2); color:#ff8a55 } .mq-nav .mq-pin{ top:3px; right:auto; left:calc(50% + 2px) }
@@ -23593,7 +23594,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.17.0';
+var APP_VER = '2.17.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24530,6 +24531,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.17.1','9 dic 2026','Atlete: l’app non resta più bianca riaprendola o ricaricandola (un errore all’avvio fermava tutto); la sua pagina compare subito al primo accesso, senza ricaricare; niente punteggio della partita in alto; l’avviso «non collegato al foglio» sparisce appena si entra col codice. Gli avvisi dell’app installata non si coprono più a vicenda.'],
   ['2.17.0','9 dic 2026','Calendario degli allenamenti per squadra: lo scrivono gli allenatori (settimana tipo, allenamenti annullati, spostati o in più, con avviso alla squadra), le atlete lo vedono nella loro pagina (prossimo allenamento in Home e una sezione Calendario con gare e allenamenti) e lo collegano a Google Calendar o all’iPhone. Stagione: i filtri valgono per tutti i riquadri sotto (andamento, partite, crescita, presenze, avversarie, atlete), c’è il filtro per la nostra squadra e il filtro scelto resta.'],
   ['2.16.0','9 dic 2026','“Oggi”: una Home per tutto lo staff, come quella delle atlete — partita in corso, prossima gara con Studia e Come arrivo, allenamento di oggi, cose da fare, avvisi e le scorciatoie del proprio incarico. Modalità palestra: pulsanti e scritte più grandi, contrasto più forte, niente animazioni (da Oggi o da Impostazioni › Preferenze).'],
   ['2.15.1','9 dic 2026','Controllo dei dati fra dispositivi: le rose scritte dallo staff (non solo dall’admin) arrivano a tutti; un tabellino corretto arriva corretto ovunque; la stessa seduta rilevata da due dispositivi non perde tocchi; il collegamento delle rose ai campionati non si perde quando un altro dispositivo aggiorna dal sito; la stessa partita archiviata da due dispositivi conta una volta.'],
@@ -24915,8 +24917,8 @@ var MiaApp = {
   },
   pc:function(v){ return v==null ? null : Math.round(v*100); },
   visti:function(){ return Store.get(this.K_VISTI, [])||[]; },
-  nuoviAvvisi:function(){ var v=this.visti(); return (Avvisi.ultimi||[]).filter(function(a){ return v.indexOf(a.id)<0; }).length; },
-  segnaVisti:function(){ Store.set(this.K_VISTI, (Avvisi.ultimi||[]).map(function(a){ return a.id; }).concat(this.visti()).slice(0,300)); },
+  nuoviAvvisi:function(){ var v=this.visti(); return ((window.Avvisi && Avvisi.ultimi)||[]).filter(function(a){ return v.indexOf(a.id)<0; }).length; },
+  segnaVisti:function(){ Store.set(this.K_VISTI, ((window.Avvisi && Avvisi.ultimi)||[]).map(function(a){ return a.id; }).concat(this.visti()).slice(0,300)); },
 
   /* ---------- l'insieme ---------- */
   html:function(){
@@ -24924,7 +24926,7 @@ var MiaApp = {
     if(!D || !D.p) return null;
     document.body.classList.add('mq-on');
     /* gli avvisi nuovi per il campanello, al massimo una volta al minuto */
-    if(Cfg.scriptUrl && (!this._ta || Date.now()-this._ta>60000)){ this._ta=Date.now(); setTimeout(function(){ Avvisi.carica(function(){ if(App.view==='atlete' && MiaApp.sez!=='avvisi') Atlete.render(); }); }, 400); }
+    if(Cfg.scriptUrl && (!this._ta || Date.now()-this._ta>60000)){ this._ta=Date.now(); setTimeout(function(){ if(window.Avvisi) Avvisi.carica(function(){ if(App.view==='atlete' && MiaApp.sez!=='avvisi') Atlete.render(); }); }, 400); }
     var corpo;
     if(this.dett && this.dett.t==='seduta') corpo=this.seduta(D, this.dett.id);
     else if(this.dett && this.dett.t==='partita') corpo=this.partita(D, this.dett.i);
@@ -25402,7 +25404,10 @@ var Atlete = {
       return;
     }
     /* 8 dicembre: l'atleta col suo profilo ha la sua app (MiaApp) */
-    if(mia && this.pid===mia.pid){ var x=MiaApp.html(); if(x!==null){ b.innerHTML=x; return; } }
+    /* 9 dicembre: un errore nella pagina dell'atleta non deve piu'
+       lasciare lo schermo vuoto (all'avvio bloccava tutta l'app) */
+    if(mia && this.pid===mia.pid){ var x=null; try{ x=MiaApp.html(); }catch(e){ if(window.console) console.error('MiaApp', e); MiaApp.sez='home'; MiaApp.dett=null; try{ x=MiaApp.html(); }catch(e2){ x='<div class="mq"><div class="mq-card"><b>La tua pagina non si è aperta</b><span class="mq-sub">Riprova fra poco: se continua, avvisa l’allenatore.</span></div></div>'; } }
+      if(x!==null){ b.innerHTML=x; return; } }
     document.body.classList.remove('mq-on');
     if(this.pid){ b.innerHTML=this.pagina(this.sq, this.pid, !mia); return; }
     var l=Allena.squadre();
@@ -25473,6 +25478,16 @@ var Atlete = {
   },
   pagina:function(sq, pid, indietro){
     var t=DbTeams.trova(sq), p=(t&&t.rosa||[]).filter(function(x){ return x.id===pid; })[0];
+    /* 9 dicembre: appena entrata la prima volta la rosa non c'e' ancora:
+       si scarica subito (prima arrivava solo ricaricando la pagina) */
+    if(!p && Cfg.scriptUrl && navigator.onLine && window.Banca && !Atlete.__scarico && (Atlete.__tent||0)<3){
+      Atlete.__scarico=true; Atlete.__tent=(Atlete.__tent||0)+1;
+      Banca.scarica(function(){
+        try{ DbTeams.fondi(); }catch(e){}
+        DbTeams.assicuraRose(function(){ Atlete.__scarico=false; if(App.view==='atlete') Atlete.render(); });
+        setTimeout(function(){ Atlete.__scarico=false; if(App.view==='atlete') Atlete.render(); }, 4000);
+      }, true);
+    }
     if(!p) return '<div class="empty">'+((t && !(t.rosa||[]).length) || !t
       ? (Cfg.scriptUrl ? 'Sto scaricando la rosa dal foglio\u2026 se non compare, controlla la rete.' : 'Questo dispositivo non è collegato al foglio della società: entra con il tuo nome e il PIN, o chiedi il codice d’invito all’amministratore.')
       : 'Atleta non trovata nella rosa: chiedi all\u2019amministratore di ricollegare il tuo profilo.')+'</div>';
@@ -26388,7 +26403,8 @@ var App = {
     if(!this.view){
       Match.load(); Acts.load();
       /* 9 dicembre: lo staff apre su "Oggi"; chi stava rilevando torna alla rilevazione */
-      if(Cfg.role!=='coach' && Match.cur() && Ruoli.vedeScheda('rilevazione')) this.primaVista='rilevazione';
+      if(Ruoli.mio()==='atleta') this.primaVista='atlete';
+      else if(Cfg.role!=='coach' && Match.cur() && Ruoli.vedeScheda('rilevazione')) this.primaVista='rilevazione';
       else if(Ruoli.mio() && Ruoli.mio()!=='atleta') this.primaVista='home';
       else if(Cfg.role==='coach') this.primaVista='panchina';
       else if(Teams.data.home.length>=6) this.primaVista='gara';
@@ -29917,6 +29933,8 @@ var VS_PWA = {
     var ios=/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
     if(ios && !self.installata()) setTimeout(function(){ self.mostraIos(); }, 2500);
     setTimeout(function(){ self.mostraCollega(); }, 3000);
+    /* collegato dopo (entrando col codice): l'avviso se ne va da solo */
+    setInterval(function(){ try{ if(window.Cfg && Cfg.scriptUrl) self.togli('vsCollega'); }catch(e){} }, 2000);
   },
   /* dentro l'app ma senza il foglio: si collega col codice della societa' */
   mostraCollega:function(){
