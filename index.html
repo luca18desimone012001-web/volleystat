@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"3kWX7lfcDYW+T/vFkOaC/w==","iv":"1RmLNTFAx8rbN7bw","c":"+2tCnSc8cV9mPVDdCRJ/c5e+X1Dorl0dxa5MDGLgiA0YFghs5U5ZZj9tg0V5ygnd/ca1KRGiY5Ena2A/eUBDIil3dfJPnOrmclO/L4uB8CPrBZC8axMIJ1snaymr0OPRDoL1TkDhkElyseOAYDbDPhKcdTR9IyPjZKt7IgqytTQ=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"j2U3vKU1OSOHvo7Ymehc0Q==","iv":"hTFut6Nl1P5bkp7H","c":"tvPYAzJQp++v2wArlEyij76Eg5IYOjEgwK6MKsn1NF9gzcl3ZVQ14/SQ7IM0+oCr7Y3ta1+fTpkS3V44CmFkd1Qam34M3tVEhYEU8rfXufZPC8ULkWKiYwGL2F/GrHhG9moON7eEZPPdmId79uwu5W7zi4tLx4UEiRZWk6LEF4Y=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -3876,6 +3876,25 @@ html.rosa-aperta, html.rosa-aperta body{ overflow:hidden }
   .smp #smpPlayers .smpg>.av.vuota{ font-size:14px }
   .smp #smpPlayers .smpg>.nome{ font-size:12px }
 }
+/* 9 dicembre: la Home dello staff */
+.og-sc{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:8px }
+.og-sc button{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-height:76px; padding:12px; border-radius:16px; border:1px solid var(--line); background:var(--panel); color:var(--txt); font:inherit; font-size:14px; text-align:left; cursor:pointer }
+.og-sc .ic{ width:24px; height:24px; color:#ff8a55 } .og-sc .ic svg{ width:100%; height:100% } .og-sc .ic svg *{ stroke:currentColor }
+.og-fare{ display:flex; flex-direction:column; gap:8px }
+.og-fare button{ display:flex; flex-direction:column; gap:3px; text-align:left; border:0; border-radius:14px; padding:10px 12px; background:var(--panel2); color:var(--txt); font:inherit; cursor:pointer }
+.og-fare button b{ font-size:14.5px } .og-fare em{ font-style:normal; font-size:12.5px; font-weight:700; color:#ff8a55 }
+.og-fare button.urg{ background:var(--ambra,#ffae4a); color:#241504 } .og-fare button.urg .mq-sub, .og-fare button.urg .mq-lab{ color:#3d2608 } .og-fare button.urg em{ color:#241504 }
+/* 9 dicembre: modalita' palestra */
+html.palestra{ --muted:#b9c4d6; --muted2:#b9c4d6; --line:#3a4b6b }
+html.palestra body{ font-size:16.5px }
+html.palestra .btn{ min-height:52px; font-size:16px; font-weight:700 }
+html.palestra .btn-sm{ min-height:46px; font-size:15px }
+html.palestra .chip{ min-height:50px; font-size:16px }
+html.palestra .sub, html.palestra .hint, html.palestra .mq-sub{ font-size:14.5px }
+html.palestra .al-v{ min-height:84px } html.palestra .al-v b{ font-size:30px } html.palestra .al-v span{ font-size:13px }
+html.palestra .al-at{ min-height:76px } html.palestra .al-at b{ font-size:16px }
+html.palestra *, html.palestra *::before, html.palestra *::after{ transition:none !important; animation:none !important }
+html.palestra.chiaro{ --muted:#3d4a60; --line:#9aa7bd }
 /* 8 dicembre notte: la sezione dell'atleta come un'app */
 body.mq-on #navBasso, body.mq-on #tabs{ display:none !important }
 body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-shadow:none; padding:0 }
@@ -5459,6 +5478,8 @@ body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-s
         <div id="saList"></div>
       </div>
     </section>
+
+    <section data-view="home" class="hide"><div id="hmBox"></div></section>
 
     <section data-view="atlete" class="hide">
       <div class="card"><div id="atBox"></div></div>
@@ -17769,6 +17790,7 @@ var Ruoli = {
     return (d && d.schede) ? d.schede : null;
   },
   vedeScheda:function(v){
+    if(v==='home') return !!this.mio() && this.mio()!=='atleta';
     if(window.Area && !Area.filtra(v)) return false;
     var l=this.schedeDi(this.mio());
     return l ? (l.indexOf(v)>=0) : true;
@@ -18772,6 +18794,8 @@ var Nav = {
          '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
     atlete:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+
          '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9.5" r="2.8"/><path d="M7.5 17.5c.6-2.3 2.3-3.6 4.5-3.6s3.9 1.3 4.5 3.6"/></svg>',
+    home:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+
+         '<path d="M3.5 10.5L12 4l8.5 6.5V19a1 1 0 0 1-1 1h-5v-5.5h-5V20h-5a1 1 0 0 1-1-1z"/></svg>',
     piu:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">'+
          '<circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/>'+
          '<circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/>'+
@@ -18964,7 +18988,7 @@ var Voce = {
 /* I nomi delle schede, in un posto solo. L'ordine qui e' l'ordine in cui
    compaiono: prima gli strumenti del mestiere, poi i numeri, poi il resto. */
 var NOMI_SCHEDE = [
-  ['squadre','Campionati e squadre'], ['gara','Gara'], ['rilevazione','Rilevazione'],
+  ['home','Oggi'], ['squadre','Campionati e squadre'], ['gara','Gara'], ['rilevazione','Rilevazione'],
   ['panchina','Panchina'], ['tabellino','Tabellino'], ['analisi','Analisi'],
   ['stagione','Stagione'], ['admin','Amministrazione'],
   ['staff','Staff e dispositivi'], ['impostazioni','Impostazioni'],
@@ -18987,7 +19011,10 @@ function tabsPerMe(){
   /* una scheda che l'incarico elenca ma dove non potrebbe scrivere niente
      non serve a nessuno: la Rilevazione senza niente da rilevare, le
      Squadre senza il permesso sulle rose */
+  /* 9 dicembre: per lo staff la prima scheda e' "Oggi", in tutte e due le aree */
+  if(Ruoli.mio() && Ruoli.mio()!=='atleta' && !t.some(function(x){ return x[0]==='home'; })) t.unshift(['home','Oggi']);
   return t.filter(function(x){
+    if(x[0]==='home') return true;
     /* Gara o Allenamento: ogni area ha le sue schede */
     if(window.Area && !Area.filtra(x[0])) return false;
     if(x[0]==='rilevazione') return Ruoli.rilevaQualcosa() || Ruoli.puo('punteggio');
@@ -23526,7 +23553,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.15.1';
+var APP_VER = '2.16.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24126,18 +24153,23 @@ var Tema = {
   applica:function(){
     var t=Cfg.tema||'scuro', chiaro = t==='chiaro' || (t==='auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
     document.documentElement.classList.toggle('chiaro', !!chiaro);
+    document.documentElement.classList.toggle('palestra', !!Cfg.palestra);
     var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', chiaro?'#f5f6f8':'#070a12');
   },
   html:function(){
     var t=Cfg.tema||'scuro';
     return '<div class="chips" id="temaChips">'+[['scuro','🌙 Scuro'],['chiaro','☀️ Chiaro'],['auto','Come il dispositivo']].map(function(x){
       return '<button type="button" class="chip'+(t===x[0]?' on':'')+'" data-tema="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>'+
-      '<p class="hint">Il chiaro si legge meglio in palestre molto illuminate o all’aperto. Vale per questo dispositivo.</p>';
+      '<p class="hint">Il chiaro si legge meglio in palestre molto illuminate o all’aperto. Vale per questo dispositivo.</p>'+
+      '<label class="tk-on" style="display:flex;align-items:center;gap:10px;margin-top:12px;min-height:44px"><input type="checkbox" id="temaPal"'+(Cfg.palestra?' checked':'')+' style="width:22px;height:22px"> <span><b>Modalità palestra</b><br><span class="hint" style="margin:0">Pulsanti e scritte più grandi, contrasto più forte, niente animazioni.</span></span></label>';
   },
+  /** 9 dicembre: modalita' palestra (punto 7 della revisione) */
+  palestra:function(si){ Cfg.palestra=!!si; saveCfg(); this.applica(); this.render(); toast(si?'Modalità palestra attiva':'Modalità palestra spenta','ok'); },
   render:function(){ var b=$('#temaBox'); if(b) b.innerHTML=this.html(); },
   lega:function(){
     var b=$('#temaBox'), self=this; if(!b || b.__legato) return; b.__legato=true;
     b.addEventListener('click', function(e){ var x=e.target.closest('[data-tema]'); if(!x) return; Cfg.tema=x.dataset.tema; saveCfg(); self.applica(); self.render(); });
+    b.addEventListener('change', function(e){ if(e.target.id==='temaPal') self.palestra(e.target.checked); });
   }
 };
 try{ Tema.applica(); if(window.matchMedia) matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){ Tema.applica(); }); }catch(e){}
@@ -24458,6 +24490,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.16.0','9 dic 2026','“Oggi”: una Home per tutto lo staff, come quella delle atlete — partita in corso, prossima gara con Studia e Come arrivo, allenamento di oggi, cose da fare, avvisi e le scorciatoie del proprio incarico. Modalità palestra: pulsanti e scritte più grandi, contrasto più forte, niente animazioni (da Oggi o da Impostazioni › Preferenze).'],
   ['2.15.1','9 dic 2026','Controllo dei dati fra dispositivi: le rose scritte dallo staff (non solo dall’admin) arrivano a tutti; un tabellino corretto arriva corretto ovunque; la stessa seduta rilevata da due dispositivi non perde tocchi; il collegamento delle rose ai campionati non si perde quando un altro dispositivo aggiorna dal sito; la stessa partita archiviata da due dispositivi conta una volta.'],
   ['2.15.0','8 dic 2026','La pagina dell’atleta diventa una piccola app, come nelle simulazioni: Home (prossima gara, obiettivo, presenze, andamento, novità), Statistiche (allenamento e partite, andamento, io e la squadra), dettaglio della seduta e della partita, Avvisi e Profilo, con la barra in basso. Le regole di privacy dell’allenatore valgono ovunque.'],
   ['2.14.0','8 dic 2026','Notifiche sul telefono (app installata): cambi di calendario, statistiche a fine partita, rilevazioni dell’allenamento, comunicazioni dello staff. Voce anche in allenamento. Formazione: tendine divise per ruolo e, con i sei numeri scritti a mano, scelta del palleggiatore con i ruoli degli altri dal giro. Telefono: niente più testi sovrapposti. Dispositivo senza foglio: si collega col codice della società.'],
@@ -24818,6 +24851,113 @@ var MiaApp = {
   }
 };
 
+/* =========================================================
+   9 dicembre — OGGI: la Home dello staff (punto 6 della revisione)
+   Come la pagina dell'atleta: in alto la prossima cosa da fare,
+   sotto le scorciatoie del proprio mestiere. Si apre per prima
+   per ogni incarico tranne l'atleta, in Gara e in Allenamento.
+   ========================================================= */
+var Oggi = {
+  saluto:function(){ var h=new Date().getHours(); return h<13 ? 'Buongiorno' : (h<18 ? 'Buon pomeriggio' : 'Buonasera'); },
+  /** la gara piu' vicina fra quelle delle mie squadre nei campionati */
+  prossima:function(){
+    var best=null, oggi=oggiLocale();
+    (window.Fipav ? Fipav.list() : []).forEach(function(c){
+      var mia=Vetrina.mia(c); if(!mia) return;
+      var p=Vetrina.prossimaDi(c, mia); if(!p || !p.data || p.data<oggi) return;
+      if(!best || (p.data+(p.ora||'')) < (best.g.data+(best.g.ora||''))) best={c:c, g:p, mia:mia};
+    });
+    return best;
+  },
+  daFare:function(){
+    var out=[];
+    (window.Fipav ? Fipav.list() : []).forEach(function(c){
+      if(!Vetrina.mia(c)) return;
+      try{ Vetrina.daFare(c).forEach(function(x){ if(x.k!=='agg') out.push({c:c, x:x}); }); }catch(e){}
+    });
+    return out;
+  },
+  html:function(){
+    var self=this, h='', ruolo=Ruoli.mio(), area=Area.di();
+    var nome=String(Cfg.operator||'').split(' ')[0];
+    h+='<div class="mq-top"><div class="mq-chi"><span class="mq-sub">'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long', day:'numeric', month:'long'}))+'</span>'+
+      '<h2>'+self.saluto()+(nome?', '+esc(nome):'')+'</h2><span class="mq-sub">'+esc(Ruoli.nome(ruolo))+' · '+(area==='allenamento'?'Allenamento':'Gara')+'</span></div>'+
+      '<button type="button" class="mq-bell" data-ogavvisi="1" aria-label="Avvisi'+(window.MiaApp&&MiaApp.nuoviAvvisi()?', '+MiaApp.nuoviAvvisi()+' nuovi':'')+'">'+MiaApp.svg('avvisi', 20)+
+      (window.MiaApp&&MiaApp.nuoviAvvisi()?'<b class="mq-pin">'+MiaApp.nuoviAvvisi()+'</b>':'')+'</button></div>';
+    /* una partita aperta viene prima di tutto */
+    var s=(window.Match && Match.cur) ? Match.cur() : null;
+    if(s && area==='gara'){
+      var v=Match.setVinti();
+      h+='<div class="mq-card mq-gara"><span class="mq-occ">Partita in corso · set '+s.n+'</span>'+
+        '<div class="mq-sc"><b>'+esc(Teams.breve('home',18))+'</b><b class="mq-num">'+s.scoreHome+'–'+s.scoreAway+'</b><b>'+esc(Teams.breve('away',18))+'</b></div>'+
+        '<span class="mq-sub">Set '+v.home+'–'+v.away+'</span>'+
+        '<div class="mq-az">'+(Ruoli.vedeScheda('rilevazione')?'<button type="button" class="mq-bt pri" data-ogvai="rilevazione">Riprendi la rilevazione</button>':'')+
+        (Ruoli.vedeScheda('panchina')?'<button type="button" class="mq-bt'+(Ruoli.vedeScheda('rilevazione')?'':' pri')+'" data-ogvai="panchina">Panchina</button>':'')+'</div></div>';
+    }
+    /* prossima gara */
+    var P=this.prossima();
+    if(P && area==='gara'){
+      var g=P.g, avv=Vetrina.avversaria(g, P.mia), gg=Math.round((new Date(g.data+'T12:00:00')-new Date(oggiLocale()+'T12:00:00'))/864e5);
+      var map=Calendario.mappa(g);
+      h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':(gg<=60?'fra '+gg+' giorni':'in calendario')))+'</span>'+
+        '<div class="mq-gr"><b>'+esc(P.mia)+' – '+esc(avv)+'</b><span class="mq-sub">'+(g.casa===P.mia?'in casa':'in trasferta')+'</span></div>'+
+        '<span class="mq-sub">'+esc(Vetrina.quando(g))+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
+        '<div class="mq-az">'+(Ruoli.puo('gara') && gg<=1 ? '<button type="button" class="mq-bt pri" data-ogril="'+esc(P.c.id)+'|'+esc(g.num)+'">Scoutizza la gara</button>' : '')+
+        '<button type="button" class="mq-bt'+(Ruoli.puo('gara') && gg<=1?'':' pri')+'" data-ogstudia="'+esc(P.c.id)+'|'+esc(avv)+'">Studia '+esc(avv)+'</button>'+
+        (map?'<a class="mq-bt" href="'+esc(map)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+'</div></div>';
+    }
+    /* allenamento di oggi */
+    if(Ruoli.puo('allena') || area==='allenamento'){
+      var S=Allena.list().filter(function(x){ return x.data===oggiLocale(); });
+      var tocchi=S.reduce(function(a,x){ return a+(x.tocchi||[]).length; },0);
+      h+='<div class="mq-card"><div class="mq-hd"><b>Allenamento di oggi</b>'+(S.length?'<span class="mq-sub">'+S.length+(S.length===1?' seduta':' sedute')+' · '+tocchi+' tocchi</span>':'')+'</div>'+
+        (S.length ? S.map(function(x){ return '<span class="mq-sub">'+esc(x.squadra||'')+(x.presenti?' · presenti '+x.presenti.length:'')+' · '+(x.tocchi||[]).length+' tocchi</span>'; }).join('')
+                  : '<span class="mq-sub">Nessuna seduta rilevata oggi.</span>')+
+        (Ruoli.puo('allena')?'<div class="mq-az"><button type="button" class="mq-bt'+(area==='allenamento'?' pri':'')+'" data-ogall="1">'+(S.length?'Continua l’allenamento':'Inizia l’allenamento')+'</button></div>':'')+'</div>';
+    }
+    /* da fare */
+    var F=area==='gara' ? this.daFare() : [];
+    if(F.length){
+      h+='<div class="mq-card"><b>Da fare</b><div class="og-fare">'+F.slice(0,4).map(function(y, i){
+        return '<button type="button" data-ogfare="'+i+'"'+(y.x.urg?' class="urg"':'')+'><span class="mq-lab">'+esc(String(y.c.nome).slice(0,40))+'</span><b>'+esc(y.x.t)+'</b><span class="mq-sub">'+esc(y.x.s)+'</span><em>'+esc(y.x.b||'Apri')+' →</em></button>';
+      }).join('')+'</div></div>';
+      this._fare=F;
+    }
+    /* avvisi recenti */
+    var A=(window.Avvisi && Avvisi.ultimi) || [];
+    if(A.length) h+='<div class="mq-card"><div class="mq-hd"><b>Avvisi</b><button type="button" class="mq-link" data-ogavvisi="1">Tutti →</button></div>'+
+      A.slice(0,2).map(function(a){ return '<span><b>'+esc(a.titolo)+'</b><br><span class="mq-sub">'+esc(a.testo||'')+'</span></span>'; }).join('')+'</div>';
+    /* le scorciatoie del proprio mestiere */
+    var T=tabsPerMe().filter(function(t){ return t[0]!=='home'; });
+    h+='<div class="og-sc">'+T.map(function(t){
+      return '<button type="button" data-ogvai="'+t[0]+'"><span class="ic" aria-hidden="true">'+(Nav.ICO[t[0]]||Nav.ICO.piu)+'</span><b>'+esc(t[0]==='squadre'?'Campionati':t[1])+'</b></button>';
+    }).join('')+
+    (Ruoli.puo('allena') && area==='gara' ? '<button type="button" data-ogall="1"><span class="ic" aria-hidden="true">'+Nav.ICO.allenamento+'</span><b>Allenamento</b></button>' : '')+
+    (area==='allenamento' && Ruoli.schedeDi(ruolo) && Ruoli.schedeDi(ruolo).some(function(k){ return Area.ALL.indexOf(k)<0; }) ? '<button type="button" data-oggara="1"><span class="ic" aria-hidden="true">'+Nav.ICO.gara+'</span><b>Gara</b></button>' : '')+
+    '</div>';
+    /* palestra */
+    h+='<div class="mq-card og-pal"><div class="mq-hd"><b>Modalità palestra</b><button type="button" class="mq-bt'+(Cfg.palestra?' pri':'')+'" data-ogpal="1" aria-pressed="'+!!Cfg.palestra+'">'+(Cfg.palestra?'Attiva':'Spenta')+'</button></div>'+
+      '<span class="mq-sub">Pulsanti e scritte più grandi, contrasto più forte: per la panchina e la luce della palestra.</span></div>';
+    return '<div class="mq og">'+h+'</div>';
+  },
+  render:function(){
+    var b=document.getElementById('hmBox'); if(!b) return;
+    b.innerHTML=this.html();
+    if(!b.__legato){ b.__legato=true; b.addEventListener('click', function(e){ Oggi.clic(e); }); }
+  },
+  clic:function(e){
+    var t=e.target, b;
+    if((b=t.closest('[data-ogvai]'))){ App.go(b.dataset.ogvai); return; }
+    if(t.closest('[data-ogall]')){ Area.imposta('allenamento'); return; }
+    if(t.closest('[data-oggara]')){ Area.imposta('gara'); return; }
+    if(t.closest('[data-ogpal]')){ Tema.palestra(!Cfg.palestra); this.render(); return; }
+    if(t.closest('[data-ogavvisi]')){ Avvisi.apriDaNotifica(); return; }
+    if((b=t.closest('[data-ogril]'))){ var x=b.dataset.ogril.split('|'), c=Fipav.trova(x[0]), g=c && (c.gare||[]).filter(function(y){ return String(y.num)===x[1]; })[0]; if(g) Fipav.rileva(c, g); return; }
+    if((b=t.closest('[data-ogstudia]'))){ var y=b.dataset.ogstudia.split('|'); Vetrina.camp=y[0]; Vetrina.vista='pano'; Vetrina.sel=y.slice(1).join('|'); Vetrina.tab='rie'; App.go('squadre'); return; }
+    if((b=t.closest('[data-ogfare]'))){ var f=(this._fare||[])[+b.dataset.ogfare]; if(f){ Vetrina.camp=f.c.id; Vetrina.vista='pano'; if(f.x.n) Vetrina.sel=f.x.n; if(f.x.tab) Vetrina.tab=f.x.tab; App.go('squadre'); } return; }
+  }
+};
+
 var Atlete = {
   sq:'', pid:'', inited:false,
   chiave:function(sq, pid){ return sq+':'+pid; },
@@ -25035,6 +25175,7 @@ var Area = {
     return Cfg.area==='allenamento' ? 'allenamento' : 'gara';
   },
   filtra:function(v){
+    if(v==='home') return true;
     var a=this.di();
     if(a==='allenamento') return this.ALL.indexOf(v)>=0;
     return v!=='allenamento' && v!=='atlete' && v!=='storicoall';
@@ -25042,7 +25183,8 @@ var Area = {
   imposta:function(a){
     Cfg.area=a; Cfg.chiediArea=false; saveCfg();
     App.view=''; App.buildTabs();
-    var l=tabsPerMe(); if(l.length) App.go(a==='allenamento' ? (Ruoli.mio()==='atleta'?'atlete':'allenamento') : l[0][0]);
+    /* scelto Allenamento si va dritti alla seduta; in Gara si apre su "Oggi" */
+    var l=tabsPerMe(); if(l.length) App.go(Ruoli.mio()==='atleta' ? 'atlete' : (a==='allenamento' && Ruoli.vedeScheda('allenamento') ? 'allenamento' : l[0][0]));
     if(window.Nav) Nav.chiudiFoglio();
   },
   chiedi:function(){
@@ -25852,8 +25994,10 @@ var App = {
        consultare, invece che sull'Amministrazione.) */
     if(!this.view){
       Match.load(); Acts.load();
-      if(Cfg.role==='coach') this.primaVista='panchina';
-      else if(Match.cur()) this.primaVista='rilevazione';
+      /* 9 dicembre: lo staff apre su "Oggi"; chi stava rilevando torna alla rilevazione */
+      if(Cfg.role!=='coach' && Match.cur() && Ruoli.vedeScheda('rilevazione')) this.primaVista='rilevazione';
+      else if(Ruoli.mio() && Ruoli.mio()!=='atleta') this.primaVista='home';
+      else if(Cfg.role==='coach') this.primaVista='panchina';
       else if(Teams.data.home.length>=6) this.primaVista='gara';
       else this.primaVista='squadre';
     }
@@ -25993,6 +26137,9 @@ var App = {
     var v = inPartita ? (this.primaVista||list[0][0]) : list[0][0];
     if(!list.some(function(t){ return t[0]===v; })) v=list[0][0];
     App.go(v);
+    /* 9 dicembre: si apre su "Oggi", ma la Gara resta pronta dietro
+       (formazioni, tendine, rotazioni), come quando si apriva li' */
+    if(v==='home' && Ruoli.vedeScheda('gara')){ try{ Match.render(); if(window.Rot) Rot.aggiorna(); }catch(e){} }
     if(window.Nav) Nav.render();
   },
 
@@ -29296,6 +29443,7 @@ Ascolto.avvia();
 (function(){
   var vai=App.go;
   App.go=function(v){ if(Ascolto.attivo && v!==App.view) Ascolto.spegni(); var r=vai.apply(App, arguments);
+    if(App.view==='home') Oggi.render();
     if(App.view==='impostazioni'){ Avvisi.ridisegna(); if(!Avvisi._t || Date.now()-Avvisi._t>60000){ Avvisi._t=Date.now(); Avvisi.carica(); } }
     return r; };
 })();
