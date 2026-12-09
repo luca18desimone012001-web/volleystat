@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"9gU6iEmcHFJkL/bWqATs7Q==","iv":"+cooEv6kebeG817F","c":"3OCtbsalfozfShVXvVL/sYNrb5l1Gd3gWg9uEedqVcCIncvwq+1YdIgMjbt7nOzla6AhyodmUMYzVj9ilrrq+ZYr8YiuzDP6UGLucOdZoWwIhoFXV2zZx2PntCGr+ofbl7apW1jIikRqhTYWmFRgywNNbt5hnYo2DTG//euyhh8=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"4iDU4/jbOKwPYSRyRLorlQ==","iv":"+6fD3ejo9p726nSG","c":"GLRDva/2lD1t0DW4Fte7pouaikCOlXYgNzeHnH1RyPfskW5cFs1ZeQfvy2sl53aXFE0MZqmCLoGczha6IgzL+YrcB7yKSVCV7Hkh1dzycR/QjEVjw4hgYUmoxGgKqZigdeZOANgN+Ftf2fDLOIN8xbtusHSZMQGicjO4B3+foyk=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -889,6 +889,9 @@ html.palestra .ca-o, html.palestra .mq-ev{ background:#f1f3f6 }
 .da-rot{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px }
 .da-lista{ margin:6px 0 0; padding-left:20px; font-size:13px } .da-lista li{ display:flex; justify-content:space-between; gap:8px } .da-lista em{ font-style:normal; color:var(--muted) }
 html.palestra .da-c{ background:#f8fafc }
+.mq-sqs{ margin:-4px 0 10px } .mq-sqs .chip{ font-size:13px }
+#adUteFiltri input[type=search]{ min-width:160px }
+.disp-l{ margin:4px 0 10px; padding-left:18px; font-size:14px } .disp-l li{ margin:3px 0 }
 .stf-nota{ margin:0 0 8px; font-size:12px; color:#6fb0ff; font-weight:600 }
 .stf{ display:flex; flex-direction:column; gap:2px; min-width:140px; flex:1 1 140px; max-width:260px }
 .stf span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
@@ -5746,7 +5749,8 @@ body.mq-on .hdscore, body.mq-on #hdScore{ display:none !important }
             <button class="btn btn-sm btn-primary" id="btnAdUte" type="button" style="flex:0 0 auto">Aggiungi</button>
             <button class="btn btn-sm btn-ghost hide" id="btnAdUteAnnulla" type="button" style="flex:0 0 auto">Annulla</button>
           </div>
-          <div id="adUteList" style="margin-top:14px"></div>
+          <div class="stf-bar" id="adUteFiltri" style="margin-top:14px"></div>
+          <div id="adUteList" style="margin-top:10px"></div>
         </div>
       </div>
 
@@ -5801,6 +5805,10 @@ body.mq-on .hdscore, body.mq-on #hdScore{ display:none !important }
         <div class="card">
           <h2>Notifiche sul telefono</h2>
           <div id="avvisiBox"></div>
+        </div>
+        <div class="card">
+          <h2>I tuoi dispositivi</h2>
+          <div id="dispBox"></div>
         </div>
         <div class="card">
           <h2>Aspetto</h2>
@@ -19061,9 +19069,11 @@ var Nav = {
           if(u.dataset.altro==='esci'){ Match.esci(); return; }
           if(u.dataset.altro==='alza'){ Match.cambiaAlza(Teams.mia()); return; }
           if(u.dataset.altro==='area'){ Area.imposta(Area.di()==='allenamento'?'gara':'allenamento'); return; }
+          /* 9 dicembre: "Esci dal profilo" passava anche da qui sotto e
+             scollegava il tablet (via l'indirizzo del foglio e la chiave) */
           if(u.dataset.altro==='profilo') Esci.profilo();
-          if(u.dataset.altro==='pin') CambioPin.chiedi(Cfg.operator, '', {volontario:true});
-          else Esci.dispositivo();
+          else if(u.dataset.altro==='pin') CambioPin.chiedi(Cfg.operator, '', {volontario:true});
+          else if(u.dataset.altro==='dispositivo') Esci.dispositivo();
           return;
         }
         var b=e.target.closest('[data-vai]');
@@ -23749,7 +23759,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.18.0';
+var APP_VER = '2.19.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24101,6 +24111,7 @@ function stampaPagina(titolo, corpo, css){
   }, 300);
 }
 /* tabelle ordinabili: un tocco sull'intestazione con data-ord ordina per quella colonna */
+document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-dispvia]')) Accesso.scollegaAltri(); });
 document.addEventListener('click', function(e){
   var th=e.target.closest && e.target.closest('th[data-ord]'); if(!th) return;
   var tb=th.closest('table'), body=tb && tb.tBodies[0]; if(!body) return;
@@ -24686,6 +24697,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.19.0','9 dic 2026','«Esci dal profilo» non scollega più il tablet: l’indirizzo del foglio resta, e la chiave di amministrazione torna da sola quando l’admin rientra. I tuoi dispositivi: vedi da dove sei collegato e puoi scollegare gli altri (mandano prima quello che hanno in coda). Accesso delle atlete: solo le squadre della mia società, e un accesso unico per chi gioca in più squadre (nella sua pagina sceglie la squadra, calendario e avvisi le uniscono). Persone della società: ricerca e filtri per incarico, accesso e società.'],
   ['2.18.0','9 dic 2026','Analisi › Alzata: Distribuzione alzate come nei programmi professionali — griglia 4-3-2 e da 5/pipe/da 1 con quota ed efficienza per zona (colori: quanto rende; bordo blu: la zona più servita), le sei rotazioni P1…P6 con le attaccanti, tabella per attaccante (N, %, #, =, /, EFF), filtro per tipo di attacco (cambio palla, contrattacco, palla buona o sporca…) e PDF. Per noi e per l’avversaria.'],
   ['2.17.2','9 dic 2026','Il punteggio della partita in alto compare solo nelle schede di gara (Gara, Panchina, Tabellino, Analisi…; in Rilevazione è già grande in campo): non più nella Home, non per admin e atlete, non nell’area Allenamento.'],
   ['2.17.1','9 dic 2026','Atlete: l’app non resta più bianca riaprendola o ricaricandola (un errore all’avvio fermava tutto); la sua pagina compare subito al primo accesso, senza ricaricare; niente punteggio della partita in alto; l’avviso «non collegato al foglio» sparisce appena si entra col codice. Gli avvisi dell’app installata non si coprono più a vicenda.'],
@@ -25053,10 +25065,27 @@ var MiaApp = {
   nasc:function(c){ return Obiettivi.nascosto(c); },
 
   /* ---------- i dati ---------- */
+  /* 9 dicembre: un'atleta in piu' squadre ha un accesso solo e sceglie
+     qui la squadra da guardare; calendario e prossimi impegni le uniscono */
+  K_SQ:'vsp.mia.sq',
+  righe:function(){
+    var m=Atlete.mia(); if(!m) return [];
+    var t=DbTeams.trova(m.sq), p=t ? (t.rosa||[]).filter(function(x){ return x.id===m.pid; })[0] : null;
+    if(!p) return [];
+    var R=(window.AccessoAtlete ? AccessoAtlete.righePersona(p) : [{t:t, p:p}]).filter(function(x){ return x.p.stato!=='fuori' && x.p.stato!=='archiviata'; });
+    if(!R.some(function(x){ return x.p===p; })) R.unshift({t:t, p:p});
+    return R.map(function(x){ return {sq:DbTeams.chiave(x.t), pid:x.p.id, t:x.t, p:x.p}; });
+  },
   dati:function(){
     var m=Atlete.mia(); if(!m) return null;
-    var t=DbTeams.trova(m.sq), p=t ? (t.rosa||[]).filter(function(x){ return x.id===m.pid; })[0] : null;
-    return {sq:m.sq, pid:m.pid, t:t, p:p};
+    var R=this.righe();
+    if(!R.length){ var t0=DbTeams.trova(m.sq); return {sq:m.sq, pid:m.pid, t:t0, p:null, tutte:[]}; }
+    var sel=Store.get(this.K_SQ, ''), D=R.filter(function(x){ return x.sq===sel; })[0] || R[0];
+    return {sq:D.sq, pid:D.pid, t:D.t, p:D.p, tutte:R};
+  },
+  sceltaSq:function(D){
+    if(!D.tutte || D.tutte.length<2) return '';
+    return '<div class="mq-sqs chips">'+D.tutte.map(function(x){ return '<button type="button" class="chip chip-sm'+(x.sq===D.sq?' on':'')+'" data-mqsq="'+esc(x.sq)+'">'+esc(x.t.gruppo||x.t.nome)+'</button>'; }).join('')+'</div>';
   },
   sedute:function(D){ return Allena.diAtleta(D.sq, D.pid); },
   /** tutti i tocchi della squadra per un fondamentale (la media di squadra) */
@@ -25107,11 +25136,12 @@ var MiaApp = {
     if(t.closest('[data-mqback]')){ this.vai(this.sez); return true; }
     if((b=t.closest('[data-mqsed]'))){ this.vai(this.sez, {t:'seduta', id:b.dataset.mqsed}); return true; }
     if((b=t.closest('[data-mqpar]'))){ this.vai(this.sez, {t:'partita', i:+b.dataset.mqpar}); return true; }
+    if((b=t.closest('[data-mqsq]'))){ Store.set(this.K_SQ, b.dataset.mqsq); Atlete.render(); return true; }
     if((b=t.closest('[data-mqfonte]'))){ this.fonte=b.dataset.mqfonte; Atlete.render(); return true; }
     if((b=t.closest('[data-mqf]'))){ this.fsel=b.dataset.mqf; Atlete.render(); return true; }
     if((b=t.closest('[data-cacopia]'))){ CalAll.copia(b.dataset.cacopia); return true; }
     if((b=t.closest('[data-caics]'))){ CalAll.scarica(b.dataset.caics); return true; }
-    if((b=t.closest('[data-mqics]'))){ var D=this.dati(), pg=D && Atlete.prossimaGara(D.t); if(pg) scaricaFile('gara-'+pg.g.num+'.ics', Calendario.ics(pg.c, [pg.g]), 'text/calendar'); return true; }
+    if((b=t.closest('[data-mqics]'))){ var D=this.dati(), pg=null; if(D) (D.tutte && D.tutte.length ? D.tutte : [D]).forEach(function(x){ var q=Atlete.prossimaGara(x.t); if(q && (!pg || (q.g.data+(q.g.ora||''))<(pg.g.data+(pg.g.ora||'')))) pg=q; }); if(pg) scaricaFile('gara-'+pg.g.num+'.ics', Calendario.ics(pg.c, [pg.g]), 'text/calendar'); return true; }
     return false;
   },
 
@@ -25160,22 +25190,27 @@ var MiaApp = {
     h+='<div class="mq-top">'+(p.foto?'<span class="mq-foto"><img src="'+p.foto+'" alt=""></span>':'<span class="mq-foto vuota">#'+esc(p.number||'')+'</span>')+
       '<div class="mq-chi"><span class="mq-sub">Ciao,</span><h2>'+esc(nome)+'</h2><span class="mq-sub">#'+esc(p.number||'')+' · '+esc(ruoliDi(p))+(t?' · '+esc(t.nome):'')+'</span></div>'+
       '<button type="button" class="mq-bell" data-mqsez="avvisi" aria-label="Avvisi'+(n?', '+n+' nuovi':'')+'">'+this.svg('avvisi', 20)+(n?'<b class="mq-pin">'+n+'</b>':'')+'</button></div>';
-    /* 9 dicembre: il prossimo allenamento, dal calendario della squadra */
-    var rc=CalAll.di(D.sq);
-    if(rc && (rc.cal.sett||[]).length){
-      var oggi=oggiLocale(), adesso=new Date().toTimeString().slice(0,5);
-      var pa=CalAll.occorrenze(rc.cal, oggi, CalAll.piu(oggi, 13)).filter(function(o){ return o.data>oggi || (o.a||o.da)>=adesso; });
+    h+=this.sceltaSq(D);
+    /* 9 dicembre: il prossimo allenamento, dai calendari delle sue squadre */
+    var oggi=oggiLocale(), adesso=new Date().toTimeString().slice(0,5), pa=[];
+    (D.tutte && D.tutte.length ? D.tutte : [D]).forEach(function(x){
+      var rc=CalAll.di(x.sq); if(!rc || !(rc.cal.sett||[]).length) return;
+      CalAll.occorrenze(rc.cal, oggi, CalAll.piu(oggi, 13)).forEach(function(o){ if(o.data>oggi || (o.a||o.da)>=adesso){ o.sqn=(D.tutte||[]).length>1 ? (x.t.gruppo||x.t.nome) : ''; pa.push(o); } });
+    });
+    pa.sort(function(a,b){ return (a.data+a.da).localeCompare(b.data+b.da); });
+    if(pa.length){
       var pr=pa.filter(function(o){ return o.stato!=='annullato'; })[0], an=pa.filter(function(o){ return o.stato==='annullato' && (!pr || o.data<=pr.data); })[0];
       if(pr || an){
         var gq=pr ? -this.giorniDa(pr.data) : 0;
         h+='<div class="mq-card mq-all"><div class="mq-hd"><span class="mq-occ">Prossimo allenamento'+(pr?' · '+(gq<=0?'oggi':(gq===1?'domani':'fra '+gq+' giorni')):'')+'</span><button type="button" class="mq-link" data-mqsez="cal">Calendario →</button></div>'+
           (an ? '<span class="ca-s no">Annullato '+esc(CalAll.bello(an.data))+' '+esc(an.da)+(an.nota?' · '+esc(an.nota):'')+'</span>' : '')+
-          (pr ? '<div class="mq-gr"><b>'+esc(this.giorno(pr.data))+'</b><span class="mq-sub">'+esc(pr.da)+'–'+esc(pr.a)+'</span></div>'+
+          (pr ? '<div class="mq-gr"><b>'+esc(this.giorno(pr.data))+'</b><span class="mq-sub">'+esc(pr.da)+'–'+esc(pr.a)+(pr.sqn?' · '+esc(pr.sqn):'')+'</span></div>'+
                 '<span class="mq-sub">'+esc(pr.luogo||'')+(pr.stato==='spostato'?' · spostato da '+esc(CalAll.bello(pr.da_data)):'')+(pr.stato==='extra'?' · in più':'')+(pr.nota?' · '+esc(pr.nota):'')+'</span>' : '')+'</div>';
       }
     }
     /* prossima gara */
-    var pg=Atlete.prossimaGara(t);
+    var pg=null;
+    (D.tutte && D.tutte.length ? D.tutte : [D]).forEach(function(x){ var q=Atlete.prossimaGara(x.t); if(q && (!pg || (q.g.data+(q.g.ora||''))<(pg.g.data+(pg.g.ora||'')))) pg=q; });
     if(pg){
       var g=pg.g, avv=pg.lato==='casa' ? g.ospite : g.casa, gg=-this.giorniDa(g.data), mappa=Calendario.mappa(g);
       h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':(gg<=60?'fra '+gg+' giorni':'in calendario')))+'</span>'+
@@ -25353,11 +25388,16 @@ var MiaApp = {
   /* ---------- Avvisi ---------- */
   /* ---------- Calendario: allenamenti e gare delle prossime settimane ---------- */
   cal:function(D){
-    var self=this, rc=CalAll.di(D.sq), c=rc ? rc.cal : null, oggi=oggiLocale(), fine=CalAll.piu(oggi, 34);
-    var h='<div class="mq-hd"><h2>Calendario</h2>'+(D.t?'<span class="mq-sub">'+esc(D.t.nome)+'</span>':'')+'</div>';
+    var self=this, oggi=oggiLocale(), fine=CalAll.piu(oggi, 34), T=(D.tutte && D.tutte.length) ? D.tutte : [D], piu=T.length>1, C=[];
+    var h='<div class="mq-hd"><h2>Calendario</h2>'+(D.t?'<span class="mq-sub">'+esc(piu ? T.map(function(x){ return x.t.gruppo||x.t.nome; }).join(' + ') : D.t.nome)+'</span>':'')+'</div>';
     var V=[];
-    if(c) CalAll.occorrenze(c, oggi, fine).forEach(function(o){ V.push({data:o.data, ora:o.da, o:o}); });
-    CalAll.gareDi(D.t).forEach(function(p){ if(p.g.data>=oggi && p.g.data<=fine) V.push({data:p.g.data, ora:p.g.ora||'', p:p}); });
+    /* 9 dicembre: tutte le sue squadre nello stesso calendario */
+    T.forEach(function(x){
+      var rc=CalAll.di(x.sq), sqn=piu ? (x.t.gruppo||x.t.nome) : '';
+      if(rc){ C.push({c:rc.cal, n:x.t.nome}); CalAll.occorrenze(rc.cal, oggi, fine).forEach(function(o){ o.sqn=sqn; V.push({data:o.data, ora:o.da, o:o}); }); }
+      CalAll.gareDi(x.t).forEach(function(p){ if(p.g.data>=oggi && p.g.data<=fine){ p.sqn=sqn; V.push({data:p.g.data, ora:p.g.ora||'', p:p}); } });
+    });
+    var c=C.length ? C[0].c : null;
     V.sort(function(a,b){ return (a.data+a.ora).localeCompare(b.data+b.ora); });
     if(!V.length) h+='<div class="mq-card"><span class="mq-sub">'+(c?'Niente in calendario nelle prossime settimane.':'Gli allenatori non hanno ancora scritto il calendario della squadra.')+'</span></div>';
     else {
@@ -25367,17 +25407,17 @@ var MiaApp = {
         if(lun!==sett){ sett=lun; testa='<span class="mq-lab mq-sett">'+(lun<=oggi && CalAll.piu(lun,6)>=oggi ? 'Questa settimana' : 'Settimana del '+esc(self.dd(lun)))+'</span>'; }
         var x;
         if(v.o){ var o=v.o;
-          x='<div class="mq-ev al'+(o.stato==='annullato'?' no':'')+'"><span class="mq-evd">'+esc(CalAll.bello(o.data))+'</span><span><b>Allenamento '+esc(o.da)+'–'+esc(o.a)+'</b>'+
+          x='<div class="mq-ev al'+(o.stato==='annullato'?' no':'')+'"><span class="mq-evd">'+esc(CalAll.bello(o.data))+'</span><span><b>Allenamento '+esc(o.da)+'–'+esc(o.a)+(o.sqn?' · '+esc(o.sqn):'')+'</b>'+
             '<span class="mq-sub">'+esc(o.luogo||'')+(o.stato==='spostato'?' · spostato da '+esc(CalAll.bello(o.da_data)):'')+(o.nota?' · '+esc(o.nota):'')+'</span></span>'+
             (o.stato==='annullato'?'<b class="ca-s no">annullato</b>':(o.stato==='spostato'?'<b class="ca-s sp">spostato</b>':(o.stato==='extra'?'<b class="ca-s ex">in più</b>':'')))+'</div>';
         } else { var g=v.p.g, avv=v.p.lato==='casa' ? g.ospite : g.casa;
-          x='<div class="mq-ev ga"><span class="mq-evd">'+esc(CalAll.bello(g.data))+'</span><span><b>Gara con '+esc(avv)+(g.ora?' · '+esc(g.ora):'')+'</b>'+
+          x='<div class="mq-ev ga"><span class="mq-evd">'+esc(CalAll.bello(g.data))+'</span><span><b>Gara con '+esc(avv)+(g.ora?' · '+esc(g.ora):'')+(v.p.sqn?' · '+esc(v.p.sqn):'')+'</b>'+
             '<span class="mq-sub">'+(v.p.lato==='casa'?'in casa':'in trasferta')+(g.palestra?' · '+esc(g.palestra):'')+'</span></span></div>';
         }
         return testa+x;
       }).join('')+'</div>';
     }
-    if(c) h+='<div class="mq-card"><b>Nel tuo calendario</b><span class="mq-sub">Collegalo una volta: allenamenti e gare compaiono da soli e si aggiornano quando cambiano.</span>'+CalAll.collega(c, 'mq-az')+'</div>';
+    C.forEach(function(x){ h+='<div class="mq-card"><b>Nel tuo calendario'+(piu?' · '+esc(x.n):'')+'</b><span class="mq-sub">Collegalo una volta: allenamenti e gare compaiono da soli e si aggiornano quando cambiano.</span>'+CalAll.collega(x.c, 'mq-az')+'</div>'; });
     return h;
   },
   avvisi:function(){
@@ -25391,6 +25431,7 @@ var MiaApp = {
     var h='<div class="mq-prof">'+(p.foto?'<span class="mq-foto gr"><img src="'+p.foto+'" alt=""></span>':'<span class="mq-foto gr vuota">#'+esc(p.number||'')+'</span>')+
       '<h2>'+esc([p.firstName, p.surname].filter(Boolean).join(' '))+'</h2><span class="mq-sub">#'+esc(p.number||'')+' · '+esc(dett.join(' · '))+'</span>'+(t?'<span class="mq-sub">'+esc(t.nome)+'</span>':'')+'</div>';
     h+='<div class="mq-az col">'+(Cfg.utenteId?'<button type="button" class="mq-bt" data-atpin="1">Cambia PIN</button>':'')+'<button type="button" class="mq-bt" data-atesci="1">Esci</button></div>';
+    if(Cfg.utenteId){ h+='<div class="mq-card"><b>I tuoi dispositivi</b><div id="mqDisp">'+Accesso.html()+'</div></div>'; if(!this.__dc || Date.now()-this.__dc>60000){ this.__dc=Date.now(); setTimeout(function(){ Accesso.controlla(); }, 50); } }
     if(!this.nasc('misure') && !this.nasc('oggi')){
       var k=Atlete.chiave(DbTeams.chiave(t), D.pid), M=((Parametri.di(k)||Parametri.di(Atlete.chiave(t.id, D.pid))||{}).misure)||[];
       h+='<div class="mq-card"><b>Misure e parametri</b>'+(M.length ? '<div class="tblwrap"><table class="tbl"><thead><tr><th>Data</th>'+Parametri.CAMPI.map(function(c){ return '<th'+(c[2]?' class="n"':'')+'>'+esc(c[1])+'</th>'; }).join('')+'</tr></thead><tbody>'+
@@ -27387,6 +27428,7 @@ var Admin = {
     /* ---- chiave ---- */
     $('#btnAdKey').addEventListener('click', function(){
       Cfg.adminKey=$('#adKey').value.trim(); saveCfg();
+      if(Cfg.utenteId) Store.set('vsp.ak.'+Cfg.utenteId, Cfg.adminKey);
       Admin.notaChiave();
       toast(Cfg.adminKey ? 'Chiave salvata su questo dispositivo' : 'Chiave tolta','ok');
     });
@@ -27926,7 +27968,44 @@ var Admin = {
     $('#adUteCount').textContent=l.length+soloNomi.length;
 
     var nAtl=l.filter(function(u){ return u.ruolo==='atleta'; }).length;
-    var righe=l.filter(function(u){ return u.ruolo!=='atleta'; }).map(function(u){
+    /* 9 dicembre: i filtri delle persone */
+    var F=this.filUte||(this.filUte={q:'', inc:'', acc:'', soc:''}), self=this;
+    var socN={}; (Banca.dati().societa||[]).forEach(function(x){ socN[x.id]=x.nome; });
+    var fb=$('#adUteFiltri');
+    if(fb){
+      var incUsati={}; l.forEach(function(u){ if(u.ruolo!=='atleta') incUsati[u.ruolo]=1; }); Ruoli.staff().forEach(function(x){ if(x.base) incUsati[x.base]=1; });
+      var socUsate={}; l.forEach(function(u){ if(u.societaId) socUsate[u.societaId]=1; });
+      var opt=function(v, t, cur){ return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>'; };
+      fb.innerHTML='<label class="stf"><span>Cerca</span><input id="adfQ" type="search" placeholder="nome" value="'+esc(F.q)+'" autocomplete="off"></label>'+
+        '<label class="stf"><span>Incarico</span><select id="adfInc">'+opt('','Tutti',F.inc)+INCARICHI.filter(function(i){ return i.k!=='atleta' && incUsati[i.k]; }).map(function(i){ return opt(i.k, i.nome, F.inc); }).join('')+'</select></label>'+
+        '<label class="stf"><span>Accesso</span><select id="adfAcc">'+[['','Tutti'],['pin','Entra con PIN'],['nopin','Profilo senza PIN'],['nome','Solo nome (non entra)'],['mai','Mai entrato'],['30','Entrato negli ultimi 30 giorni']].map(function(x){ return opt(x[0], x[1], F.acc); }).join('')+'</select></label>'+
+        (Object.keys(socUsate).length>1 ? '<label class="stf"><span>Società</span><select id="adfSoc">'+opt('','Tutte',F.soc)+Object.keys(socUsate).map(function(k){ return opt(k, socN[k]||k, F.soc); }).join('')+'</select></label>' : '')+
+        ((F.q||F.inc||F.acc||F.soc) ? '<button class="btn btn-sm btn-ghost" id="adfVia" type="button">Togli i filtri</button>' : '');
+      if(!fb.dataset.on){
+        fb.dataset.on='1';
+        var cambia=function(e){
+          var k={adfQ:'q', adfInc:'inc', adfAcc:'acc', adfSoc:'soc'}[e.target.id]; if(!k) return;
+          self.filUte[k]=e.target.value; var pos=e.target.id==='adfQ' ? e.target.selectionStart : null;
+          self.renderUtenti(); if(pos!=null){ var q=$('#adfQ'); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(er){} } }
+        };
+        fb.addEventListener('input', function(e){ if(e.target.id==='adfQ') cambia(e); });
+        fb.addEventListener('change', function(e){ if(e.target.id!=='adfQ') cambia(e); });
+        fb.addEventListener('click', function(e){ if(e.target.id==='adfVia'){ self.filUte={q:'', inc:'', acc:'', soc:''}; self.renderUtenti(); } });
+      }
+    }
+    var trenta=new Date(Date.now()-30*864e5).toISOString();
+    var passa=function(nome, inc, acc, soc, ult){
+      if(F.q && String(nome).toLowerCase().indexOf(F.q.toLowerCase().trim())<0) return false;
+      if(F.inc && inc!==F.inc) return false;
+      if(F.soc && String(soc||'')!==F.soc) return false;
+      if(F.acc==='pin' && acc!=='pin') return false;
+      if(F.acc==='nopin' && acc!=='nopin') return false;
+      if(F.acc==='nome' && acc!=='nome') return false;
+      if(F.acc==='mai' && (acc==='nome' || ult)) return false;
+      if(F.acc==='30' && !(ult && String(ult)>trenta)) return false;
+      return true;
+    };
+    var righe=l.filter(function(u){ return u.ruolo!=='atleta' && passa(u.nome, u.ruolo, u.haPin?'pin':'nopin', u.societaId, u.ultimoAccesso); }).map(function(u){
       var inc=Ruoli.def(u.ruolo);
       return '<div class="ad-adrow">'+
         '<span class="nm">'+esc(u.nome)+'</span>'+
@@ -27939,7 +28018,7 @@ var Admin = {
         '<button class="btn btn-sm btn-ghost" data-pin="'+esc(u.id)+'" type="button">'+(u.haPin?'Nuovo PIN':'Dai il PIN')+'</button>'+
         '<button class="btn btn-sm btn-ghost" data-togliute="'+esc(u.id)+'" type="button">Togli</button>'+
         '</div>';
-    }).concat(soloNomi.map(function(x){
+    }).concat(soloNomi.filter(function(x){ return passa(x.nome, x.base, 'nome', '', ''); }).map(function(x){
       var inc=Ruoli.def(x.base);
       return '<div class="ad-adrow">'+
         '<span class="nm">'+esc(x.nome)+'</span>'+
@@ -27950,9 +28029,10 @@ var Admin = {
         '<button class="btn btn-sm btn-ghost" data-toglinome="'+esc(x.id)+'" type="button">Togli</button>'+
         '</div>';
     }));
-    if(nAtl) righe.push('<div class="ad-adrow"><span class="nm">'+nAtl+(nAtl===1?' atleta':' atlete')+'</span><span class="sub">i loro accessi stanno in “Accesso delle atlete”, qui sopra</span></div>');
+    if(nAtl && !(F.q||F.inc||F.acc||F.soc)) righe.push('<div class="ad-adrow"><span class="nm">'+nAtl+(nAtl===1?' atleta':' atlete')+'</span><span class="sub">i loro accessi stanno in “Accesso delle atlete”, qui sopra</span></div>');
+    var filtrati=!!(F.q||F.inc||F.acc||F.soc);
     $('#adUteList').innerHTML = righe.length ? '<div class="ad-adlist">'+righe.join('')+'</div>'
-      : '<div class="empty">Nessuno ancora. Il primo amministratore si crea dal foglio, nel menu VolleyStat.</div>';
+      : '<div class="empty">'+(filtrati ? 'Nessuno con questi filtri.' : 'Nessuno ancora. Il primo amministratore si crea dal foglio, nel menu VolleyStat.')+'</div>';
     if(window.AccessoAtlete) AccessoAtlete.render();
   },
 
@@ -28143,6 +28223,7 @@ var Accesso = {
       Cfg.atletaId=u.atleta||'';
       if(u.societaId) Cfg.societaId=u.societaId;
       if(u.ruolo && Ruoli.def(u.ruolo)) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
+      if(!Cfg.adminKey && Cfg.utenteId){ var ak=Store.get('vsp.ak.'+Cfg.utenteId, ''); if(ak) Cfg.adminKey=ak; }
       saveCfg();
       Accesso.apri();
       poi(true, u);
@@ -28157,15 +28238,81 @@ var Accesso = {
     Store.set(this.K, s);
     Sync.push('accesso_apri', {id:s.id, utenteId:Cfg.utenteId, nome:Cfg.operator,
                                dispositivo:this.dispositivo(), sessionCode:Cfg.sessionCode||'',
-                               inizio:nowIso()});
+                               inizio:nowIso(), disp:this.disp()});
     this.avviaBattito();
+  },
+  /* ---------- 9 dicembre: i dispositivi dello stesso utente ----------
+     Lo stesso nome puo' essere aperto su piu' dispositivi (il telefono si
+     scarica, si passa al tablet). Da uno si possono scollegare gli altri:
+     se ne accorgono alla prima domanda, mandano la coda ed escono. */
+  disp:function(){ var d=Store.get('vsp.disp.v1', ''); if(!d){ d=uid()+uid(); Store.set('vsp.disp.v1', d); } return d; },
+  altri:null, pronto:false,
+  controlla:function(poi){
+    var s=this.sessione || Store.get(this.K, null), self=this;
+    if(!s || !s.id || !Cfg.utenteId || !Cfg.scriptUrl || !navigator.onLine || !window.Api){ if(poi) poi(null); return; }
+    /* la riga della sessione deve essere arrivata al foglio */
+    var inCoda=(Sync.q||[]).some(function(i){ return i.operation==='accesso_apri' && i.data && i.data.id===s.id; });
+    if(inCoda){ Sync.flush(); setTimeout(function(){ if(poi) poi(null); }, 10); return; }
+    Api.post({operation:'dispositivi', data:{id:s.id}}).then(function(r){
+      if(!r || r.ok===false){ if(poi) poi(null); return; }
+      if(r.scollegata){ self.scollegato(); if(poi) poi(r); return; }
+      self.altri=r.altri||[]; self.pronto=true; self.ridisegna(); if(poi) poi(r);
+    }, function(){ if(poi) poi(null); });
+  },
+  scollegato:function(){
+    if(this.__fuori) return; this.__fuori=true;
+    toast('Il tuo profilo è stato scollegato da un altro dispositivo: mando le azioni rimaste ed esco','err');
+    var fine=Date.now()+20000;
+    var esci=function(){
+      if((Sync.q||[]).length && Date.now()<fine && navigator.onLine){ Sync.flush(); setTimeout(esci, 1500); return; }
+      if(Cfg.adminKey && Cfg.utenteId) Store.set('vsp.ak.'+Cfg.utenteId, Cfg.adminKey);
+      Store.set(Accesso.K, null);
+      Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role=''; Cfg.adminKey=''; Cfg.atletaId='';
+      saveCfg(); location.reload();
+    };
+    Sync.flush(); setTimeout(esci, 1500);
+  },
+  quando:function(t){
+    var d=new Date(t); if(isNaN(d)) return '';
+    var o=new Date(), ieri=new Date(Date.now()-864e5), hm=d.toLocaleTimeString('it-IT',{hour:'2-digit', minute:'2-digit'});
+    if(d.toDateString()===o.toDateString()) return 'oggi alle '+hm;
+    if(d.toDateString()===ieri.toDateString()) return 'ieri alle '+hm;
+    return d.toLocaleDateString('it-IT',{day:'numeric', month:'short'})+' alle '+hm;
+  },
+  html:function(){
+    if(!Cfg.utenteId) return '<p class="sub">Entra col tuo nome e PIN per vedere da quali dispositivi sei collegato.</p>';
+    if(!Cfg.scriptUrl) return '<p class="sub">Serve il foglio collegato.</p>';
+    var h='<p class="sub">Questo dispositivo: <b>'+esc(this.dispositivo())+'</b></p>';
+    if(!this.pronto) return h+'<p class="sub">Controllo gli altri…</p>';
+    var A=this.altri||[], self=this;
+    if(!A.length) return h+'<p class="sub">Non sei collegato da nessun altro dispositivo.</p>';
+    return h+'<p class="sub">Sei connesso anche da:</p><ul class="disp-l">'+A.map(function(x){ return '<li><b>'+esc(x.dispositivo||'dispositivo')+'</b> · ultimo accesso '+esc(self.quando(x.ultimo))+'</li>'; }).join('')+'</ul>'+
+      '<button type="button" class="btn btn-sm btn-ghost" data-dispvia="1">Scollega gli altri dispositivi</button>'+
+      '<p class="hint">Gli altri dispositivi mandano al foglio quello che hanno ancora in coda e poi chiedono di nuovo nome e PIN.</p>';
+  },
+  ridisegna:function(){
+    var b=document.getElementById('dispBox'); if(b) b.innerHTML=this.html();
+    var c=document.getElementById('mqDisp'); if(c) c.innerHTML=this.html();
+  },
+  scollegaAltri:function(){
+    var s=this.sessione || Store.get(this.K, null), self=this;
+    if(!s || !navigator.onLine){ toast('Serve la rete','err'); return; }
+    conferma('Scollego gli altri dispositivi?\n\nSul tuo profilo resta collegato solo questo. Gli altri mandano al foglio quello che hanno in coda e poi chiedono di nuovo nome e PIN.', function(){
+      Api.post({operation:'scollega_altri', data:{id:s.id}}).then(function(r){
+        if(!r || r.ok===false) throw new Error((r&&r.error)||'Il foglio non ha risposto');
+        toast(r.scollegate ? 'Altri dispositivi scollegati' : 'Nessun altro dispositivo da scollegare','ok');
+        self.altri=[]; self.ridisegna();
+      }).catch(function(e){ toast(e.message,'err'); });
+    }, {si:'Scollega'});
   },
   avviaBattito:function(){
     clearInterval(this.battito);
-    this.battito = setInterval(function(){ Accesso.batti(); }, 300000);  // cinque minuti
+    this.battito = setInterval(function(){ Accesso.batti(); Accesso.controlla(); }, 300000);  // cinque minuti
+    if(this.__ascolto) return; this.__ascolto=true;
     document.addEventListener('visibilitychange', function(){
-      if(document.hidden) Accesso.batti();
+      if(document.hidden) Accesso.batti(); else Accesso.controlla();
     });
+    setTimeout(function(){ Accesso.controlla(); }, 6000);
     addEventListener('pagehide', function(){ Accesso.batti(); });
   },
   batti:function(){
@@ -28183,7 +28330,7 @@ var Accesso = {
     var s=Store.get(this.K, null);
     if(!s || !Cfg.utenteId) return;
     /* oltre sedici ore non e' la stessa sessione: e' il giorno dopo */
-    if(Date.now()-s.da > 16*3600*1000){ Store.set(this.K, null); return; }
+    if(Date.now()-s.da > 16*3600*1000){ Store.set(this.K, null); this.apri(); return; }
     this.sessione=s;
     this.avviaBattito();
   }
@@ -28202,6 +28349,10 @@ var AccessoAtlete = {
     if(this.inited) return; this.inited=true;
     var self=this;
     $('#aaSq').addEventListener('click', function(e){ var b=e.target.closest('[data-aasq]'); if(!b) return; self.sq=b.dataset.aasq; self.render(); });
+    $('#aaSq').addEventListener('change', function(e){
+      if(e.target.id!=='aaSoc') return;
+      Store.set(self.K_SOC, e.target.value||'*'); self.sq=''; self.render();
+    });
     $('#aaTutte').addEventListener('click', function(){ self.creaMancanti(); });
     $('#aaStampa').addEventListener('click', function(){ self.stampa(); });
     $('#aaLeggi').addEventListener('click', function(){ Admin.caricaUtenti(); });
@@ -28214,17 +28365,60 @@ var AccessoAtlete = {
   },
   locali:function(){ return Store.get(this.K, {}) || {}; },
   ricordaPin:function(nome, pin){ var m=this.locali(); m[String(nome).toLowerCase()]=pin; Store.set(this.K, m); },
+  /* 9 dicembre: solo le squadre della mia societa'. Se la societa' non
+     e' ancora scelta, si indovina: quella del mio profilo, oppure quella
+     delle squadre che hanno gia' gli accessi. Si cambia dalla tendina. */
+  tutteRose:function(){ return DbTeams.list().filter(function(t){ return t.rosa && t.rosa.length; }); },
+  socDi:function(t){ return Societa.chiave(MieSquadre.societa(t)); },
+  K_SOC:'vsp.aa.soc',
+  socScelta:function(){
+    var sc=Store.get(this.K_SOC, ''); if(sc==='*') return ''; if(sc) return sc;
+    var sm=MieSquadre.socMia(); if(sm) return sm;
+    var R=this.tutteRose(), self=this;
+    if(Cfg.societaId){ var t=R.filter(function(x){ return String(x.societaId||'')===String(Cfg.societaId); })[0]; if(t) return this.socDi(t); }
+    var conta={};
+    (Admin.utenti||[]).forEach(function(u){
+      if(u.ruolo!=='atleta' || !u.atleta) return;
+      var t=DbTeams.trova(String(u.atleta).split(':')[0]); if(t){ var k=self.socDi(t); conta[k]=(conta[k]||0)+1; }
+    });
+    var best=''; Object.keys(conta).forEach(function(k){ if(!best || conta[k]>conta[best]) best=k; });
+    return best;
+  },
   squadre:function(){
-    return DbTeams.list().filter(function(t){ return t.rosa && t.rosa.length && (!window.MieSquadre || MieSquadre.mia(t)); })
-      .sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+    var soc=this.socScelta(), self=this;
+    return this.tutteRose().filter(function(t){
+      if(soc) return self.socDi(t)===soc && (!MieSquadre.scelte().length || MieSquadre.mia(t));
+      return !window.MieSquadre || MieSquadre.mia(t);
+    }).sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+  },
+  socHtml:function(){
+    var self=this, nomi={};
+    this.tutteRose().forEach(function(t){ var k=self.socDi(t); if(!nomi[k]) nomi[k]=MieSquadre.societa(t)||'Senza società'; });
+    var K=Object.keys(nomi).sort(function(a,b){ return nomi[a].localeCompare(nomi[b],'it'); }), v=this.socScelta();
+    if(K.length<2) return '';
+    return '<label class="stf"><span>La mia società</span><select id="aaSoc"><option value="*">— tutte —</option>'+K.map(function(k){
+      return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(nomi[k])+'</option>'; }).join('')+'</select></label>';
   },
   titolo:function(x){ return String(x||'').toLowerCase().replace(/(^|[\s'\-])([a-zàèéìòù])/g, function(a,b,c){ return b+c.toUpperCase(); }).trim(); },
   nome:function(p){ return this.titolo([p.firstName, p.surname].filter(Boolean).join(' ')) || ('Atleta '+(p.number||'')); },
   chiave:function(t, p){ return DbTeams.chiave(t)+':'+p.id; },
-  profilo:function(t, p){
+  profiloRiga:function(t, p){
     /* la squadra puo' aver preso il codice del foglio dopo: vale l'uno o l'altro */
     var ks=[String(t.id)+':'+p.id]; if(t.squadraId) ks.push(String(t.squadraId)+':'+p.id);
     return (Admin.utenti||[]).filter(function(u){ return u.ruolo==='atleta' && ks.indexOf(String(u.atleta))>=0; })[0] || null;
+  },
+  /** 9 dicembre: la stessa persona in piu' rose ha un accesso solo */
+  stessa:function(p, q){ return Teams.chiAtl(p)===Teams.chiAtl(q) || (p.aid && String(q.id)===String(p.aid)) || (q.aid && String(q.aid)===String(p.id)) || (p.aid && p.aid===q.aid); },
+  righePersona:function(p){
+    var self=this, out=[];
+    DbTeams.list().forEach(function(t){ (t.rosa||[]).forEach(function(q){ if(q===p || self.stessa(p, q)) out.push({t:t, p:q}); }); });
+    return out;
+  },
+  profilo:function(t, p){
+    var u=this.profiloRiga(t, p); if(u) return u;
+    var self=this, R=this.righePersona(p);
+    for(var i=0;i<R.length;i++){ if(R[i].p===p) continue; var v=this.profiloRiga(R[i].t, R[i].p); if(v){ v.__con=R[i].t.nome; return v; } }
+    return null;
   },
   /** tutte le atlete delle squadre scelte: {t, p, u} */
   voci:function(){
@@ -28250,10 +28444,10 @@ var AccessoAtlete = {
     this.init();
     var self=this, S=this.squadre();
     if(this.sq && !S.some(function(t){ return DbTeams.chiave(t)===self.sq; })) this.sq='';
-    $('#aaSq').innerHTML=S.length ? '<button class="chip chip-sm'+(!this.sq?' on':'')+'" data-aasq="" type="button">Tutte</button>'+S.map(function(t){
-      return '<button class="chip chip-sm'+(self.sq===DbTeams.chiave(t)?' on':'')+'" data-aasq="'+esc(DbTeams.chiave(t))+'" type="button">'+esc(t.nome)+'</button>'; }).join('') : '';
-    var V=this.voci(), manca=V.filter(function(x){ return !x.u; }).length;
-    $('#aaCount').textContent=(V.length-manca)+' di '+V.length;
+    $('#aaSq').innerHTML=this.socHtml()+(S.length ? '<button class="chip chip-sm'+(!this.sq?' on':'')+'" data-aasq="" type="button">Tutte</button>'+S.map(function(t){
+      return '<button class="chip chip-sm'+(self.sq===DbTeams.chiave(t)?' on':'')+'" data-aasq="'+esc(DbTeams.chiave(t))+'" type="button">'+esc(t.nome)+'</button>'; }).join('') : '');
+    var V=this.voci(), manca=this.unici(V.filter(function(x){ return !x.u; })).length;
+    var tot=this.unici(V).length; $('#aaCount').textContent=(tot-manca)+' di '+tot;
     $('#aaTutte').textContent = manca ? 'Crea gli accessi che mancano ('+manca+')' : 'Tutte hanno l’accesso';
     $('#aaTutte').disabled=!manca;
     if(!Cfg.scriptUrl){ box.innerHTML='<div class="empty">Serve il foglio collegato: gli accessi vivono lì.</div>'; return; }
@@ -28264,6 +28458,7 @@ var AccessoAtlete = {
       return '<div class="aa-sq"><b class="vt-tit">'+esc(g.t.nome)+'</b><div class="ad-adlist">'+g.l.map(function(x){
         var u=x.u, pin=self.pinDi(u), st;
         if(!u) st='<span class="tagst out">nessun accesso</span>';
+        else if(u.__con && !self.profiloRiga(x.t, x.p)) st='<span class="tagst ok" title="La stessa persona: entra con un solo nome e PIN e nella sua pagina sceglie la squadra">accesso unico, con '+esc(u.__con)+'</span>';
         else if(u.deveCambiare===false && !u.pinTemp) st='<span class="tagst ok">PIN scelto da lei</span>';
         else st='<span class="tagst">PIN provvisorio</span>'+(pin?'<b class="aa-pin nascosto" title="Tocca 👁 per vederlo">'+esc(pin)+'</b><button class="btn btn-sm btn-ghost" data-aavedi type="button" aria-label="Mostra il PIN">👁</button>':'<span class="sub">non lo so su questo dispositivo: reimpostalo</span>');
         return '<div class="ad-adrow aa-r"><span class="aa-n">'+esc(x.p.number||'')+'</span><span class="nm">'+esc(u?u.nome:self.nome(x.p))+'</span>'+st+
@@ -28279,6 +28474,14 @@ var AccessoAtlete = {
     if(!Cfg.scriptUrl){ FoglioCifrato.collega(function(){ Admin.caricaUtenti(); self.crea(L); }); return; }
     if(!navigator.onLine){ toast('Serve la rete per creare gli accessi','err'); return; }
     (Admin.utenti||[]).forEach(function(u){ usati[String(u.nome).toLowerCase()]=1; });
+    /* una persona sola anche se e' in due rose fra quelle scelte */
+    var viste=[];
+    L=L.filter(function(x){
+      if(self.profilo(x.t, x.p)) return false;
+      if(viste.some(function(p){ return self.stessa(p, x.p); })) return false;
+      viste.push(x.p); return true;
+    });
+    if(!L.length){ toast('Hanno già tutte l’accesso','ok'); return; }
     var recs=L.map(function(x){
       var n=self.nome(x.p);
       if(usati[n.toLowerCase()]) n=n+' '+(x.p.number||'');
@@ -28313,8 +28516,9 @@ var AccessoAtlete = {
       fine(r);
     }).catch(function(e){ toast(e.message,'err'); });
   },
+  unici:function(L){ var self=this, v=[]; return L.filter(function(x){ if(v.some(function(p){ return self.stessa(p, x.p); })) return false; v.push(x.p); return true; }); },
   creaMancanti:function(){
-    var L=this.voci().filter(function(x){ return !x.u; }), self=this;
+    var self=this, L=this.unici(this.voci().filter(function(x){ return !x.u; }));
     if(!L.length){ toast('Hanno tutte l’accesso','ok'); return; }
     conferma('Creo '+L.length+(L.length===1?' accesso':' accessi')+'?\n\nOgnuna entra con Nome Cognome e un PIN provvisorio di sei cifre, che al primo accesso cambia con uno suo. Poi stampi i biglietti da consegnare.', function(){ self.crea(L); }, {si:'Crea'});
   },
@@ -28433,6 +28637,10 @@ var Esci = {
       'Restano: foglio, partita in corso, squadre e archivio.\n\n'+
       'Il prossimo entra col suo nome e PIN.', function(){
     this.chiudiSessione();
+    /* la chiave di amministrazione resta su questo dispositivo, legata a
+       chi l'ha scritta: torna quando rientra, non passa al prossimo */
+    if(Cfg.adminKey && Cfg.utenteId) Store.set('vsp.ak.'+Cfg.utenteId, Cfg.adminKey);
+    if(Cfg.utenteId) Cfg.adminKey='';
     Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role='';
     saveCfg();
     /* ricaricare e' il modo piu' pulito di tornare alla schermata d'avvio:
@@ -28917,6 +29125,7 @@ var Ingresso = {
       Cfg.utenteId=u.id; Cfg.operator=u.nome; Cfg.atletaId=u.atleta||'';
       if(u.societaId) Cfg.societaId=u.societaId;
       if(u.ruolo && Ruoli.def(u.ruolo)) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
+      if(!Cfg.adminKey && Cfg.utenteId){ var ak=Store.get('vsp.ak.'+Cfg.utenteId, ''); if(ak) Cfg.adminKey=ak; }
       saveCfg(); Accesso.apri();
       dentro(u, true);
     };
@@ -30017,6 +30226,7 @@ Ascolto.avvia();
   App.go=function(v){ if(Ascolto.attivo && v!==App.view) Ascolto.spegni(); var r=vai.apply(App, arguments);
     if(App.view==='home') Oggi.render();
     if(App.view==='allenamento') CalAll.render();
+    if(App.view==='impostazioni'){ Accesso.ridisegna(); Accesso.controlla(); }
     if(App.view==='impostazioni'){ Avvisi.ridisegna(); if(!Avvisi._t || Date.now()-Avvisi._t>60000){ Avvisi._t=Date.now(); Avvisi.carica(); } }
     return r; };
 })();
