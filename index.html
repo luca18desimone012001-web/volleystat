@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"8tjXA1ezRbCAyVMfHlBihw==","iv":"1QllleycsBdFjUAK","c":"c7cNb/1vFyVcbdhskir9Gtsy5gxW8VebxmpfiVjBF+suraG+RJOZnQs+Hd96Mt8rrrU92pXIYd8ZRUVHaeMsJxjIJCx1OIhnk92Zk7MrTTEdUeFVxA1fMIP6b+b2AqnsXWNgzNPQeXAm/Num3sx3VtT6za5T8XjNKLFh9DjhRYQ=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"9gU6iEmcHFJkL/bWqATs7Q==","iv":"+cooEv6kebeG817F","c":"3OCtbsalfozfShVXvVL/sYNrb5l1Gd3gWg9uEedqVcCIncvwq+1YdIgMjbt7nOzla6AhyodmUMYzVj9ilrrq+ZYr8YiuzDP6UGLucOdZoWwIhoFXV2zZx2PntCGr+ofbl7apW1jIikRqhTYWmFRgywNNbt5hnYo2DTG//euyhh8=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -867,6 +867,28 @@ textarea:focus{outline:none; border-color:var(--blue)}
 .mq-ev > span:nth-child(2){ flex:1; display:flex; flex-direction:column }
 .mq-evd{ font-weight:700; min-width:58px; font-size:13px }
 html.palestra .ca-o, html.palestra .mq-ev{ background:#f1f3f6 }
+.da-bar{ display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-bottom:12px }
+.da-sel{ display:flex; flex-direction:column; gap:2px; font-size:12px; color:var(--muted) } .da-sel select{ min-width:200px }
+.da-top{ display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start } .da-top > .tblwrap{ flex:1 1 320px }
+.da-g{ width:min(320px,100%); flex:0 0 auto; background:rgba(255,255,255,.03); border-radius:12px; padding:8px }
+.da-g.pic{ width:100% }
+.da-tt{ font-weight:700; text-align:center; font-size:13px; margin-bottom:6px; color:#6fb0ff }
+.da-rete{ height:3px; background:var(--text,#e5e7eb); border-radius:2px; margin-bottom:3px; opacity:.85 }
+.da-r{ display:grid; grid-template-columns:repeat(3,1fr); gap:3px; margin-bottom:3px }
+.da-c{ position:relative; min-height:76px; border-radius:6px; border:1px solid var(--line); padding:5px 6px; text-align:center; background:rgba(255,255,255,.02); display:flex; flex-direction:column; justify-content:center }
+.da-g.pic .da-c{ min-height:56px }
+.da-c b{ font-size:22px; font-variant-numeric:tabular-nums } .da-g.pic .da-c b{ font-size:16px }
+.da-l{ position:absolute; top:3px; left:6px; font-size:11px; color:var(--muted) }
+.da-s{ font-size:11px; color:var(--muted) }
+.da-c.top{ box-shadow:inset 0 0 0 3px #3b82f6 }
+.da-c.v3{ background:rgba(34,197,94,.42) } .da-c.v2{ background:rgba(34,197,94,.26) } .da-c.v1{ background:rgba(34,197,94,.12) }
+.da-c.r1{ background:rgba(248,113,113,.2) } .da-c.r2{ background:rgba(248,113,113,.38) }
+.da-tab td.v3, .da-tab td.v2{ color:#4ade80; font-weight:700 } .da-tab td.r1, .da-tab td.r2{ color:#f87171; font-weight:700 }
+.da-tot{ text-align:center; font-size:12px; color:var(--muted); margin-top:2px }
+.da-h3{ font-size:14px; margin:18px 0 8px } .da-h3 .sub{ display:inline; margin:0 0 0 6px }
+.da-rot{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:12px }
+.da-lista{ margin:6px 0 0; padding-left:20px; font-size:13px } .da-lista li{ display:flex; justify-content:space-between; gap:8px } .da-lista em{ font-style:normal; color:var(--muted) }
+html.palestra .da-c{ background:#f8fafc }
 .stf-nota{ margin:0 0 8px; font-size:12px; color:#6fb0ff; font-weight:600 }
 .stf{ display:flex; flex-direction:column; gap:2px; min-width:140px; flex:1 1 140px; max-width:260px }
 .stf span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
@@ -5302,6 +5324,12 @@ body.mq-on .hdscore, body.mq-on #hdScore{ display:none !important }
         <h2>Chi servire</h2>
         <p class="sub">Le riceventi ordinate da quella che concede meno cambio palla.</p>
         <div id="anChiSrv"></div>
+      </div>
+
+      <div class="card" data-ang="alzata">
+        <h2>Distribuzione alzate</h2>
+        <p class="sub">Dove alza la palleggiatrice: prima linea 4-3-2, seconda linea da 5, pipe e da 1. Quota degli attacchi ed efficienza per zona, poi rotazione per rotazione.</p>
+        <div id="anDa"></div>
       </div>
 
       <div class="card" data-ang="alzata">
@@ -14706,6 +14734,7 @@ var Analisi = {
     $('#anSrv').innerHTML=this.duo(function(t){ return self.battuta(t); });
     $('#anChiSrv').innerHTML=this.duo(function(t){ return self.chiServire(t); });
     $('#anEntro').innerHTML=this.duo(function(t){ return self.entropia(t); });
+    try{ DistAlz.render(); }catch(e){ $('#anDa').innerHTML=this.vuoto('Distribuzione non disponibile.'); }
     $('#anMuro').innerHTML=this.duo(function(t){ return self.muro(t); });
     $('#anAeoe').innerHTML=this.duo(function(t){ return self.aeoe(t); });
     $('#anFiltri').innerHTML=this.barraFiltri();
@@ -14756,6 +14785,132 @@ var Analisi = {
    data la qualità delle palle che ha avuto.
    xSO isola la ricevitrice, SO_over isola tutto il resto.
    ========================================================= */
+/* =========================================================
+   9 dicembre notte: distribuzione delle alzate, come nei programmi
+   da Serie A. Dove attacca la squadra (cioe' dove alza la sua
+   palleggiatrice): prima linea 4-3-2, seconda linea 5-pipe(6)-1.
+   In ogni casella la quota di attacchi e l'efficienza; il bordo blu
+   e' la zona piu' servita, il colore dice quanto rende. Poi le sei
+   rotazioni (P1..P6, la palleggiatrice in quella posizione) e la
+   tabella per attaccante. Vale per noi e per l'avversaria.
+   ========================================================= */
+var DistAlz = {
+  team:'', tipo:'', inited:false,
+  TIPI:[['','Tutti'],['cambio palla','Cambio palla'],['contrattacco','Contrattacco'],['free ball','Free ball'],['azione lunga','Azione lunga'],['buona','Palla buona (# +)'],['sporca','Palla sporca (! − /)']],
+  CELLE:[['4','4'],['3','3'],['2','2'],['5','da 5'],['6','pipe'],['1','da 1']],
+  squadra:function(){ if(!this.team) this.team=(window.Teams && Teams.altraDiMia) ? Teams.altraDiMia() : 'away'; return this.team; },
+  attacchi:function(team){
+    var self=this, T=this.tipo;
+    return Analisi.azioniDi(team).filter(function(a){
+      if(a.fundamental!=='attacco') return false;
+      if(!T) return true;
+      var e=Analisi.extra(a);
+      if(T==='buona') return ['#','+'].indexOf(e.qualita||'')>=0;
+      if(T==='sporca') return !!e.qualita && ['#','+'].indexOf(e.qualita)<0;
+      return (e.fonte||'cambio palla')===T;
+    });
+  },
+  conta:function(L){
+    var z={}, n=0;
+    this.CELLE.forEach(function(c){ z[c[0]]={n:0,p:0,e:0,m:0}; });
+    L.forEach(function(a){
+      var k=String(a.zoneFrom||''); if(!z[k]) return;
+      var x=z[k]; x.n++; n++;
+      if(a.outcome==='#') x.p++; else if(a.outcome==='=') x.e++; else if(a.outcome==='/') x.m++;
+    });
+    Object.keys(z).forEach(function(k){ var x=z[k]; x.q=n ? x.n/n : 0; x.eff=x.n ? Math.round((x.p-x.e-x.m)/x.n*100) : null; });
+    return {z:z, n:n};
+  },
+  /** il colore della casella: quanto rende la zona (efficienza) */
+  tinta:function(eff, n){
+    if(!n || eff==null) return '';
+    if(eff>=35) return 'v3'; if(eff>=20) return 'v2'; if(eff>=5) return 'v1';
+    if(eff>=-5) return 'n0'; return eff>=-20 ? 'r1' : 'r2';
+  },
+  griglia:function(C, titolo, piccola){
+    var self=this, max=0, top='';
+    Object.keys(C.z).forEach(function(k){ if(C.z[k].n>max){ max=C.z[k].n; top=k; } });
+    var cella=function(c){
+      var x=C.z[c[0]];
+      return '<div class="da-c '+self.tinta(x.eff, x.n)+(c[0]===top && max?' top':'')+'"><span class="da-l">'+esc(c[1])+'</span>'+
+        (x.n ? '<b>'+Math.round(x.q*100)+'%</b><span class="da-s">'+x.n+' · eff '+x.eff+'</span>' : '')+'</div>';
+    };
+    return '<div class="da-g'+(piccola?' pic':'')+'">'+(titolo?'<div class="da-tt">'+titolo+'</div>':'')+
+      '<div class="da-rete"></div><div class="da-r">'+this.CELLE.slice(0,3).map(cella).join('')+'</div>'+
+      '<div class="da-r">'+this.CELLE.slice(3).map(cella).join('')+'</div>'+
+      '<div class="da-tot">'+Analisi.plurale(C.n, 'attacchi')+'</div></div>';
+  },
+  perGioc:function(L, team){
+    var d={}, n=L.length;
+    L.forEach(function(a){
+      var k=a.playerId||('n'+a.playerNumber);
+      if(!d[k]) d[k]={nome:Analisi.nomeDi(a.playerId, a.playerNumber, team), n:0, p:0, e:0, m:0};
+      var x=d[k]; x.n++;
+      if(a.outcome==='#') x.p++; else if(a.outcome==='=') x.e++; else if(a.outcome==='/') x.m++;
+    });
+    return Object.keys(d).map(function(k){ var x=d[k]; x.q=n?x.n/n:0; x.eff=Math.round((x.p-x.e-x.m)/x.n*100); return x; })
+      .sort(function(a,b){ return b.n-a.n; });
+  },
+  tabella:function(R, corta){
+    var self=this;
+    if(!R.length) return '';
+    if(corta) return '<ol class="da-lista">'+R.slice(0,6).map(function(x){ return '<li><span>'+esc(x.nome)+'</span><em>'+x.n+'</em></li>'; }).join('')+'</ol>';
+    return '<div class="tblwrap"><table class="tbl da-tab"><thead><tr><th data-ord="0">Attaccante</th><th class="n" data-ord="1">N</th><th class="n" data-ord="2">%</th>'+
+      '<th class="n" data-ord="3" title="punti">#</th><th class="n" data-ord="4" title="errori">=</th><th class="n" data-ord="5" title="murati">/</th><th class="n" data-ord="6">EFF</th></tr></thead><tbody>'+
+      R.map(function(x){ return '<tr><td>'+esc(x.nome)+'</td><td class="n">'+x.n+'</td><td class="n">'+Math.round(x.q*100)+'%</td><td class="n">'+x.p+'</td><td class="n">'+x.e+'</td><td class="n">'+x.m+'</td>'+
+        '<td class="n da-e '+(x.n>=5 ? self.tinta(x.eff, x.n) : '')+'">'+x.eff+'%</td></tr>'; }).join('')+'</tbody></table></div>';
+  },
+  corpo:function(team){
+    var self=this, L=this.attacchi(team);
+    if(!L.length) return Analisi.vuoto(this.tipo ? 'Nessun attacco di questo tipo.' : 'Nessun attacco registrato per questa squadra.');
+    var C=this.conta(L);
+    if(!C.n) return Analisi.vuoto('Gli attacchi registrati non hanno la zona di partenza.');
+    var h='<div class="da-top">'+this.griglia(C, 'Tutte le rotazioni')+this.tabella(this.perGioc(L, team))+'</div>';
+    var rot={};
+    L.forEach(function(a){ var r=String(a.rotation||''); if(/^P[1-6]$/.test(r)) (rot[r]=rot[r]||[]).push(a); });
+    var K=['P1','P2','P3','P4','P5','P6'].filter(function(r){ return rot[r]; });
+    if(K.length) h+='<h3 class="da-h3">Rotazione per rotazione <span class="sub">palleggiatrice in P1…P6</span></h3><div class="da-rot">'+
+      K.map(function(r){ return '<div class="da-ri">'+self.griglia(self.conta(rot[r]), r+' · palleggiatrice in '+r.slice(1), true)+self.tabella(self.perGioc(rot[r], team), true)+'</div>'; }).join('')+'</div>';
+    h+='<p class="hint">Bordo blu: la zona più servita. Verde: la zona che rende (efficienza = punti − errori − murati, sugli attacchi). '+
+      'Se il bordo blu cade sul verde, la distribuzione è efficiente; se cade sul rosso, lì si può aspettarla a muro.</p>';
+    return h;
+  },
+  html:function(){
+    var self=this, t=this.squadra();
+    var tasti='<div class="da-bar"><div class="chips">'+['home','away'].map(function(x){ return '<button type="button" class="chip chip-sm'+(x===t?' on':'')+'" data-dateam="'+x+'">'+esc(Teams.breve(x,18))+'</button>'; }).join('')+'</div>'+
+      '<label class="da-sel"><span>Attacchi</span><select id="daTipo">'+this.TIPI.map(function(x){ return '<option value="'+esc(x[0])+'"'+(x[0]===self.tipo?' selected':'')+'>'+esc(x[1])+'</option>'; }).join('')+'</select></label>'+
+      '<button type="button" class="btn btn-sm btn-ghost no-print" id="daPdf">📄 PDF</button></div>';
+    return tasti+'<div id="daCorpo">'+this.corpo(t)+'</div>';
+  },
+  render:function(){
+    var b=$('#anDa'); if(!b) return;
+    b.innerHTML=this.html();
+    if(this.inited) return; this.inited=true;
+    var self=this;
+    b.addEventListener('click', function(e){
+      var x=e.target.closest('[data-dateam]'); if(x){ self.team=x.dataset.dateam; self.render(); return; }
+      if(e.target.closest('#daPdf')) self.pdf();
+    });
+    b.addEventListener('change', function(e){ if(e.target.id==='daTipo'){ self.tipo=e.target.value; self.render(); } });
+  },
+  CSS:'.da-c{border:1px solid #cbd5e1}.v3{background:#bbf7d0}.v2{background:#dcfce7}.v1{background:#f0fdf4}.r1{background:#fee2e2}.r2{background:#fecaca}',
+  pdf:function(){
+    var t=this.squadra(), tip=(this.TIPI.filter(function(x){ return x[0]===DistAlz.tipo; })[0]||this.TIPI[0])[1];
+    var css=(window.Resoconto && Resoconto.css ? Resoconto.css : '')+this.cssStampa();
+    stampaPagina('Distribuzione alzate · '+Teams.nome(t),
+      '<h1>Distribuzione alzate · '+esc(Teams.nome(t))+'</h1><p>'+esc(Teams.nome('home'))+' – '+esc(Teams.nome('away'))+(Analisi.set?' · '+Analisi.set+'º set':' · tutta la gara')+' · attacchi: '+esc(tip)+'</p>'+
+      '<div class="da">'+this.corpo(t)+'</div>', css);
+  },
+  cssStampa:function(){
+    return '.da-top{display:flex;gap:16px;align-items:flex-start}.da-g{width:240px;flex:0 0 auto}.da-g.pic{width:170px}.da-tt{font-weight:700;text-align:center;font-size:12px;margin-bottom:4px}'+
+      '.da-rete{height:3px;background:#111;margin-bottom:2px}.da-r{display:grid;grid-template-columns:repeat(3,1fr)}.da-c{border:1px solid #94a3b8;min-height:58px;padding:3px 5px;text-align:center;position:relative}'+
+      '.da-c b{display:block;font-size:18px}.pic .da-c b{font-size:14px}.da-l,.da-s{display:block;font-size:9px;color:#475569}.da-c.top{outline:3px solid #1d4ed8;outline-offset:-3px}'+
+      '.v3{background:#86efac}.v2{background:#bbf7d0}.v1{background:#ecfdf5}.r1{background:#fecaca}.r2{background:#fca5a5}.da-tot{text-align:center;font-size:10px;color:#475569}'+
+      '.da-rot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.da-ri{break-inside:avoid}.da-lista{margin:4px 0 0 16px;padding:0;font-size:10px}.da-lista em{float:right;font-style:normal}'+
+      'table{border-collapse:collapse;width:100%;font-size:11px}th,td{border-bottom:1px solid #e2e8f0;padding:3px 5px;text-align:left}.n{text-align:right}.hint{font-size:10px;color:#475569}.da-h3{font-size:13px;margin:12px 0 6px}';
+  }
+};
+
 var Attese = {
   /* riferimenti di partenza, sostituiti man mano dal tuo archivio */
   SO_BASE:{'#':0.66, '+':0.62, '!':0.55, '-':0.48, '/':0.30, '=':0.00},
@@ -23594,7 +23749,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.17.2';
+var APP_VER = '2.18.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24531,6 +24686,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.18.0','9 dic 2026','Analisi › Alzata: Distribuzione alzate come nei programmi professionali — griglia 4-3-2 e da 5/pipe/da 1 con quota ed efficienza per zona (colori: quanto rende; bordo blu: la zona più servita), le sei rotazioni P1…P6 con le attaccanti, tabella per attaccante (N, %, #, =, /, EFF), filtro per tipo di attacco (cambio palla, contrattacco, palla buona o sporca…) e PDF. Per noi e per l’avversaria.'],
   ['2.17.2','9 dic 2026','Il punteggio della partita in alto compare solo nelle schede di gara (Gara, Panchina, Tabellino, Analisi…; in Rilevazione è già grande in campo): non più nella Home, non per admin e atlete, non nell’area Allenamento.'],
   ['2.17.1','9 dic 2026','Atlete: l’app non resta più bianca riaprendola o ricaricandola (un errore all’avvio fermava tutto); la sua pagina compare subito al primo accesso, senza ricaricare; niente punteggio della partita in alto; l’avviso «non collegato al foglio» sparisce appena si entra col codice. Gli avvisi dell’app installata non si coprono più a vicenda.'],
   ['2.17.0','9 dic 2026','Calendario degli allenamenti per squadra: lo scrivono gli allenatori (settimana tipo, allenamenti annullati, spostati o in più, con avviso alla squadra), le atlete lo vedono nella loro pagina (prossimo allenamento in Home e una sezione Calendario con gare e allenamenti) e lo collegano a Google Calendar o all’iPhone. Stagione: i filtri valgono per tutti i riquadri sotto (andamento, partite, crescita, presenze, avversarie, atlete), c’è il filtro per la nostra squadra e il filtro scelto resta.'],
