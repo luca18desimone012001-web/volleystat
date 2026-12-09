@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"4iDU4/jbOKwPYSRyRLorlQ==","iv":"+6fD3ejo9p726nSG","c":"GLRDva/2lD1t0DW4Fte7pouaikCOlXYgNzeHnH1RyPfskW5cFs1ZeQfvy2sl53aXFE0MZqmCLoGczha6IgzL+YrcB7yKSVCV7Hkh1dzycR/QjEVjw4hgYUmoxGgKqZigdeZOANgN+Ftf2fDLOIN8xbtusHSZMQGicjO4B3+foyk=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"np43bNUy6vTNsc1U0NKhXw==","iv":"LXAn2JiDgMW8ISdS","c":"41NHslqrYbhkiya71bGWy8XNfGDFPEMGD6iHOYmW3GfXF/vHryvg3Wq4HBj3ntRPv2De60ejS1uF1A4rM7conRldBx3qY3sIDlcnfK4dj+ygIJs3eHKIWkSwvL3SHpFFCwYaiVfPKNxzFN0o5VEJlkg38j7i1HNBDcQE/A7yBfE=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -12964,6 +12964,7 @@ var AutoDb = {
       if(t.firmaInviata!==f){ Banca.mandaRosa(t.squadraId, t.rosa); t.firmaInviata=f; n++; }
     });
     if(n){ Store.set(DB_KEY, DbTeams.d); if(window.DbUI && DbUI.inited) DbUI.render(); }
+    try{ if(window.Vetrina) Vetrina.allineaRose(); }catch(e){}
     return n;
   },
   sali:function(t){
@@ -22254,6 +22255,24 @@ var Vetrina = {
     DbTeams.list().forEach(function(t){ if(prese[DbTeams.chiave(t)]) return; var x=self.uguale(nome, t.nome); if(x>v){ v=x; best=t; } });
     return v>=0.75 ? best : null;
   },
+  /** 9 dicembre: un collegamento girone→rosa fatto quando la rosa era solo
+   *  su questo dispositivo usa il codice locale, che sugli altri non
+   *  esiste: li' la rosa risultava "da inserire". Appena la squadra ha il
+   *  codice del foglio, il collegamento passa a quello (e viaggia). */
+  allineaRose:function(){
+    if(!window.Fipav || !window.DbTeams) return 0;
+    var n=0;
+    Fipav.list().forEach(function(c){
+      var ch=false;
+      Object.keys(c.rose||{}).forEach(function(nome){
+        var v=String(c.rose[nome]||''), t=v ? DbTeams.trova(v) : null;
+        if(t && t.squadraId && String(t.squadraId)!==v){ c.rose[nome]=String(t.squadraId); ch=true; }
+      });
+      if(ch){ c.agg=nowIso(); n++; }
+    });
+    if(n) Fipav.save();
+    return n;
+  },
   lega:function(c, nome, t){
     c.rose=c.rose||{};
     if(t) c.rose[nome]=DbTeams.chiave(t); else delete c.rose[nome];
@@ -23759,7 +23778,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.19.0';
+var APP_VER = '2.19.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24697,6 +24716,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.19.1','9 dic 2026','Rose uguali su ogni dispositivo: il collegamento fra una squadra del girone e la sua rosa, se fatto quando la rosa era solo sul PC, ora passa al codice del foglio e arriva anche al telefono (prima lì risultava «rosa da inserire»). La Home chiede al foglio le rose non ancora scaricate prima di dire che mancano.'],
   ['2.19.0','9 dic 2026','«Esci dal profilo» non scollega più il tablet: l’indirizzo del foglio resta, e la chiave di amministrazione torna da sola quando l’admin rientra. I tuoi dispositivi: vedi da dove sei collegato e puoi scollegare gli altri (mandano prima quello che hanno in coda). Accesso delle atlete: solo le squadre della mia società, e un accesso unico per chi gioca in più squadre (nella sua pagina sceglie la squadra, calendario e avvisi le uniscono). Persone della società: ricerca e filtri per incarico, accesso e società.'],
   ['2.18.0','9 dic 2026','Analisi › Alzata: Distribuzione alzate come nei programmi professionali — griglia 4-3-2 e da 5/pipe/da 1 con quota ed efficienza per zona (colori: quanto rende; bordo blu: la zona più servita), le sei rotazioni P1…P6 con le attaccanti, tabella per attaccante (N, %, #, =, /, EFF), filtro per tipo di attacco (cambio palla, contrattacco, palla buona o sporca…) e PDF. Per noi e per l’avversaria.'],
   ['2.17.2','9 dic 2026','Il punteggio della partita in alto compare solo nelle schede di gara (Gara, Panchina, Tabellino, Analisi…; in Rilevazione è già grande in campo): non più nella Home, non per admin e atlete, non nell’area Allenamento.'],
@@ -25535,6 +25555,9 @@ var Oggi = {
   },
   render:function(){
     var b=document.getElementById('hmBox'); if(!b) return;
+    /* le rose arrivate dal foglio senza giocatrici (si scaricano a richiesta):
+       prima di dire "rosa da inserire" si chiedono */
+    if(!this.__rose || Date.now()-this.__rose>60000){ this.__rose=Date.now(); try{ Vetrina.allineaRose(); DbTeams.assicuraRose(function(ok){ if(ok && App.view==='home') Oggi.render(); }); }catch(e){} }
     b.innerHTML=this.html();
     if(!b.__legato){ b.__legato=true; b.addEventListener('click', function(e){ Oggi.clic(e); }); }
   },
