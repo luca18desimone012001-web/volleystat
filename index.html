@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"5rKypAf2B7TsnasynPJkew==","iv":"KVqfkX8zE7KfQq9O","c":"LyE9yExBbaz44mzVsI9a93Xh2Z8gWG0gIyDfnlCRcBzpY9xNFGFvLufcBuShgfsCEw9wTvAZBvspAhO2ePcK2mr02KhVKCjmUXjRzDybkL0nsCDIUuA3C1Txlt5CEskTP0xDgor7auMlYZ1H6DRMsSZ7d5ip69rzDOzLhnGKjI0=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"8tjXA1ezRbCAyVMfHlBihw==","iv":"1QllleycsBdFjUAK","c":"c7cNb/1vFyVcbdhskir9Gtsy5gxW8VebxmpfiVjBF+suraG+RJOZnQs+Hd96Mt8rrrU92pXIYd8ZRUVHaeMsJxjIJCx1OIhnk92Zk7MrTTEdUeFVxA1fMIP6b+b2AqnsXWNgzNPQeXAm/Num3sx3VtT6za5T8XjNKLFh9DjhRYQ=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -23594,7 +23594,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.17.1';
+var APP_VER = '2.17.2';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24531,6 +24531,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.17.2','9 dic 2026','Il punteggio della partita in alto compare solo nelle schede di gara (Gara, Panchina, Tabellino, Analisi…; in Rilevazione è già grande in campo): non più nella Home, non per admin e atlete, non nell’area Allenamento.'],
   ['2.17.1','9 dic 2026','Atlete: l’app non resta più bianca riaprendola o ricaricandola (un errore all’avvio fermava tutto); la sua pagina compare subito al primo accesso, senza ricaricare; niente punteggio della partita in alto; l’avviso «non collegato al foglio» sparisce appena si entra col codice. Gli avvisi dell’app installata non si coprono più a vicenda.'],
   ['2.17.0','9 dic 2026','Calendario degli allenamenti per squadra: lo scrivono gli allenatori (settimana tipo, allenamenti annullati, spostati o in più, con avviso alla squadra), le atlete lo vedono nella loro pagina (prossimo allenamento in Home e una sezione Calendario con gare e allenamenti) e lo collegano a Google Calendar o all’iPhone. Stagione: i filtri valgono per tutti i riquadri sotto (andamento, partite, crescita, presenze, avversarie, atlete), c’è il filtro per la nostra squadra e il filtro scelto resta.'],
   ['2.16.0','9 dic 2026','“Oggi”: una Home per tutto lo staff, come quella delle atlete — partita in corso, prossima gara con Studia e Come arrivo, allenamento di oggi, cose da fare, avvisi e le scorciatoie del proprio incarico. Modalità palestra: pulsanti e scritte più grandi, contrasto più forte, niente animazioni (da Oggi o da Impostazioni › Preferenze).'],
@@ -26446,7 +26447,13 @@ var App = {
     var b=$('#hdScore'); if(!b) return;
     if(!Match.data) Match.load();
     var s=Match.cur ? Match.cur() : null;
-    if(!s){ b.classList.add('hide'); return; }
+    /* 9 dicembre: il punteggio in testata serve a chi segue la partita
+       dalle sue schede. Non nella Home (c'e' gia' la card della partita),
+       non all'admin e all'atleta, non nell'area Allenamento. */
+    var r=window.Ruoli ? Ruoli.mio() : '';
+    var serve = !!s && r!=='admin' && r!=='atleta' && App.view!=='home' && App.view!=='rilevazione' &&
+      !(window.Area && Area.di()==='allenamento');
+    if(!serve){ b.classList.add('hide'); return; }
     b.classList.remove('hide');
     $('#hdNameH').textContent=Teams.nome('home');
     $('#hdNameA').textContent=Teams.nome('away');
