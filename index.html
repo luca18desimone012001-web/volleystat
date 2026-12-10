@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"W5GjsU0q4IFfgFLKJCRE0Q==","iv":"gkd9AqJvm9tg9PkE","c":"nzS7GMPfqwr/zJqmxTU2sQNf/02Zfd/kpQzJJG/AcRIue/UGQrgbG7tQ2+KHyOP55bCoEmnc8qafpRLT9D9KDcb0H0BNu2pRByibVAwP7OqaXdt8Hw5/W0Xsniop/ygRlNQyCz0vxDtds9uIvLDDeOe0zQmrvUCBnk41ebuyy90=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"sOukaoCwdohQ8o4B/m1QJw==","iv":"noUiqOHRq7AI9zzv","c":"i6MuQd424kib4ZAy6jNpVrf27jDosjoJWVQfOaFOXhBTy+B3+N1z4XSP7x4dDAypX9ZZTmCRp86p1fKj5S1dr8IZYqZJA0pdtGKo75+AM6WtaEYFQeiNOks/T9+BQq7178WJBvlV578NlOWwWJlzwAqbuy4pJKbXUKFa4JNmiH8=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -24169,7 +24169,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.20.0';
+var APP_VER = '2.20.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -25111,6 +25111,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.20.1','10 dic 2026','La Home «Oggi» si vede subito all’apertura dell’app (prima restava vuota finché non si cambiava scheda).'],
   ['2.20.0','10 dic 2026','Analisi: Direzioni (frecce da dove parte a dove arriva ogni attacco o battuta, spessore = palloni, colore = quanto rende), Game Plan di due pagine per rotazione avversaria (chi batte e dove, a chi alza, dove attacca, chi riceve peggio, con cosa fare) da questa partita o dall’archivio, da stampare o mandare allo staff, e la modalità Presenta a schermo intero per la riunione video. Il campo come vuoi: Digitale, Taraflex o Parquet (Impostazioni › Aspetto). Il libero come secondo ruolo: una laterale che fa anche il libero si sceglie come libero in gara.'],
   ['2.19.1','9 dic 2026','Rose uguali su ogni dispositivo: il collegamento fra una squadra del girone e la sua rosa, se fatto quando la rosa era solo sul PC, ora passa al codice del foglio e arriva anche al telefono (prima lì risultava «rosa da inserire»). La Home chiede al foglio le rose non ancora scaricate prima di dire che mancano.'],
   ['2.19.0','9 dic 2026','«Esci dal profilo» non scollega più il tablet: l’indirizzo del foglio resta, e la chiave di amministrazione torna da sola quando l’admin rientra. I tuoi dispositivi: vedi da dove sei collegato e puoi scollegare gli altri (mandano prima quello che hanno in coda). Accesso delle atlete: solo le squadre della mia società, e un accesso unico per chi gioca in più squadre (nella sua pagina sceglie la squadra, calendario e avvisi le uniscono). Persone della società: ricerca e filtri per incarico, accesso e società.'],
@@ -30649,6 +30650,10 @@ Ascolto.avvia();
     if(App.view==='impostazioni'){ Avvisi.ridisegna(); if(!Avvisi._t || Date.now()-Avvisi._t>60000){ Avvisi._t=Date.now(); Avvisi.carica(); } }
     return r; };
 })();
+/* 10 dicembre: l'app si apre prima che questo aggancio esista: la scheda
+   di partenza (Oggi, il calendario) va disegnata subito, non al primo cambio */
+try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
+setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
 
 </script>
 <script>
