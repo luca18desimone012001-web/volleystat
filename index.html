@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"8g3rIMT2WfZ+pdsDi0pQ2w==","iv":"RXROLXemoEpSfMVd","c":"V8byMF7cOptJxHCa+Psj2DmIvSeoyECjuL+m2mQ6uyqwxQB4gtoYPZsGV1d/grYJnefsu1pCDeZhPK6EJOEj8XfiYGJ8mk2meTeQhrJ2PK5zBieomLMMtqDkyRYxyX0J6Jjp5NnlZnnkq8fj5LVaqLjEL/DrZ5AiWRmaf45dggk=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"sNWe/JWNUX87YWokhEIVqw==","iv":"D0cktM/h46+On/rz","c":"nwbeN2KuvUEU/jR4g1E08imBcPlpitQGBVsKFtqa3HatusfczGnM8GNXM6kbFATIZsbsOHms/3oqUse+y4IIBredazuRm1RcXrdvN7wGyWTuL/jwE4w1j777PJoUwbHoBE5IhytG6xx9VozmunGJFbX5uAKSx9ijnIc0FP0HLTg=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -980,6 +980,16 @@ html[data-campo=taraflex] #smpPlayers .smprete, html[data-campo=parquet] #smpPla
 @keyframes cbApri{ from{ opacity:0 } to{ opacity:1 } }
 @media (prefers-reduced-motion:reduce){ #vsCambio, #vsCambio *{ animation:none !important; transition:none !important } }
 @media print{ #vsCambio{ display:none !important } }
+/* 14 dicembre: i campionati dell'atleta */
+.mq-tab{ width:100%; border-collapse:collapse; font-size:13px; margin-top:8px } .mq-tab th{ text-align:left; font-size:11px; color:var(--muted); font-weight:600; padding:4px 6px }
+.mq-tab td{ padding:6px; border-top:1px solid rgba(255,255,255,.06) } .mq-tab .n{ text-align:right; font-variant-numeric:tabular-nums }
+.mq-tab tr.noi td{ background:rgba(37,99,235,.16); font-weight:700 } .mq-cl summary{ cursor:pointer; font-weight:650; margin-top:8px }
+.mq-riga{ display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.04) }
+html.palestra .mq-tab td{ border-top-color:rgba(15,23,42,.1) } html.palestra .mq-riga{ background:#f1f3f6 }
+/* 14 dicembre: profili e squadre di una persona */
+.ad-ruoli .lbl, #adUteSqBox .lbl{ display:block; font-size:11.5px; color:var(--muted2); font-weight:650; margin-bottom:6px }
+.ad-ruoli{ grid-column:span 2 } .ad-adrow .tagst.sq{ max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.imp-prof .chip, .io-prof .chip{ font-weight:650 } .io-prof{ margin:8px 0 2px }
 /* ---------- 10 dicembre: calendario Lista / Settimana / Mese ---------- */
 .cv{ --cv-al:#22c55e; --cv-ga:#f97316; --cv-no:#64748b; --cv-l:rgba(255,255,255,.08); display:flex; flex-direction:column; gap:8px }
 .cv-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
@@ -4140,7 +4150,7 @@ body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-s
 .mq-prof{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:8px 0 }
 .mq-av .av-box h4{ margin-top:10px }
 body.mq-on .hdscore, body.mq-on #hdScore{ display:none !important }
-.mq-nav{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:4px; border-radius:16px; background:var(--panel); border:1px solid var(--line); position:sticky; top:64px; z-index:4 }
+.mq-nav{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; padding:4px; border-radius:16px; background:var(--panel); border:1px solid var(--line); position:sticky; top:64px; z-index:4 }
 .mq-nav button{ position:relative; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border:0; border-radius:12px; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:650; cursor:pointer }
 .mq-nav button.on{ background:var(--panel2); color:#ff8a55 } .mq-nav .mq-pin{ top:3px; right:auto; left:calc(50% + 2px) }
 @media (max-width:719px){
@@ -5317,115 +5327,8 @@ window.VSSplash=function(nome, forza, sesso){
 
     <!-- ======== STAFF — chi lavora a questa partita ======== -->
     <section data-view="staff" class="hide">
-      <!-- 1 dicembre: la scheda era sei riquadri che si ripetevano.
-           Ora quattro, nell'ordine in cui servono: chi sei, aggiungere un
-           dispositivo, chi lavora alla partita, e il registro chiuso in un
-           cassetto perche' si apre di rado. Gli incarichi li decidono i
-           profili (Amministrazione > Persone) e il codice d'invito. -->
-
-      <div class="sheet">
-        <div class="shead">
-          <h2>Tu <span class="count" id="stMioTag">—</span></h2>
-          <p class="sub" id="esciChi" style="margin:0">—</p>
-        </div>
-        <div class="body">
-          <div class="row stazioni">
-            <button class="btn btn-sm btn-ghost" id="btnEsciProfilo" type="button">Esci dal profilo</button>
-            <button class="btn btn-sm btn-ghost hide" id="btnCambiaPin" type="button">🔑 Cambia PIN</button>
-            <button class="btn btn-sm btn-ghost" id="btnScollega" type="button">Scollega questo dispositivo</button>
-          </div>
-          <p class="hint" style="margin:8px 0 0"><b>Esci</b>: entra un’altra persona, foglio e partita restano.
-            <b>Scollega</b>: via anche foglio e partita, per quando presti o restituisci il tablet.</p>
-          <p class="hint" id="esciNota"></p>
-          <details class="acc sub-acc" style="margin-top:10px">
-            <summary>Cosa puoi fare con questo incarico</summary>
-            <p class="sub" id="stMioDesc" style="margin:8px 0"></p>
-            <div id="stMioPerm" class="permlist"></div>
-          </details>
-          <!-- il vecchio "prendi un posto": l'incarico ora viene dal profilo -->
-          <div class="hide">
-            <select id="stChiSono"></select><select id="stQualeRuolo"></select>
-            <button id="btnStPrendi" type="button"></button>
-            <p id="stMioHint"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Un secondo tablet, o il telefono di un dirigente, non deve
-           ricopiare a mano un URL di 110 caratteri. -->
-      <div class="sheet" id="invitoSheet">
-        <div class="shead">
-          <h2>Aggiungi un dispositivo</h2>
-          <p>Fai un codice e mandalo su WhatsApp. Chi lo incolla all’avvio trova foglio,
-            partita e rose già pronti, e scrive solo il suo nome.</p>
-        </div>
-        <div class="body">
-          <div class="row" style="align-items:center">
-            <label for="invRuolo" style="margin:0; flex:0 0 auto">Entra come</label>
-            <select id="invRuolo" style="flex:0 1 180px">
-              <option value="scout">Scout</option>
-              <option value="segna">Segnapunti</option>
-              <option value="panca" selected>Panchina</option>
-            </select>
-            <button class="btn btn-sm btn-primary" id="btnFaiInvito" type="button"
-                    style="flex:0 0 auto">Fai il codice</button>
-            <button class="btn btn-sm btn-ghost hide" id="btnCopiaInvito" type="button"
-                    style="flex:0 0 auto">Copia</button>
-          </div>
-          <input id="invitoOut" class="hide" type="text" readonly spellcheck="false">
-          <p class="hint" id="invitoNota"></p>
-        </div>
-      </div>
-
-      <div class="sheet">
-        <div class="shead">
-          <h2>Chi lavora a questa partita</h2>
-          <p>Chi si occupa di cosa adesso, e quante azioni ha scritto ciascuno.</p>
-        </div>
-        <div class="body">
-          <div class="coper" id="stCoper"></div>
-          <div id="stAvvisi"></div>
-          <div id="lavoroSheet" style="margin-top:12px">
-            <div id="stPlancia"></div>
-          </div>
-          <details class="acc sub-acc" id="incarSheet" style="margin-top:12px">
-            <summary>Assegna a mano chi fa cosa <span class="count" id="stIncCount">0</span></summary>
-            <p class="hint" style="margin:8px 0">Serve solo se oggi qualcuno fa un lavoro diverso dal
-              solito. Di norma l’incarico viene dal profilo di ciascuno.</p>
-            <div id="stDoppie"></div>
-            <div id="stIncList"></div>
-            <div class="inline" style="margin-top:10px">
-              <div>
-                <label for="stAddChi">Persona</label>
-                <select id="stAddChi"></select>
-              </div>
-              <div>
-                <label for="stAddRuolo">Incarico</label>
-                <select id="stAddRuolo"></select>
-              </div>
-            </div>
-            <div class="row" style="margin-top:12px">
-              <button class="btn btn-sm btn-blue" id="btnStAssegna" type="button" style="flex:0 0 auto">Assegna</button>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <div class="sheet" id="registroSheet">
-        <details class="acc sub-acc stregbox">
-          <summary><b>Registro delle azioni</b> <span class="count" id="stRegCount">0</span>
-            <span class="sub" style="margin:0 0 0 6px">chi ha scritto cosa</span></summary>
-          <div class="body" style="padding-top:10px">
-            <div class="chips" id="stRegChi" style="margin-bottom:12px"></div>
-            <div id="stReg"></div>
-            <div class="row" style="margin-top:12px; align-items:center">
-              <p class="hint" id="stRegHint" style="margin:0; flex:1 1 200px">L’Admin può togliere in
-                blocco quello che un operatore ha scritto per sbaglio.</p>
-              <button class="btn btn-sm btn-danger" id="btnStPurga" type="button">Togli tutto di questo operatore</button>
-            </div>
-          </div>
-        </details>
-      </div>
+      <!-- 14 dicembre: la scheda Staff non c'e' piu'. Il profilo sta in
+           Impostazioni > Profilo, chi lavora alla partita in Impostazioni > Partita. -->
     </section>
 
     <!-- ======== ANALISI (Fase 7) ======== -->
@@ -5933,12 +5836,16 @@ window.VSSplash=function(nome, forza, sesso){
               <input id="adUteNome" autocomplete="off" placeholder="Come lo scrive entrando"></div>
             <div><label for="adUtePin">PIN <span class="sub" style="font-weight:400">· facoltativo</span></label>
               <input id="adUtePin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="vuoto = non entra"></div>
-            <div><label for="adUteRuolo">Incarico</label>
-              <select id="adUteRuolo"></select></div>
+            <div class="ad-ruoli"><span class="lbl" id="adUteRuoliL">Profili <span class="sub" style="font-weight:400">· anche più d’uno</span></span>
+              <div class="chips" id="adUteRuoli" role="group" aria-labelledby="adUteRuoliL"></div></div>
             <div><label for="adUteSoc">Società</label>
               <select id="adUteSoc"></select></div>
             <div id="adUteAtlBox" class="hide"><label for="adUteAtl">Chi è nella rosa</label>
               <select id="adUteAtl"></select></div>
+          </div>
+          <div id="adUteSqBox" class="hide" style="margin-top:10px">
+            <span class="lbl" id="adUteSqL">Le sue squadre <span class="sub" style="font-weight:400">· l’Allenatore vede e modifica queste</span></span>
+            <div class="chips" id="adUteSq" role="group" aria-labelledby="adUteSqL" style="margin-top:6px"></div>
           </div>
           <div class="row" style="margin-top:10px">
             <button class="btn btn-sm btn-primary" id="btnAdUte" type="button" style="flex:0 0 auto">Aggiungi</button>
@@ -5946,6 +5853,31 @@ window.VSSplash=function(nome, forza, sesso){
           </div>
           <div class="stf-bar" id="adUteFiltri" style="margin-top:14px"></div>
           <div id="adUteList" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- Un secondo tablet, o il telefono di un dirigente, non deve
+           ricopiare a mano un URL di 110 caratteri. -->
+      <div class="sheet adg hide" data-adg="utenti" id="invitoSheet">
+        <div class="shead">
+          <h2>Aggiungi un dispositivo</h2>
+          <p>Fai un codice e mandalo su WhatsApp. Chi lo incolla all’avvio trova foglio,
+            partita e rose già pronti, e scrive solo il suo nome.</p>
+        </div>
+        <div class="body">
+          <div class="row" style="align-items:center">
+            <label for="invRuolo" style="margin:0; flex:0 0 auto">Entra come</label>
+            <select id="invRuolo" style="flex:0 1 180px">
+              <option value="scout">Match analyst</option>
+              <option value="allenatore" selected>Allenatore</option>
+            </select>
+            <button class="btn btn-sm btn-primary" id="btnFaiInvito" type="button"
+                    style="flex:0 0 auto">Fai il codice</button>
+            <button class="btn btn-sm btn-ghost hide" id="btnCopiaInvito" type="button"
+                    style="flex:0 0 auto">Copia</button>
+          </div>
+          <input id="invitoOut" class="hide" type="text" readonly spellcheck="false">
+          <p class="hint" id="invitoNota"></p>
         </div>
       </div>
 
@@ -5986,36 +5918,120 @@ window.VSSplash=function(nome, forza, sesso){
            arrivare a una cosa. -->
       <div class="impnav">
         <div class="chips" id="impNav">
+          <button class="chip" data-g="profilo" type="button">Profilo</button>
+          <button class="chip" data-g="valuta" type="button">Preferenze</button>
           <button class="chip on" data-g="tattica" type="button">Tattica</button>
           <button class="chip" data-g="rilev" type="button">Rilevazione</button>
-          <button class="chip" data-g="valuta" type="button">Preferenze</button>
+          <button class="chip" data-g="partita" type="button">Partita</button>
           <button class="chip" data-g="dati" type="button">Sessione e dati</button>
         </div>
         <p class="impdesc" id="impDesc"></p>
       </div>
-      <div class="guidariga"><span>Categoria, sistema di gioco, come rilevi, posizioni in campo: tutto in una pagina.</span>
+      <div class="guidariga" data-per="tec"><span>Categoria, sistema di gioco, come rilevi, posizioni in campo: tutto in una pagina.</span>
         <button class="btn btn-sm btn-blue" id="btnGuida" type="button">Configura la squadra</button></div>
 
-      <div class="impgrp hide" data-g="valuta">
-        <div class="card">
-          <h2>Notifiche sul telefono</h2>
-          <div id="avvisiBox"></div>
+      <div class="impgrp hide" data-g="profilo">
+      <div class="sheet">
+        <div class="shead">
+          <h2>Il tuo profilo <span class="count" id="stMioTag">—</span></h2>
+          <p class="sub" id="esciChi" style="margin:0">—</p>
         </div>
+        <div class="body">
+          <div id="impProfili"></div>
+          <div class="row stazioni">
+            <button class="btn btn-sm btn-ghost" id="btnEsciProfilo" type="button">Esci dal profilo</button>
+            <button class="btn btn-sm btn-ghost hide" id="btnCambiaPin" type="button">🔑 Cambia PIN</button>
+            <button class="btn btn-sm btn-ghost" id="btnScollega" type="button">Scollega questo dispositivo</button>
+          </div>
+          <p class="hint" style="margin:8px 0 0"><b>Esci</b>: entra un’altra persona, foglio e partita restano.
+            <b>Scollega</b>: via anche foglio e partita, per quando presti o restituisci il tablet.</p>
+          <p class="hint" id="esciNota"></p>
+          <details class="acc sub-acc" style="margin-top:10px">
+            <summary>Cosa puoi fare con questo profilo</summary>
+            <p class="sub" id="stMioDesc" style="margin:8px 0"></p>
+            <div id="stMioPerm" class="permlist"></div>
+          </details>
+          <!-- il vecchio "prendi un posto": l'incarico ora viene dal profilo -->
+          <div class="hide">
+            <select id="stChiSono"></select><select id="stQualeRuolo"></select>
+            <button id="btnStPrendi" type="button"></button>
+            <p id="stMioHint"></p>
+          </div>
+        </div>
+      </div>
+
         <div class="card">
           <h2>I tuoi dispositivi</h2>
           <div id="dispBox"></div>
         </div>
         <div class="card">
+          <h2>Notifiche sul telefono</h2>
+          <div id="avvisiBox"></div>
+        </div>
+      </div>
+      <div class="impgrp hide" data-g="partita">
+      <div class="sheet">
+        <div class="shead">
+          <h2>Chi lavora a questa partita</h2>
+          <p>Chi si occupa di cosa adesso, e quante azioni ha scritto ciascuno.</p>
+        </div>
+        <div class="body">
+          <div class="coper" id="stCoper"></div>
+          <div id="stAvvisi"></div>
+          <div id="lavoroSheet" style="margin-top:12px">
+            <div id="stPlancia"></div>
+          </div>
+          <details class="acc sub-acc" id="incarSheet" style="margin-top:12px">
+            <summary>Assegna a mano chi fa cosa <span class="count" id="stIncCount">0</span></summary>
+            <p class="hint" style="margin:8px 0">Serve solo se oggi qualcuno fa un lavoro diverso dal
+              solito. Di norma l’incarico viene dal profilo di ciascuno.</p>
+            <div id="stDoppie"></div>
+            <div id="stIncList"></div>
+            <div class="inline" style="margin-top:10px">
+              <div>
+                <label for="stAddChi">Persona</label>
+                <select id="stAddChi"></select>
+              </div>
+              <div>
+                <label for="stAddRuolo">Incarico</label>
+                <select id="stAddRuolo"></select>
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn btn-sm btn-blue" id="btnStAssegna" type="button" style="flex:0 0 auto">Assegna</button>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="sheet" id="registroSheet">
+        <details class="acc sub-acc stregbox">
+          <summary><b>Registro delle azioni</b> <span class="count" id="stRegCount">0</span>
+            <span class="sub" style="margin:0 0 0 6px">chi ha scritto cosa</span></summary>
+          <div class="body" style="padding-top:10px">
+            <div class="chips" id="stRegChi" style="margin-bottom:12px"></div>
+            <div id="stReg"></div>
+            <div class="row" style="margin-top:12px; align-items:center">
+              <p class="hint" id="stRegHint" style="margin:0; flex:1 1 200px">L’Admin può togliere in
+                blocco quello che un operatore ha scritto per sbaglio.</p>
+              <button class="btn btn-sm btn-danger" id="btnStPurga" type="button">Togli tutto di questo operatore</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      </div>
+      <div class="impgrp hide" data-g="valuta">
+        <div class="card">
           <h2>Aspetto</h2>
           <p class="sub">Scuro o chiaro, a seconda della luce della palestra.</p>
           <div id="temaBox"></div>
         </div>
-        <div class="card">
+        <div class="card" data-per="tec">
           <h2>Le mie squadre</h2>
           <p class="sub">La tua società e le squadre che segui. In Allenamento, nello Storico allenamenti e nelle pagine delle atlete escono solo queste.</p>
           <div id="msBox"></div>
         </div>
-        <div class="card">
+        <div class="card" data-per="tec">
           <h2>Soglie di valutazione</h2>
           <p class="sub">Quando un numero è scarso, buono od ottimo: decide il colore delle percentuali in allenamento e nelle schede di gara.</p>
           <div id="sgBox"></div>
@@ -6133,7 +6149,7 @@ window.VSSplash=function(nome, forza, sesso){
         <div class="row">
           <div class="field"><label for="sUrl">URL Web App</label><input id="sUrl" type="url"></div>
         </div>
-        <div class="row">
+        <div class="row" data-per="tec">
           <div class="field"><label for="sCode">Codice sessione</label><input id="sCode"></div>
           <div class="field"><label for="sSeason">Stagione</label><input id="sSeason"></div>
           <div class="field"><label for="sOp">Operatore</label><input id="sOp"></div>
@@ -6147,11 +6163,11 @@ window.VSSplash=function(nome, forza, sesso){
             </select>
           </div>
         </div>
-        <p class="sub" style="margin:-4px 0 0">La categoria dà un metro ai numeri: accanto a
+        <p class="sub" data-per="tec" style="margin:-4px 0 0">La categoria dà un metro ai numeri: accanto a
           side-out, attacco e ricezione compare la banda tipica di quel livello.</p>
         <div class="row">
           <button class="btn btn-green" id="btnSaveCfg" type="button" style="flex:0 0 auto">Salva le modifiche</button>
-          <button class="btn btn-ghost" id="btnSwitch" type="button">Cambia ruolo</button>
+          <button class="btn btn-ghost hide" id="btnSwitch" type="button" aria-hidden="true" tabindex="-1">Cambia ruolo</button>
         </div>
         <div class="sep"></div>
         <p class="sub" id="spazioInfo" style="margin:0">—</p>
@@ -17588,8 +17604,19 @@ var Stagione = {
     return n;
   },
   socDi:function(m){ return [Societa.di(m.casa, null), Societa.di(m.ospite, null)]; },
+  /** 14 dicembre: l'Allenatore vede l'archivio dei campionati delle sue squadre */
+  visibili:function(){
+    var l=this.list(), self=this;
+    if(Ruoli.mio()!=='allenatore' || !Ruoli.assegnate().length || !window.Vetrina) return l;
+    var C=Vetrina.campVisibili().map(function(c){ return c.nome; });
+    var T=DbTeams.list().filter(function(t){ return Ruoli.sua(t); }).map(function(t){ return t.nome; });
+    return l.filter(function(m){
+      var c=self.campDi(m); if(c && C.indexOf(c)>=0) return true;
+      var q=self.squadraDi(m); return !!q && T.some(function(n){ return Fipav.somiglia(n, q)>=0.6; });
+    });
+  },
   elenco:function(){
-    var f=this.filtro, l=this.list(), self=this;
+    var f=this.filtro, l=this.visibili(), self=this;
     if(!f.st && !f.camp && !f.soc && !f.sq) return l;
     return l.filter(function(m){
       if(f.sq && Societa.chiave(self.squadraDi(m))!==f.sq) return false;
@@ -17600,7 +17627,7 @@ var Stagione = {
     });
   },
   filtri:function(){
-    var l=this.list(), self=this, St={}, Ca={}, So={}, Sq={};
+    var l=this.visibili(), self=this, St={}, Ca={}, So={}, Sq={};
     l.forEach(function(m){
       var q=self.squadraDi(m); if(q && !Sq[Societa.chiave(q)]) Sq[Societa.chiave(q)]=q;
       var s=self.stagioneDi(m); if(s) St[s]=1;
@@ -18448,35 +18475,39 @@ var PERMESSI = {
    piu' i numeri da guardare. Mai una scheda dove non si puo' scrivere
    niente di utile. */
 var INCARICHI = [
+  /* 14 dicembre: quattro profili, decisi con Luca. Ognuno un mestiere:
+     l'Admin la societa', l'Allenatore le sue squadre, il Match analyst
+     le partite, l'Atleta la sua pagina. Una persona puo' averne piu' di
+     uno (si passa dall'uno all'altro in Impostazioni > Profilo). */
   {k:'admin', riga:'Società e utenti', ico:'admin', nome:'Admin', breve:'gestione',
-   desc:'Societ\u00e0, squadre, campionati, rubrica e profili utente. '+
-        'Non apre le partite, non rileva, non mette la formazione.',
-   p:['rose','accessi','archivia','anagrafica','allena'],
-   schede:['admin','squadre','analisi','stagione','allenamento','storicoall','atlete','staff','impostazioni']},
+   desc:'Utenti e accessi; società, squadre e campionati. Nessun lavoro tecnico: '+
+        'non rileva, non allena, non vede le analisi.',
+   p:['accessi','anagrafica','rose'],
+   schede:['admin','squadre','impostazioni']},
+
+  {k:'allenatore', riga:'Le sue squadre', ico:'panchina', nome:'Allenatore', breve:'le sue squadre',
+   desc:'Le sue squadre: rose, formazioni, calendario, sedute, misure e obiettivi delle atlete, '+
+        'analisi e piano gara. In gara siede in panchina e, se non c’è il match analyst, tiene il punteggio.',
+   p:['punteggio','cambi','formazioni','rose','gara','archivia','allena','calendario'],
+   schede:['squadre','gara','rilevazione','panchina','tabellino','analisi','stagione','allenamento','storicoall','atlete','impostazioni']},
 
   /* Uno scout solo. Quali squadre scrive lo sceglie all'accesso e lo
      puo' cambiare in Gara: e' una condizione della serata, non un
      mestiere diverso. */
-  {k:'scout', riga:'Rileva le azioni', ico:'rilevazione', nome:'Scout', breve:'rileva',
-   desc:'Rileva le azioni. All\u2019accesso scegli quali squadre scrivi e come rilevi.',
-   p:['rilScelte','punteggio','cambi','formazioni','rose','gara','archivia','allena','calendario'],
-   schede:['squadre','gara','rilevazione','tabellino','analisi','stagione','allenamento','storicoall','atlete','staff','impostazioni']},
-
-  {k:'segna', riga:'Punteggio, cambi', ico:'tabellino', nome:'Segnapunti', breve:'punteggio',
-   desc:'Punteggio, rotazioni, cambi e timeout. Nessun fondamentale.',
-   p:['punteggio','cambi'],
-   schede:['gara','rilevazione','tabellino','staff','impostazioni']},
-
-  {k:'panca', riga:'Solo guarda', ico:'panchina', nome:'Panchina', breve:'sola lettura',
-   desc:'Lavagna, analisi e referto. In gara non scrive niente; in allenamento rileva le sedute e tiene il calendario.', p:['allena','calendario'],
-   schede:['panchina','tabellino','analisi','stagione','squadre','allenamento','storicoall','atlete','staff','impostazioni']},
+  {k:'scout', riga:'Rileva e analizza', ico:'rilevazione', nome:'Match analyst', breve:'rileva',
+   desc:'Rilevazione, analisi, report, archivio della stagione e rose delle avversarie. '+
+        'Gli allenamenti li vede, ma non li scrive.',
+   p:['rilScelte','punteggio','cambi','formazioni','rose','gara','archivia'],
+   schede:['squadre','gara','rilevazione','tabellino','analisi','stagione','allenamento','storicoall','atlete','impostazioni']},
 
   /* Entra solo col suo profilo, legato a una riga della rosa: vede la
      sua pagina e basta. Non compare fra i posti dell'ingresso. */
   {k:'atleta', riga:'La sua pagina', ico:'atlete', nome:'Atleta', breve:'la sua pagina',
-   desc:'Vede la sua pagina: allenamenti, partite e misure. Non scrive niente.', p:[],
+   desc:'Vede la sua pagina: allenamenti, partite, misure e i suoi campionati. Non scrive niente.', p:[],
    schede:['atlete']}
 ];
+/* i profili di prima: Panchina e Segnapunti diventano Allenatore */
+var INCARICHI_VECCHI = { panca:'allenatore', segna:'allenatore', coach:'allenatore' };
 
 /* I tre scout di prima restano come sinonimi: sono gia' scritti nei
    profili del foglio e negli incarichi di gara. Entrano come 'scout' con
@@ -18506,7 +18537,65 @@ var Ruoli = {
 
   /** Traduce i nomi vecchi in 'scout'. Un profilo che smette di valere
    *  e' una persona che non entra piu': i sinonimi restano per sempre. */
-  norm:function(k){ return SCOUT_VECCHI[k] ? 'scout' : k; },
+  norm:function(k){
+    k=String(k||'');
+    /* 14 dicembre: piu' profili nella stessa riga ("admin,allenatore"):
+       vale quello attivo se c'e', altrimenti il primo */
+    if(k.indexOf(',')>=0){ var L=this.lista(k), ci=String(Cfg.incarico||''), a=ci.indexOf(',')>=0 ? '' : this.norm(ci); return L.indexOf(a)>=0 ? a : (L[0]||''); }
+    return SCOUT_VECCHI[k] ? 'scout' : (INCARICHI_VECCHI[k] || k);
+  },
+  /** i profili di una riga del foglio: "admin,allenatore" -> ['admin','allenatore'] */
+  lista:function(r){
+    var self=this, out=[];
+    (Array.isArray(r) ? r : String(r||'').split(',')).forEach(function(x){
+      x=String(x||'').trim(); if(!x) return;
+      var k=SCOUT_VECCHI[x] ? 'scout' : (INCARICHI_VECCHI[x] || x);
+      if(self.def1(k) && out.indexOf(k)<0) out.push(k);
+    });
+    /* l'atleta e' un profilo a parte: non si mescola */
+    if(out.indexOf('atleta')>=0 && out.length>1) out=out.filter(function(k){ return k!=='atleta'; });
+    return out;
+  },
+  /** i profili di chi e' entrato su questo dispositivo */
+  miei:function(){ var l=this.lista(Cfg.incarichi||''); var m=this.mio(); if(m && l.indexOf(m)<0) l.unshift(m); return l; },
+  /** passa a un altro dei propri profili */
+  cambia:function(k){
+    k=this.norm(k);
+    if(this.miei().indexOf(k)<0 || !this.def(k)) return false;
+    var prima=this.mio();
+    Cfg.incarico=k; Cfg.role = (k==='allenatore') ? 'coach' : 'scout';
+    Store.set(K.cfg, Cfg);
+    if(Cfg.utenteId) Store.set('vsp.prof.'+Cfg.utenteId, k);
+    if(prima!==k){ try{
+      App.view=''; App.meta(); App.buildTabs();
+      if(Cfg.role==='coach') Poll.start(); else Poll.stop();
+      var l=tabsPerMe();
+      App.go(k==='atleta' ? 'atlete' : (Ruoli.vedeScheda('home') ? 'home' : (l[0] ? l[0][0] : 'impostazioni')));
+      aggiornaVers();
+    }catch(e){ console.error(e); } }
+    return true;
+  },
+  /** le squadre assegnate a chi e' entrato (chiavi o id), dal profilo */
+  assegnate:function(){ return String(Cfg.squadre||'').split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x; }); },
+  /** la squadra e' una delle sue? (vale per l'Allenatore) */
+  sua:function(t){
+    if(!t) return false;
+    var A=this.assegnate(); if(!A.length) return false;
+    var ks=[DbTeams.chiave(t), t.id, t.squadraId].filter(function(x){ return x; }).map(String);
+    return ks.some(function(k){ return A.indexOf(k)>=0; });
+  },
+  /** chi organizza chi lavora alla partita: il Match analyst (e l'Admin) */
+  gestisceGara:function(){ return this.mio()==='scout' || this.puo('accessi'); },
+  /** puo' modificare la rosa di questa squadra?
+   *  Admin tutte; Allenatore le sue; Match analyst le avversarie. */
+  puoSquadra:function(t, mia){
+    if(!this.puo('rose')) return false;
+    var m=this.mio();
+    if(m==='admin') return true;
+    if(m==='allenatore') return this.assegnate().length ? this.sua(t) : !!mia;
+    if(m==='scout') return !mia;
+    return false;
+  },
 
   /** Quali squadre scrive lo scout: 'due', 'mia' o 'altra'.
    *  Se l'incarico salvato e' uno dei tre vecchi, la scelta e' implicita. */
@@ -18520,6 +18609,7 @@ var Ruoli = {
     Store.set(K.cfg, Cfg);
   },
 
+  def1:function(k){ for(var i=0;i<INCARICHI.length;i++) if(INCARICHI[i].k===k) return INCARICHI[i]; return null; },
   def:function(k){
     k = this.norm(k);
     for(var i=0;i<INCARICHI.length;i++) if(INCARICHI[i].k===k) return INCARICHI[i];
@@ -18544,19 +18634,35 @@ var Ruoli = {
   /* l'incarico di QUESTO dispositivo. I dati vecchi conoscono solo
      scout/allenatore: si traducono senza chiedere niente a nessuno. */
   mio:function(){
+    if(String(Cfg.incarico||'').indexOf(',')>=0){ var L=this.lista(Cfg.incarico); Cfg.incarichi=L.join(','); Cfg.incarico=L[0]||''; }
     if(Cfg.incarico && this.def(Cfg.incarico)) return this.norm(Cfg.incarico);
-    return (Cfg.role==='coach') ? 'panca' : 'scout';
+    return (Cfg.role==='coach') ? 'allenatore' : 'scout';
   },
   imposta:function(k, staffId){
-    if(!this.def(k)) return false;
+    /* 14 dicembre: dal profilo puo' arrivare un elenco ("admin,allenatore") */
+    var L=this.lista(k);
+    if(String(k||'').indexOf(',')>=0 || (Array.isArray(k))){
+      if(!L.length) return false;
+      Cfg.incarichi=L.join(',');
+      /* l'ultimo profilo usato da questa persona, altrimenti il primo */
+      var att=Cfg.utenteId ? String(Store.get('vsp.prof.'+Cfg.utenteId, '')||'') : '';
+      if(!att && !Cfg.utenteId){ var ci=String(Cfg.incarico||''); att=ci.indexOf(',')>=0 ? '' : this.norm(ci); }
+      k = L.indexOf(att)>=0 ? att : L[0];
+    } else {
+      if(!this.def(k)) return false;
+      var kn = SCOUT_VECCHI[k] ? 'scout' : (INCARICHI_VECCHI[k] || k);
+      /* un profilo solo: l'elenco si allinea, a meno che sia gia' uno dei suoi */
+      if(this.lista(Cfg.incarichi||'').indexOf(kn)<0) Cfg.incarichi=kn;
+    }
     /* se arriva uno dei nomi vecchi, la scelta delle squadre viene
        da li' e l'incarico salvato diventa quello nuovo */
     if(SCOUT_VECCHI[k]){ this.impostaQuali(SCOUT_VECCHI[k]); k='scout'; }
+    if(INCARICHI_VECCHI[k]) k=INCARICHI_VECCHI[k];
     Cfg.incarico=k;
     Cfg.staffId=staffId||'';
     /* il resto dell'app ragiona ancora per scout/allenatore: lo teniamo
        allineato invece di riscriverlo tutto */
-    Cfg.role = (k==='panca') ? 'coach' : 'scout';
+    Cfg.role = (k==='allenatore') ? 'coach' : 'scout';
     var p=this.trovaStaff(staffId);
     if(p && p.nome) Cfg.operator=p.nome;
     Store.set(K.cfg, Cfg);
@@ -18654,19 +18760,31 @@ var Imp = {
             'rosso sotto la soglia negativa, verde sopra la positiva, azzurro dall\u2019ottimale.',
     rilev:  'Come si comporta l\u2019app mentre rilevi: i tasti della tastiera e le voci che '+
             'compaiono nei pulsanti in partita.',
-    dati:   'Sessione, collegamento al foglio e backup. Roba da sistemare una volta, non in panchina.'
+    dati:   'Sessione, collegamento al foglio e backup. Roba da sistemare una volta, non in panchina.',
+    profilo:'Chi sei, con quale profilo lavori adesso (se ne hai pi\u00f9 d\u2019uno), il PIN, i tuoi dispositivi e le notifiche.',
+    partita:'Chi lavora a questa partita, cosa ha scritto ciascuno e, se serve, chi fa cosa oggi.'
   },
   /** Quali gruppi hanno senso per chi sta guardando.
    *  La tattica e i tasti servono a chi rileva; a chi guarda e basta
    *  restano sessione, collegamento e backup. */
   mieiGruppi:function(){
-    var rileva = Ruoli.rilevaQualcosa();
-    var g = [];
-    if(rileva) g.push('tattica');
-    if(rileva || Ruoli.puo('punteggio')) g.push('rilev');
-    if(Ruoli.mio()!=='atleta') g.push('valuta');
+    /* 14 dicembre: ogni profilo vede solo quello che usa.
+       Admin: profilo, aspetto, collegamento. Allenatore: anche le sue
+       squadre, le soglie e la tattica. Match analyst: anche i tasti della
+       rilevazione e chi lavora alla partita. */
+    var m=Ruoli.mio(), g=['profilo'];
+    if(m==='atleta') return g;
+    g.push('valuta');
+    if(m==='allenatore' || m==='scout') g.push('tattica');
+    if(Ruoli.rilevaQualcosa()) g.push('rilev');
+    if(m==='scout') g.push('partita');
     g.push('dati');
     return g;
+  },
+  /** le parti tecniche (squadre seguite, soglie, codice della gara) non servono all'Admin */
+  perRuolo:function(){
+    var tec=Ruoli.mio()!=='admin';
+    $$('[data-per="tec"]').forEach(function(e){ e.classList.toggle('hide', !tec); });
   },
 
   init:function(){
@@ -18741,6 +18859,21 @@ var Imp = {
        riquadro nascosto l'SVG non ha dimensioni e sbaglia le misure */
     if(g==='tattica'){ RecEdit.init(); BasiUI.init(); }
     if(g==='valuta'){ Tema.render(); Tema.lega(); MieSquadre.render(); MieSquadre.lega(); Soglie.render(); Soglie.lega(); }
+    if(g==='profilo' || g==='partita'){ try{ Staff.init(); Esci.render(); this.profili(); if(window.Accesso && Accesso.ridisegna) Accesso.ridisegna(); }catch(e){ console.error(e); } }
+    this.perRuolo();
+  },
+  /** i profili di chi e' entrato: si passa dall'uno all'altro */
+  profili:function(){
+    var b=$('#impProfili'); if(!b) return;
+    var L=Ruoli.miei(), m=Ruoli.mio();
+    var sq=Ruoli.assegnate().map(function(k){ var t=DbTeams.trova(k); return t ? (t.gruppo||t.nome) : ''; }).filter(function(x){ return x; });
+    b.innerHTML=(L.length>1 ? '<p class="sub" style="margin:0 0 6px">Lavori come:</p><div class="chips imp-prof" role="group" aria-label="Il tuo profilo">'+L.map(function(k){
+        return '<button type="button" class="chip'+(k===m?' on':'')+'" data-prof="'+k+'" aria-pressed="'+(k===m)+'">'+esc(Ruoli.nome(k))+'</button>'; }).join('')+'</div>' : '')+
+      (sq.length && (m==='allenatore' || m==='scout') ? '<p class="sub" style="margin:8px 0 0">Le tue squadre: <b>'+sq.map(esc).join(', ')+'</b></p>' : '');
+    if(!b.__l){ b.__l=1; b.addEventListener('click', function(e){
+      var x=e.target.closest('[data-prof]'); if(!x) return;
+      if(Ruoli.cambia(x.dataset.prof)){ toast('Ora sei '+Ruoli.nome(Ruoli.mio()),'ok'); App.go('impostazioni'); Imp.vai('profilo'); }
+    }); }
   }
 };
 
@@ -18778,7 +18911,7 @@ var Staff = {
     }).join('');
   },
   opzioniRuolo:function(sel){
-    return INCARICHI.map(function(d){
+    return INCARICHI.filter(function(d){ return d.k==='allenatore' || d.k==='scout'; }).map(function(d){
       return '<option value="'+d.k+'"'+(sel===d.k?' selected':'')+'>'+esc(d.nome)+'</option>';
     }).join('');
   },
@@ -18805,7 +18938,7 @@ var Staff = {
   },
 
   assegna:function(){
-    if(!Ruoli.puo('accessi')) return nego('accessi');
+    if(!Ruoli.gestisceGara()) return nego('accessi');
     var id=$('#stAddChi').value, k=$('#stAddRuolo').value;
     var p=Ruoli.trovaStaff(id);
     if(!p){ toast('Scegli chi assegnare','err'); return; }
@@ -18822,7 +18955,7 @@ var Staff = {
     } else toast(p.nome+' \u00e8 ora '+Ruoli.nome(k),'ok');
   },
   togli:function(id){
-    if(!Ruoli.puo('accessi')) return nego('accessi');
+    if(!Ruoli.gestisceGara()) return nego('accessi');
     var d=Ruoli.incarichi();
     d.voci = d.voci.filter(function(v){ return v.staffId!==id; });
     Ruoli.salvaIncarichi(d);
@@ -18842,7 +18975,7 @@ var Staff = {
         'Per fare un altro lavoro esci ed entra col profilo giusto, '+
         'oppure chiedi all\u2019Admin di cambiarlo.', function(){
           Esci.chiudiSessione();
-          Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role='';
+          Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.incarichi=''; Cfg.squadre=''; Cfg.staffId=''; Cfg.role='';
           saveCfg(); location.reload();
         },
         {si:'Esci dal profilo'});
@@ -18904,7 +19037,7 @@ var Staff = {
   },
 
   purga:function(){
-    if(!Ruoli.puo('accessi')) return nego('accessi');
+    if(!Ruoli.gestisceGara()) return nego('accessi');
     var chi=this.regChi;
     if(!chi){ toast('Scegli prima un operatore nel registro','err'); return; }
     var n=Acts.list.filter(function(a){ return (a.operator||'\u2014')===chi; }).length;
@@ -18973,12 +19106,8 @@ var Staff = {
     $('#stBase').innerHTML=this.opzioniRuolo('scout');
 
     var h=$('#stMioHint');
-    h.textContent = Ruoli.segnaDedicato() && mio!=='segna' && mio!=='admin' && mio!=='panca'
-      ? 'C\u2019\u00e8 un Segnapunti su questa gara: punteggio, cambi e timeout sono suoi.'
-      : (mio==='admin' ? 'Da Admin non rilevi e non metti la formazione: quella la mette lo scout.' : '');
-    if(!Ruoli.puo('accessi'))
-      h.textContent = (h.textContent ? h.textContent+' ' : '') +
-        'L\u2019incarico viene dal tuo profilo: per cambiarlo esci ed entra col profilo giusto.';
+    h.textContent = Ruoli.miei().length>1 ? 'Hai pi\u00f9 profili: scegli qui sopra con quale lavorare.' :
+      'Il profilo te lo d\u00e0 l\u2019Admin, in Persone della societ\u00e0.';
 
     /* ---- incarichi di gara ---- */
     var voci=Ruoli.incarichi().voci;
@@ -18989,7 +19118,7 @@ var Staff = {
           return '<div class="inc'+(v.staffId===Cfg.staffId?' io':'')+'">'+
             '<b>'+esc(v.nome||'\u2014')+'<span>'+esc(dd?dd.desc:'')+'</span></b>'+
             '<i>'+esc(Ruoli.nome(v.incarico))+'</i>'+
-            (Ruoli.puo('accessi')
+            (Ruoli.gestisceGara()
               ? '<button class="btn btn-sm btn-ghost" data-togli="'+esc(v.staffId)+'" type="button">Togli</button>'
               : '')+
           '</div>';
@@ -19608,6 +19737,7 @@ var Nav = {
           if(u.dataset.altro==='esci'){ Match.esci(); return; }
           if(u.dataset.altro==='alza'){ Match.cambiaAlza(Teams.mia()); return; }
           if(u.dataset.altro==='area'){ Area.imposta(Area.di()==='allenamento'?'gara':'allenamento'); return; }
+          if(u.dataset.altro==='prof'){ Nav.chiudiFoglio(); Ruoli.cambia(u.dataset.prof); toast('Ora sei '+Ruoli.nome(Ruoli.mio()),'ok'); return; }
           /* 9 dicembre: "Esci dal profilo" passava anche da qui sotto e
              scollegava il tablet (via l'indirizzo del foglio e la chiave) */
           if(u.dataset.altro==='profilo') Esci.profilo();
@@ -19616,7 +19746,7 @@ var Nav = {
           return;
         }
         var b=e.target.closest('[data-vai]');
-        if(b){ Nav.chiudiFoglio(); App.go(b.dataset.vai); }
+        if(b){ Nav.chiudiFoglio(); App.go(b.dataset.vai); if(b.dataset.impg && window.Imp) Imp.vai(b.dataset.impg); }
       });
       document.addEventListener('keydown', function(e){
         if(e.key==='Escape') Nav.chiudiFoglio();
@@ -19679,14 +19809,16 @@ var Nav = {
           '<span class="io-cer">'+esc(iniziale)+'</span>'+
           '<span class="io-tx"><b>'+esc(nome||'Nessun nome')+'</b>'+
             '<span>'+esc(sotto.filter(Boolean).join(' \u00b7 '))+'</span></span>'+
-          '<button class="btn btn-sm btn-ghost" data-vai="staff" type="button" '+
-            'style="flex:0 0 auto">Cambia</button>'+
+          '<button class="btn btn-sm btn-ghost" data-vai="impostazioni" data-impg="profilo" type="button" '+
+            'style="flex:0 0 auto">Profilo</button>'+
         '</div>'+
         ((window.Match && Match.data && Match.data.sets.length && !Match.finita() && Ruoli.puo('gara'))
           ? '<button class="btn btn-sm btn-danger area-sw" data-altro="esci" type="button">Chiudi o annulla la gara in corso</button>' : '')+
         ((window.Match && Match.cur && Match.cur() && Ruoli.puo('gara'))
           ? '<button class="btn btn-sm btn-ghost area-sw" data-altro="alza" type="button">Cambia chi alza</button>' : '')+
-        (Ruoli.mio()!=='atleta' ? '<button class="btn btn-sm btn-blue area-sw" data-altro="area" type="button">Passa a '+
+        (Ruoli.miei().length>1 ? '<div class="chips io-prof" role="group" aria-label="Il tuo profilo">'+Ruoli.miei().map(function(k){
+            return '<button type="button" class="chip chip-sm'+(k===Ruoli.mio()?' on':'')+'" data-altro="prof" data-prof="'+k+'" aria-pressed="'+(k===Ruoli.mio())+'">'+esc(Ruoli.nome(k))+'</button>'; }).join('')+'</div>' : '')+
+        (Area.usa() ? '<button class="btn btn-sm btn-blue area-sw" data-altro="area" type="button">Passa a '+
           (Area.di()==='allenamento'?'GARA':'ALLENAMENTO')+'</button>' : '')+
         '<div class="row" style="margin-top:11px">'+
           '<button class="btn btn-sm btn-ghost" data-altro="profilo" type="button">Esci dal profilo</button>'+
@@ -22503,6 +22635,8 @@ var Fipav = {
   },
   menu:function(c){
     var self=this;
+    /* 14 dicembre: i campionati li gestisce l'Admin */
+    if(!Ruoli.puo('anagrafica')) return nego('anagrafica');
         scegliTra(c.nome, [{t:'La mia squadra', s:c.mia||'non scelta'},
           {t:'Aggiornamento da solo: '+(c.auto===false?'spento':'acceso'), s:'ogni 3 minuti durante le gare di oggi, altrimenti ogni 6 ore'},
           {t:'Incolla la pagina a mano', s:'se il sito non si legge'},
@@ -22653,7 +22787,7 @@ var Vetrina = {
         var r=self.statoRosa(v.t), on=v.nome===self.sel;
         return '<button class="vt-cr'+(on?' on':'')+(v.mia?' mia':'')+'" data-va="sel" data-n="'+esc(v.nome)+'" data-cerca="'+esc(self.norm(v.nome))+'" type="button" aria-pressed="'+on+'">'+
           '<b>'+(v.pos?v.pos.i:'–')+'</b><span class="vt-cn">'+(Societa.logo(Societa.di(v.nome, c))?Societa.stemma(Societa.di(v.nome, c), 18)+' ':'')+esc(v.nome)+'</span><b>'+(v.pos?v.pos.x.pt:'')+'</b><span class="vt-mu">'+(v.pos?v.pos.x.v+'–'+v.pos.x.p:'')+'</span>'+
-          self.badgeRosa(v.t, v.nome, r)+'</button>';
+          self.badgeRosa(v.t, v.nome, r, v.mia)+'</button>';
       }).join('')+
       (DbTeams.list().some(function(t){ return !self.legataIn(t); }) ? '<button class="vt-link" data-va="altre" type="button">Squadre fuori dai campionati →</button>' : '')+
     '</section>';
@@ -22674,10 +22808,10 @@ var Vetrina = {
      Senza squadra in archivio la crea e la collega; con la rosa vuota
      o incompleta apre quella. Sta dentro la riga, e il tocco sul badge
      vince su quello della riga perche' closest() lo trova prima. */
-  badgeRosa:function(t, nome, r){
+  badgeRosa:function(t, nome, r, mia){
     r=r||this.statoRosa(t);
     var testo = r.cls==='vuota' ? 'manca' : r.n;
-    if(!Ruoli.puo('rose') || r.cls==='ok') return '<span class="vt-ro '+r.cls+'">'+testo+'</span>';
+    if(!Ruoli.puoSquadra(t, mia) || r.cls==='ok') return '<span class="vt-ro '+r.cls+'">'+testo+'</span>';
     return '<span class="vt-ro vt-rob '+r.cls+'" role="button" tabindex="0" data-va="'+(t?'rosa':'crea')+'" data-n="'+esc(nome)+'" title="'+
       esc(t ? (r.cls==='vuota' ? 'La rosa è vuota: tocca per inserirla' : r.t+': tocca per completarla') : 'Tocca per inserire la rosa di '+nome)+'">'+testo+' <i aria-hidden="true">+</i></span>';
   },
@@ -22692,7 +22826,7 @@ var Vetrina = {
       (gioc ? '<b>'+noi+'–'+loro+'</b>' : '<span class="vt-mu">'+esc(g.ora||'')+'</span>')+'</div>';
   },
   schedaSq:function(c, v, mia, pMia){
-    var self=this, nome=v.nome, t=this.rosaDi(c, nome) || v.t, puo=Ruoli.puo('rose');
+    var self=this, nome=v.nome, t=this.rosaDi(c, nome) || v.t, puo=Ruoli.puoSquadra(t, v.mia);
     var tipo = v.mia ? 'La tua squadra' : ((pMia && this.avversaria(pMia, mia)===nome) ? 'Avversaria · prossima gara' : 'Avversaria');
     var G=this.gareDi(c, nome), P=this.partiteDi(nome, c), N=this.numeri(P), T=N.T, r=this.statoRosa(t);
     var pc=function(a,b){ return b ? Math.round(100*a/b)+'%' : '—'; };
@@ -23020,7 +23154,7 @@ var Vetrina = {
     }).join('')+'</div>';
   },
   dettaglio:function(s, V){
-    var g=this._g||$('#sqGrid'), self=this, puo=Ruoli.puo('rose');
+    var g=this._g||$('#sqGrid'), self=this, puo=Ruoli.puo('anagrafica');
     s.oc.sort(function(a,b){ return (s.C[a].o-s.C[b].o) || s.C[a].nome.localeCompare(s.C[b].nome); });
     var h='<div class="so-det'+(s.mia?' mia':'')+'"><div class="so-dh"><button class="btn btn-sm btn-ghost" data-soback type="button">← Tutte le società</button></div>'+
       '<header class="so-h">'+Societa.stemma(s.nome, 64)+'<div class="so-n"><b class="so-big">'+esc(s.nome)+'</b><span>'+s.n+(s.n===1?' squadra':' squadre')+(s.mia?' · la tua società':'')+'</span></div></header>';
@@ -23028,10 +23162,10 @@ var Vetrina = {
       var C=s.C[ck];
       C.L.sort(function(a,b){ var x=V[a], y=V[b]; return ((x.pos?x.pos.i:999)-(y.pos?y.pos.i:999)) || x.nome.localeCompare(y.nome); });
       return '<div class="so-c"><div class="so-ct"'+(C.titolo?' title="'+esc(C.titolo)+'"':'')+'>'+esc(C.nome)+'</div>'+C.L.map(function(i){
-        var v=V[i], r=self.statoRosa(v.t), p=v.pos;
-        var rosa = (!puo || r.cls==='ok') ? '<i class="sq-rosa '+r.cls+'">'+esc(r.t)+'</i>'
+        var v=V[i], r=self.statoRosa(v.t), p=v.pos, pr=Ruoli.puoSquadra(v.t, v.mia);
+        var rosa = (!pr || r.cls==='ok') ? '<i class="sq-rosa '+r.cls+'">'+esc(r.t)+'</i>'
           : '<span class="sq-rosa so-rb '+r.cls+'" role="button" tabindex="0" data-sqr="'+i+'" title="Tocca per '+(v.t?'completare':'inserire')+' la rosa">'+esc(r.t)+' <b aria-hidden="true">+</b></span>';
-        if(puo && r.cls==='ok') rosa='<span class="sq-rosa so-rb ok" role="button" tabindex="0" data-sqr="'+i+'" title="Apri la rosa">'+esc(r.t)+'</span>';
+        if(pr && r.cls==='ok') rosa='<span class="sq-rosa so-rb ok" role="button" tabindex="0" data-sqr="'+i+'" title="Apri la rosa">'+esc(r.t)+'</span>';
         return '<div class="so-r'+(v.mia?' mia':'')+'"><button type="button" class="so-sq" data-sqv="'+i+'">'+
           (p ? '<em class="sq-pos">'+p.i+'°</em>' : '<em class="sq-pos nopos">—</em>')+
           '<b>'+esc(v.nome)+'</b>'+(p ? '<i class="sq-pt">'+p.x.pt+' pt</i>' : '')+(v.mia?'<i class="tagst ok">la tua</i>':'')+
@@ -23063,7 +23197,7 @@ var Vetrina = {
   },
   azioneSoc:function(k, el){
     var s=this._soc, self=this; if(!s) return;
-    if(!Ruoli.puo('rose')) return nego('rose');
+    if(!Ruoli.puo('anagrafica')) return nego('anagrafica');
     if(k==='nome'){
       var n=($('#soNome').value||'').trim();
       if(!n){ toast('Scrivi il nome','err'); return; }
@@ -23128,7 +23262,7 @@ var Vetrina = {
   /** dal badge della rosa: crea (e collega) o apre */
   rosaDaElenco:function(v){
     if(!v) return;
-    if(!Ruoli.puo('rose')) return nego('rose');
+    if(!Ruoli.puoSquadra(v.t, v.mia)){ toast(Ruoli.mio()==='scout' ? 'La rosa della tua squadra la cura l\u2019allenatore' : (Ruoli.mio()==='allenatore' ? 'Puoi modificare solo le rose delle tue squadre' : 'Non puoi modificare questa rosa'),'err'); return; }
     if(v.t){ this.apriRosa(v.t, !(v.t.rosa||[]).length, v.c, v.nome); return; }
     var n=DbTeams.crea(v.nome); if(!n) return;
     if(v.soc && Societa.chiave(v.soc)!==Societa.chiave(Societa.dalNome(v.nome))){ n.societa=v.soc; DbTeams.save(); }
@@ -23142,15 +23276,26 @@ var Vetrina = {
     this.chips(); this.stato();
     if(this.vista==='pano' && this.campCor()) this.pano(); else this.griglia();
   },
+  /** 14 dicembre: l'Allenatore vede i campionati delle sue squadre */
+  campVisibili:function(){
+    var L=Fipav.list();
+    if(Ruoli.mio()!=='allenatore' || !Ruoli.assegnate().length) return L;
+    var A=Ruoli.assegnate(), T=DbTeams.list().filter(function(t){ return Ruoli.sua(t); });
+    return L.filter(function(c){
+      if(c.rose && Object.keys(c.rose).some(function(n){ return A.indexOf(String(c.rose[n]))>=0; })) return true;
+      /* senza il legame della rosa: il nome della squadra fra quelle del girone */
+      return T.some(function(t){ return Fipav.squadre(c).some(function(n){ return Vetrina.uguale(n, t.nome)>=0.75 && !(c.rose && c.rose[n]); }); });
+    });
+  },
   chips:function(){
-    var self=this, L=Fipav.list();
+    var self=this, L=this.campVisibili();
     /* nessun campionato scelto: quello con la mia squadra, o il primo */
-    if(this.camp!=='_altre' && !Fipav.trova(this.camp)){
+    if(this.camp!=='_altre' && (!Fipav.trova(this.camp) || !L.some(function(c){ return c.id===self.camp; }))){
       var m=L.filter(function(c){ return c.mia; })[0]||L[0];
       this.camp = m ? m.id : '_altre';
     }
     this.nC=L.length;
-    var puo=Ruoli.puo('rose');
+    var puo=Ruoli.puo('anagrafica');
     var altre=DbTeams.list().some(function(t){ return !self.legataIn(t); });
     $('#sqCamp').innerHTML=L.map(function(c){ return '<button class="chip'+(self.camp===c.id?' on':'')+'" data-sqc="'+esc(c.id)+'" role="tab" aria-selected="'+(self.camp===c.id)+'" type="button" title="'+esc(c.nome)+'">'+esc(self.breve(c.nome))+'</button>'; }).join('')+
       ('<button class="chip'+(this.camp==='_altre'?' on':'')+'" data-sqc="_altre" role="tab" aria-selected="'+(this.camp==='_altre')+'" type="button" title="Tutte le squadre, per società e campionato">Società e squadre</button>')+
@@ -23229,7 +23374,7 @@ var Vetrina = {
   },
   /* ---------- la pagina della squadra ---------- */
   pagina:function(v){
-    var self=this, c=v.c, nome=v.nome, t=this.rosaDi(c, nome) || v.t, puo=Ruoli.puo('rose');
+    var self=this, c=v.c, nome=v.nome, t=this.rosaDi(c, nome) || v.t, puo=Ruoli.puoSquadra(t, v.mia);
     var G=c ? this.gareDi(c, nome) : [], P=this.partiteDi(nome, c), N=this.numeri(P), T=N.T;
     var pc=function(a,b){ return b ? Math.round(100*a/b)+'%' : '—'; };
     var p=v.pos, r=this.statoRosa(t);
@@ -24232,12 +24377,14 @@ var Obiettivi = {
       'Con “Attiva per tutte” ognuna riceve il suggerito (la sua media delle ultime 3 sedute, un po’ più su) o, senza sedute, quello di base.</p>';
   },
   tutte:function(s, R, f){
+    if(!Ruoli.puo('allena')) return nego('allena');
     var self=this, prima=JSON.parse(JSON.stringify(Parametri.list()));
     R.forEach(function(p){ if(!self.di(s.squadraId, p.id, f)) self.metti(s.squadraId, p.id, f, self.nuovo(s.squadraId, p.id, f)); });
     Parametri.save(); Allena.render();
     fatto('Obiettivi di '+Allena.nomeFond(f).toLowerCase()+' per tutte', function(){ Parametri.d=prima; Parametri.save(); Allena.render(); });
   },
   nessuna:function(s, R, f){
+    if(!Ruoli.puo('allena')) return nego('allena');
     var self=this, prima=JSON.parse(JSON.stringify(Parametri.list()));
     R.forEach(function(p){ self.metti(s.squadraId, p.id, f, null); });
     Parametri.save(); Allena.render();
@@ -24245,6 +24392,7 @@ var Obiettivi = {
   },
   /** l'obiettivo di un'atleta: percentuale o "X su Y" */
   modifica:function(s, p, f){
+    if(!Ruoli.puo('allena')) return nego('allena');
     var self=this, ob=this.di(s.squadraId, p.id, f), sug=this.suggerito(s.squadraId, p.id, f), B=this.regole().base;
     var o=ob || (sug!=null ? {modo:'pc', pc:sug} : {modo:B.modo, pc:B.pc, x:B.x, y:B.y});
     var h='<div class="chips" id="obModo">'+
@@ -24340,7 +24488,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.23.0';
+var APP_VER = '2.24.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24445,6 +24593,8 @@ var MieSquadre = {
   /** la societa' di una squadra in archivio, come la vede "Societa' e squadre" */
   societa:function(t){ return window.Societa ? Societa.diSquadra(t) : String(t.nome||'').split(' · ')[0].split(' - ')[0].trim(); },
   mia:function(t){
+    /* 14 dicembre: all'Allenatore le squadre le assegna l'Admin */
+    if(Ruoli.mio()==='allenatore' && Ruoli.assegnate().length) return Ruoli.sua(t);
     var sm=this.socMia();
     if(sm && Societa.chiave(this.societa(t))!==sm) return false;
     var l=this.scelte(); if(!l.length) return true;
@@ -24452,6 +24602,11 @@ var MieSquadre = {
     return l.indexOf(DbTeams.chiave(t))>=0 || l.some(function(x){ return x.indexOf('soc:')===0 && Societa.chiave(x.slice(4))===sk; });
   },
   html:function(){
+    if(Ruoli.mio()==='allenatore' && Ruoli.assegnate().length){
+      var A=DbTeams.list().filter(function(t){ return Ruoli.sua(t); });
+      return '<div class="chips">'+A.map(function(t){ return '<span class="chip chip-sm on" aria-disabled="true">'+esc(t.gruppo||t.nome)+'</span>'; }).join('')+'</div>'+
+        '<p class="hint">Le tue squadre le assegna l\u2019Admin, in Persone della società. In Allenamento, nello Storico, nelle pagine delle atlete e nell\u2019archivio della stagione vedi queste.</p>';
+    }
     var self=this, l=this.scelte(), per={}, nomi={}, sm=this.socMia();
     DbTeams.list().forEach(function(t){ var n=self.societa(t), k=Societa.chiave(n); nomi[k]=n; (per[k]||(per[k]=[])).push(t); });
     var tutte=Object.keys(per).sort(function(a,b){ return nomi[a].localeCompare(nomi[b],'it'); });
@@ -25289,6 +25444,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.24.0','14 dic 2026','Profili riordinati: Admin, Allenatore, Match analyst e Atleta. Una persona può averne più d\'uno e passare dall\'uno all\'altro. All\'Allenatore si assegnano le sue squadre. Niente più scheda Staff: il profilo sta in Impostazioni › Profilo. L\'atleta vede i suoi campionati.'],
   ['2.23.0','10 dic 2026','Calendario in Lista, Settimana o Mese, come Google Calendar, per atlete e allenatori. «Benvenuta» per le donne, riconosciute dal nome. Le novità delle versioni le apre solo l\'amministratore. L\'atleta vede solo la sua scheda di gara, non quelle delle compagne.'],
   ['2.22.0','10 dic 2026','Passando a Gara o ad Allenamento compare una schermata di caricamento con il colore dell\'area (arancio Gara, verde Allenamento). Le atlete, che restano in Allenamento, non la vedono.'],
   ['2.21.1','10 dic 2026','La schermata di benvenuto è uguale per tutti, di qualsiasi incarico, e compare anche appena si entra con il proprio nome e PIN.'],
@@ -25805,7 +25961,49 @@ var MiaApp = {
     grafico:'<path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path>',
     palla:'<circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18M3.5 9h17M5 16h14"></path>',
     bersaglio:'<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle>',
-    cal:'<rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'
+    cal:'<rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>',
+    camp:'<path d="M8 21h8M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path>'
+  },
+  /* 14 dicembre: i suoi campionati. Classifica, risultati e prossime gare
+     della sua squadra; dove la partita e' stata rilevata, i suoi numeri.
+     Delle compagne non si vede niente. */
+  camp:function(D){
+    var self=this, T=(D.tutte && D.tutte.length) ? D.tutte : [D], X=this.partite(D), R=X.R, oggi=oggiLocale();
+    var h='<div class="mq-hd"><h2>I miei campionati</h2></div>', visti={};
+    T.forEach(function(x){
+      var G=CalAll.gareDi(x.t); if(!G.length) return;
+      var perC={}; G.forEach(function(p){ (perC[p.c.id]=perC[p.c.id]||{c:p.c, G:[]}).G.push(p); });
+      Object.keys(perC).forEach(function(id){
+        if(visti[id+'|'+x.sq]) return; visti[id+'|'+x.sq]=1;
+        var c=perC[id].c, Gs=perC[id].G, noi={};
+        Gs.forEach(function(p){ noi[p.lato==='casa'?p.g.casa:p.g.ospite]=1; });
+        var CL=Fipav.classifica(c), pos=null;
+        CL.forEach(function(r, i){ if(noi[r.n]) pos={i:i+1, r:r}; });
+        h+='<div class="mq-card mq-camp"><div class="mq-hd"><b>'+esc(Vetrina.breve ? Vetrina.breve(c.nome) : c.nome)+'</b><span class="mq-sub">'+esc(x.t.gruppo||x.t.nome)+'</span></div>';
+        if(pos) h+='<div class="mq-g2">'+self.tile('Posizione', pos.i+'ª', 'su '+CL.length+' squadre')+self.tile('Punti', pos.r.pt, pos.r.v+' vinte · '+pos.r.p+' perse')+'</div>';
+        if(CL.length) h+='<details class="mq-cl"'+(T.length===1?' open':'')+'><summary>Classifica</summary><table class="mq-tab"><thead><tr><th>#</th><th>Squadra</th><th class="n">Pt</th><th class="n">G</th><th class="n">V–P</th></tr></thead><tbody>'+
+          CL.map(function(r, i){ return '<tr'+(noi[r.n]?' class="noi"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n"><b>'+r.pt+'</b></td><td class="n">'+r.g+'</td><td class="n">'+r.v+'–'+r.p+'</td></tr>'; }).join('')+
+          '</tbody></table></details>';
+        var gi=Gs.filter(function(p){ return p.g.sh!=null && (p.g.sh>=3 || p.g.sa>=3); }).reverse();
+        var pr=Gs.filter(function(p){ return p.g.sh==null && p.g.data>=oggi; }).slice(0,3);
+        if(pr.length) h+='<h3 class="mq-h3">Prossime gare</h3><div class="mq-list">'+pr.map(function(p){
+          var avv=p.lato==='casa'?p.g.ospite:p.g.casa;
+          return '<div class="mq-riga"><span>'+esc(self.giorno(p.g.data, {weekday:'short', day:'numeric', month:'short'}))+(p.g.ora?' · '+esc(p.g.ora):'')+'</span><b>'+esc(avv)+'</b><span class="mq-sub">'+(p.lato==='casa'?'in casa':'in trasferta')+(p.g.palestra?' · '+esc(p.g.palestra):'')+'</span></div>';
+        }).join('')+'</div>';
+        if(gi.length) h+='<h3 class="mq-h3">Risultati</h3><div class="mq-list">'+gi.map(function(p){
+          var avv=p.lato==='casa'?p.g.ospite:p.g.casa, a=p.lato==='casa'?p.g.sh:p.g.sa, b=p.lato==='casa'?p.g.sa:p.g.sh;
+          var i=-1; R.forEach(function(r, j){ var f=r.m && r.m.fipav; if(f && f.c===c.id && String(f.num)===String(p.g.num)) i=j; });
+          var mio=i>=0 ? R[i].g : null, pt=mio ? (mio.atkPt||0)+(mio.ace||0)+(mio.muri||0) : null;
+          var corpo='<span>'+esc(self.giorno(p.g.data, {day:'numeric', month:'short'}))+' · '+esc(avv)+'</span><b class="'+(a>b?'v':'p')+'">'+a+'–'+b+'</b>'+
+            '<span class="mq-sub">'+(mio ? 'i tuoi punti: '+pt+' · i tuoi numeri →' : (p.lato==='casa'?'in casa':'in trasferta'))+'</span>';
+          return i>=0 ? '<button type="button" data-mqpar="'+i+'">'+corpo+'</button>' : '<div class="mq-riga">'+corpo+'</div>';
+        }).join('')+'</div>';
+        if(!pr.length && !gi.length) h+='<span class="mq-sub">Nessuna gara in calendario per ora.</span>';
+        h+='</div>';
+      });
+    });
+    if(h.indexOf('mq-camp')<0) h+='<div class="mq-card"><span class="mq-sub">La tua squadra non è ancora legata a un campionato. Lo collega l\u2019allenatore, nella scheda dei campionati.</span></div>';
+    return h;
   },
   svg:function(k, px, col){ return '<svg width="'+(px||22)+'" height="'+(px||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+this.ICO[k]+'</svg>'; },
   dd:function(d){ return String(d||'').slice(8,10)+'/'+String(d||'').slice(5,7); },
@@ -25865,9 +26063,9 @@ var MiaApp = {
     var corpo;
     if(this.dett && this.dett.t==='seduta') corpo=this.seduta(D, this.dett.id);
     else if(this.dett && this.dett.t==='partita') corpo=this.partita(D, this.dett.i);
-    else corpo=this[{home:'home', stat:'stat', cal:'cal', avvisi:'avvisi', profilo:'profilo'}[this.sez]||'home'](D);
+    else corpo=this[{home:'home', stat:'stat', camp:'camp', cal:'cal', avvisi:'avvisi', profilo:'profilo'}[this.sez]||'home'](D);
     var n=this.nuoviAvvisi(), self=this;
-    var nav='<nav class="mq-nav" aria-label="La mia pagina">'+[['home','Home'],['stat','Statistiche'],['cal','Calendario'],['avvisi','Avvisi'],['profilo','Profilo']].map(function(x){
+    var nav='<nav class="mq-nav" aria-label="La mia pagina">'+[['home','Home'],['stat','Statistiche'],['camp','Campionato'],['cal','Calendario'],['avvisi','Avvisi'],['profilo','Profilo']].map(function(x){
       var on=self.sez===x[0] && !self.dett;
       return '<button type="button" data-mqsez="'+x[0]+'"'+(on?' class="on" aria-current="page"':'')+'>'+self.svg(x[0])+
         (x[0]==='avvisi' && n ? '<b class="mq-pin">'+n+'</b>' : '')+'<span>'+x[1]+'</span></button>';
@@ -26187,7 +26385,7 @@ var Oggi = {
   /** la gara piu' vicina fra quelle delle mie squadre nei campionati */
   prossima:function(){
     var best=null, oggi=oggiLocale();
-    (window.Fipav ? Fipav.list() : []).forEach(function(c){
+    (window.Fipav ? Vetrina.campVisibili() : []).forEach(function(c){
       var mia=Vetrina.mia(c); if(!mia) return;
       var p=Vetrina.prossimaDi(c, mia); if(!p || !p.data || p.data<oggi) return;
       if(!best || (p.data+(p.ora||'')) < (best.g.data+(best.g.ora||''))) best={c:c, g:p, mia:mia};
@@ -26196,7 +26394,7 @@ var Oggi = {
   },
   daFare:function(){
     var out=[];
-    (window.Fipav ? Fipav.list() : []).forEach(function(c){
+    (window.Fipav ? Vetrina.campVisibili() : []).forEach(function(c){
       if(!Vetrina.mia(c)) return;
       try{ Vetrina.daFare(c).forEach(function(x){ if(x.k!=='agg') out.push({c:c, x:x}); }); }catch(e){}
     });
@@ -26206,7 +26404,7 @@ var Oggi = {
     var self=this, h='', ruolo=Ruoli.mio(), area=Area.di();
     var nome=String(Cfg.operator||'').split(' ')[0];
     h+='<div class="mq-top"><div class="mq-chi"><span class="mq-sub">'+esc(new Date().toLocaleDateString('it-IT',{weekday:'long', day:'numeric', month:'long'}))+'</span>'+
-      '<h2>'+self.saluto()+(nome?', '+esc(nome):'')+'</h2><span class="mq-sub">'+esc(Ruoli.nome(ruolo))+' · '+(area==='allenamento'?'Allenamento':'Gara')+'</span></div>'+
+      '<h2>'+self.saluto()+(nome?', '+esc(nome):'')+'</h2><span class="mq-sub">'+esc(Ruoli.nome(ruolo))+(Area.usa()?' · '+(area==='allenamento'?'Allenamento':'Gara'):'')+'</span></div>'+
       '<button type="button" class="mq-bell" data-ogavvisi="1" aria-label="Avvisi'+(window.MiaApp&&MiaApp.nuoviAvvisi()?', '+MiaApp.nuoviAvvisi()+' nuovi':'')+'">'+MiaApp.svg('avvisi', 20)+
       (window.MiaApp&&MiaApp.nuoviAvvisi()?'<b class="mq-pin">'+MiaApp.nuoviAvvisi()+'</b>':'')+'</button></div>';
     /* una partita aperta viene prima di tutto */
@@ -26228,7 +26426,7 @@ var Oggi = {
         '<div class="mq-gr"><b>'+esc(P.mia)+' – '+esc(avv)+'</b><span class="mq-sub">'+(g.casa===P.mia?'in casa':'in trasferta')+'</span></div>'+
         '<span class="mq-sub">'+esc(Vetrina.quando(g))+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
         '<div class="mq-az">'+(Ruoli.puo('gara') && gg<=1 ? '<button type="button" class="mq-bt pri" data-ogril="'+esc(P.c.id)+'|'+esc(g.num)+'">Scoutizza la gara</button>' : '')+
-        '<button type="button" class="mq-bt'+(Ruoli.puo('gara') && gg<=1?'':' pri')+'" data-ogstudia="'+esc(P.c.id)+'|'+esc(avv)+'">Studia '+esc(avv)+'</button>'+
+        (ruolo!=='admin' ? '<button type="button" class="mq-bt'+(Ruoli.puo('gara') && gg<=1?'':' pri')+'" data-ogstudia="'+esc(P.c.id)+'|'+esc(avv)+'">Studia '+esc(avv)+'</button>' : '')+
         (map?'<a class="mq-bt" href="'+esc(map)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+'</div></div>';
     }
     /* allenamento di oggi */
@@ -26262,8 +26460,8 @@ var Oggi = {
     (Ruoli.puo('allena') && area==='gara' ? '<button type="button" data-ogall="1"><span class="ic" aria-hidden="true">'+Nav.ICO.allenamento+'</span><b>Allenamento</b></button>' : '')+
     (area==='allenamento' && Ruoli.schedeDi(ruolo) && Ruoli.schedeDi(ruolo).some(function(k){ return Area.ALL.indexOf(k)<0; }) ? '<button type="button" data-oggara="1"><span class="ic" aria-hidden="true">'+Nav.ICO.gara+'</span><b>Gara</b></button>' : '')+
     '</div>';
-    /* palestra */
-    h+='<div class="mq-card og-pal"><div class="mq-hd"><b>Modalità palestra</b><button type="button" class="mq-bt'+(Cfg.palestra?' pri':'')+'" data-ogpal="1" aria-pressed="'+!!Cfg.palestra+'">'+(Cfg.palestra?'Attiva':'Spenta')+'</button></div>'+
+    /* palestra (non serve all'Admin: non va in palestra) */
+    if(Area.usa()) h+='<div class="mq-card og-pal"><div class="mq-hd"><b>Modalità palestra</b><button type="button" class="mq-bt'+(Cfg.palestra?' pri':'')+'" data-ogpal="1" aria-pressed="'+!!Cfg.palestra+'">'+(Cfg.palestra?'Attiva':'Spenta')+'</button></div>'+
       '<span class="mq-sub">Pulsanti e scritte più grandi, contrasto più forte: per la panchina e la luce della palestra.</span></div>';
     return '<div class="mq og">'+h+'</div>';
   },
@@ -26512,13 +26710,17 @@ var Atlete = {
 /* ---------- Gara o Allenamento, all'ingresso ---------- */
 var Area = {
   /** le schede che vivono nell'area Allenamento */
-  ALL:['allenamento','storicoall','atlete','admin','staff','impostazioni'],
+  ALL:['allenamento','storicoall','atlete','admin','impostazioni'],
+  /** 14 dicembre: Gara e Allenamento servono a chi ci lavora (Allenatore,
+   *  Match analyst). L'Admin non ha aree; l'atleta sta in Allenamento. */
+  usa:function(){ var m=Ruoli.mio(); return m==='allenatore' || m==='scout'; },
   di:function(){
     if(Ruoli.mio()==='atleta') return 'allenamento';
     return Cfg.area==='allenamento' ? 'allenamento' : 'gara';
   },
   filtra:function(v){
     if(v==='home') return true;
+    if(!this.usa() && Ruoli.mio()!=='atleta') return true;
     var a=this.di();
     if(a==='allenamento') return this.ALL.indexOf(v)>=0;
     return v!=='allenamento' && v!=='atlete' && v!=='storicoall';
@@ -26546,7 +26748,7 @@ var Area = {
     setTimeout(chiudi, 1100);
   },
   imposta:function(a){
-    if(Ruoli.mio()!=='atleta' && !this._dentro && document.body && !window.__vsNoCambio){
+    if(this.usa() && !this._dentro && document.body && !window.__vsNoCambio){
       var self=this; this._dentro=true;
       this.carica(a, function(){ try{ self.imposta(a); } finally { self._dentro=false; } });
       return;
@@ -26559,6 +26761,7 @@ var Area = {
   },
   chiedi:function(){
     if(Ruoli.mio()==='atleta'){ this.imposta('allenamento'); return; }
+    if(!this.usa()){ Cfg.chiediArea=false; saveCfg(); return; }
     var m=$('#modale'), self=this;
     m.innerHTML='<div class="mdbox ask area-box" role="dialog" aria-modal="true" aria-labelledby="areaT"><div class="mdbody">'+
       '<p class="askt" id="areaT">Dove lavori oggi?</p>'+
@@ -28289,6 +28492,8 @@ var Admin = {
     $('#btnAdUte').addEventListener('click', function(){ Admin.salvaUtente(); });
     $('#btnAdUteAnnulla').addEventListener('click', function(){ Admin.annullaUtente(); });
     $('#adUteList').addEventListener('click', function(e){
+      var mo=e.target.closest('[data-modute]');
+      if(mo){ Admin.modifica(mo.dataset.modute); return; }
       var p=e.target.closest('[data-pin]');
       if(p){ Admin.nuovoPin(p.dataset.pin); return; }
       var t=e.target.closest('[data-togliute]');
@@ -28695,15 +28900,9 @@ var Admin = {
     var l=Admin.utenti;
     $('#adUteCount').textContent=l.length;
 
-    /* le tendine del modulo */
-    var sr=$('#adUteRuolo');
-    if(sr && !sr.options.length){
-      sr.innerHTML=INCARICHI.map(function(i){
-        return '<option value="'+i.k+'">'+esc(i.nome)+'</option>';
-      }).join('');
-      sr.value='scout';
-      sr.addEventListener('change', function(){ $('#adUteAtlBox').classList.toggle('hide', sr.value!=='atleta'); });
-    }
+    /* 14 dicembre: i profili sono spunte (una persona puo' averne piu' d'uno)
+       e all'Allenatore si assegnano le sue squadre */
+    this.disegnaRuoli();
     /* l'atleta entra e vede la sua pagina: va legata a una riga della rosa */
     var sa=$('#adUteAtl');
     if(sa){
@@ -28737,11 +28936,11 @@ var Admin = {
     var socN={}; (Banca.dati().societa||[]).forEach(function(x){ socN[x.id]=x.nome; });
     var fb=$('#adUteFiltri');
     if(fb){
-      var incUsati={}; l.forEach(function(u){ if(u.ruolo!=='atleta') incUsati[u.ruolo]=1; }); Ruoli.staff().forEach(function(x){ if(x.base) incUsati[x.base]=1; });
+      var incUsati={}; l.forEach(function(u){ if(u.ruolo!=='atleta') Ruoli.lista(u.ruolo).forEach(function(k){ incUsati[k]=1; }); }); Ruoli.staff().forEach(function(x){ if(x.base) incUsati[Ruoli.norm(x.base)]=1; });
       var socUsate={}; l.forEach(function(u){ if(u.societaId) socUsate[u.societaId]=1; });
       var opt=function(v, t, cur){ return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>'; };
       fb.innerHTML='<label class="stf"><span>Cerca</span><input id="adfQ" type="search" placeholder="nome" value="'+esc(F.q)+'" autocomplete="off"></label>'+
-        '<label class="stf"><span>Incarico</span><select id="adfInc">'+opt('','Tutti',F.inc)+INCARICHI.filter(function(i){ return i.k!=='atleta' && incUsati[i.k]; }).map(function(i){ return opt(i.k, i.nome, F.inc); }).join('')+'</select></label>'+
+        '<label class="stf"><span>Profilo</span><select id="adfInc">'+opt('','Tutti',F.inc)+INCARICHI.filter(function(i){ return i.k!=='atleta' && incUsati[i.k]; }).map(function(i){ return opt(i.k, i.nome, F.inc); }).join('')+'</select></label>'+
         '<label class="stf"><span>Accesso</span><select id="adfAcc">'+[['','Tutti'],['pin','Entra con PIN'],['nopin','Profilo senza PIN'],['nome','Solo nome (non entra)'],['mai','Mai entrato'],['30','Entrato negli ultimi 30 giorni']].map(function(x){ return opt(x[0], x[1], F.acc); }).join('')+'</select></label>'+
         (Object.keys(socUsate).length>1 ? '<label class="stf"><span>Società</span><select id="adfSoc">'+opt('','Tutte',F.soc)+Object.keys(socUsate).map(function(k){ return opt(k, socN[k]||k, F.soc); }).join('')+'</select></label>' : '')+
         ((F.q||F.inc||F.acc||F.soc) ? '<button class="btn btn-sm btn-ghost" id="adfVia" type="button">Togli i filtri</button>' : '');
@@ -28760,7 +28959,7 @@ var Admin = {
     var trenta=new Date(Date.now()-30*864e5).toISOString();
     var passa=function(nome, inc, acc, soc, ult){
       if(F.q && String(nome).toLowerCase().indexOf(F.q.toLowerCase().trim())<0) return false;
-      if(F.inc && inc!==F.inc) return false;
+      if(F.inc && Ruoli.lista(inc).indexOf(F.inc)<0) return false;
       if(F.soc && String(soc||'')!==F.soc) return false;
       if(F.acc==='pin' && acc!=='pin') return false;
       if(F.acc==='nopin' && acc!=='nopin') return false;
@@ -28770,15 +28969,17 @@ var Admin = {
       return true;
     };
     var righe=l.filter(function(u){ return u.ruolo!=='atleta' && passa(u.nome, u.ruolo, u.haPin?'pin':'nopin', u.societaId, u.ultimoAccesso); }).map(function(u){
-      var inc=Ruoli.def(u.ruolo);
+      var R=Ruoli.lista(u.ruolo), nsq=String(u.squadre||'').split(',').filter(function(x){ return x; }).map(function(k){ var t=DbTeams.trova(k); return t ? (t.gruppo||t.nome) : ''; }).filter(function(x){ return x; });
       return '<div class="ad-adrow">'+
         '<span class="nm">'+esc(u.nome)+'</span>'+
-        '<span class="tagst">'+esc(inc?inc.nome:(u.ruolo||'\u2014'))+'</span>'+
+        R.map(function(k){ return '<span class="tagst">'+esc(Ruoli.nome(k))+'</span>'; }).join('')+(R.length?'':'<span class="tagst">'+esc(u.ruolo||'\u2014')+'</span>')+
+        (nsq.length ? '<span class="tagst sq" title="Le sue squadre">'+esc(nsq.join(', '))+'</span>' : '')+
         (u.ruolo==='atleta' ? '<span class="tagst'+(u.atleta?'':' out')+'">'+(u.atleta?'legata alla rosa':'da legare alla rosa')+'</span>' : '')+
         (u.haPin?'<span class="tagst">entra con PIN</span>':'<span class="tagst out">senza PIN</span>')+
         '<span class="sub">'+(u.ultimoAccesso
             ? 'ultimo accesso '+esc(String(u.ultimoAccesso).slice(0,10))
             : 'mai entrato')+'</span>'+
+        '<button class="btn btn-sm btn-ghost" data-modute="'+esc(u.id)+'" type="button">Modifica</button>'+
         '<button class="btn btn-sm btn-ghost" data-pin="'+esc(u.id)+'" type="button">'+(u.haPin?'Nuovo PIN':'Dai il PIN')+'</button>'+
         '<button class="btn btn-sm btn-ghost" data-togliute="'+esc(u.id)+'" type="button">Togli</button>'+
         '</div>';
@@ -28800,6 +29001,59 @@ var Admin = {
     if(window.AccessoAtlete) AccessoAtlete.render();
   },
 
+  ruoliSel:['scout'], sqSel:[],
+  disegnaRuoli:function(){
+    var self=this, r=$('#adUteRuoli'); if(!r) return;
+    if(!this.ruoliSel.length) this.ruoliSel=['scout'];
+    r.innerHTML=INCARICHI.map(function(i){
+      var on=self.ruoliSel.indexOf(i.k)>=0;
+      return '<button type="button" class="chip chip-sm'+(on?' on':'')+'" data-ur="'+i.k+'" aria-pressed="'+on+'" title="'+esc(i.desc)+'">'+esc(i.nome)+'</button>';
+    }).join('');
+    if(!r.__l){ r.__l=1; r.addEventListener('click', function(e){
+      var b=e.target.closest('[data-ur]'); if(!b) return;
+      var k=b.dataset.ur, L=self.ruoliSel.slice(), i=L.indexOf(k);
+      if(k==='atleta') L = i>=0 ? ['scout'] : ['atleta'];
+      else { L=L.filter(function(x){ return x!=='atleta'; }); i=L.indexOf(k); if(i>=0){ if(L.length>1) L.splice(i,1); } else L.push(k); }
+      self.ruoliSel=L; self.disegnaRuoli();
+    }); }
+    var atl=this.ruoliSel.indexOf('atleta')>=0;
+    $('#adUteAtlBox').classList.toggle('hide', !atl);
+    var sqb=$('#adUteSqBox'), tec=this.ruoliSel.indexOf('allenatore')>=0 || this.ruoliSel.indexOf('scout')>=0;
+    if(sqb) sqb.classList.toggle('hide', !tec);
+    if(tec) this.disegnaSquadre();
+  },
+  /** le squadre della societa' (quelle in Banca), raggruppate per societa' */
+  disegnaSquadre:function(){
+    var self=this, b=$('#adUteSq'); if(!b) return;
+    var soc=($('#adUteSoc')||{}).value||'';
+    var L=DbTeams.list().filter(function(t){ return t.cloud || t.societaId; })
+      .filter(function(t){ return !soc || !t.societaId || String(t.societaId)===String(soc) || self.sqSel.indexOf(DbTeams.chiave(t))>=0; });
+    if(!L.length) L=DbTeams.list();
+    b.innerHTML = L.length ? L.map(function(t){
+      var k=DbTeams.chiave(t), on=self.sqSel.indexOf(k)>=0;
+      return '<button type="button" class="chip chip-sm'+(on?' on':'')+'" data-usq="'+esc(k)+'" aria-pressed="'+on+'">'+esc(t.gruppo||t.nome)+'</button>';
+    }).join('') : '<span class="sub">Nessuna squadra ancora: aggiungile in Squadre.</span>';
+    if(!b.__l){ b.__l=1; b.addEventListener('click', function(e){
+      var x=e.target.closest('[data-usq]'); if(!x) return;
+      var k=x.dataset.usq, i=self.sqSel.indexOf(k);
+      if(i>=0) self.sqSel.splice(i,1); else self.sqSel.push(k);
+      self.disegnaSquadre();
+    }); }
+    var ss=$('#adUteSoc'); if(ss && !ss.__sq){ ss.__sq=1; ss.addEventListener('change', function(){ self.disegnaSquadre(); }); }
+  },
+  modifica:function(id){
+    var u=(this.utenti||[]).filter(function(x){ return String(x.id)===String(id); })[0]; if(!u) return;
+    this.modificaUtente=u.id;
+    $('#adUteNome').value=u.nome||''; $('#adUtePin').value='';
+    this.ruoliSel=Ruoli.lista(u.ruolo); if(!this.ruoliSel.length) this.ruoliSel=['scout'];
+    this.sqSel=String(u.squadre||'').split(',').filter(function(x){ return x; });
+    var ss=$('#adUteSoc'); if(ss) ss.value=u.societaId||'';
+    var sa=$('#adUteAtl'); if(sa) sa.value=u.atleta||'';
+    this.disegnaRuoli();
+    $('#btnAdUte').textContent='Salva';
+    $('#btnAdUteAnnulla').classList.remove('hide');
+    var n=$('#adUteNome'); if(n){ n.scrollIntoView({block:'center'}); n.focus(); }
+  },
   salvaUtente:function(){
     var nome=$('#adUteNome').value.trim();
     var pin=$('#adUtePin').value.replace(/\D/g,'');
@@ -28811,14 +29065,15 @@ var Admin = {
       if(l.some(function(x){ return String(x.nome).toLowerCase()===nome.toLowerCase(); })){
         toast(nome+' c\u2019\u00e8 gi\u00e0','err'); return;
       }
-      l.push({id:uid(), nome:nome, base:$('#adUteRuolo').value||'scout'});
+      l.push({id:uid(), nome:nome, base:(this.ruoliSel.filter(function(k){ return k!=='atleta'; })[0])||'scout'});
       Ruoli.salvaStaff(l);
       $('#adUteNome').value='';
       this.renderUtenti(); if(window.Staff && Staff.render) Staff.render();
       toast(nome+' aggiunto: per farlo entrare nell\u2019app dagli un PIN','ok');
       return;
     }
-    var rec={nome:nome, ruolo:$('#adUteRuolo').value, societaId:$('#adUteSoc').value};
+    var rec={nome:nome, ruolo:this.ruoliSel.join(','), societaId:$('#adUteSoc').value};
+    rec.squadre = (rec.ruolo!=='atleta') ? this.sqSel.join(',') : '';
     if(rec.ruolo==='atleta'){
       rec.atleta=$('#adUteAtl').value;
       if(!rec.atleta){ toast('Scegli chi \u00e8 nella rosa: l\u2019atleta vede solo la sua pagina','err'); return; }
@@ -28849,7 +29104,7 @@ var Admin = {
     var x=Ruoli.trovaStaff(id); if(!x) return;
     this.annullaUtente();
     $('#adUteNome').value=x.nome;
-    if(x.base && Ruoli.def(x.base)) $('#adUteRuolo').value=x.base;
+    if(x.base && Ruoli.def(x.base)){ this.ruoliSel=[Ruoli.norm(x.base)]; this.disegnaRuoli(); }
     $('#adUtePin').focus();
     toast('Scrivi il PIN di '+x.nome+' e premi Aggiungi');
   },
@@ -28862,7 +29117,7 @@ var Admin = {
   },
 
   annullaUtente:function(){
-    this.modificaUtente='';
+    this.modificaUtente=''; this.ruoliSel=['scout']; this.sqSel=[]; this.disegnaRuoli();
     $('#btnAdUte').textContent='Aggiungi';
     $('#btnAdUteAnnulla').classList.add('hide');
     $('#adUteNome').value=''; $('#adUtePin').value='';
@@ -28984,9 +29239,9 @@ var Accesso = {
       if(!r || r.ok===false) throw new Error((r&&r.error)||'Nome o PIN non corretti');
       var u=r.utente||{};
       Cfg.utenteId=u.id||''; Cfg.operator=u.nome||nome;
-      Cfg.atletaId=u.atleta||'';
+      Cfg.atletaId=u.atleta||''; Cfg.squadre=u.squadre||'';
       if(u.societaId) Cfg.societaId=u.societaId;
-      if(u.ruolo && Ruoli.def(u.ruolo)) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
+      if(u.ruolo && Ruoli.lista(u.ruolo).length) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
       if(!Cfg.adminKey && Cfg.utenteId){ var ak=Store.get('vsp.ak.'+Cfg.utenteId, ''); if(ak) Cfg.adminKey=ak; }
       saveCfg();
       Accesso.apri();
@@ -29031,7 +29286,7 @@ var Accesso = {
       if((Sync.q||[]).length && Date.now()<fine && navigator.onLine){ Sync.flush(); setTimeout(esci, 1500); return; }
       if(Cfg.adminKey && Cfg.utenteId) Store.set('vsp.ak.'+Cfg.utenteId, Cfg.adminKey);
       Store.set(Accesso.K, null);
-      Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role=''; Cfg.adminKey=''; Cfg.atletaId='';
+      Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.incarichi=''; Cfg.squadre=''; Cfg.staffId=''; Cfg.role=''; Cfg.adminKey=''; Cfg.atletaId='';
       saveCfg(); location.reload();
     };
     Sync.flush(); setTimeout(esci, 1500);
@@ -29364,7 +29619,7 @@ var Esci = {
     parti.push(Cfg.operator ? ('<b>'+esc(Cfg.operator)+'</b>') : 'nessun nome');
     if(inc) parti.push(esc(inc.nome));
     parti.push(Cfg.utenteId ? 'profilo del foglio' : 'accesso senza profilo');
-    if(Cfg.sessionCode) parti.push('partita '+esc(Cfg.sessionCode));
+    if(Cfg.sessionCode && Area.usa()) parti.push('partita '+esc(Cfg.sessionCode));
     chi.innerHTML = parti.join(' \u00b7 ');
 
     /* Chi non coordina non ha bisogno degli strumenti del coordinamento:
@@ -29405,7 +29660,7 @@ var Esci = {
        chi l'ha scritta: torna quando rientra, non passa al prossimo */
     if(Cfg.adminKey && Cfg.utenteId) Store.set('vsp.ak.'+Cfg.utenteId, Cfg.adminKey);
     if(Cfg.utenteId) Cfg.adminKey='';
-    Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role='';
+    Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.incarichi=''; Cfg.squadre=''; Cfg.staffId=''; Cfg.role='';
     saveCfg();
     /* ricaricare e' il modo piu' pulito di tornare alla schermata d'avvio:
        niente stato vecchio che sopravvive in memoria */
@@ -29421,7 +29676,7 @@ var Esci = {
       'Restano: le squadre gi\u00e0 scaricate e le impostazioni del tablet.\n\n'+
       'Per rientrare servir\u00e0 un codice d\u2019invito, oppure l\u2019indirizzo del foglio a mano.', function(){
     this.chiudiSessione();
-    Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.staffId=''; Cfg.role='';
+    Cfg.utenteId=''; Cfg.operator=''; Cfg.incarico=''; Cfg.incarichi=''; Cfg.squadre=''; Cfg.staffId=''; Cfg.role='';
     Cfg.scriptUrl=''; Cfg.sessionCode=''; Cfg.adminKey='';
     saveCfg();
     location.reload();
@@ -29569,7 +29824,7 @@ var Gente = {
    Eventi schermata di avvio
    ========================================================= */
 var roleSel = (Cfg.incarico && Ruoli.def(Cfg.incarico)) ? Cfg.incarico
-            : (Cfg.role==='coach' ? 'panca' : 'scout');
+            : (Cfg.role==='coach' ? 'allenatore' : 'scout');
 
 /* le barrette anticipano il raggio d'azione gia' nella scelta */
 /* Icona, nome e tre parole. La descrizione intera serve la prima
@@ -29683,7 +29938,7 @@ var pinEntra=function(){
     /* l'incarico l'ha deciso il foglio: roleSel si allinea, altrimenti
        entra() lo riapplicherebbe cancellando quello del profilo */
     if(r.ruolo && Ruoli.def(r.ruolo)){
-      roleSel=Ruoli.norm(r.ruolo);        /* 'scoutFull' -> 'scout' */
+      roleSel=Ruoli.mio();                /* il profilo attivo, gia' scelto da Ruoli.imposta */
       if(SCOUT_VECCHI[r.ruolo]) qualiSel=SCOUT_VECCHI[r.ruolo];
       paintRoles();
     }
@@ -29851,7 +30106,7 @@ var Ingresso = {
   ricorda:function(u, pin){
     var sale=uid(), l=this.locali().filter(function(x){
       return x.nome.toLowerCase()!==String(u.nome).toLowerCase(); });
-    l.unshift({nome:u.nome, id:u.id||'', ruolo:u.ruolo||'', societaId:u.societaId||'', atleta:u.atleta||'',
+    l.unshift({nome:u.nome, id:u.id||'', ruolo:u.ruolo||'', societaId:u.societaId||'', atleta:u.atleta||'', squadre:u.squadre||'',
                s:sale, h:sha256hex(sale+':'+pin)});
     Store.set(this.K, l.slice(0,8));
   },
@@ -29881,7 +30136,7 @@ var Ingresso = {
     if(!Cfg.scriptUrl && FOGLIO_SOCIETA) Cfg.scriptUrl=FOGLIO_SOCIETA;
     var self=this;
     var dentro=function(u, daQui){
-      roleSel=Ruoli.norm(u.ruolo||Ruoli.mio());
+      roleSel=Ruoli.mio();
       if(SCOUT_VECCHI[u.ruolo]) qualiSel=SCOUT_VECCHI[u.ruolo];
       self.prepara(u.nome||nome);
       es.textContent='Ciao '+(u.nome||nome)+(daQui?' · senza rete, col PIN già usato qui':'');
@@ -29890,9 +30145,9 @@ var Ingresso = {
     var provaLocale=function(motivo){
       var u=self.locale(nome, pin);
       if(!u){ es.textContent=motivo; return; }
-      Cfg.utenteId=u.id; Cfg.operator=u.nome; Cfg.atletaId=u.atleta||'';
+      Cfg.utenteId=u.id; Cfg.operator=u.nome; Cfg.atletaId=u.atleta||''; Cfg.squadre=u.squadre||'';
       if(u.societaId) Cfg.societaId=u.societaId;
-      if(u.ruolo && Ruoli.def(u.ruolo)) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
+      if(u.ruolo && Ruoli.lista(u.ruolo).length) Ruoli.imposta(u.ruolo, Cfg.staffId||'');
       if(!Cfg.adminKey && Cfg.utenteId){ var ak=Store.get('vsp.ak.'+Cfg.utenteId, ''); if(ak) Cfg.adminKey=ak; }
       saveCfg(); Accesso.apri();
       dentro(u, true);
@@ -29991,11 +30246,11 @@ var Ingresso = {
       var b=e.target.closest('[data-onome]'); if(!b) return;
       var v=null; Gente.lista().forEach(function(x){ if(x.nome===b.dataset.onome) v=x; });
       if(!v) return;
-      roleSel=Ruoli.norm(v.ruolo||'panca');
+      roleSel=Ruoli.norm(v.ruolo||'allenatore');
       if(v.quali) qualiSel=v.quali; if(v.modo) modoSel=v.modo;
       self.prepara(v.nome); entra();
     });
-    $('#invRuoli').innerHTML=['scout','segna','panca'].map(function(k){
+    $('#invRuoli').innerHTML=['scout','allenatore'].map(function(k){
       return '<button class="chip chip-sm" data-iruolo="'+k+'" type="button">'+esc(Ruoli.nome(k))+'</button>';
     }).join('');
     $('#invRuoli').addEventListener('click', function(e){
@@ -30064,7 +30319,7 @@ $('#btnCopiaInvito').addEventListener('click', function(){
 });
 
 $('#syncTag').addEventListener('click', function(){ Sync.attempt=0; Sync.flush(); });
-$('#hdMe').addEventListener('click', function(){ App.go('staff'); });
+$('#hdMe').addEventListener('click', function(){ App.go('impostazioni'); if(window.Imp) Imp.vai('profilo'); });
 
 /* --- rose --- */
 $('#btnAdd').addEventListener('click', function(){ Teams.submit(); });
@@ -30612,7 +30867,7 @@ var Avvisi = {
   apriDaNotifica:function(){
     var su=document.getElementById('setup'); if(su && su.offsetParent!==null) return;
     if(Ruoli.mio()==='atleta'){ App.go('atlete'); }
-    else { App.go('impostazioni'); var c=document.querySelector('#impNav [data-g="valuta"]'); if(c) c.click(); var b=document.getElementById('avvisiBox'); if(b) setTimeout(function(){ b.scrollIntoView({behavior:'smooth', block:'start'}); }, 200); }
+    else { App.go('impostazioni'); var c=document.querySelector('#impNav [data-g="profilo"]'); if(c) c.click(); var b=document.getElementById('avvisiBox'); if(b) setTimeout(function(){ b.scrollIntoView({behavior:'smooth', block:'start'}); }, 200); }
     this.carica();
   }
 };
