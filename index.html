@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VolleyStat">
 
-<script>window.VS_FOGLIO_CIFRATO={"s":"sNWe/JWNUX87YWokhEIVqw==","iv":"D0cktM/h46+On/rz","c":"nwbeN2KuvUEU/jR4g1E08imBcPlpitQGBVsKFtqa3HatusfczGnM8GNXM6kbFATIZsbsOHms/3oqUse+y4IIBredazuRm1RcXrdvN7wGyWTuL/jwE4w1j777PJoUwbHoBE5IhytG6xx9VozmunGJFbX5uAKSx9ijnIc0FP0HLTg=","n":200000};</script>
+<script>window.VS_FOGLIO_CIFRATO={"s":"Wh/Mfs8RHj8tlAzczR5QaA==","iv":"R87R5k8eT/WM7boY","c":"G1SA4gwb0RwYYDVvXQTA7U6rZewfB/zKJWl96kAeN78EkWEuGrC6zW3wfEPENGnXXgPlmvmOk7rI44VSPVpd9NrOAoYrlSUkOQl4xd7iQJF6ey++kH7/eQbLzWFIzs3+Wgef0P2/2LHuyntEHZNGbPeWwSL2tgyPnHpd2qTI5RI=","n":200000};</script>
 <title>VolleyStat Pro Cloud</title>
 <style>
 /* =========================================================
@@ -959,6 +959,7 @@ html[data-campo=taraflex] #smpPlayers .smprete, html[data-campo=parquet] #smpPla
   background:radial-gradient(120% 90% at 50% 40%, #14306b 0%, #0b1d45 45%, #050c1f 100%);
   font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; animation:cbApri .28s ease both; transition:opacity .4s ease, transform .4s ease }
 #vsCambio.cb-all{ --cb:#22c55e; --cb2:#9ef0b8; background:radial-gradient(120% 90% at 50% 40%, #0f3b3a 0%, #0a2530 45%, #04101a 100%) }
+#vsCambio.cb-adm{ --cb:#a855f7; --cb2:#e9d5ff; background:radial-gradient(120% 90% at 50% 40%, #2e1a5c 0%, #1a1238 45%, #0a0618 100%) }
 #vsCambio.cb-via{ opacity:0; transform:scale(1.03); pointer-events:none }
 #vsCambio .cb-alone{ position:absolute; width:480px; height:480px; border-radius:50%; top:50%; left:50%; margin:-300px 0 0 -240px;
   background:radial-gradient(circle, color-mix(in srgb, var(--cb) 34%, transparent) 0%, transparent 68%); filter:blur(10px); animation:spRespira 2.6s ease-in-out infinite }
@@ -986,6 +987,80 @@ html[data-campo=taraflex] #smpPlayers .smprete, html[data-campo=parquet] #smpPla
 .mq-tab tr.noi td{ background:rgba(37,99,235,.16); font-weight:700 } .mq-cl summary{ cursor:pointer; font-weight:650; margin-top:8px }
 .mq-riga{ display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.04) }
 html.palestra .mq-tab td{ border-top-color:rgba(15,23,42,.1) } html.palestra .mq-riga{ background:#f1f3f6 }
+.so-foglio{ margin-top:14px; padding:12px; border-radius:12px; border:1px dashed rgba(255,255,255,.16) } .so-foglio .ad-adcard{ margin-top:8px }
+.mq-fotoaz{ justify-content:center; margin:-4px 0 10px } .mq-fotoaz label{ cursor:pointer }
+/* 19 dicembre: allenamento a schermo intero */
+html.al-full, html.al-full body{ overflow:hidden }
+#alFull{ position:fixed; inset:0; z-index:950; display:flex; flex-direction:column; gap:8px; padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--bg,#081226); color:var(--txt,#e5e7eb); touch-action:manipulation; user-select:none; -webkit-user-select:none }
+#alFull.hide{ display:none }
+.af-top{ display:flex; align-items:center; gap:10px } .af-tit{ flex:1; min-width:0; display:flex; flex-direction:column } .af-tit b{ font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .af-tit span{ font-size:12px; color:var(--muted) }
+.af-x,.af-und{ width:44px; height:44px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:inherit; font-size:20px; cursor:pointer }
+.af-und:disabled{ opacity:.35 }
+.af-fond{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none } .af-fond::-webkit-scrollbar{ display:none }
+.af-fond button{ flex:1 0 auto; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit; font:inherit; font-weight:650; font-size:14px; cursor:pointer }
+.af-fond button.on{ background:#22c55e; border-color:#22c55e; color:#052e16 } .af-fond em{ font-style:normal; font-size:11px; opacity:.8 }
+.af-corpo{ flex:1; min-height:0; display:flex; flex-direction:column; gap:8px }
+.af-campo-w{ flex:1; min-height:0; display:flex; flex-direction:column; gap:6px }
+.af-rete{ height:10px; border-radius:3px; background:repeating-linear-gradient(90deg,#fff 0 6px, rgba(255,255,255,.25) 6px 12px); position:relative }
+.af-rete span{ position:absolute; right:6px; top:-16px; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em }
+.af-campo{ flex:1; min-height:180px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1.25fr; gap:0; border:3px solid var(--campo-linea,#fff);
+  background:var(--campo-in,#14365e); border-radius:4px; position:relative }
+.af-campo::before{ content:''; position:absolute; left:0; right:0; top:40%; border-top:2px dashed var(--campo-linea,#fff); opacity:.7; pointer-events:none }
+.af-z{ position:relative; display:flex; align-items:center; justify-content:center; padding:6px; border:1px solid rgba(255,255,255,.08); min-width:0 }
+.af-z.af-sopra,.af-panca.af-sopra{ background:rgba(250,204,21,.22); box-shadow:inset 0 0 0 2px #facc15 }
+.af-zn{ position:absolute; left:6px; top:4px; font-size:11px; font-weight:800; opacity:.55 } .af-vuota{ font-size:11px; opacity:.6 }
+.af-tk{ position:relative; width:72px; height:72px; border-radius:50%; border:3px solid rgba(255,255,255,.9); background:#f97316; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font:inherit; cursor:grab; box-shadow:0 6px 16px rgba(0,0,0,.35); padding:0; overflow:visible; touch-action:none }
+.af-tk img{ position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; opacity:.55 }
+.af-tk b{ position:relative; font-size:22px; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.6) } .af-tk span{ position:relative; font-size:10px; font-weight:700; max-width:66px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 3px rgba(0,0,0,.7) }
+.af-tk i{ position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); font-style:normal; font-size:10px; font-weight:700; white-space:nowrap; background:#0b1222; color:#e5e7eb; padding:1px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.2) }
+.af-tk.on{ background:#2563eb; border-color:#facc15; box-shadow:0 0 0 4px rgba(250,204,21,.45), 0 6px 16px rgba(0,0,0,.35) }
+.af-tk.af-via{ opacity:.3 } .af-fant{ position:fixed !important; z-index:1000; pointer-events:none; transform:scale(1.1); opacity:.92 }
+.af-panca{ border-radius:12px; padding:6px 8px 12px; background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.16) }
+.af-pt{ display:block; font-size:11px; color:var(--muted); margin-bottom:4px } .af-pl{ display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px }
+.af-pl .af-tk{ flex:0 0 auto; width:58px; height:58px; background:#475569 } .af-pl .af-tk b{ font-size:18px } .af-pl .af-tk.on{ background:#2563eb }
+.af-voti-w{ display:flex; flex-direction:column; gap:6px } .af-ult{ margin:0; font-size:13px; color:var(--muted); text-align:center; min-height:18px }
+.af-voti{ display:grid; gap:8px } .af-voti .al-v{ min-height:64px }
+@media (orientation:landscape) and (min-width:700px){
+  .af-corpo{ flex-direction:row } .af-campo-w{ flex:1.4 } .af-voti-w{ flex:1; justify-content:center } .af-voti{ grid-template-columns:repeat(2,minmax(0,1fr)) !important } .af-voti .al-v{ min-height:78px }
+}
+@media print{ #alFull{ display:none !important } }
+/* 19 dicembre: versione vecchia */
+#vsVecchia{ position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:20px;
+  background:radial-gradient(120% 90% at 50% 35%, #14306b 0%, #0b1d45 45%, #050c1f 100%); color:#fff }
+#vsVecchia .vv-box{ max-width:440px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:10px }
+#vsVecchia .vv-ic{ width:84px; height:84px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:44px; background:rgba(249,115,22,.18); color:#fdba74; box-shadow:inset 0 0 0 2px rgba(249,115,22,.5) }
+#vsVecchia h2{ margin:8px 0 0; font-size:26px } #vsVecchia p{ margin:0; color:#c7d2fe; line-height:1.45 } #vsVecchia .vv-sub{ font-size:13px; color:#94a3b8 }
+#vsVecchia .vv-bt{ margin-top:10px; min-height:48px; padding:0 22px; font-size:16px; text-decoration:none; display:inline-flex; align-items:center }
+#vsVerAvv{ position:fixed; left:12px; right:12px; top:calc(64px + env(safe-area-inset-top,0px)); z-index:9000; padding:10px 14px; border-radius:12px; background:#7c2d12; color:#fff; font-size:13.5px; box-shadow:0 8px 24px rgba(0,0,0,.4); text-align:center }
+@media print{ #vsVecchia, #vsVerAvv{ display:none !important } }
+/* 15 dicembre: la barra dentro la Partita */
+.subp{ position:relative; display:flex; gap:4px; padding:4px; margin:0 0 12px; border-radius:12px;
+  background:rgba(13,22,44,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.08); overflow-x:auto; scrollbar-width:none }
+.subp::-webkit-scrollbar{ display:none }
+.subp button{ flex:1 0 auto; min-height:38px; padding:0 14px; border:0; border-radius:9px; background:transparent; color:inherit; font:inherit; font-size:14px; font-weight:650; opacity:.72; cursor:pointer; white-space:nowrap }
+.subp button.on{ background:#2563eb; color:#fff; opacity:1; box-shadow:0 2px 10px rgba(37,99,235,.35) }
+html.palestra .subp{ background:rgba(255,255,255,.94); border-color:rgba(15,23,42,.1) }
+@media print{ .subp{ display:none !important } }
+/* 15 dicembre: Persone della societa' in ordine */
+.pe-top{ display:flex; gap:10px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap } .pe-top .stf-bar{ flex:1 1 auto; margin:0 }
+.pe-g{ margin-top:14px } .pe-gt{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0 2px 6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted2) }
+.pe-gt .sub{ text-transform:none; letter-spacing:0; font-size:12px }
+.pe-r{ display:grid; grid-template-columns:40px minmax(0,1fr) auto; gap:4px 12px; align-items:center; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.06); margin-bottom:6px }
+.pe-av{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff }
+.pe-av.off{ background:rgba(255,255,255,.08); color:var(--muted) }
+.pe-c{ min-width:0; display:flex; flex-direction:column; gap:3px } .pe-n{ font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.pe-t{ display:flex; flex-wrap:wrap; gap:4px; align-items:center }
+.pe-p{ font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(255,255,255,.08) }
+.pe-p.p-admin{ background:rgba(168,85,247,.2); color:#d8b4fe } .pe-p.p-allenatore{ background:rgba(34,197,94,.18); color:#86efac } .pe-p.p-scout{ background:rgba(249,115,22,.18); color:#fdba74 }
+.pe-sq{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100% }
+.pe-s{ font-size:12px; color:var(--muted) } .pe-no{ color:#fca5a5; font-weight:700 }
+.pe-az{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end } .pe-x{ min-width:34px; font-size:17px; line-height:1 }
+.pe-form{ margin-top:14px; padding:14px; border-radius:14px; border:1px solid rgba(37,99,235,.45); background:rgba(37,99,235,.07) } .pe-ft{ margin:0 0 10px; font-size:15px }
+@media (max-width:560px){ .pe-r{ grid-template-columns:40px minmax(0,1fr) } .pe-az{ grid-column:1 / -1; justify-content:flex-start; padding-left:52px } }
+html.palestra .pe-r{ background:#f6f7f9; border-color:rgba(15,23,42,.08) } html.palestra .pe-p{ background:#eef1f5 }
+html.palestra .pe-p.p-admin{ color:#7e22ce; background:#f3e8ff } html.palestra .pe-p.p-allenatore{ color:#15803d; background:#dcfce7 } html.palestra .pe-p.p-scout{ color:#c2410c; background:#ffedd5 }
 /* 14 dicembre: profili e squadre di una persona */
 .ad-ruoli .lbl, #adUteSqBox .lbl{ display:block; font-size:11.5px; color:var(--muted2); font-weight:650; margin-bottom:6px }
 .ad-ruoli{ grid-column:span 2 } .ad-adrow .tagst.sq{ max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -3861,7 +3936,7 @@ th[data-ord]{ cursor:pointer; user-select:none } th.ord-giu::after{ content:' �
 .vt-cr{ display:grid; grid-template-columns:24px minmax(0,1fr) 30px 44px 52px; gap:8px; align-items:center; width:100%; min-height:44px; padding:0 10px;
   border:0; border-radius:12px; background:transparent; color:var(--txt); font:inherit; font-size:14px; text-align:left; cursor:pointer; margin-bottom:3px }
 .vt-cr.vt-ct{ min-height:0; color:var(--muted); font-size:11.5px; cursor:default; margin-bottom:4px }
-.vt-cr>:nth-child(3),.vt-cr>:nth-child(4),.vt-cr>:nth-child(5){ text-align:right }
+.vt-cr>:nth-child(3),.vt-cr>:nth-child(4),.vt-cr>:nth-child(5){ text-align:right; font-variant-numeric:tabular-nums } .vt-cr>:nth-child(5){ justify-self:end }
 .vt-cr:not(.vt-ct):hover{ background:var(--panel2) }
 .vt-cr.mia{ background:#2a1a10; box-shadow:inset 4px 0 0 var(--home) } .vt-cr.mia .vt-cn{ color:#ff9a66; font-weight:700 }
 .vt-cr.on{ outline:2px solid var(--away); outline-offset:-2px; background:#13243f }
@@ -3903,7 +3978,10 @@ th[data-ord]{ cursor:pointer; user-select:none } th.ord-giu::after{ content:' �
   .vt-vs{ flex-direction:column; align-items:stretch; gap:8px }
   .vt-rete{ width:100%; height:3px; flex:0 0 3px; background:repeating-linear-gradient(90deg,#fff 0 8px, rgba(255,255,255,.18) 8px 16px) }
   .vt-ch{ flex-wrap:wrap } .vt-ch input{ width:auto; flex:1 1 120px }
-  .vt-cr{ grid-template-columns:20px minmax(0,1fr) 26px 38px auto; gap:6px; padding:0 8px } .vt-rob{ padding:3px 7px }
+  /* 15 dicembre: colonne fisse, cosi' Pt, V-P e Rosa stanno in colonna su ogni riga */
+  .vt-cr{ grid-template-columns:20px minmax(0,1fr) 24px 34px 66px; gap:6px; padding:0 8px; font-size:13.5px } .vt-rob{ padding:2px 6px; min-height:24px; font-size:11.5px; gap:2px }
+  .vt-cr>:nth-child(5){ justify-self:end; max-width:66px; white-space:nowrap; font-size:12px }
+  .vt-cr .vt-cn{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.25 }
   .vt-f b,.vt-f span,.vt-f em{ overflow-wrap:anywhere }
   .vt-sq b{ font-size:21px } .vt-stato{ margin-left:0; width:100% } .vt-vista{ margin-left:0 }
   .vt-hb .btn{ flex:1 1 auto }
@@ -4463,6 +4541,8 @@ window.VSSplash=function(nome, forza, sesso){
   <p class="solo-voce" id="vocePasso" aria-live="polite" aria-atomic="true"></p>
 
   <main>
+    <!-- 15 dicembre: dentro la Partita, Gara · Rilevazione · Tabellino · Analisi -->
+    <nav class="subp hide" id="subPartita" aria-label="Partita"></nav>
     <!-- ======== SQUADRE (Fase 2) ======== -->
     <section data-view="squadre" class="hide">
 
@@ -5596,6 +5676,7 @@ window.VSSplash=function(nome, forza, sesso){
       <div class="card">
         <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <h2 style="margin:0;flex:1">Rileva <span class="count" id="alTot"></span></h2>
+          <button class="btn btn-sm btn-primary" id="alFullBt" type="button" title="Il campo con le giocatrici, a tutto schermo">⛶ Schermo intero</button>
           <button class="btn btn-sm btn-ghost hide" id="alAppello" type="button">Fai l’appello</button>
           <button class="btn btn-sm btn-ghost btn-voce" id="alVoce" type="button" title="Rileva a voce: «sette positiva», «Rossi errore»" aria-label="Rilevazione a voce">🎙 Voce</button>
           <button class="btn btn-sm btn-ghost" id="alTasti" type="button" title="Scegli quali tasti usare per ogni fondamentale e cosa c’è scritto sotto">Tasti</button>
@@ -5641,7 +5722,6 @@ window.VSSplash=function(nome, forza, sesso){
 
       <div class="anav chips" id="adNav">
         <button class="chip chip-sm on" data-ad="squadre" type="button">Società e squadre</button>
-        <button class="chip chip-sm" data-ad="campionati" type="button">Campionati</button>
         <button class="chip chip-sm" data-ad="utenti" type="button">Persone</button>
         <button class="chip chip-sm" data-ad="accessi" type="button">Registro</button>
       </div>
@@ -5717,10 +5797,10 @@ window.VSSplash=function(nome, forza, sesso){
       <!-- ---- SOCIETA' E SQUADRE (anagrafica del foglio) ---- -->
       <div class="sheet adg" data-adg="squadre">
         <div class="shead">
-          <h2>Anagrafica del foglio <span class="count" id="adSocCount">0</span></h2>
-          <p>Le società e le squadre come sono scritte nel foglio Google: servono ai
-             profili (a quale società appartiene chi entra) e a portare le rose sugli
-             altri dispositivi. Di solito non serve toccarle.</p>
+          <h2>Nuova società <span class="count" id="adSocCount" title="Società del foglio senza squadre nei campionati">0</span></h2>
+          <p>Le società che compaiono nei campionati le trovi con <b>Vedi società</b>, qui sopra:
+             lì c’è anche come sono scritte nel foglio Google. Qui ne aggiungi una nuova e
+             vedi quelle del foglio che non hanno ancora squadre nei campionati.</p>
         </div>
         <div class="body">
           <div class="row">
@@ -5802,35 +5882,21 @@ window.VSSplash=function(nome, forza, sesso){
       </div>
 
 
-      <!-- 7 dicembre: l'accesso delle atlete -->
-      <div class="sheet adg hide" data-adg="utenti" id="aaSheet">
-        <div class="shead">
-          <h2>Accesso delle atlete <span class="count" id="aaCount">0</span></h2>
-          <p>Ogni atleta entra con <b>Nome Cognome</b> e un PIN provvisorio di sei cifre,
-             che al primo accesso cambia con uno suo. Finché non lo cambia, il provvisorio
-             lo vedi qui; dopo vedi solo che l’ha cambiato, e se lo dimentica lo reimposti.</p>
-        </div>
-        <div class="body">
-          <div class="chips" id="aaSq"></div>
-          <div class="row" style="margin:10px 0;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-sm btn-green" id="aaTutte" type="button">Crea gli accessi che mancano</button>
-            <button class="btn btn-sm btn-ghost" id="aaStampa" type="button">🖨 Biglietti da consegnare</button>
-            <button class="btn btn-sm btn-ghost" id="aaLeggi" type="button">Aggiorna</button>
-          </div>
-          <div id="aaList"></div>
-        </div>
-      </div>
-
       <!-- ---- UTENTI ---- -->
       <div class="sheet adg hide" data-adg="utenti">
         <div class="shead">
           <h2>Persone della società <span class="count" id="adUteCount">0</span></h2>
-          <p>Tutti quelli che lavorano con la squadra, in un elenco solo. Chi ha un
-             <b>PIN</b> entra nell’app con il suo incarico; chi non ce l’ha è solo un
-             nome, da mettere negli incarichi di gara. Il PIN non viene scritto da
-             nessuna parte: chi lo dimentica ne riceve uno nuovo.</p>
+          <p>Chi lavora con le squadre. Con il <b>PIN</b> entra nell’app con i suoi profili;
+             senza PIN è solo un nome. Il PIN non resta scritto da nessuna parte: chi lo
+             dimentica ne riceve uno nuovo.</p>
         </div>
         <div class="body">
+          <div class="pe-top">
+            <div class="stf-bar" id="adUteFiltri"></div>
+            <button class="btn btn-sm btn-primary" id="btnPeNuova" type="button">＋ Nuova persona</button>
+          </div>
+          <div class="pe-form hide" id="adUteForm">
+          <h3 class="pe-ft" id="adUteFormT">Nuova persona</h3>
           <div class="inline" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
             <div><label for="adUteNome">Nome</label>
               <input id="adUteNome" autocomplete="off" placeholder="Come lo scrive entrando"></div>
@@ -5849,10 +5915,29 @@ window.VSSplash=function(nome, forza, sesso){
           </div>
           <div class="row" style="margin-top:10px">
             <button class="btn btn-sm btn-primary" id="btnAdUte" type="button" style="flex:0 0 auto">Aggiungi</button>
-            <button class="btn btn-sm btn-ghost hide" id="btnAdUteAnnulla" type="button" style="flex:0 0 auto">Annulla</button>
+            <button class="btn btn-sm btn-ghost" id="btnAdUteAnnulla" type="button" style="flex:0 0 auto">Annulla</button>
           </div>
-          <div class="stf-bar" id="adUteFiltri" style="margin-top:14px"></div>
+          </div>
           <div id="adUteList" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <!-- 7 dicembre: l'accesso delle atlete -->
+      <div class="sheet adg hide" data-adg="utenti" id="aaSheet">
+        <div class="shead">
+          <h2>Accesso delle atlete <span class="count" id="aaCount">0</span></h2>
+          <p>Ogni atleta entra con <b>Nome Cognome</b> e un PIN provvisorio di sei cifre,
+             che al primo accesso cambia con uno suo. Finché non lo cambia, il provvisorio
+             lo vedi qui; dopo vedi solo che l’ha cambiato, e se lo dimentica lo reimposti.</p>
+        </div>
+        <div class="body">
+          <div class="chips" id="aaSq"></div>
+          <div class="row" style="margin:10px 0;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-sm btn-green" id="aaTutte" type="button">Crea gli accessi che mancano</button>
+            <button class="btn btn-sm btn-ghost" id="aaStampa" type="button">🖨 Biglietti da consegnare</button>
+            <button class="btn btn-sm btn-ghost" id="aaLeggi" type="button">Aggiorna</button>
+          </div>
+          <div id="aaList"></div>
         </div>
       </div>
 
@@ -18496,9 +18581,10 @@ var INCARICHI = [
      mestiere diverso. */
   {k:'scout', riga:'Rileva e analizza', ico:'rilevazione', nome:'Match analyst', breve:'rileva',
    desc:'Rilevazione, analisi, report, archivio della stagione e rose delle avversarie. '+
-        'Gli allenamenti li vede, ma non li scrive.',
+        'Gli allenamenti sono dell\u2019allenatore: il match analyst non li vede.',
    p:['rilScelte','punteggio','cambi','formazioni','rose','gara','archivia'],
-   schede:['squadre','gara','rilevazione','tabellino','analisi','stagione','allenamento','storicoall','atlete','impostazioni']},
+   /* 19 dicembre: ogni profilo vede solo il suo lavoro: niente Allenamento */
+   schede:['squadre','gara','rilevazione','tabellino','analisi','stagione','impostazioni']},
 
   /* Entra solo col suo profilo, legato a una riga della rosa: vede la
      sua pagina e basta. Non compare fra i posti dell'ingresso. */
@@ -18566,6 +18652,16 @@ var Ruoli = {
     Cfg.incarico=k; Cfg.role = (k==='allenatore') ? 'coach' : 'scout';
     Store.set(K.cfg, Cfg);
     if(Cfg.utenteId) Store.set('vsp.prof.'+Cfg.utenteId, k);
+    if(prima!==k && !window.__vsNoCambio && document.body && window.Area){
+      var d=this.def(k), ic={admin:'admin', allenatore:'panchina', scout:'rilevazione', atleta:'atlete'}[k]||'staff';
+      var cls={admin:'cb-adm', allenatore:'cb-all', scout:'cb-gara'}[k]||'cb-gara', self=this;
+      Area.carica('', function(){ self._passa(k, prima); }, {cls:cls, ico:ic, pre:'Ora lavori come', t:d.nome, sub:d.riga});
+      return true;
+    }
+    this._passa(k, prima);
+    return true;
+  },
+  _passa:function(k, prima){
     if(prima!==k){ try{
       App.view=''; App.meta(); App.buildTabs();
       if(Cfg.role==='coach') Poll.start(); else Poll.stop();
@@ -19687,17 +19783,45 @@ var Nav = {
 
   /** La barra, uguale su ogni schermo: al massimo cinque voci, la
    *  prima è il mestiere di chi guarda, l'ultima raccoglie il resto. */
+  /* 15 dicembre: Gara, Rilevazione, Tabellino e Analisi sono una voce
+     sola, «Partita»: dentro, una barra per passare dall'una all'altra.
+     Senza una partita aperta sarebbero quattro voci quasi vuote. */
+  PARTITA:['gara','rilevazione','tabellino','analisi'],
+  partitaDi:function(){ var m=this.perMe(); return this.PARTITA.filter(function(k){ return m[k]; }); },
+  apriPartita:function(){
+    var P=this.partitaDi(); if(!P.length) return;
+    var u=this.ultimaP;
+    if(P.indexOf(u)<0){
+      var aperta=false; try{ aperta=!!(window.Match && Match.cur && Match.cur()); }catch(e){}
+      u = (aperta && P.indexOf('rilevazione')>=0) ? 'rilevazione' : P[0];
+    }
+    App.go(u);
+  },
+  /** la barra dentro la Partita */
+  sotto:function(){
+    var bar=document.getElementById('subPartita'); if(!bar) return;
+    var P=this.partitaDi(), v=App.view, dentro=P.length>1 && P.indexOf(v)>=0;
+    bar.classList.toggle('hide', !dentro);
+    if(!dentro) return;
+    this.ultimaP=v;
+    var m=this.perMe();
+    bar.innerHTML=P.map(function(k){ return '<button type="button" data-subp="'+k+'"'+(k===v?' class="on" aria-current="page"':'')+'>'+esc(k==='gara'?'Gara':m[k])+'</button>'; }).join('');
+    if(!bar.__l){ bar.__l=1; bar.addEventListener('click', function(e){ var b=e.target.closest('[data-subp]'); if(b) App.go(b.dataset.subp); }); }
+  },
   voci:function(){
     var self=this, v=App.view;
-    var ordine=tabsPerMe();                 /* già nell'ordine dell'incarico */
+    var ordine=tabsPerMe();                 /* già nell'ordine dell'incarico */
     var m={}; ordine.forEach(function(t){ m[t[0]]=t[1]; });
+    var P=this.PARTITA.filter(function(k){ return m[k]; }), uniti=P.length>1;
     var lavoro=[], servizio=[];
     ordine.forEach(function(t){
+      if(uniti && P.indexOf(t[0])>=0){ if(lavoro.indexOf('__partita')<0) lavoro.push('__partita'); return; }
       (self.SERVIZIO.indexOf(t[0])>=0 ? servizio : lavoro).push(t[0]);
     });
     var inBarra=lavoro.slice(0, this.IN_BARRA);
     var sotto  =lavoro.slice(this.IN_BARRA).concat(servizio);
     var out=inBarra.map(function(k){
+      if(k==='__partita') return {k:'__partita', et:'Partita', ico:self.ICO.gara, on:P.indexOf(v)>=0, gruppo:P};
       return {k:k, et:m[k], ico:self.ICO[k]||self.ICO.piu, on:(v===k)};
     });
     if(sotto.length) out.push({k:'__altro', et:'Altro', ico:this.ICO.piu,
@@ -19726,6 +19850,7 @@ var Nav = {
         var b=e.target.closest('[data-nav]'); if(!b) return;
         var k=b.dataset.nav;
         if(k==='__altro') return Nav.apriAltro();
+        if(k==='__partita') return Nav.apriPartita();
         App.go(k);
       });
       var fg=document.getElementById('piuFoglio');
@@ -23176,6 +23301,12 @@ var Vetrina = {
       var altre=this.societa(this.vociTutte()).ord.filter(function(k){ return k!==s.k; }).map(function(k){ return k; });
       var tutte=this.societa(this.vociTutte()).S;
       var uniti=Societa.unite(s.nome);
+      var bs=Admin.socFoglio(s.nome);
+      var foglioH='<div class="so-foglio" data-anag="1"><b class="vt-tit">Nel foglio Google</b>'+
+        '<p class="hint">Serve a due cose: dire a quale società appartiene chi entra nell’app (in Persone) e portare le rose di queste squadre sugli altri dispositivi.'+
+        (bs ? ' Le squadre qui sotto sono quelle registrate nel foglio.' : '')+'</p>'+
+        (bs ? Admin.cartaSoc(bs) : '<p class="hint">Questa società non è ancora nel foglio.</p><button class="btn btn-sm btn-primary" data-socfoglio="'+esc(s.nome)+'" type="button">Aggiungila al foglio</button>')+
+      '</div>';
       h+='<aside class="so-imp"><b class="vt-tit">Impostazioni della società</b>'+
         '<label class="stf"><span>Nome</span><input id="soNome" value="'+esc(s.nome)+'" maxlength="60" autocomplete="off"></label>'+
         '<button class="btn btn-sm btn-primary" data-soset="nome" type="button">Cambia nome</button>'+
@@ -23188,6 +23319,7 @@ var Vetrina = {
         '<button class="btn btn-sm btn-ghost" data-soset="unisci" type="button">Unisci</button>'+
         (uniti.length ? '<div class="so-uni"><span class="hint">Nomi uniti a questa società:</span>'+uniti.map(function(u){
           return '<span class="so-un">'+esc(u.nome)+' <button class="btn btn-sm btn-ghost" data-soset="separa" data-k="'+esc(u.k)+'" type="button" title="Torna una società a parte">Separa</button></span>'; }).join('')+'</div>' : '')+
+        foglioH+
         '<div class="hr"></div><button class="btn btn-sm btn-danger" data-soset="elimina" type="button">Elimina la società</button>'+
       '</aside>';
     }
@@ -23235,6 +23367,7 @@ var Vetrina = {
       var r=e.target.closest('[data-sqr]');
       if(r){ e.stopPropagation(); self.rosaDaElenco(self._V[parseInt(r.dataset.sqr,10)]); return; }
       if(e.target.closest('.so-lg')) return;
+      if(e.target.closest('[data-anag]')){ if(window.Admin) Admin.clicAnag(e); return; }
       var ap=e.target.closest('[data-soap]'); if(ap){ self.socAperta=ap.dataset.soap; self.ridisegna(); el.scrollIntoView({block:'start'}); return; }
       if(e.target.closest('[data-soback]')){ self.socAperta=''; self.ridisegna(); return; }
       var ss=e.target.closest('[data-soset]'); if(ss){ self.azioneSoc(ss.dataset.soset, ss); return; }
@@ -23647,7 +23780,10 @@ var Allena = {
     if(v==='EB'){ s.tocchi.push({a:'', f:this.fond, v:'EB', t:Date.now()}); s.agg=nowIso(); this.save(); this.render();
       $('#alUltimo').textContent='Errore in battuta (EB): non conta per le ricevitrici'; return; }
     if(!this.atl){ toast('Prima tocca l’atleta','err'); return; }
-    s.tocchi.push({a:this.atl, f:this.fond, v:v, t:Date.now()});
+    var tc={a:this.atl, f:this.fond, v:v, t:Date.now()};
+    /* 19 dicembre: a schermo intero si sa anche la zona del campo */
+    var zz=window.AllenaFull && AllenaFull.zonaDi(s, this.atl); if(zz) tc.z=zz;
+    s.tocchi.push(tc);
     s.agg=nowIso(); this.save(); this.render();
     var p=this.rosa(s.squadraId).filter(function(x){ return x.id===Allena.atl; })[0];
     $('#alUltimo').textContent=(p?this.nomeAtl(p):'')+' · '+this.nomeFond(this.fond)+' '+v+' '+(VOTI_DICE[this.fond][v]||'');
@@ -23742,6 +23878,7 @@ var Allena = {
       var b=$('#alAnalizza'); if(b){ b.disabled=!n; b.textContent='📊 Analizza '+(n||'')+(n===1?' seduta':' sedute'); } });
     $('#alVoti').addEventListener('click', function(e){ var b=e.target.closest('[data-v]'); if(b) self.segna(b.dataset.v); });
     $('#alAnnulla').addEventListener('click', function(){ self.annulla(); });
+    $('#alFullBt').addEventListener('click', function(){ AllenaFull.apri(); });
     $('#obBox').addEventListener('click', function(e){
       var s=self.seduta(), R=s ? self.rosa(s.squadraId) : [];
       if(e.target.closest('[data-obregole]')){ Obiettivi.apriRegole(); return; }
@@ -23894,6 +24031,7 @@ var Allena = {
     this.renderStorico();
   },
   renderRiepilogo:function(s, R){
+    if(window.AllenaFull && AllenaFull.aperto) AllenaFull.render();
     var b=$('#alRiep'), self=this;
     var pres = s && s.presenti ? '<p class="sub" style="margin:0 0 8px">Presenti '+s.presenti.length+' su '+R.length+
       (R.length>s.presenti.length ? ' · assenti: '+R.filter(function(p){ return s.presenti.indexOf(p.id)<0; }).map(function(p){ return esc(p.surname||('#'+p.number)); }).join(', ') : '')+'</p>' : '';
@@ -24488,7 +24626,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.24.0';
+var APP_VER = '2.26.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24657,6 +24795,140 @@ var MieSquadre = {
 };
 
 /* ---------- l'appello di ogni seduta ---------- */
+/* =========================================================
+   19 dicembre: la rilevazione dell'allenamento a schermo intero,
+   come in partita. In alto i fondamentali, al centro il campo con
+   le giocatrici (si trascinano nelle zone o si toccano per sceglierle,
+   le altre aspettano in panchina), in basso i tasti del voto.
+   La disposizione resta nella seduta (s.campo = {zona: id}); ogni
+   tocco si porta dietro la zona da cui e' partito.
+   ========================================================= */
+var AllenaFull = {
+  aperto:false, sel:'',
+  ZONE:[4,3,2,5,6,1],
+  zonaDi:function(s, pid){ if(!s || !s.campo || !pid) return 0; var z=0; Object.keys(s.campo).forEach(function(k){ if(s.campo[k]===pid) z=+k; }); return z; },
+  apri:function(){
+    var s=Allena.seduta();
+    if(!s){ toast('Scegli la data e la squadra','err'); return; }
+    if(!Allena.rosa(s.squadraId).length){ toast('Questa squadra non ha la rosa','err'); return; }
+    var d=document.getElementById('alFull');
+    if(!d){
+      d=document.createElement('div'); d.id='alFull'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Rilevazione dell’allenamento');
+      document.body.appendChild(d);
+      this.lega(d);
+    }
+    this.aperto=true; d.classList.remove('hide'); document.documentElement.classList.add('al-full');
+    try{ if(document.documentElement.requestFullscreen && !document.fullscreenElement && !window.__vsNoCambio) document.documentElement.requestFullscreen().catch(function(){}); }catch(e){}
+    this.render();
+  },
+  chiudi:function(){
+    this.aperto=false; var d=document.getElementById('alFull'); if(d) d.classList.add('hide');
+    document.documentElement.classList.remove('al-full');
+    try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){}
+    Allena.render();
+  },
+  render:function(){
+    var d=document.getElementById('alFull'); if(!d || !this.aperto) return;
+    var s=Allena.seduta(); if(!s){ this.chiudi(); return; }
+    var self=this, puo=Ruoli.puo('allena'), R=Appello.presenti(s, Allena.rosa(s.squadraId)), C=s.campo||{};
+    var inCampo={}; Object.keys(C).forEach(function(z){ if(R.some(function(p){ return p.id===C[z]; })) inCampo[C[z]]=+z; else delete C[z]; });
+    var FON=Allena.fondAttivi(), f=Allena.fond;
+    var tok=function(p){
+      var c=Allena.conta(s.tocchi.filter(function(t){ return t.a===p.id && t.f===f; }));
+      return '<button type="button" class="af-tk'+(Allena.atl===p.id?' on':'')+'" data-afp="'+esc(p.id)+'" aria-pressed="'+(Allena.atl===p.id)+'" aria-label="'+esc(Allena.nomeAtl(p))+'">'+
+        (p.foto?'<img src="'+p.foto+'" alt="">':'')+'<b>'+esc(p.number||'')+'</b><span>'+esc(p.surname||'')+'</span>'+
+        (c.n?'<i>'+c.n+' · '+Soglie.pc('allena', f, c.pcPos)+'</i>':'')+'</button>';
+    };
+    var zona=function(z){
+      var pid=C[z], p=pid ? R.filter(function(x){ return x.id===pid; })[0] : null;
+      return '<div class="af-z" data-afz="'+z+'"><span class="af-zn">'+z+'</span>'+(p?tok(p):'<span class="af-vuota">'+(self.sel?'metti qui':'')+'</span>')+'</div>';
+    };
+    var panca=R.filter(function(p){ return !inCampo[p.id]; });
+    var TT=Allena.tasti(f), liv={'#':4,'+':3,'!':2,'-':1,'=':0};
+    var p0=R.filter(function(x){ return x.id===Allena.atl; })[0];
+    d.innerHTML=
+      '<div class="af-top">'+
+        '<button type="button" class="af-x" data-afx="1" aria-label="Chiudi lo schermo intero">✕</button>'+
+        '<div class="af-tit"><b>'+esc(s.squadra||'')+'</b><span>'+esc(s.data||'')+' · '+s.tocchi.length+(s.tocchi.length===1?' tocco':' tocchi')+'</span></div>'+
+        '<button type="button" class="af-und" data-afund="1"'+(puo && s.tocchi.length?'':' disabled')+' aria-label="Annulla l’ultimo">↶</button>'+
+      '</div>'+
+      '<div class="af-fond" role="group" aria-label="Fondamentale">'+FON.map(function(x){
+        var n=s.tocchi.filter(function(t){ return t.f===x[0]; }).length;
+        return '<button type="button" data-aff="'+x[0]+'"'+(x[0]===f?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(x[1])+(n?' <em>'+n+'</em>':'')+'</button>';
+      }).join('')+'</div>'+
+      '<div class="af-corpo">'+
+        '<div class="af-campo-w"><div class="af-rete" aria-hidden="true"><span>rete</span></div>'+
+        '<div class="af-campo">'+this.ZONE.map(zona).join('')+'</div>'+
+        '<div class="af-panca" data-afz="0"><span class="af-pt">'+(panca.length?'In panchina · trascina in campo o tocca':'Tutte in campo')+'</span><div class="af-pl">'+panca.map(tok).join('')+'</div></div></div>'+
+        '<div class="af-voti-w">'+
+          '<p class="af-ult" aria-live="polite">'+(p0 ? '<b>'+esc(Allena.nomeAtl(p0))+'</b> · '+esc(Allena.nomeFond(f)) : 'Tocca una giocatrice')+'</p>'+
+          '<div class="af-voti" style="grid-template-columns:repeat('+Math.min(TT.length,3)+',minmax(0,1fr))">'+TT.map(function(v){
+            if(v==='EB') return '<button type="button" class="al-v veb" data-afv="EB"'+(puo?'':' disabled')+'><b>EB</b><span>errore in battuta</span></button>';
+            return '<button type="button" class="al-v v'+liv[v]+'" data-afv="'+esc(v)+'"'+(puo && p0?'':' disabled')+'><b>'+esc(v)+'</b><span>'+esc(Allena.dice(f, v))+'</span></button>';
+          }).join('')+'</div>'+
+        '</div>'+
+      '</div>';
+  },
+  metti:function(pid, z){
+    var s=Allena.seduta(); if(!s || !pid) return;
+    if(!Ruoli.puo('allena')) return nego('allena');
+    var C=s.campo||(s.campo={}), da=this.zonaDi(s, pid);
+    if(z){ var altra=C[z]; if(da){ if(altra) C[da]=altra; else delete C[da]; } else if(altra){ /* chi era li' torna in panchina */ }
+      C[z]=pid; }
+    else if(da) delete C[da];
+    s.agg=nowIso(); Allena.save(); this.render();
+  },
+  lega:function(d){
+    var self=this, drag=null;
+    d.addEventListener('click', function(e){
+      if(drag && drag.mosso) return;
+      var b;
+      if(e.target.closest('[data-afx]')){ self.chiudi(); return; }
+      if(e.target.closest('[data-afund]')){ Allena.annulla(); self.render(); return; }
+      if((b=e.target.closest('[data-aff]'))){ Allena.fond=b.dataset.aff; Allena.render(); self.render(); return; }
+      if((b=e.target.closest('[data-afv]'))){ Allena.segna(b.dataset.afv); self.lampo(b); self.render(); return; }
+      if((b=e.target.closest('[data-afp]'))){
+        var pid=b.dataset.afp;
+        Allena.atl=pid; self.sel=pid; Allena.render(); self.render(); return;
+      }
+      if((b=e.target.closest('[data-afz]')) && self.sel){ self.metti(self.sel, +b.dataset.afz); return; }
+    });
+    /* trascinare: dal campo o dalla panchina a una zona (o in panchina) */
+    d.addEventListener('pointerdown', function(e){
+      var t=e.target.closest('[data-afp]'); if(!t || e.button>0) return;
+      drag={pid:t.dataset.afp, x:e.clientX, y:e.clientY, el:t, mosso:false, fan:null};
+    });
+    d.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      if(!drag.mosso && Math.abs(dx)+Math.abs(dy)<10) return;
+      if(!drag.mosso){
+        drag.mosso=true; drag.fan=drag.el.cloneNode(true); drag.fan.classList.add('af-fant'); document.body.appendChild(drag.fan);
+        drag.el.classList.add('af-via'); try{ d.setPointerCapture(e.pointerId); }catch(x){}
+      }
+      e.preventDefault();
+      drag.fan.style.left=(e.clientX-34)+'px'; drag.fan.style.top=(e.clientY-34)+'px';
+      [].forEach.call(d.querySelectorAll('.af-sopra'), function(z){ z.classList.remove('af-sopra'); });
+      var sotto=document.elementFromPoint(e.clientX, e.clientY), z=sotto && sotto.closest && sotto.closest('[data-afz]');
+      if(z) z.classList.add('af-sopra');
+    });
+    var fine=function(e){
+      if(!drag) return;
+      var g=drag; 
+      if(g.mosso){
+        if(g.fan) g.fan.remove();
+        var sotto=document.elementFromPoint(e.clientX, e.clientY), z=sotto && sotto.closest && sotto.closest('[data-afz]');
+        if(z) self.metti(g.pid, +z.dataset.afz); else self.render();
+        setTimeout(function(){ drag=null; }, 0);
+      } else drag=null;
+    };
+    d.addEventListener('pointerup', fine);
+    d.addEventListener('pointercancel', function(){ if(drag && drag.fan) drag.fan.remove(); drag=null; self.render(); });
+    document.addEventListener('keydown', function(e){ if(self.aperto && e.key==='Escape') self.chiudi(); });
+  },
+  lampo:function(b){ try{ if(navigator.vibrate) navigator.vibrate(18); }catch(e){} }
+};
+
 var Appello = {
   aperto:false,
   RICETTORI:['S','L'],
@@ -25444,6 +25716,8 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.26.0','19 dic 2026','Rilevazione dell\'allenamento a schermo intero: il campo con le giocatrici, da trascinare nelle zone o da toccare. Ogni profilo vede solo il suo lavoro: il Match analyst non vede l\'Allenamento. Le versioni vecchie si fermano e chiedono di aggiornare.'],
+  ['2.25.0','15 dic 2026','Admin più pulito: Persone in ordine, la società com\'è nel foglio dentro «Vedi società», un Oggi con le cose da sistemare. Gara, Rilevazione, Tabellino e Analisi in una voce sola, «Partita». Schermata di caricamento al cambio di profilo. L\'atleta cambia da sé la sua foto. Classifica allineata sul telefono.'],
   ['2.24.0','14 dic 2026','Profili riordinati: Admin, Allenatore, Match analyst e Atleta. Una persona può averne più d\'uno e passare dall\'uno all\'altro. All\'Allenatore si assegnano le sue squadre. Niente più scheda Staff: il profilo sta in Impostazioni › Profilo. L\'atleta vede i suoi campionati.'],
   ['2.23.0','10 dic 2026','Calendario in Lista, Settimana o Mese, come Google Calendar, per atlete e allenatori. «Benvenuta» per le donne, riconosciute dal nome. Le novità delle versioni le apre solo l\'amministratore. L\'atleta vede solo la sua scheda di gara, non quelle delle compagne.'],
   ['2.22.0','10 dic 2026','Passando a Gara o ad Allenamento compare una schermata di caricamento con il colore dell\'area (arancio Gara, verde Allenamento). Le atlete, che restano in Allenamento, non la vedono.'],
@@ -26357,11 +26631,46 @@ var MiaApp = {
   },
 
   /* ---------- Profilo ---------- */
+  /** 15 dicembre: la foto dell'atleta, quadrata e leggera come quelle della rosa */
+  leggiFoto:function(file){
+    if(file.size>8*1024*1024){ toast('Foto troppo pesante','err'); return; }
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var L=320, c=document.createElement('canvas'); c.width=L; c.height=L;
+        var lato=Math.min(img.width,img.height);
+        c.getContext('2d').drawImage(img,(img.width-lato)/2,(img.height-lato)/2,lato,lato,0,0,L,L);
+        var u=''; try{ u=c.toDataURL('image/jpeg',0.78); }catch(e){}
+        if(u) MiaApp.salvaFoto(u);
+      };
+      img.onerror=function(){ toast('Immagine non leggibile','err'); };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  },
+  salvaFoto:function(u){
+    var m=Atlete.mia(); if(!m){ toast('Non trovo la tua riga nella rosa','err'); return; }
+    var t=DbTeams.trova(m.sq), p=t ? (t.rosa||[]).filter(function(x){ return x.id===m.pid; })[0] : null;
+    if(!p){ toast('Non trovo la tua riga nella rosa','err'); return; }
+    /* anche nelle altre squadre dove gioca la stessa persona */
+    var R=window.AccessoAtlete ? AccessoAtlete.righePersona(p) : [{t:t, p:p}];
+    (R.length?R:[{t:t, p:p}]).forEach(function(r){
+      r.p.foto=u; delete r.p.fotoAttesa;
+      if(window.Banca && r.t && (r.t.squadraId || r.t.cloud)) Banca.manda('atleta_save', {id:r.p.id, squadraId:r.t.squadraId||r.t.id, foto:u});
+    });
+    DbTeams.save();
+    try{ Atlete.render(); }catch(e){}
+    toast(u ? 'Foto aggiornata: la vedranno anche gli allenatori' : 'Foto tolta','ok');
+  },
   profilo:function(D){
     var p=D.p, t=D.t, puo=false;
     var dett=[ruoliDi(p)]; if(p.height) dett.push(p.height+' cm'); if(p.birthYear) dett.push('classe '+p.birthYear); if(p.mano==='S') dett.push('mancina'); if(p.stacco) dett.push('stacco '+p.stacco+' cm');
     var h='<div class="mq-prof">'+(p.foto?'<span class="mq-foto gr"><img src="'+p.foto+'" alt=""></span>':'<span class="mq-foto gr vuota">#'+esc(p.number||'')+'</span>')+
       '<h2>'+esc([p.firstName, p.surname].filter(Boolean).join(' '))+'</h2><span class="mq-sub">#'+esc(p.number||'')+' · '+esc(dett.join(' · '))+'</span>'+(t?'<span class="mq-sub">'+esc(t.nome)+'</span>':'')+'</div>';
+    /* 15 dicembre: la foto la cambia l'atleta stessa */
+    h+='<div class="mq-az mq-fotoaz"><label class="mq-bt pri">'+(p.foto?'Cambia la foto':'＋ Metti la tua foto')+'<input type="file" accept="image/*" hidden data-atfoto="1"></label>'+
+      (p.foto?'<button type="button" class="mq-bt" data-atfotovia="1">Togli la foto</button>':'')+'</div>';
     h+='<div class="mq-az col">'+(Cfg.utenteId?'<button type="button" class="mq-bt" data-atpin="1">Cambia PIN</button>':'')+'<button type="button" class="mq-bt" data-atesci="1">Esci</button></div>';
     if(Cfg.utenteId){ h+='<div class="mq-card"><b>I tuoi dispositivi</b><div id="mqDisp">'+Accesso.html()+'</div></div>'; if(!this.__dc || Date.now()-this.__dc>60000){ this.__dc=Date.now(); setTimeout(function(){ Accesso.controlla(); }, 50); } }
     if(!this.nasc('misure') && !this.nasc('oggi')){
@@ -26391,6 +26700,24 @@ var Oggi = {
       if(!best || (p.data+(p.ora||'')) < (best.g.data+(best.g.ora||''))) best={c:c, g:p, mia:mia};
     });
     return best;
+  },
+  /** 15 dicembre: le cose da sistemare per l'Admin */
+  daFareAdmin:function(){
+    var out=[], U=(window.Admin && Admin.utenti) || [];
+    var vaiP=function(f){ return function(){ App.go('admin'); Admin.gruppo='utenti'; if(f) Admin.filUte={q:'', inc:'', acc:f, soc:''}; Admin.mostraGruppo(); }; };
+    var nop=U.filter(function(u){ return u.ruolo!=='atleta' && !u.haPin; }).length;
+    if(nop) out.push({c:{nome:'Persone'}, x:{t:nop+(nop===1?' persona senza PIN':' persone senza PIN'), s:'Non possono entrare: dagli il PIN', urg:true, vai:vaiP('nopin')}});
+    var sen=U.filter(function(u){ return Ruoli.lista(u.ruolo).indexOf('allenatore')>=0 && !String(u.squadre||'').trim(); }).length;
+    if(sen) out.push({c:{nome:'Allenatori'}, x:{t:sen+(sen===1?' allenatore senza squadre':' allenatori senza squadre'), s:'Assegna le sue squadre con Modifica', vai:vaiP('')}});
+    var at=U.filter(function(u){ return u.ruolo==='atleta'; }).length, rosa=0;
+    try{ DbTeams.list().forEach(function(t){ if(MieSquadre.mia ? (t.cloud||t.societaId) : true) rosa+=(t.rosa||[]).length; }); }catch(e){}
+    if(rosa && at<rosa) out.push({c:{nome:'Atlete'}, x:{t:(rosa-at)+' atlete senza accesso', s:'Crea gli accessi che mancano', vai:function(){ App.go('admin'); Admin.gruppo='utenti'; Admin.mostraGruppo(); var a=$('#aaSheet'); if(a) a.scrollIntoView({block:'start'}); }}});
+    var loc=DbTeams.soloLocali().length;
+    if(loc) out.push({c:{nome:'Squadre'}, x:{t:loc+(loc===1?' squadra solo su questo dispositivo':' squadre solo su questo dispositivo'), s:'Caricale nel foglio', vai:function(){ App.go('admin'); Admin.gruppo='squadre'; Admin.mostraGruppo(); }}});
+    var rs=(window.Sync && Sync.respinte) ? Sync.respinte().length : 0;
+    if(rs) out.push({c:{nome:'Foglio'}, x:{t:rs+' operazioni non arrivate', s:'Controlla la chiave di amministrazione', urg:true, vai:function(){ App.go('admin'); Admin.gruppo='accessi'; Admin.mostraGruppo(); }}});
+    if(!U.length && Cfg.scriptUrl) out.push({c:{nome:'Persone'}, x:{t:'Controlla le persone', s:'Profili, PIN e squadre di chi lavora con te', vai:vaiP('')}});
+    return out;
   },
   daFare:function(){
     var out=[];
@@ -26441,7 +26768,10 @@ var Oggi = {
         (Ruoli.puo('allena')?'<div class="mq-az"><button type="button" class="mq-bt'+(area==='allenamento'?' pri':'')+'" data-ogall="1">'+(S.length?'Continua l’allenamento':'Inizia l’allenamento')+'</button></div>':'')+'</div>';
     }
     /* da fare */
-    var F=area==='gara' ? this.daFare() : [];
+    /* 15 dicembre: all'Admin non servono rose e tabellini, ma le persone
+       e gli accessi */
+    if(ruolo==='admin' && window.Admin && !Admin.utenti && !Admin._letti && Cfg.scriptUrl){ Admin._letti=1; setTimeout(function(){ try{ Admin.caricaUtenti(); }catch(e){} }, 300); }
+    var F=ruolo==='admin' ? this.daFareAdmin() : (area==='gara' ? this.daFare() : []);
     if(F.length){
       h+='<div class="mq-card"><b>Da fare</b><div class="og-fare">'+F.slice(0,4).map(function(y, i){
         return '<button type="button" data-ogfare="'+i+'"'+(y.x.urg?' class="urg"':'')+'><span class="mq-lab">'+esc(String(y.c.nome).slice(0,40))+'</span><b>'+esc(y.x.t)+'</b><span class="mq-sub">'+esc(y.x.s)+'</span><em>'+esc(y.x.b||'Apri')+' →</em></button>';
@@ -26482,7 +26812,7 @@ var Oggi = {
     if(t.closest('[data-ogavvisi]')){ Avvisi.apriDaNotifica(); return; }
     if((b=t.closest('[data-ogril]'))){ var x=b.dataset.ogril.split('|'), c=Fipav.trova(x[0]), g=c && (c.gare||[]).filter(function(y){ return String(y.num)===x[1]; })[0]; if(g) Fipav.rileva(c, g); return; }
     if((b=t.closest('[data-ogstudia]'))){ var y=b.dataset.ogstudia.split('|'); Vetrina.camp=y[0]; Vetrina.vista='pano'; Vetrina.sel=y.slice(1).join('|'); Vetrina.tab='rie'; App.go('squadre'); return; }
-    if((b=t.closest('[data-ogfare]'))){ var f=(this._fare||[])[+b.dataset.ogfare]; if(f){ Vetrina.camp=f.c.id; Vetrina.vista='pano'; if(f.x.n) Vetrina.sel=f.x.n; if(f.x.tab) Vetrina.tab=f.x.tab; App.go('squadre'); } return; }
+    if((b=t.closest('[data-ogfare]'))){ var f=(this._fare||[])[+b.dataset.ogfare]; if(f && f.x.vai){ f.x.vai(); return; } if(f){ Vetrina.camp=f.c.id; Vetrina.vista='pano'; if(f.x.n) Vetrina.sel=f.x.n; if(f.x.tab) Vetrina.tab=f.x.tab; App.go('squadre'); } return; }
   }
 };
 
@@ -26518,8 +26848,10 @@ var Atlete = {
         if(e.target.closest('[data-atanalisi]')){ AnalisiScelta.atleta(self.sq, self.pid); return; }
         if(e.target.closest('[data-atpin]')){ CambioPin.chiedi(Cfg.operator, '', {volontario:true}); return; }
         if(e.target.closest('[data-atesci]')){ Esci.profilo(); return; }
+        if(e.target.closest('[data-atfotovia]')){ conferma('Togliere la tua foto?', function(){ MiaApp.salvaFoto(''); }, {si:'Togli'}); return; }
       });
       $('#atBox').addEventListener('change', function(e){
+        if(e.target.dataset && e.target.dataset.atfoto){ var f=e.target.files && e.target.files[0]; e.target.value=''; if(f) MiaApp.leggiFoto(f); return; }
         if(e.target.id==='atSq'){ self.sq=e.target.value; self.pid=''; self.render(); }
       });
     }
@@ -26713,9 +27045,10 @@ var Area = {
   ALL:['allenamento','storicoall','atlete','admin','impostazioni'],
   /** 14 dicembre: Gara e Allenamento servono a chi ci lavora (Allenatore,
    *  Match analyst). L'Admin non ha aree; l'atleta sta in Allenamento. */
-  usa:function(){ var m=Ruoli.mio(); return m==='allenatore' || m==='scout'; },
+  usa:function(){ return Ruoli.mio()==='allenatore'; },
   di:function(){
     if(Ruoli.mio()==='atleta') return 'allenamento';
+    if(!this.usa()) return 'gara';
     return Cfg.area==='allenamento' ? 'allenamento' : 'gara';
   },
   filtra:function(v){
@@ -26727,15 +27060,18 @@ var Area = {
   },
   /* 10 dicembre: passando a Gara o ad Allenamento, una schermata di
      caricamento (solo per chi puo' scegliere: l'atleta no) */
-  carica:function(a, poi){
+  carica:function(a, poi, o){
     var vec=document.getElementById('vsCambio'); if(vec && vec.parentNode) vec.parentNode.removeChild(vec);
     var all=a==='allenamento';
-    var d=document.createElement('div'); d.id='vsCambio'; d.className=all?'cb-all':'cb-gara';
+    /* 15 dicembre: la stessa schermata serve anche al cambio di profilo */
+    o=o||{cls:all?'cb-all':'cb-gara', ico:all?'allenamento':'gara', pre:'Entri in', t:all?'Allenamento':'Gara',
+          sub:all?'Seduta, calendario, atlete e misure':'Rilevazione, panchina, tabellino e analisi'};
+    var d=document.createElement('div'); d.id='vsCambio'; d.className=o.cls;
     d.setAttribute('role','status'); d.setAttribute('aria-live','polite');
     d.innerHTML='<div class="cb-alone"></div><div class="cb-in">'+
-      '<div class="cb-ic"><span class="cb-anello"></span>'+((window.Nav&&Nav.ICO&&Nav.ICO[all?'allenamento':'gara'])||'')+'</div>'+
-      '<p class="cb-pre">Entri in</p><p class="cb-t">'+(all?'Allenamento':'Gara')+'</p>'+
-      '<p class="cb-sub">'+(all?'Seduta, calendario, atlete e misure':'Rilevazione, panchina, tabellino e analisi')+'</p>'+
+      '<div class="cb-ic"><span class="cb-anello"></span>'+((window.Nav&&Nav.ICO&&Nav.ICO[o.ico])||'')+'</div>'+
+      '<p class="cb-pre">'+esc(o.pre)+'</p><p class="cb-t">'+esc(o.t)+'</p>'+
+      '<p class="cb-sub">'+esc(o.sub)+'</p>'+
       '<div class="cb-barra"><i></i></div><p class="cb-st">Preparo le schede…</p></div>';
     document.body.appendChild(d);
     var via=false;
@@ -27703,6 +28039,7 @@ var App = {
       b.innerHTML='<span class="ic" aria-hidden="true">'+(x.ico||'')+'</span>'+esc(x.et);
       b.addEventListener('click', function(){
         if(x.k==='__altro') return Nav.apriAltro();
+        if(x.k==='__partita') return Nav.apriPartita();
         App.go(x.k);
       });
       nav.appendChild(b);
@@ -27752,6 +28089,7 @@ var App = {
     this.view=v;
     this.applicaPermessi();
     this.segnaTab();
+    if(window.Nav && Nav.sotto) Nav.sotto();
     var att=document.querySelector('#tabs .tab.on');
     if(att && att.scrollIntoView) att.scrollIntoView({block:'nearest', inline:'nearest'});
     if(window.Nav) Nav.render();
@@ -28429,38 +28767,7 @@ var Admin = {
       toast('Ricontrollato','ok');
     });
 
-    $('#adSocList').addEventListener('click', function(e){
-      var b=e.target.closest('[data-sqnuova]');
-      if(b){
-        var soc=b.dataset.sqnuova;
-        chiedi('Nome della squadra', '', function(nome){
-        chiedi('Categoria o campionato di riferimento', '', function(cat){
-        var rif='loc-'+uid();
-        Banca.manda('squadra_save', {societaId:soc, nome:nome, categoria:String(cat).trim(),
-                                     stagione:Cfg.season||''}, rif);
-        var d=Banca.dati();
-        d.squadre.push({id:rif, societaId:soc, nome:nome, categoria:String(cat).trim(),
-                        stagione:Cfg.season||'', stato:'attiva', inViaggio:true});
-        Banca.salva(); Admin.render();
-        toast('"'+nome+'" in arrivo nel foglio','ok');
-        }, {vuoto:true, max:40, si:'Crea la squadra', segnaposto:'Per esempio: Serie C, U18'});
-        }, {max:48, si:'Avanti', segnaposto:'Per esempio: Prima Squadra, Under 18'});
-        return;
-      }
-      var i=e.target.closest('[data-iscrivi]');
-      if(i){ Admin.iscrivi(i.dataset.iscrivi); return; }
-      var m=e.target.closest('[data-sqmod]');
-      if(m){ Admin.modSq=m.dataset.sqmod; Admin.render(); var f=$('#adModSqNome'); if(f) f.focus(); return; }
-      if(e.target.closest('[data-sqannulla]')){ Admin.modSq=''; Admin.render(); return; }
-      var sv=e.target.closest('[data-sqsalva]');
-      if(sv){ Admin.salvaSq(sv.dataset.sqsalva); return; }
-      var el=e.target.closest('[data-sqelim]');
-      if(el){ Admin.eliminaSq(el.dataset.sqelim); return; }
-      var sm=e.target.closest('[data-socmod]');
-      if(sm){ Admin.rinominaSoc(sm.dataset.socmod); return; }
-      var se=e.target.closest('[data-socelim]');
-      if(se){ Admin.eliminaSoc(se.dataset.socelim); return; }
-    });
+    $('#adSocList').addEventListener('click', function(e){ Admin.clicAnag(e); });
     $('#adSocList').addEventListener('keydown', function(e){
       if(e.key==='Enter' && e.target.closest('.ad-mod')){ e.preventDefault(); Admin.salvaSq(Admin.modSq); }
       if(e.key==='Escape' && e.target.closest('.ad-mod')){ Admin.modSq=''; Admin.render(); }
@@ -28491,6 +28798,7 @@ var Admin = {
     /* ---- utenti ---- */
     $('#btnAdUte').addEventListener('click', function(){ Admin.salvaUtente(); });
     $('#btnAdUteAnnulla').addEventListener('click', function(){ Admin.annullaUtente(); });
+    $('#btnPeNuova').addEventListener('click', function(){ Admin.annullaUtente(); Admin.apriForm('Nuova persona'); });
     $('#adUteList').addEventListener('click', function(e){
       var mo=e.target.closest('[data-modute]');
       if(mo){ Admin.modifica(mo.dataset.modute); return; }
@@ -28625,7 +28933,97 @@ var Admin = {
         'ma chiunque conosca l\u2019indirizzo del foglio pu\u00f2 creare utenti.';
   },
 
+  /** la scheda di una societa' com'e' nel foglio (profili e rose sugli altri dispositivi) */
+  cartaSoc:function(x){
+    var sq=Banca.squadreDi(x.id);
+      return '<div class="ad-adcard">'+
+        '<div class="ad-adtop">'+
+          '<b>'+esc(x.nome)+'</b>'+
+          (x.citta?'<span class="sub">'+esc(x.citta)+'</span>':'')+
+          (x.inViaggio?'<span class="tagst out">in arrivo</span>':'')+
+          '<button class="btn btn-sm btn-ghost" data-sqnuova="'+esc(x.id)+'" type="button">Nuova squadra</button>'+
+          '<button class="btn btn-sm btn-ghost" data-socmod="'+esc(x.id)+'" type="button">Rinomina</button>'+
+          (sq.length ? '' : '<button class="btn btn-sm btn-ghost danger" data-socelim="'+esc(x.id)+'" type="button">Elimina</button>')+
+        '</div>'+
+        (sq.length
+          ? '<div class="ad-adlist">'+sq.map(function(t){
+              var ca=Banca.campionatiDi(t.id);
+              if(Admin.modSq===t.id){
+                return '<div class="ad-adrow ad-mod">'+
+                  '<input id="adModSqNome" maxlength="48" value="'+esc(t.nome)+'" aria-label="Nome della squadra">'+
+                  '<input id="adModSqCat" maxlength="32" value="'+esc(t.categoria||'')+'" placeholder="Categoria" aria-label="Categoria">'+
+                  '<button class="btn btn-sm btn-primary" data-sqsalva="'+esc(t.id)+'" type="button">Salva</button>'+
+                  '<button class="btn btn-sm btn-ghost" data-sqannulla="1" type="button">Annulla</button>'+
+                  '</div>';
+              }
+              return '<div class="ad-adrow">'+
+                '<span class="nm">'+esc(t.nome)+'</span>'+
+                (t.categoria?'<span class="tagst">'+esc(t.categoria)+'</span>':'')+
+                '<span class="sub">'+(ca.length
+                   ? ca.map(function(c){ return esc(c.nome); }).join(' \u00b7 ')
+                   : 'nessun campionato')+'</span>'+
+                '<button class="btn btn-sm btn-ghost" data-iscrivi="'+esc(t.id)+'" type="button">Iscrivi</button>'+
+                '<button class="btn btn-sm btn-ghost" data-sqmod="'+esc(t.id)+'" type="button">Modifica</button>'+
+                '<button class="btn btn-sm btn-ghost danger" data-sqelim="'+esc(t.id)+'" type="button">Elimina</button>'+
+                '</div>';
+            }).join('')+'</div>'
+          : '<p class="hint" style="margin:8px 0 0">Nessuna squadra: creane una.</p>')+
+        '</div>';
+  },
+  /** la societa' del foglio che corrisponde a una societa' della vista Campionati */
+  socFoglio:function(nome){
+    var k=Societa.chiave(nome);
+    return (Banca.dati().societa||[]).filter(function(x){ return Societa.chiave(x.nome)===k || Vetrina.uguale(x.nome, nome)>=0.8; })[0]||null;
+  },
+  socInVetrina:function(x){
+    try{ var R=Vetrina.societa(Vetrina.vociTutte()); return R.ord.some(function(k){ var n=R.S[k].nome; return Societa.chiave(n)===Societa.chiave(x.nome) || Vetrina.uguale(x.nome, n)>=0.8; }); }catch(e){ return false; }
+  },
+  /** i comandi delle schede del foglio, ovunque stiano */
+  clicAnag:function(e){
+    var b=e.target.closest('[data-sqnuova]');
+    if(b){
+      var soc=b.dataset.sqnuova;
+      chiedi('Nome della squadra', '', function(nome){
+      chiedi('Categoria o campionato di riferimento', '', function(cat){
+      var rif='loc-'+uid();
+      Banca.manda('squadra_save', {societaId:soc, nome:nome, categoria:String(cat).trim(),
+                                   stagione:Cfg.season||''}, rif);
+      var d=Banca.dati();
+      d.squadre.push({id:rif, societaId:soc, nome:nome, categoria:String(cat).trim(),
+                      stagione:Cfg.season||'', stato:'attiva', inViaggio:true});
+      Banca.salva(); Admin.render(); Admin.ridisegnaVetrina();
+      toast('"'+nome+'" in arrivo nel foglio','ok');
+      }, {vuoto:true, max:40, si:'Crea la squadra', segnaposto:'Per esempio: Serie C, U18'});
+      }, {max:48, si:'Avanti', segnaposto:'Per esempio: Prima Squadra, Under 18'});
+      return true;
+    }
+    var nf=e.target.closest('[data-socfoglio]');
+    if(nf){
+      var nome=nf.dataset.socfoglio, rif2='loc-'+uid();
+      Banca.manda('societa_save', {nome:nome, citta:''}, rif2);
+      Banca.dati().societa.push({id:rif2, nome:nome, citta:'', stato:'attiva', inViaggio:true});
+      Banca.salva(); Admin.render(); Admin.ridisegnaVetrina();
+      toast('"'+nome+'" in arrivo nel foglio','ok'); return true;
+    }
+    var i=e.target.closest('[data-iscrivi]');
+    if(i){ Admin.iscrivi(i.dataset.iscrivi); return true; }
+    var m=e.target.closest('[data-sqmod]');
+    if(m){ Admin.modSq=m.dataset.sqmod; Admin.render(); Admin.ridisegnaVetrina(); var f=$('#adModSqNome'); if(f) f.focus(); return true; }
+    if(e.target.closest('[data-sqannulla]')){ Admin.modSq=''; Admin.render(); Admin.ridisegnaVetrina(); return true; }
+    var sv=e.target.closest('[data-sqsalva]');
+    if(sv){ Admin.salvaSq(sv.dataset.sqsalva); Admin.ridisegnaVetrina(); return true; }
+    var el=e.target.closest('[data-sqelim]');
+    if(el){ Admin.eliminaSq(el.dataset.sqelim); return true; }
+    var sm=e.target.closest('[data-socmod]');
+    if(sm){ Admin.rinominaSoc(sm.dataset.socmod); return true; }
+    var se=e.target.closest('[data-socelim]');
+    if(se){ Admin.eliminaSoc(se.dataset.socelim); return true; }
+    return false;
+  },
+  ridisegnaVetrina:function(){ try{ if(Vetrina._soc) Vetrina.ridisegna(); }catch(e){} },
   mostraGruppo:function(){
+    /* 15 dicembre: i campionati si gestiscono nella scheda Campionati */
+    if(this.gruppo==='campionati' || this.gruppo==='chiave') this.gruppo='squadre';
     var g=this.gruppo;
     Array.prototype.forEach.call(document.querySelectorAll('#adNav [data-ad]'), function(b){
       b.classList.toggle('on', b.dataset.ad===g);
@@ -28634,11 +29032,11 @@ var Admin = {
     var senzaRespinte = !(window.Sync && Sync.respinte().length);
     Array.prototype.forEach.call(document.querySelectorAll('.adg'), function(x){
       /* la chiave si vede sempre: senza, il resto non scrive niente */
-      var mio = x.dataset.adg==='chiave' || x.dataset.adg===g;
+      var mio = (x.dataset.adg==='chiave' && (!Cfg.adminKey || g==='accessi')) || x.dataset.adg===g;
       /* e un riquadro che chiede a che societa' appartengono zero
          squadre non ha niente da chiedere */
       if(x.id==='adLocaliSheet' && senzaLocali) mio=false;
-      if(x.id==='respSheet' && senzaRespinte) mio=false;
+      if(x.id==='respSheet') mio=!senzaRespinte;
       if(x.id==='legamiSheet' && !(Admin._guasti||[]).length) mio=false;
       x.classList.toggle('hide', !mio);
     });
@@ -28677,43 +29075,13 @@ var Admin = {
     $('#adCmpCount').textContent=cmp.length;
 
     /* ---- societa' con dentro le loro squadre ---- */
-    $('#adSocList').innerHTML = soc.length ? soc.map(function(x){
-      var sq=Banca.squadreDi(x.id);
-      return '<div class="ad-adcard">'+
-        '<div class="ad-adtop">'+
-          '<b>'+esc(x.nome)+'</b>'+
-          (x.citta?'<span class="sub">'+esc(x.citta)+'</span>':'')+
-          (x.inViaggio?'<span class="tagst out">in arrivo</span>':'')+
-          '<button class="btn btn-sm btn-ghost" data-sqnuova="'+esc(x.id)+'" type="button">Nuova squadra</button>'+
-          '<button class="btn btn-sm btn-ghost" data-socmod="'+esc(x.id)+'" type="button">Rinomina</button>'+
-          (sq.length ? '' : '<button class="btn btn-sm btn-ghost danger" data-socelim="'+esc(x.id)+'" type="button">Elimina</button>')+
-        '</div>'+
-        (sq.length
-          ? '<div class="ad-adlist">'+sq.map(function(t){
-              var ca=Banca.campionatiDi(t.id);
-              if(Admin.modSq===t.id){
-                return '<div class="ad-adrow ad-mod">'+
-                  '<input id="adModSqNome" maxlength="48" value="'+esc(t.nome)+'" aria-label="Nome della squadra">'+
-                  '<input id="adModSqCat" maxlength="32" value="'+esc(t.categoria||'')+'" placeholder="Categoria" aria-label="Categoria">'+
-                  '<button class="btn btn-sm btn-primary" data-sqsalva="'+esc(t.id)+'" type="button">Salva</button>'+
-                  '<button class="btn btn-sm btn-ghost" data-sqannulla="1" type="button">Annulla</button>'+
-                  '</div>';
-              }
-              return '<div class="ad-adrow">'+
-                '<span class="nm">'+esc(t.nome)+'</span>'+
-                (t.categoria?'<span class="tagst">'+esc(t.categoria)+'</span>':'')+
-                '<span class="sub">'+(ca.length
-                   ? ca.map(function(c){ return esc(c.nome); }).join(' \u00b7 ')
-                   : 'nessun campionato')+'</span>'+
-                '<button class="btn btn-sm btn-ghost" data-iscrivi="'+esc(t.id)+'" type="button">Iscrivi</button>'+
-                '<button class="btn btn-sm btn-ghost" data-sqmod="'+esc(t.id)+'" type="button">Modifica</button>'+
-                '<button class="btn btn-sm btn-ghost danger" data-sqelim="'+esc(t.id)+'" type="button">Elimina</button>'+
-                '</div>';
-            }).join('')+'</div>'
-          : '<p class="hint" style="margin:8px 0 0">Nessuna squadra: creane una.</p>')+
-        '</div>';
-    }).join('') : '<div class="empty">Nessuna societ\u00e0. Comincia da qui: '+
-                  'la prima \u00e8 la tua.</div>';
+    /* 15 dicembre: ogni societa' del foglio sta dentro "Vedi societa'"
+       (scheda Campionati); qui restano solo quelle senza squadre nei
+       campionati, e il modulo per aggiungerne una. */
+    var orf=soc.filter(function(x){ return !Admin.socInVetrina(x); });
+    $('#adSocCount').textContent=orf.length;
+    $('#adSocList').innerHTML = orf.length ? orf.map(function(x){ return Admin.cartaSoc(x); }).join('')
+      : '<p class="hint" style="margin:0">Tutte le società del foglio hanno squadre nei campionati: le trovi con <b>Vedi società</b>, qui sopra.</p>';
 
     /* ---- campionati ---- */
     $('#adCmpList').innerHTML = cmp.length ? '<div class="ad-adlist">'+cmp.map(function(c){
@@ -28889,6 +29257,7 @@ var Admin = {
       if(!r || r.ok===false) throw new Error((r&&r.error)||'risposta non valida');
       Admin.utenti=r.utenti||[];
       Admin.renderUtenti();
+      try{ if(App.view==='home' && Ruoli.mio()==='admin') Oggi.render(); }catch(e){}
     }).catch(function(e){
       box.innerHTML='<div class="empty">Non riesco a leggere i profili: '+esc(e.message)+
         '<br><span class="sub">Se dice che la chiave non \u00e8 valida, controlla che sia '+
@@ -28968,35 +29337,45 @@ var Admin = {
       if(F.acc==='30' && !(ult && String(ult)>trenta)) return false;
       return true;
     };
-    var righe=l.filter(function(u){ return u.ruolo!=='atleta' && passa(u.nome, u.ruolo, u.haPin?'pin':'nopin', u.societaId, u.ultimoAccesso); }).map(function(u){
+    /* 15 dicembre: l'elenco in ordine. Tre gruppi (entrano con il PIN,
+       profilo senza PIN, solo nomi), in ordine alfabetico; per ognuno
+       iniziali, profili, squadre e stato su una riga, i comandi a destra. */
+    var ini=function(n){ return String(n||'').trim().split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0).toUpperCase(); }).join(''); };
+    var alfa=function(a,b){ return String(a.nome).localeCompare(String(b.nome), 'it'); };
+    var giorni=function(d){ if(!d) return 'mai entrato'; var g=Math.floor((Date.now()-new Date(d).getTime())/864e5); return g<=0 ? 'entrato oggi' : (g===1 ? 'entrato ieri' : (g<30 ? 'entrato '+g+' giorni fa' : 'ultimo accesso '+String(d).slice(0,10))); };
+    var riga=function(u){
       var R=Ruoli.lista(u.ruolo), nsq=String(u.squadre||'').split(',').filter(function(x){ return x; }).map(function(k){ var t=DbTeams.trova(k); return t ? (t.gruppo||t.nome) : ''; }).filter(function(x){ return x; });
-      return '<div class="ad-adrow">'+
-        '<span class="nm">'+esc(u.nome)+'</span>'+
-        R.map(function(k){ return '<span class="tagst">'+esc(Ruoli.nome(k))+'</span>'; }).join('')+(R.length?'':'<span class="tagst">'+esc(u.ruolo||'\u2014')+'</span>')+
-        (nsq.length ? '<span class="tagst sq" title="Le sue squadre">'+esc(nsq.join(', '))+'</span>' : '')+
-        (u.ruolo==='atleta' ? '<span class="tagst'+(u.atleta?'':' out')+'">'+(u.atleta?'legata alla rosa':'da legare alla rosa')+'</span>' : '')+
-        (u.haPin?'<span class="tagst">entra con PIN</span>':'<span class="tagst out">senza PIN</span>')+
-        '<span class="sub">'+(u.ultimoAccesso
-            ? 'ultimo accesso '+esc(String(u.ultimoAccesso).slice(0,10))
-            : 'mai entrato')+'</span>'+
-        '<button class="btn btn-sm btn-ghost" data-modute="'+esc(u.id)+'" type="button">Modifica</button>'+
-        '<button class="btn btn-sm btn-ghost" data-pin="'+esc(u.id)+'" type="button">'+(u.haPin?'Nuovo PIN':'Dai il PIN')+'</button>'+
-        '<button class="btn btn-sm btn-ghost" data-togliute="'+esc(u.id)+'" type="button">Togli</button>'+
-        '</div>';
-    }).concat(soloNomi.filter(function(x){ return passa(x.nome, x.base, 'nome', '', ''); }).map(function(x){
-      var inc=Ruoli.def(x.base);
-      return '<div class="ad-adrow">'+
-        '<span class="nm">'+esc(x.nome)+'</span>'+
-        '<span class="tagst">'+esc(inc?inc.nome:'\u2014')+'</span>'+
-        '<span class="tagst out">solo nome</span>'+
-        '<span class="sub">non entra nell\u2019app</span>'+
-        '<button class="btn btn-sm btn-ghost" data-dapin="'+esc(x.id)+'" type="button">Dai l\u2019accesso</button>'+
-        '<button class="btn btn-sm btn-ghost" data-toglinome="'+esc(x.id)+'" type="button">Togli</button>'+
-        '</div>';
-    }));
-    if(nAtl && !(F.q||F.inc||F.acc||F.soc)) righe.push('<div class="ad-adrow"><span class="nm">'+nAtl+(nAtl===1?' atleta':' atlete')+'</span><span class="sub">i loro accessi stanno in “Accesso delle atlete”, qui sopra</span></div>');
+      return '<div class="pe-r">'+
+        '<span class="pe-av" aria-hidden="true">'+esc(ini(u.nome))+'</span>'+
+        '<div class="pe-c"><b class="pe-n">'+esc(u.nome)+'</b>'+
+          '<div class="pe-t">'+R.map(function(k){ return '<span class="pe-p p-'+k+'">'+esc(Ruoli.nome(k))+'</span>'; }).join('')+(R.length?'':'<span class="pe-p">'+esc(u.ruolo||'—')+'</span>')+
+          (nsq.length ? '<span class="pe-sq" title="Le sue squadre">'+esc(nsq.join(' · '))+'</span>' : '')+'</div>'+
+          '<span class="pe-s">'+(u.haPin ? '' : '<b class="pe-no">senza PIN</b> · ')+esc(giorni(u.ultimoAccesso))+(u.societaId && socN[u.societaId] && Object.keys(socN).length>1 ? ' · '+esc(socN[u.societaId]) : '')+'</span>'+
+        '</div>'+
+        '<div class="pe-az">'+
+          '<button class="btn btn-sm btn-ghost" data-modute="'+esc(u.id)+'" type="button">Modifica</button>'+
+          '<button class="btn btn-sm btn-ghost" data-pin="'+esc(u.id)+'" type="button" title="'+(u.haPin?'Dà un PIN nuovo':'Dà il PIN per entrare')+'">'+(u.haPin?'Nuovo PIN':'Dai il PIN')+'</button>'+
+          '<button class="btn btn-sm btn-ghost pe-x" data-togliute="'+esc(u.id)+'" type="button" aria-label="Togli '+esc(u.nome)+'" title="Togli">×</button>'+
+        '</div></div>';
+    };
+    var staffL=l.filter(function(u){ return u.ruolo!=='atleta' && passa(u.nome, u.ruolo, u.haPin?'pin':'nopin', u.societaId, u.ultimoAccesso); }).sort(alfa);
+    var conPin=staffL.filter(function(u){ return u.haPin; }), senza=staffL.filter(function(u){ return !u.haPin; });
+    var nomi=soloNomi.filter(function(x){ return passa(x.nome, x.base, 'nome', '', ''); }).sort(alfa);
+    var gruppo=function(t, n, corpo, nota){ return n ? '<div class="pe-g"><div class="pe-gt"><b>'+t+'</b><span class="count">'+n+'</span>'+(nota?'<span class="sub">'+nota+'</span>':'')+'</div>'+corpo+'</div>' : ''; };
+    var righe=[];
+    var h=gruppo('Entrano nell’app', conPin.length, conPin.map(riga).join(''))+
+      gruppo('Profilo senza PIN', senza.length, senza.map(riga).join(''), 'non possono ancora entrare: dagli il PIN')+
+      gruppo('Solo nomi', nomi.length, nomi.map(function(x){
+        var inc=Ruoli.def(x.base);
+        return '<div class="pe-r"><span class="pe-av off" aria-hidden="true">'+esc(ini(x.nome))+'</span>'+
+          '<div class="pe-c"><b class="pe-n">'+esc(x.nome)+'</b><div class="pe-t"><span class="pe-p">'+esc(inc?inc.nome:'—')+'</span></div><span class="pe-s">non entra nell’app</span></div>'+
+          '<div class="pe-az"><button class="btn btn-sm btn-ghost" data-dapin="'+esc(x.id)+'" type="button">Dai l’accesso</button>'+
+          '<button class="btn btn-sm btn-ghost pe-x" data-toglinome="'+esc(x.id)+'" type="button" aria-label="Togli '+esc(x.nome)+'" title="Togli">×</button></div></div>';
+      }).join(''), 'da mettere negli incarichi di gara');
+    if(h) righe.push(h);
+    if(nAtl && !(F.q||F.inc||F.acc||F.soc)) righe.push('<p class="hint" style="margin:10px 2px 0">'+nAtl+(nAtl===1?' atleta':' atlete')+': i loro accessi stanno in “Accesso delle atlete”, qui sotto.</p>');
     var filtrati=!!(F.q||F.inc||F.acc||F.soc);
-    $('#adUteList').innerHTML = righe.length ? '<div class="ad-adlist">'+righe.join('')+'</div>'
+    $('#adUteList').innerHTML = righe.length ? righe.join('')
       : '<div class="empty">'+(filtrati ? 'Nessuno con questi filtri.' : 'Nessuno ancora. Il primo amministratore si crea dal foglio, nel menu VolleyStat.')+'</div>';
     if(window.AccessoAtlete) AccessoAtlete.render();
   },
@@ -29051,8 +29430,7 @@ var Admin = {
     var sa=$('#adUteAtl'); if(sa) sa.value=u.atleta||'';
     this.disegnaRuoli();
     $('#btnAdUte').textContent='Salva';
-    $('#btnAdUteAnnulla').classList.remove('hide');
-    var n=$('#adUteNome'); if(n){ n.scrollIntoView({block:'center'}); n.focus(); }
+    this.apriForm('Modifica: '+(u.nome||''));
   },
   salvaUtente:function(){
     var nome=$('#adUteNome').value.trim();
@@ -29069,7 +29447,7 @@ var Admin = {
       Ruoli.salvaStaff(l);
       $('#adUteNome').value='';
       this.renderUtenti(); if(window.Staff && Staff.render) Staff.render();
-      toast(nome+' aggiunto: per farlo entrare nell\u2019app dagli un PIN','ok');
+      Admin.annullaUtente(); toast(nome+' aggiunto: per farlo entrare nell\u2019app dagli un PIN','ok');
       return;
     }
     var rec={nome:nome, ruolo:this.ruoliSel.join(','), societaId:$('#adUteSoc').value};
@@ -29105,7 +29483,8 @@ var Admin = {
     this.annullaUtente();
     $('#adUteNome').value=x.nome;
     if(x.base && Ruoli.def(x.base)){ this.ruoliSel=[Ruoli.norm(x.base)]; this.disegnaRuoli(); }
-    $('#adUtePin').focus();
+    this.apriForm('Dai l\u2019accesso: '+x.nome);
+    setTimeout(function(){ $('#adUtePin').focus(); }, 80);
     toast('Scrivi il PIN di '+x.nome+' e premi Aggiungi');
   },
   togliNome:function(id){
@@ -29119,8 +29498,17 @@ var Admin = {
   annullaUtente:function(){
     this.modificaUtente=''; this.ruoliSel=['scout']; this.sqSel=[]; this.disegnaRuoli();
     $('#btnAdUte').textContent='Aggiungi';
-    $('#btnAdUteAnnulla').classList.add('hide');
     $('#adUteNome').value=''; $('#adUtePin').value='';
+    var f=$('#adUteForm'); if(f) f.classList.add('hide');
+    var nb=$('#btnPeNuova'); if(nb) nb.classList.remove('hide');
+  },
+  /** 15 dicembre: il modulo si apre solo quando serve */
+  apriForm:function(t){
+    var f=$('#adUteForm'); if(!f) return;
+    f.classList.remove('hide'); $('#adUteFormT').textContent=t||'Nuova persona';
+    var nb=$('#btnPeNuova'); if(nb) nb.classList.add('hide');
+    try{ f.scrollIntoView({block:'start', behavior:'smooth'}); }catch(e){}
+    var n=$('#adUteNome'); if(n) setTimeout(function(){ n.focus(); }, 50);
   },
   nuovoPin:function(id){
     var u=null;
@@ -29619,7 +30007,7 @@ var Esci = {
     parti.push(Cfg.operator ? ('<b>'+esc(Cfg.operator)+'</b>') : 'nessun nome');
     if(inc) parti.push(esc(inc.nome));
     parti.push(Cfg.utenteId ? 'profilo del foglio' : 'accesso senza profilo');
-    if(Cfg.sessionCode && Area.usa()) parti.push('partita '+esc(Cfg.sessionCode));
+    if(Cfg.sessionCode && Ruoli.mio()!=='admin') parti.push('partita '+esc(Cfg.sessionCode));
     chi.innerHTML = parti.join(' \u00b7 ');
 
     /* Chi non coordina non ha bisogno degli strumenti del coordinamento:
@@ -31256,6 +31644,91 @@ Ascolto.avvia();
 })();
 /* 10 dicembre: l'app si apre prima che questo aggancio esista: la scheda
    di partenza (Oggi, il calendario) va disegnata subito, non al primo cambio */
+/* =========================================================
+   19 dicembre: niente versioni vecchie in giro. All'apertura, al
+   ritorno sull'app e ogni mezz'ora si guarda la versione pubblicata
+   (versione.txt su GitHub Pages). Se ce n'e' una piu' nuova, questa
+   si ferma e chiede di aggiornare. Senza rete si lavora (in palestra
+   capita); durante un set aperto non si ferma: avvisa, e blocca a
+   fine partita.
+   ========================================================= */
+var Versione = {
+  URL:'https://luca18desimone012001-web.github.io/volleystat/versione.txt',
+  ONLINE:'https://luca18desimone012001-web.github.io/volleystat/',
+  ultima:'',
+  cmp:function(a, b){
+    var x=String(a||'0').split('.').map(Number), y=String(b||'0').split('.').map(Number);
+    for(var i=0;i<3;i++){ var d=(x[i]||0)-(y[i]||0); if(d) return d>0?1:-1; }
+    return 0;
+  },
+  controlla:function(){
+    var self=this;
+    if(window.__vsNoVer || !window.fetch) return;
+    if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;   /* prove sul computer */
+    if(navigator.onLine===false) return;
+    fetch(this.URL+'?v='+Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+      var m=/VolleyStat Pro Cloud\s+(\d+\.\d+\.\d+)/.exec(t||''); if(!m) return;
+      self.ultima=m[1];
+      if(self.cmp(self.ultima, APP_VER)>0) self.ferma(); else self.togli();
+    }).catch(function(){});
+  },
+  inPartita:function(){ try{ return !!(window.Match && Match.cur && Match.cur()); }catch(e){ return false; } },
+  ferma:function(){
+    var self=this, pwa=/^https?:/.test(location.protocol) && ('serviceWorker' in navigator);
+    if(this.inPartita()){
+      /* a partita in corso solo un avviso: si blocca alla fine */
+      if(!document.getElementById('vsVerAvv')){
+        var a=document.createElement('div'); a.id='vsVerAvv'; a.setAttribute('role','status');
+        a.innerHTML='<b>C\u2019\u00e8 la versione '+esc(this.ultima)+'.</b> Finisci la partita: poi l\u2019app chieder\u00e0 di aggiornare.';
+        document.body.appendChild(a);
+      }
+      clearTimeout(this._t); this._t=setTimeout(function(){ self.controlla(); }, 120000);
+      return;
+    }
+    var v=document.getElementById('vsVecchia'); if(v) return;
+    var a2=document.getElementById('vsVerAvv'); if(a2) a2.remove();
+    v=document.createElement('div'); v.id='vsVecchia'; v.setAttribute('role','alertdialog'); v.setAttribute('aria-modal','true'); v.setAttribute('aria-labelledby','vsVecT');
+    v.innerHTML='<div class="vv-box"><div class="vv-ic" aria-hidden="true">\u21bb</div>'+
+      '<h2 id="vsVecT">C\u2019\u00e8 una versione nuova</h2>'+
+      '<p>Questa \u00e8 la <b>'+esc(APP_VER)+'</b>, quella in uso adesso \u00e8 la <b>'+esc(this.ultima)+'</b>. '+
+      'Per non scrivere dati con un programma vecchio, questa versione non si pu\u00f2 pi\u00f9 usare.</p>'+
+      '<p class="vv-sub">I tuoi dati restano dove sono: l\u2019aggiornamento cambia solo il programma.</p>'+
+      (pwa ? '<button type="button" class="btn btn-primary vv-bt" data-vv="aggiorna">Aggiorna adesso</button>'
+           : '<a class="btn btn-primary vv-bt" href="'+this.ONLINE+'" target="_blank" rel="noopener">Apri la versione nuova</a>'+
+             '<p class="vv-sub">Stai usando una copia salvata sul computer: apri quella online, oppure chiedi la copia nuova.</p>')+
+      '</div>';
+    document.body.appendChild(v);
+    v.addEventListener('click', function(e){ if(e.target.closest('[data-vv="aggiorna"]')) self.aggiorna(e.target.closest('button')); });
+    try{ var b=v.querySelector('.vv-bt'); if(b) b.focus(); }catch(e){}
+  },
+  togli:function(){ ['vsVecchia','vsVerAvv'].forEach(function(id){ var x=document.getElementById(id); if(x) x.remove(); }); },
+  aggiorna:function(b){
+    if(b){ b.disabled=true; b.textContent='Aggiorno\u2026'; }
+    var fatto=false, via=function(){ if(fatto) return; fatto=true; location.reload(); };
+    try{
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if(!reg){ via(); return; }
+        var manda=function(w){ if(w){ w.postMessage('aggiorna'); } };
+        if(reg.waiting){ manda(reg.waiting); }
+        reg.addEventListener('updatefound', function(){
+          var w=reg.installing; if(!w) return;
+          w.addEventListener('statechange', function(){ if(w.state==='installed') manda(w); if(w.state==='activated') via(); });
+        });
+        reg.update().catch(function(){});
+        navigator.serviceWorker.addEventListener('controllerchange', via);
+      }).catch(via);
+    }catch(e){ via(); }
+    setTimeout(via, 9000);
+  },
+  avvia:function(){
+    var self=this;
+    setTimeout(function(){ self.controlla(); }, 2500);
+    setInterval(function(){ self.controlla(); }, 30*60*1000);
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') self.controlla(); });
+    window.addEventListener('online', function(){ self.controlla(); });
+  }
+};
+try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
 aggiornaVers();
