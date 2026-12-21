@@ -134,6 +134,13 @@ header{
 /* Identita' operativa: il posto che occupi e, accanto, le barrette che
    dicono su quali squadre puoi scrivere. In partita e' l'unica cosa che
    serve sapere di se' stessi: il nome dell'app lo sai gia'. */
+.sq-gruppo{ flex-basis:100%; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:6px 2px 0 }
+.sq-gruppo:first-child{ margin-top:0 }
+.hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
+.hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
+.hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
+@media (max-width:560px){ .hdarea button{ padding:6px 8px; font-size:11.5px } }
+html.no-gara .sologara{ display:none !important }
 .hdme{display:flex; align-items:center; gap:9px; min-width:0; flex:0 1 auto;
   background:transparent; border:0; padding:4px 6px 4px 0; cursor:pointer;
   border-radius:9px; text-align:left; color:inherit}
@@ -4043,6 +4050,7 @@ th[data-ord]{ cursor:pointer; user-select:none } th.ord-giu::after{ content:' �
 .so-st{ flex:0 0 auto; border-radius:50%; object-fit:contain; background:#fff; border:1px solid var(--line) }
 .so-st.so-in{ vertical-align:middle; margin:-2px 6px 0 0 }
 .mq-sc .so-st.so-in, .vt-sq .so-st.so-in{ display:block; margin:0 0 6px }
+.mq-sc .so-ini.so-in, .vt-sq .so-ini.so-in{ display:flex; align-items:center; justify-content:center }
 .mq-sc b:last-child .so-st.so-in{ margin-left:auto }
 .so-ini{ display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:#e2e8f0; background:linear-gradient(135deg,#334155,#1e293b) }
 .so-n{ flex:1 1 auto; min-width:0 } .so-n b{ display:block; font-size:15px; line-height:1.2 } .so-n span{ font-size:12px; color:var(--muted) }
@@ -4204,6 +4212,10 @@ body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-s
 .mq-h3{ margin:6px 2px 0; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted) }
 .mq-card{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-width:0 }
 .mq-sub{ font-size:12.5px; color:var(--muted); line-height:1.4 }
+.mq-spiega{ display:flex; gap:8px; align-items:flex-start; margin:8px 0 0; font-size:12.5px; line-height:1.45; color:var(--muted) }
+.mq-spiega span{ flex:0 0 18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; font-style:italic; font-family:Georgia,serif; background:rgba(111,176,255,.16); color:#9cc9ff; margin-top:1px }
+.mq-come summary{ cursor:pointer; font-weight:700; list-style:none; display:flex; align-items:center; gap:8px } .mq-come summary::before{ content:'?'; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:rgba(111,176,255,.16); color:#9cc9ff; font-size:12px }
+.mq-come summary::-webkit-details-marker{ display:none } .mq-come ul{ margin:10px 0 0; padding-left:18px; font-size:13px; line-height:1.5; color:var(--muted) } .mq-come li{ margin:4px 0 } .mq-come b{ color:var(--txt,#e5e7eb) }
 .mq-lab{ font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--muted) }
 .mq-occ{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:800; color:#ff8a55 }
 .mq-big{ font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.1 }
@@ -4784,8 +4796,8 @@ window.VSSplash=function(nome, forza, sesso){
       <div class="card" id="raccCard">
         <div class="row" style="align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px">
           <h2 style="margin:0; flex:1 1 auto">Partite con tabellino <span class="count" id="raccCount">0 partite</span></h2>
-          <button class="btn btn-sm btn-primary solorose" id="btnRaccNuova" type="button">Nuova partita</button>
-          <label class="btn btn-sm btn-ghost solorose" style="cursor:pointer" title="Anche i PDF di Click&amp;Scout: tabellino e statistiche generali, insieme o uno alla volta">Importa file<input id="raccFile" type="file" multiple accept=".json,.csv,.dvw,.pdf,application/json,text/csv,application/pdf" hidden></label>
+          <button class="btn btn-sm btn-primary solorose sologara" id="btnRaccNuova" type="button">Nuova partita</button>
+          <label class="btn btn-sm btn-ghost solorose sologara" style="cursor:pointer" title="Anche i PDF di Click&amp;Scout: tabellino e statistiche generali, insieme o uno alla volta">Importa file<input id="raccFile" type="file" multiple accept=".json,.csv,.dvw,.pdf,application/json,text/csv,application/pdf" hidden></label>
           <button class="btn btn-sm btn-ghost" id="btnRaccModello" type="button">Modello CSV</button>
         </div>
         <p class="sub" style="margin:0 0 10px">Le partite di altre squadre: ricopiate da un tabellino o mandate da un altro scout
@@ -17676,7 +17688,7 @@ var STAG_KEY='vsp.stagione.v1';
 var Stagione = {
   d:null, inited:false, ind:'so',
 
-  load:function(){ this.d=Store.get(STAG_KEY,[])||[]; },
+  load:function(){ this.d=Store.get(STAG_KEY,[])||[]; this.d.forEach(function(m){ CsKpi.sistema(m); }); },
   list:function(){ if(!this.d) this.load(); return this.d; },
   save:function(){ Store.set(STAG_KEY, this.d); if(window.Archivio) Archivio.presto(); },
 
@@ -17763,7 +17775,19 @@ var Stagione = {
       sel('stfSoc','Contro / società','Tutte', Object.keys(So).sort(function(a,b){ return So[a].localeCompare(So[b],'it'); }).map(function(k){ return [k, So[k]]; }), f.soc)+
       (nf ? '<button class="btn btn-sm btn-ghost" id="stfVia" type="button">Togli i filtri</button>' : '');
   },
-  kpiMio:function(m){ return (m.kpi||{})[this.lat(m)] || {}; },
+  /* 21 dicembre: l'avversaria e i set si leggono dalla parte della mia
+     squadra (prima si prendeva sempre l'ospite: in trasferta l'avversaria
+     risultava la mia squadra). */
+  avvDi:function(m){ return String((this.lat(m)==='home' ? m.ospite : m.casa)||''); },
+  setMiei:function(m){ return this.lat(m)==='home' ? [m.setH, m.setA] : [m.setA, m.setH]; },
+  /* la stessa giocatrice in partite diverse: numero e cognome, non l'id
+     (le atlete non abbinate alla rosa hanno un id nuovo a ogni partita) */
+  chiaveG:function(g){
+    var w=String(g.nome||'').replace(/^#\s*\d+\s*/,'').toLowerCase().split(/\s+/), c='';
+    for(var i=0;i<w.length;i++){ var x=w[i].replace(/[^a-zàèéìòù]/g,''); c+=x; if(x.length>=3) break; }
+    return String(g.num||'')+'|'+(c||String(g.id||''));
+  },
+  kpiMio:function(m){ CsKpi.sistema(m); return (m.kpi||{})[this.lat(m)] || {}; },
   giocMiei:function(m){ return (m.gioc||{})[this.lat(m)] || []; },
 
   istantanea:function(){
@@ -17914,11 +17938,11 @@ var Stagione = {
     l.forEach(function(m,i){
       if(val[i]==null) return;
       g+='<circle cx="'+px(i)+'" cy="'+py(val[i])+'" r="4.5" fill="'+VIZ.s2+'"><title>'+
-         esc(m.ospite)+': '+val[i]+'</title></circle>'+
+         esc(Stagione.avvDi(m))+': '+val[i]+'</title></circle>'+
          '<text x="'+px(i)+'" y="'+(py(val[i])-10)+'" text-anchor="middle" fill="'+VIZ.ink+
          '" font-size="11" font-weight="700">'+val[i]+'</text>'+
          '<text x="'+px(i)+'" y="'+(H-9)+'" text-anchor="middle" fill="'+VIZ.ink2+
-         '" font-size="10">'+esc(String(m.ospite).slice(0,12))+'</text>';
+         '" font-size="10">'+esc(Stagione.avvDi(m).slice(0,12))+'</text>';
     });
     return g+'</svg>';
   },
@@ -17966,9 +17990,9 @@ var Stagione = {
     var per={}, ord=[];
     l.forEach(function(m,i){
       Stagione.giocMiei(m).forEach(function(g){
-        var k=g.num+'|'+g.nome;
+        var k=Stagione.chiaveG(g);
         if(!per[k]){ per[k]={nome:g.nome, m:[]}; ord.push(k); }
-        per[k].m.push({i:i, g:g, avv:m.ospite});
+        per[k].m.push({i:i, g:g, avv:Stagione.avvDi(m)});
       });
     });
     if(!ord.length) return Analisi.vuoto('Nessuna giocatrice nelle partite archiviate.');
@@ -18008,7 +18032,7 @@ var Stagione = {
     var s={}, ord=[];
     this.elenco().forEach(function(m){
       Stagione.giocMiei(m).forEach(function(g){
-        var k=g.id||(g.num+'|'+g.nome);
+        var k=Stagione.chiaveG(g);
         if(!s[k]){ s[k]={k:k, nome:g.nome, n:0, az:0}; ord.push(k); }
         s[k].n++; s[k].az += (g.atkN||0)+(g.ricN||0);
       });
@@ -18041,8 +18065,8 @@ var Stagione = {
 
     var serie=l.map(function(m){
       var g=Stagione.giocMiei(m).filter(function(x){
-        return (x.id||(x.num+'|'+x.nome))===self.gioc; })[0];
-      return {avv:m.ospite, v:g?ind[2](g):null, g:g};
+        return Stagione.chiaveG(x)===self.gioc; })[0];
+      return {avv:Stagione.avvDi(m), v:g?ind[2](g):null, g:g};
     });
     var ok=serie.filter(function(x){ return x.v!=null; });
     if(!ok.length) return testa(Analisi.vuoto(
@@ -18085,7 +18109,7 @@ var Stagione = {
     var per={}, ord=[];
     l.forEach(function(m){
       Stagione.giocMiei(m).forEach(function(g){
-        var k=g.id||(g.num+'|'+g.nome);
+        var k=Stagione.chiaveG(g);
         if(!per[k]){ per[k]={nome:g.nome, p:0, az:0, atk:0, ric:0, pt:0}; ord.push(k); }
         var x=per[k];
         x.p++; x.atk+=(g.atkN||0); x.ric+=(g.ricN||0);
@@ -18117,8 +18141,9 @@ var Stagione = {
     if(!l.length) return Analisi.vuoto('Archivio vuoto.');
     var per={}, ord=[];
     l.forEach(function(m){
-      if(!per[m.ospite]){ per[m.ospite]=[]; ord.push(m.ospite); }
-      per[m.ospite].push(m);
+      var a=Stagione.avvDi(m);
+      if(!per[a]){ per[a]=[]; ord.push(a); }
+      per[a].push(m);
     });
     var rip=ord.filter(function(k){ return per[k].length>1; });
     return '<div class="tblwrap"><table class="tbl"><thead><tr><th>Avversaria</th>'+
@@ -18127,8 +18152,8 @@ var Stagione = {
       ord.sort(function(a,b){ return per[b].length-per[a].length || a.localeCompare(b); })
         .map(function(k){
           var ms=per[k];
-          var sh=ms.reduce(function(a,m){ return a+m.setH; },0);
-          var sa=ms.reduce(function(a,m){ return a+m.setA; },0);
+          var sh=ms.reduce(function(a,m){ return a+(+Stagione.setMiei(m)[0]||0); },0);
+          var sa=ms.reduce(function(a,m){ return a+(+Stagione.setMiei(m)[1]||0); },0);
           var so=ms.map(function(m){ return parseFloat(Stagione.kpiMio(m).so)||0; });
           var ae=ms.map(function(m){ return Stagione.kpiMio(m).atkEff; }).filter(function(v){ return v!=null; });
           var med=function(v){ return v.length? Math.round(v.reduce(function(a,b){return a+b;},0)/v.length):null; };
@@ -18137,7 +18162,8 @@ var Stagione = {
             '<td class="n">'+(med(so)!=null?med(so)+'%':'—')+'</td>'+
             '<td class="n">'+(med(ae)!=null?((med(ae)>0?'+':'')+med(ae)+'%'):'—')+'</td>'+
             '<td>'+ms.map(function(m){
-              return '<span class="pill'+(m.setH>m.setA?' vinta':'')+'">'+m.setH+'-'+m.setA+'</span>';
+              var x=Stagione.setMiei(m);
+              return '<span class="pill'+(x[0]>x[1]?' vinta':'')+'">'+x[0]+'-'+x[1]+'</span>';
             }).join('')+'</td></tr>';
         }).join('')+'</tbody></table></div>'+
       (rip.length ? '<p class="hint">'+rip.length+
@@ -21117,6 +21143,7 @@ var ClickScout = {
   },
   /** i file scelti: tabellino e/o statistiche della stessa gara */
   importa:function(files, opz){
+    if(!Ruoli.puo('gara')) return nego('gara');
     opz=opz||{};
     var self=this, pdf=[].slice.call(files).filter(function(f){ return /\.pdf$/i.test(f.name) || f.type==='application/pdf'; });
     if(!pdf.length) return;
@@ -21214,12 +21241,14 @@ var ClickScout = {
       var T=tot[l], O=tot[l==='home'?'away':'home'];
       var pt=(m.sets||[]).reduce(function(a,s){ return a+(l==='home'?s.h:s.a); },0);
       var bp=self.num(T.bp), sv=self.num(T.srvN), svO=self.num(O.srvN);
+      m.kpi[l].bpN=bp;
       if(sv){ m.kpi[l].bp=Math.round(100*bp/sv)+'%'; m.kpi[l].bpT=sv; }
       if(svO && pt){ m.kpi[l].so=Math.round(100*(pt-bp)/svO)+'%'; m.kpi[l].soT=svO; }
       var rpf=(m.gioc[l]||[]).reduce(function(a,g){ return a+(g.ricPrf||0); },0);
       if(m.kpi[l].ricTot) m.kpi[l].ricPrf=Math.round(100*rpf/m.kpi[l].ricTot)+'%';
       if(!m.kpi[l].att) m.kpi[l].att={};
     });
+    m.kpiV=0; CsKpi.sistema(m);
     if(x.statSquadra) m.cs.statSquadra=x.statSquadra;
     /* le formazioni di partenza: servono anche a proporle la prossima volta */
     try{
@@ -21241,9 +21270,41 @@ var ClickScout = {
 };
 
 
+/* =========================================================
+   21 dicembre: side-out e break point dei tabellini Click&Scout.
+   Prima: SO = (punti - BP) / battute avversarie. Le battute contate da
+   Click&Scout non tornano sempre coi punti dei set, e nelle partite a
+   senso unico usciva piu' del 100% (107% contro una squadra che segna
+   7-10 punti a set). Ora le occasioni si contano coi punti:
+     SO = punti in ricezione / (punti in ricezione + break point avversari)
+     BP = break point / (break point + punti in ricezione avversari)
+   Le partite gia' salvate si sistemano alla lettura (kpiV:2).
+   ========================================================= */
+var CsKpi = {
+  sistema:function(m){
+    if(!m || !m.cs || !m.kpi || m.kpiV>=2 || !m.sets || !m.sets.length) return m;
+    var K=m.kpi, pt={home:0, away:0}, bpN={};
+    m.sets.forEach(function(x){ pt.home+=(+x.h||0); pt.away+=(+x.a||0); });
+    ['home','away'].forEach(function(l){
+      var k=K[l]||{};
+      if(k.bpN!=null) bpN[l]=+k.bpN;
+      else if(k.bp!=null && k.bpT) bpN[l]=Math.round(parseFloat(k.bp)*k.bpT/100);
+    });
+    if(bpN.home==null || bpN.away==null || isNaN(bpN.home) || isNaN(bpN.away)){ m.kpiV=2; return m; }
+    ['home','away'].forEach(function(l){
+      var o=l==='home'?'away':'home', k=K[l]||(K[l]={});
+      var so=pt[l]-bpN[l], soO=pt[o]-bpN[o];
+      k.bpN=bpN[l];
+      if(so>=0 && so+bpN[o]>0){ k.so=Math.round(100*so/(so+bpN[o]))+'%'; k.soT=so+bpN[o]; }
+      if(soO>=0 && bpN[l]+soO>0){ k.bp=Math.round(100*bpN[l]/(bpN[l]+soO))+'%'; k.bpT=bpN[l]+soO; }
+    });
+    m.kpiV=2; return m;
+  }
+};
+
 var Raccolta = {
   d:null,
-  list:function(){ if(!this.d) this.d=Store.get(RACC_KEY,[])||[]; return this.d; },
+  list:function(){ if(!this.d){ this.d=Store.get(RACC_KEY,[])||[]; this.d.forEach(function(m){ CsKpi.sistema(m); }); } return this.d; },
   save:function(muto){ Store.set(RACC_KEY, this.d); if(!muto && window.Archivio) Archivio.presto(); },
 
   /* ---------- da righe di atlete a una partita come le altre ---------- */
@@ -21344,6 +21405,7 @@ var Raccolta = {
     }
   },
   togli:function(id){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var l=this.list(), m=l.filter(function(x){ return x.id===id; })[0]; if(!m) return;
     var prima=l.slice();
     this.d=l.filter(function(x){ return x.id!==id; }); this.save(); this.render();
@@ -21388,6 +21450,7 @@ var Raccolta = {
     });
   },
   importaFile:function(file){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var self=this, r=new FileReader();
     r.onload=function(){
       var t=String(r.result||'');
@@ -21448,6 +21511,7 @@ var Raccolta = {
       '<td><button class="btn btn-sm btn-ghost" data-rtogli="1" type="button" aria-label="Togli la riga">×</button></td></tr>';
   },
   modulo:function(x){
+    if(!Ruoli.puo('gara')) return nego('gara');
     x=x||{};
     var righe=(x.righe&&x.righe.length) ? x.righe : [{squadra:'casa'},{squadra:'casa'},{squadra:'ospite'},{squadra:'ospite'}];
     var oggi=nowIso().slice(0,10);
@@ -21551,8 +21615,8 @@ var Raccolta = {
           '<td class="n">'+(m.setH||0)+'–'+(m.setA||0)+'</td>'+
           '<td class="par-c">'+((m.sets||[]).map(function(x){ return '<span class="par">'+x.h+'-'+x.a+'</span>'; }).join('')||'—')+'</td>'+
           '<td class="n">'+at+'</td><td class="sub">'+esc(m.fonte||'')+'</td>'+
-          '<td class="n" style="white-space:nowrap"><button class="btn btn-sm btn-primary" data-rcapri="'+m.id+'" type="button">Apri tabellino</button> <button class="btn btn-sm btn-ghost" data-rcmod="'+m.id+'" type="button">Modifica</button> <button class="btn btn-sm btn-ghost" data-rcesp="'+m.id+'" type="button">Esporta</button> '+
-          '<button class="btn btn-sm btn-danger" data-rcdel="'+m.id+'" type="button">Togli</button></td></tr>';
+          '<td class="n" style="white-space:nowrap"><button class="btn btn-sm btn-primary" data-rcapri="'+m.id+'" type="button">Apri tabellino</button> <button class="btn btn-sm btn-ghost sologara" data-rcmod="'+m.id+'" type="button">Modifica</button> <button class="btn btn-sm btn-ghost" data-rcesp="'+m.id+'" type="button">Esporta</button> '+
+          '<button class="btn btn-sm btn-danger sologara" data-rcdel="'+m.id+'" type="button">Togli</button></td></tr>';
       }).join('')+'</tbody></table></div>';
   },
   render:function(){
@@ -22598,6 +22662,7 @@ var Fipav = {
 
   /** apre la gara con i campi gia' scritti */
   rileva:function(c, g){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var self=this;
     if(Match.data && Match.data.sets.length && !Match.finita()){
       /* c'e' una gara in corso: prima si decide che farne, poi si apre questa */
@@ -22617,6 +22682,8 @@ var Fipav = {
   /** 8 dicembre: un tabellino gia' inserito si apre, si corregge, si sostituisce o si elimina */
   tabMenu:function(c, g){
     var self=this, m=this.tabellino(c, g); if(!m){ this.carica(c, g); return; }
+    /* 21 dicembre: chi non lavora sulle partite il tabellino lo guarda e basta */
+    if(!Ruoli.puo('gara')){ VediTab.apri(m); return; }
     var ril=TabEdit.rilevata(m), V=[
       {t:'Apri il tabellino', s:(m.fonte||'')+(m.modificata?' · corretto il '+String(m.modificata).slice(0,10):'')},
       {t:'Modifica', s:ril ? 'rilevata in diretta: si corregge dalla rilevazione' : 'correggi numeri, nomi, parziali'},
@@ -22630,6 +22697,7 @@ var Fipav = {
     });
   },
   carica:function(c, g){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var self=this;
     var aMano=function(){ Raccolta.modulo({data:g.data, casa:g.casa, ospite:g.ospite, parziali:(g.parziali||[]).join(' '),
       campionato:c.nome, mia:self.lato(c, g), fipav:{c:c.id, num:g.num}}); };
@@ -22685,14 +22753,14 @@ var Fipav = {
       '</div>'+
       '<div class="fp-az">'+
         (r ? '<span class="tagst ok">'+(r.inCorso?'in rilevazione':'rilevata')+'</span>'
-           : '<button class="btn btn-sm '+(lato&&!gioc?'btn-primary':'btn-ghost')+'" data-fpril="'+esc(g.num)+'" type="button">Rileva</button>')+
-        (t ? '<button class="btn btn-sm btn-ghost fp-tabok" data-fptabv="'+esc(g.num)+'" type="button" title="Apri, modifica, sostituisci o elimina">✓ Tabellino</button>'
-           : '<button class="btn btn-sm btn-ghost" data-fptab="'+esc(g.num)+'" type="button">Tabellino</button>')+
+           : (Ruoli.puo('gara') ? '<button class="btn btn-sm '+(lato&&!gioc?'btn-primary':'btn-ghost')+'" data-fpril="'+esc(g.num)+'" type="button">Rileva</button>' : ''))+
+        (t ? '<button class="btn btn-sm btn-ghost fp-tabok" data-fptabv="'+esc(g.num)+'" type="button" title="'+(Ruoli.puo('gara')?'Apri, modifica, sostituisci o elimina':'Apri il tabellino')+'">✓ Tabellino</button>'
+           : (Ruoli.puo('gara') ? '<button class="btn btn-sm btn-ghost" data-fptab="'+esc(g.num)+'" type="button">Tabellino</button>' : ''))+
       '</div></div>';
   },
   html:function(){
     var self=this, l=this.list();
-    var testa='<div class="fp-camp">'+l.map(function(c){
+    var testa='<div class="fp-camp">'+(window.Vetrina ? Vetrina.ordina(l) : l).map(function(c){
       return '<button class="chip'+(c.id===self.sel?' on':'')+'" data-fpsel="'+c.id+'" type="button">'+esc(c.nome)+'</button>';
     }).join('')+'<button class="chip" data-fpnuovo="1" type="button">+ Campionato</button></div>';
     if(!l.length) return testa+'<div class="empty">Nessun campionato. Tocca <b>+ Campionato</b>, metti il link della pagina "gare" '+
@@ -23015,7 +23083,7 @@ var Vetrina = {
       h+= G.length ? '<div class="vp-gare">'+G.map(function(g){
         var casa=g.casa===nome, gioc=g.sh!=null, noi=casa?g.sh:g.sa, loro=casa?g.sa:g.sh, ril=Fipav.rilevata(c,g), tab=Fipav.tabellino(c,g);
         var az = ril ? '<i class="tagst ok">rilevata</i>' : (Ruoli.puo('gara')?'<button class="btn btn-sm '+(gioc?'btn-ghost':'btn-primary')+'" data-va="rilg" data-num="'+esc(g.num)+'" type="button">Rileva</button>':'');
-        az += tab ? '<i class="tagst ok">tabellino</i>' : (gioc?'<button class="btn btn-sm btn-ghost" data-va="tabg" data-num="'+esc(g.num)+'" type="button">Tabellino</button>':'');
+        az += tab ? '<i class="tagst ok">tabellino</i>' : (gioc && Ruoli.puo('gara')?'<button class="btn btn-sm btn-ghost" data-va="tabg" data-num="'+esc(g.num)+'" type="button">Tabellino</button>':'');
         return '<div class="vp-g'+(gioc?(noi>loro?' v':' p'):'')+'"><span class="vp-d">'+esc(self.quando(g)||'—')+'</span><span class="vp-o">'+(casa?'con ':'a ')+Societa.stemmaSq(casa?g.ospite:g.casa, c, 18, true)+esc(casa?g.ospite:g.casa)+'</span>'+
           '<span class="vp-s">'+(gioc?'<b>'+noi+'–'+loro+'</b>':'')+'</span><span class="vp-t">'+az+'</span></div>'; }).join('')+'</div>' : '<p class="sub">Nessuna partita in calendario.</p>';
     } else {
@@ -23441,6 +23509,27 @@ var Vetrina = {
     if(this.vista==='pano' && this.campCor()) this.pano(); else this.griglia();
   },
   /** 14 dicembre: l'Allenatore vede i campionati delle sue squadre */
+  /** 21 dicembre: campionati di serie (Serie A-D, divisioni) e di categoria (Under) */
+  tipoCamp:function(n){
+    var t=' '+String(n||'').toLowerCase()+' ';
+    if(/ (under|u) ?\d{2} |giovanil|categoria|minivolley|s3 /.test(t)) return 'cat';
+    return 'serie';
+  },
+  ordineCamp:function(n){
+    var t=' '+String(n||'').toLowerCase()+' ', m;
+    if(this.tipoCamp(n)==='cat'){ m=/(?:under|u) ?(\d{2})/.exec(t); return 100-(m?+m[1]:0); }
+    if((m=/ serie ([a-d])(\d?) /.exec(t))) return 'abcd'.indexOf(m[1])*10+(+m[2]||0);
+    if((m=/ (\d)\s*[°ªa]? ?divisione /.exec(t))) return 50+(+m[1]);
+    return 90;
+  },
+  ordina:function(L){
+    var self=this;
+    return L.slice().sort(function(a,b){
+      var ta=self.tipoCamp(a.nome), tb=self.tipoCamp(b.nome);
+      if(ta!==tb) return ta==='serie' ? -1 : 1;
+      return (self.ordineCamp(a.nome)-self.ordineCamp(b.nome)) || String(a.nome).localeCompare(String(b.nome),'it');
+    });
+  },
   campVisibili:function(){
     var L=Fipav.list();
     if(Ruoli.mio()!=='allenatore' || !Ruoli.assegnate().length) return L;
@@ -23461,8 +23550,12 @@ var Vetrina = {
     this.nC=L.length;
     var puo=Ruoli.puo('anagrafica');
     var altre=DbTeams.list().some(function(t){ return !self.legataIn(t); });
-    $('#sqCamp').innerHTML=L.map(function(c){ return '<button class="chip'+(self.camp===c.id?' on':'')+'" data-sqc="'+esc(c.id)+'" role="tab" aria-selected="'+(self.camp===c.id)+'" type="button" title="'+esc(c.nome)+'">'+esc(self.breve(c.nome))+'</button>'; }).join('')+
-      ('<button class="chip'+(this.camp==='_altre'?' on':'')+'" data-sqc="_altre" role="tab" aria-selected="'+(this.camp==='_altre')+'" type="button" title="Tutte le squadre, per società e campionato">Società e squadre</button>')+
+    var ordL=this.ordina(L), gr='';
+    $('#sqCamp').innerHTML=ordL.map(function(c){
+      var tp=self.tipoCamp(c.nome), tit='';
+      if(tp!==gr){ gr=tp; tit='<span class="sq-gruppo" role="presentation">'+(tp==='serie'?'Campionati di serie':'Campionati di categoria')+'</span>'; }
+      return tit+'<button class="chip'+(self.camp===c.id?' on':'')+'" data-sqc="'+esc(c.id)+'" role="tab" aria-selected="'+(self.camp===c.id)+'" type="button" title="'+esc(c.nome)+'">'+esc(self.breve(c.nome))+'</button>'; }).join('')+
+      (L.length ? '<span class="sq-gruppo" role="presentation">Tutte le società</span>' : '')+('<button class="chip'+(this.camp==='_altre'?' on':'')+'" data-sqc="_altre" role="tab" aria-selected="'+(this.camp==='_altre')+'" type="button" title="Tutte le squadre, per società e campionato">Società e squadre</button>')+
       (puo ? '<button class="chip sq-piu" data-sqc="+" type="button">+ Campionato</button>' : '');
   },
   render:function(){
@@ -24670,7 +24763,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.27.0';
+var APP_VER = '2.28.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -25249,6 +25342,7 @@ var TabEdit = {
     if(window.Stagione){ Stagione.d=Stagione.list().filter(function(x){ return x.id!==id; }); Stagione.save(); }
   },
   modifica:function(id){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var w=this.dove(id); if(!w) return;
     var m=w.m;
     if(this.rilevata(m)){ toast('Questa partita è stata rilevata in diretta: si corregge dalla rilevazione, non a mano','err'); return; }
@@ -25258,6 +25352,7 @@ var TabEdit = {
       avviso:'Correggi quello che serve e salva: la partita resta la stessa, nel calendario e nelle schede delle atlete.'});
   },
   elimina:function(id, poi){
+    if(!Ruoli.puo('gara')) return nego('gara');
     var w=this.dove(id); if(!w) return;
     var m=w.m;
     conferma('Elimino il tabellino di '+(m.casa||'')+' – '+(m.ospite||'')+'?\n\nSpariscono la partita e le sue statistiche'+(w.lista==='stagione'?' dall’archivio della tua stagione':' dal database')+
@@ -25876,6 +25971,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.28.0','21 dic 2026','Stagione: una giocatrice non abbinata alla rosa non si ripete più a ogni partita; in trasferta l\'avversaria è quella giusta; side-out e break point dei tabellini Click&Scout contati sui punti (mai più oltre il 100%). Campionati divisi fra serie e categoria. L\'allenatore parte da Allenamento e passa a Gara dalla testata. L\'admin non carica, non modifica e non rileva tabellini. Nella pagina dell\'atleta, spiegazioni accanto ai numeri.'],
   ['2.27.0','21 dic 2026','I loghi delle società in Oggi e in Campionati (gara in primo piano, scheda della squadra, calendario, classifica, risultati), per tutti i profili. Allenamento a schermo intero col campo intero in orizzontale: in battuta e ricezione le ricevitrici nelle zone 1, 6 e 5 delle due metà e chi batte fuori dal campo; si segna la ricezione e la battuta prende il voto da sola, come in partita. Dai tabellini PDF di Click&Scout si legge anche Battuta Tot di ogni set.'],
   ['2.26.0','19 dic 2026','Rilevazione dell\'allenamento a schermo intero: il campo con le giocatrici, da trascinare nelle zone o da toccare. Ogni profilo vede solo il suo lavoro: il Match analyst non vede l\'Allenamento. Le versioni vecchie si fermano e chiedono di aggiornare.'],
   ['2.25.0','15 dic 2026','Admin più pulito: Persone in ordine, la società com\'è nel foglio dentro «Vedi società», un Oggi con le cose da sistemare. Gara, Rilevazione, Tabellino e Analisi in una voce sola, «Partita». Schermata di caricamento al cambio di profilo. L\'atleta cambia da sé la sua foto. Classifica allineata sul telefono.'],
@@ -26561,6 +26657,17 @@ var MiaApp = {
       return '<div class="mq-cf"><span>'+esc(r[0])+'</span><div><i class="io" style="width:'+Math.min(100,r[1]||0)+'%"></i><i class="sq" style="width:'+Math.min(100,r[2]||0)+'%"></i></div><b>'+(r[1]==null?'—':r[1]+'%')+'</b></div>';
     }).join('');
   },
+  /* 21 dicembre: una riga che dice cosa si sta guardando */
+  spiega:function(t){ return '<p class="mq-spiega"><span aria-hidden="true">i</span>'+t+'</p>'; },
+  comeLeggere:function(){
+    return '<details class="mq-card mq-come"><summary>Come si leggono questi numeri</summary>'+
+      '<ul><li>Ogni tuo tocco riceve un voto: <b>#</b> perfetto, <b>+</b> buono, <b>!</b> nella media, <b>-</b> difficile per la squadra, <b>=</b> errore.</li>'+
+      '<li><b>% positive</b>: quanti tocchi hanno preso <b>#</b> o <b>+</b>, su tutti quelli rilevati. Più è alta, meglio è.</li>'+
+      '<li><b>Errori</b>: quanti tocchi hanno preso <b>=</b>. Più è bassa, meglio è.</li>'+
+      '<li><b>Media squadra</b>: la stessa percentuale calcolata su tutte le compagne, per confrontarti.</li>'+
+      '<li>In <b>partita</b>: i punti sono attacchi vincenti + ace + muri; l’attacco è la % di attacchi che hanno fatto punto; la ricezione è la % di ricezioni buone.</li>'+
+      '<li>Pochi tocchi = numero poco affidabile: guarda l’andamento di più sedute, non la singola.</li></ul></details>';
+  },
   legenda:function(){ return '<span class="mq-leg"><i class="io"></i> io <i class="sq"></i> media squadra</span>'; },
   indietro:function(){ return '<button type="button" class="mq-back" data-mqback="1">← '+({home:'Home', stat:'Statistiche', avvisi:'Avvisi', profilo:'Profilo'}[this.sez]||'Indietro')+'</button>'; },
 
@@ -26660,6 +26767,7 @@ var MiaApp = {
     var F=[]; if(!this.nasc('allena')) F.push(['allena','Allenamento']); if(!this.nasc('gara')) F.push(['gare','Partite']); if(F.length===2) F.push(['tutto','Tutto']);
     if(!F.length) return h+'<div class="mq-card"><span class="mq-sub">Il tuo allenatore ha scelto di non mostrare le statistiche.</span></div>';
     if(!F.some(function(x){ return x[0]===self.fonte; })) this.fonte=F[0][0];
+    h+=this.comeLeggere();
     if(F.length>1) h+='<div class="mq-seg" role="tablist" aria-label="Fonte dei dati">'+F.map(function(x){ return '<button type="button" role="tab" aria-selected="'+(self.fonte===x[0])+'" class="'+(self.fonte===x[0]?'on':'')+'" data-mqfonte="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
     if(this.fonte!=='gare') h+=this.statAllena(D);
     if(this.fonte!=='allena') h+=this.statGare(D);
@@ -26676,17 +26784,19 @@ var MiaApp = {
       var c=Allena.conta(tutti.filter(function(x){ return x.f===f[0]; }));
       var serie=S.map(function(x){ var q=x.T.filter(function(y){ return y.f===f[0]; }); return q.length ? Allena.conta(q).pcPos : null; }).filter(function(v){ return v!=null; }).slice(-6);
       var dl=serie.length>1 ? serie[serie.length-1]-serie[0] : null;
-      return self.tile(esc(f[1]), Soglie.pc('allena', f[0], c.pcPos), 'positive su '+c.n+' · errori '+c.pcErr+'%',
+      return self.tile(esc(f[1]), Soglie.pc('allena', f[0], c.pcPos), 'tocchi buoni (# e +) su '+c.n+' · errori '+c.pcErr+'%',
         dl!=null?(dl===0?'<span class="mq-delta">= stabile nelle ultime sedute</span>':'<span class="mq-delta '+(dl>0?'su':'giu')+'">'+(dl>0?'▲ +':'▼ ')+dl+' nelle ultime sedute</span>'):'',
         'data-mqf="'+f[0]+'" aria-pressed="'+(self.fsel===f[0])+'"'+(self.fsel===f[0]?' data-on="1"':''));
-    }).join('')+'</div>';
+    }).join('')+'</div>'+this.spiega('Ogni riquadro è un fondamentale: il numero grande è la percentuale dei tuoi tocchi buoni in tutti gli allenamenti rilevati. Tocca un riquadro per vederlo seduta per seduta qui sotto.');
     var fn=Allena.nomeFond(this.fsel), Q=S.map(function(x){ return {d:x.s.data, T:x.T.filter(function(y){ return y.f===self.fsel; })}; }).filter(function(x){ return x.T.length; }).slice(-10);
     var ob=this.nasc('obiettivi') ? null : Obiettivi.di(D.sq, D.pid, this.fsel), so=ob ? Obiettivi.soglia(ob) : null;
     h+='<div class="mq-card"><div class="mq-hd"><b>'+esc(fn)+', seduta per seduta</b>'+(so!=null?'<span class="mq-ob">- - obiettivo '+so+'%</span>':'')+'</div>'+
-      this.linea(Q.map(function(x){ return Allena.conta(x.T).pcPos; }), Q.map(function(x){ return self.dd(x.d); }), so)+'</div>';
+      this.linea(Q.map(function(x){ return Allena.conta(x.T).pcPos; }), Q.map(function(x){ return self.dd(x.d); }), so)+
+      this.spiega('Ogni punto è un allenamento (la data è sotto): la percentuale dei tuoi tocchi buoni quel giorno.'+(so!=null?' La linea tratteggiata è il tuo obiettivo.':''))+'</div>';
     h+='<div class="mq-card"><div class="mq-hd"><b>Io e la squadra</b>'+this.legenda()+'</div>'+
-      this.confronto(usati.map(function(f){ return [f[1], Allena.conta(tutti.filter(function(x){ return x.f===f[0]; })).pcPos, self.squadraF(D, f[0]).pcPos]; }))+'</div>';
-    h+='<div class="mq-card"><b>Le sedute</b><div class="mq-list">'+S.slice().reverse().slice(0,12).map(function(x){
+      this.confronto(usati.map(function(f){ return [f[1], Allena.conta(tutti.filter(function(x){ return x.f===f[0]; })).pcPos, self.squadraF(D, f[0]).pcPos]; }))+
+      this.spiega('La barra colorata sei tu, quella grigia è la media delle tue compagne nello stesso fondamentale. Il numero a destra è il tuo.')+'</div>';
+    h+='<div class="mq-card"><b>Le sedute</b>'+this.spiega('La percentuale accanto alla data sono i tuoi tocchi buoni in quella seduta. Toccane una per il dettaglio.')+'<div class="mq-list">'+S.slice().reverse().slice(0,12).map(function(x){
       var c=Allena.conta(x.T);
       return '<button type="button" data-mqsed="'+esc(x.s.id)+'"><span>'+esc(self.giorno(x.s.data, {weekday:'short', day:'numeric', month:'short'}))+'</span><b>'+c.pcPos+'%</b><span class="mq-sub">'+c.n+' tocchi</span><i aria-hidden="true">›</i></button>';
     }).join('')+'</div></div>';
@@ -26700,11 +26810,14 @@ var MiaApp = {
       this.tile('Punti', T.pt, (Math.round(T.pt/R.length*10)/10)+' a partita · '+R.length+(R.length===1?' gara':' gare'))+
       this.tile('Attacco', Soglie.pc('gara','atkP', this.pc(T.atkP)), 'punti su '+T.atkN+' attacchi')+
       this.tile('Ricezione', Soglie.pc('gara','ric', this.pc(T.ric)), 'positive su '+T.ricN)+
-      this.tile('Ace · muri', T.ace+' · '+T.muri, 'in tutte le gare')+'</div>';
+      this.tile('Ace · muri', T.ace+' · '+T.muri, 'in tutte le gare')+'</div>'+
+      this.spiega('Punti: attacchi vincenti + ace + muri. Attacco: la percentuale dei tuoi attacchi che hanno fatto punto. Ricezione: la percentuale delle tue ricezioni buone (# e +).');
     var U=R.slice(-8);
-    h+='<div class="mq-card"><div class="mq-hd"><b>Punti, partita per partita</b></div>'+this.barreNum(U.map(function(r){ return SchedaAtleta.somma([r.g]).pt; }), U.map(function(r){ return self.dd(r.ts); }))+'</div>';
+    h+='<div class="mq-card"><div class="mq-hd"><b>Punti, partita per partita</b></div>'+this.barreNum(U.map(function(r){ return SchedaAtleta.somma([r.g]).pt; }), U.map(function(r){ return self.dd(r.ts); }))+
+      this.spiega('Ogni barra è una partita (la data è sotto), con i punti che hai fatto. L’ultima è evidenziata.')+'</div>';
     h+='<div class="mq-card"><div class="mq-hd"><b>Io e la squadra</b>'+this.legenda()+'</div>'+
-      this.confronto([['Attacco', this.pc(T.atkP), this.pc(Sq.atkP)], ['Ricezione', this.pc(T.ric), this.pc(Sq.ric)]])+'</div>';
+      this.confronto([['Attacco', this.pc(T.atkP), this.pc(Sq.atkP)], ['Ricezione', this.pc(T.ric), this.pc(Sq.ric)]])+
+      this.spiega('La barra colorata sei tu, quella grigia è la media della squadra nelle stesse partite.')+'</div>';
     h+='<div class="mq-card"><b>Le partite</b><div class="mq-list">'+R.map(function(r, i){ return {r:r, i:i}; }).reverse().slice(0,12).map(function(x){
       var m=x.r.m, l=Stagione.lat(m), noi=l==='home'?m.setH:m.setA, loro=l==='home'?m.setA:m.setH;
       return '<button type="button" data-mqpar="'+x.i+'"><span>'+esc(self.dd(x.r.ts))+' · '+esc(x.r.avv)+'</span><b class="'+(noi>loro?'v':'p')+'">'+noi+'–'+loro+'</b><span class="mq-sub">'+SchedaAtleta.somma([x.r.g]).pt+' pt</span><i aria-hidden="true">›</i></button>';
@@ -26741,7 +26854,8 @@ var MiaApp = {
       h+='<div class="mq-card"><b>'+esc(f[1])+' · '+c.n+(c.n===1?' tocco':' tocchi')+'</b>'+
         '<div class="mq-dist" role="img" aria-label="'+esc(V.map(function(v){ return conta[v[0]]+' '+Allena.dice(f[0], v[0]); }).join(', '))+'">'+V.map(function(v){ return '<i style="flex:'+conta[v[0]]+' 1 0;background:'+self.COLORI[v[0]]+'"></i>'; }).join('')+'</div>'+
         V.map(function(v){ return '<div class="mq-dl"><b style="background:'+self.COLORI[v[0]]+'">'+esc(v[0])+'</b><span>'+esc(Allena.dice(f[0], v[0]))+'</span><b>'+conta[v[0]]+'</b></div>'; }).join('')+
-        '<div class="mq-g3"><div><span class="mq-lab">Io</span><b>'+c.pcPos+'%</b></div><div><span class="mq-lab">Squadra</span><b>'+(sq.pcPos==null?'—':sq.pcPos+'%')+'</b></div><div><span class="mq-lab">Errori</span><b>'+c.pcErr+'%</b></div></div></div>';
+        '<div class="mq-g3"><div><span class="mq-lab">Io</span><b>'+c.pcPos+'%</b></div><div><span class="mq-lab">Squadra</span><b>'+(sq.pcPos==null?'—':sq.pcPos+'%')+'</b></div><div><span class="mq-lab">Errori</span><b>'+c.pcErr+'%</b></div></div>'+
+        self.spiega('La barra colorata divide i tuoi tocchi per voto. «Io» sono i tuoi tocchi buoni (# e +), «Squadra» quelli delle compagne nella stessa seduta, «Errori» i tocchi con =.')+'</div>';
     });
     return h;
   },
@@ -27210,7 +27324,10 @@ var Area = {
   di:function(){
     if(Ruoli.mio()==='atleta') return 'allenamento';
     if(!this.usa()) return 'gara';
-    return Cfg.area==='allenamento' ? 'allenamento' : 'gara';
+    /* 21 dicembre: l'allenatore parte da Allenamento (il suo lavoro); in Gara
+       ci va quando lo sceglie. Prima, senza una scelta salvata (accesso
+       ripreso sul PC), finiva in Gara e vedeva rilevazione e panchina. */
+    return Cfg.area==='gara' ? 'gara' : 'allenamento';
   },
   filtra:function(v){
     if(v==='home') return true;
@@ -27251,6 +27368,7 @@ var Area = {
       return;
     }
     Cfg.area=a; Cfg.chiediArea=false; saveCfg();
+    try{ if(window.App && App.tagRuolo) App.tagRuolo(); }catch(e){}
     App.view=''; App.buildTabs();
     /* scelto Allenamento si va dritti alla seduta; in Gara si apre su "Oggi" */
     var l=tabsPerMe(); if(l.length) App.go(Ruoli.mio()==='atleta' ? 'atlete' : (a==='allenamento' && Ruoli.vedeScheda('allenamento') ? 'allenamento' : l[0][0]));
@@ -28152,7 +28270,22 @@ var App = {
              : osp  ? ('rileva '+Teams.breve('away',14))
              : (Ruoli.puo('punteggio') ? 'tiene il punteggio'
              : (Ruoli.puo('accessi') ? 'gestione' : 'sola lettura'));
+    /* 21 dicembre: per l'allenatore la testata dice dove sta lavorando */
+    if(window.Area && Area.usa()) cosa = Area.di()==='allenamento' ? 'allenamento' : 'gara · '+cosa;
     chi.textContent = nome ? (nome+' \u00b7 '+cosa) : cosa;
+    var sw=document.getElementById('hdArea');
+    if(window.Area && Area.usa()){
+      if(!sw){
+        sw=document.createElement('div'); sw.id='hdArea'; sw.className='hdarea'; sw.setAttribute('role','group'); sw.setAttribute('aria-label','Dove lavori');
+        var me=$('#hdMe'); if(me && me.parentNode) me.parentNode.insertBefore(sw, me.nextSibling);
+        sw.addEventListener('click', function(e){ var b=e.target.closest('[data-hdarea]'); if(b && b.dataset.hdarea!==Area.di()) Area.imposta(b.dataset.hdarea); });
+      }
+      var a=Area.di();
+      sw.innerHTML='<button type="button" data-hdarea="allenamento" class="'+(a==='allenamento'?'on':'')+'" aria-pressed="'+(a==='allenamento')+'">Allenamento</button>'+
+        '<button type="button" data-hdarea="gara" class="'+(a==='gara'?'on':'')+'" aria-pressed="'+(a==='gara')+'">Gara</button>';
+    } else if(sw) sw.parentNode.removeChild(sw);
+    /* chi non lavora sulle partite (Admin) non carica ne' rileva tabellini */
+    document.documentElement.classList.toggle('no-gara', !Ruoli.puo('gara'));
     /* le barrette colorate sono il raggio d'azione, non un ornamento:
        di lato si vede subito se stai scrivendo su una squadra o su due */
     var r=$('#hdRad');
