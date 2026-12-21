@@ -991,39 +991,66 @@ html.palestra .mq-tab td{ border-top-color:rgba(15,23,42,.1) } html.palestra .mq
 .mq-fotoaz{ justify-content:center; margin:-4px 0 10px } .mq-fotoaz label{ cursor:pointer }
 /* 19 dicembre: allenamento a schermo intero */
 html.al-full, html.al-full body{ overflow:hidden }
-#alFull{ position:fixed; inset:0; z-index:950; display:flex; flex-direction:column; gap:8px; padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));
+#alFull{ position:fixed; inset:0; z-index:950; display:flex; flex-direction:column; gap:6px; padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));
   background:var(--bg,#081226); color:var(--txt,#e5e7eb); touch-action:manipulation; user-select:none; -webkit-user-select:none }
 #alFull.hide{ display:none }
-.af-top{ display:flex; align-items:center; gap:10px } .af-tit{ flex:1; min-width:0; display:flex; flex-direction:column } .af-tit b{ font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .af-tit span{ font-size:12px; color:var(--muted) }
-.af-x,.af-und{ width:44px; height:44px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:inherit; font-size:20px; cursor:pointer }
+/* 21 dicembre: una riga sola in alto (chiudi, titolo, fondamentali, annulla) */
+.af-top{ display:flex; align-items:center; gap:8px; min-width:0 } .af-tit{ flex:0 1 auto; min-width:0; max-width:24%; display:flex; flex-direction:column } .af-tit b{ font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis } .af-tit span{ font-size:11px; color:var(--muted); white-space:nowrap }
+.af-x,.af-und{ flex:0 0 auto; width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:inherit; font-size:18px; cursor:pointer }
 .af-und:disabled{ opacity:.35 }
-.af-fond{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none } .af-fond::-webkit-scrollbar{ display:none }
-.af-fond button{ flex:1 0 auto; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit; font:inherit; font-weight:650; font-size:14px; cursor:pointer }
+.af-fond{ flex:1; min-width:0; display:flex; gap:5px; overflow-x:auto; scrollbar-width:none } .af-fond::-webkit-scrollbar{ display:none }
+.af-fond button{ flex:1 0 auto; min-height:38px; padding:0 10px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:inherit; font:inherit; font-weight:650; font-size:13px; cursor:pointer }
 .af-fond button.on{ background:#22c55e; border-color:#22c55e; color:#052e16 } .af-fond em{ font-style:normal; font-size:11px; opacity:.8 }
-.af-corpo{ flex:1; min-height:0; display:flex; flex-direction:column; gap:8px }
-.af-campo-w{ flex:1; min-height:0; display:flex; flex-direction:column; gap:6px }
-.af-rete{ height:10px; border-radius:3px; background:repeating-linear-gradient(90deg,#fff 0 6px, rgba(255,255,255,.25) 6px 12px); position:relative }
-.af-rete span{ position:absolute; right:6px; top:-16px; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em }
-.af-campo{ flex:1; min-height:180px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1.25fr; gap:0; border:3px solid var(--campo-linea,#fff);
-  background:var(--campo-in,#14365e); border-radius:4px; position:relative }
-.af-campo::before{ content:''; position:absolute; left:0; right:0; top:40%; border-top:2px dashed var(--campo-linea,#fff); opacity:.7; pointer-events:none }
-.af-z{ position:relative; display:flex; align-items:center; justify-content:center; padding:6px; border:1px solid rgba(255,255,255,.08); min-width:0 }
+.af-gira{ display:none; margin:0; padding:6px 10px; border-radius:10px; background:rgba(250,204,21,.14); color:#fde68a; font-size:12px; text-align:center }
+.af-corpo{ flex:1; min-height:0; display:flex; flex-direction:row; gap:8px }
+.af-campo-w{ flex:1 1 0; min-width:0; min-height:0; display:flex; flex-direction:column; gap:6px }
+/* il campo intero: 18 x 9, la rete al centro; con battuta e ricezione, le battitrici ai lati */
+.af-cw{ --sv:0px; flex:1; min-height:120px; container-type:size; display:flex; align-items:center; justify-content:center; gap:4px }
+.af-cw.ric{ --sv:clamp(44px, 13cqh, 70px) }
+.af-court{ --cw:min(calc(100cqw - 2 * var(--sv) - 8px), 200cqh); width:var(--cw); height:calc(var(--cw) / 2); flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr); grid-template-rows:minmax(0,1fr);
+  border:3px solid var(--campo-linea,#fff); background:var(--campo-in,#14365e); border-radius:4px; position:relative }
+.af-half{ position:relative; display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); min-height:0; min-width:0 }
+.af-half.af-A{ grid-template-columns:minmax(0,2fr) minmax(0,1fr) } .af-half.af-B{ grid-template-columns:minmax(0,1fr) minmax(0,2fr) }
+.af-half::after{ content:''; position:absolute; top:0; bottom:0; border-left:2px dashed var(--campo-linea,#fff); opacity:.65; pointer-events:none }
+.af-half.af-A::after{ left:66.6% } .af-half.af-B::after{ left:33.3% }
+.af-lt{ position:absolute; bottom:3px; font-size:10px; font-weight:800; letter-spacing:.08em; opacity:.45; pointer-events:none } .af-A .af-lt{ left:6px } .af-B .af-lt{ right:6px }
+.af-net{ background:repeating-linear-gradient(180deg,#fff 0 6px, rgba(255,255,255,.25) 6px 12px); margin:-3px 0 }
+.af-z{ position:relative; display:flex; align-items:center; justify-content:center; padding:2px; border:1px solid rgba(255,255,255,.07); min-width:0; min-height:0 }
+.af-z.off{ opacity:.35 } .af-z.off .af-zn{ opacity:.4 }
+.af-sv{ flex:0 0 var(--sv); height:calc(var(--cw, 100cqh) / 2); display:grid; grid-template-rows:repeat(3,minmax(0,1fr)); gap:4px;
+  --cw:min(calc(100cqw - 2 * var(--sv) - 8px), 200cqh) }
+.af-sz{ border:1px dashed rgba(250,204,21,.45); border-radius:10px; background:rgba(250,204,21,.06) }
 .af-z.af-sopra,.af-panca.af-sopra{ background:rgba(250,204,21,.22); box-shadow:inset 0 0 0 2px #facc15 }
-.af-zn{ position:absolute; left:6px; top:4px; font-size:11px; font-weight:800; opacity:.55 } .af-vuota{ font-size:11px; opacity:.6 }
-.af-tk{ position:relative; width:72px; height:72px; border-radius:50%; border:3px solid rgba(255,255,255,.9); background:#f97316; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
-  font:inherit; cursor:grab; box-shadow:0 6px 16px rgba(0,0,0,.35); padding:0; overflow:visible; touch-action:none }
+.af-zn{ position:absolute; left:4px; top:2px; font-size:10px; font-weight:800; opacity:.55 } .af-vuota{ font-size:10px; opacity:.6; text-align:center }
+.af-tk{ --tk:clamp(28px, calc(var(--cw, 300px) / 6 - 14px), 66px); position:relative; width:var(--tk); height:var(--tk); border-radius:50%; border:3px solid rgba(255,255,255,.9); background:#f97316; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font:inherit; cursor:grab; box-shadow:0 4px 12px rgba(0,0,0,.35); padding:0; overflow:visible; touch-action:none; flex:0 0 auto; min-height:0; min-width:0; box-sizing:border-box }
+.af-sv .af-tk{ --tk:clamp(32px, calc(var(--sv) - 8px), 62px) }
 .af-tk img{ position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; opacity:.55 }
-.af-tk b{ position:relative; font-size:22px; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.6) } .af-tk span{ position:relative; font-size:10px; font-weight:700; max-width:66px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 3px rgba(0,0,0,.7) }
-.af-tk i{ position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); font-style:normal; font-size:10px; font-weight:700; white-space:nowrap; background:#0b1222; color:#e5e7eb; padding:1px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.2) }
+.af-tk b{ position:relative; font-size:calc(var(--tk) * .32); line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.6) } .af-tk span{ position:relative; font-size:9px; font-weight:700; max-width:calc(var(--tk) - 6px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 3px rgba(0,0,0,.7) }
+.af-tk i{ position:absolute; bottom:-9px; left:50%; transform:translateX(-50%); font-style:normal; font-size:9px; font-weight:700; white-space:nowrap; background:#0b1222; color:#e5e7eb; padding:0 5px; border-radius:999px; border:1px solid rgba(255,255,255,.2) }
 .af-tk.on{ background:#2563eb; border-color:#facc15; box-shadow:0 0 0 4px rgba(250,204,21,.45), 0 6px 16px rgba(0,0,0,.35) }
+.af-tk.srv{ background:#a21caf; border-color:#f0abfc; box-shadow:0 0 0 4px rgba(240,171,252,.45), 0 6px 16px rgba(0,0,0,.35) }
+.af-tk.sel{ border-color:#facc15 }
 .af-tk.af-via{ opacity:.3 } .af-fant{ position:fixed !important; z-index:1000; pointer-events:none; transform:scale(1.1); opacity:.92 }
-.af-panca{ border-radius:12px; padding:6px 8px 12px; background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.16) }
-.af-pt{ display:block; font-size:11px; color:var(--muted); margin-bottom:4px } .af-pl{ display:flex; gap:10px; overflow-x:auto; padding:2px 2px 8px }
-.af-pl .af-tk{ flex:0 0 auto; width:58px; height:58px; background:#475569 } .af-pl .af-tk b{ font-size:18px } .af-pl .af-tk.on{ background:#2563eb }
-.af-voti-w{ display:flex; flex-direction:column; gap:6px } .af-ult{ margin:0; font-size:13px; color:var(--muted); text-align:center; min-height:18px }
-.af-voti{ display:grid; gap:8px } .af-voti .al-v{ min-height:64px }
-@media (orientation:landscape) and (min-width:700px){
-  .af-corpo{ flex-direction:row } .af-campo-w{ flex:1.4 } .af-voti-w{ flex:1; justify-content:center } .af-voti{ grid-template-columns:repeat(2,minmax(0,1fr)) !important } .af-voti .al-v{ min-height:78px }
+.af-panca{ flex:0 0 auto; border-radius:12px; padding:4px 8px 8px; background:rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.16) }
+.af-pt{ display:block; font-size:11px; color:var(--muted); margin-bottom:2px } .af-pl{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; min-height:50px }
+.af-pl .af-tk{ --tk:46px; background:#475569 } .af-pl .af-tk.on{ background:#2563eb } .af-pl .af-tk.srv{ background:#a21caf }
+.af-voti-w{ flex:0 0 clamp(170px, 27vw, 300px); min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:6px; justify-content:center }
+.af-ult{ margin:0; font-size:12px; color:var(--muted); text-align:center; min-height:16px } .af-ult b{ color:var(--txt,#e5e7eb) }
+.af-voti{ display:grid; gap:6px } .af-voti .al-v{ min-height:54px } .af-voti .al-v em{ display:block; font-style:normal; font-size:10px; opacity:.85; margin-top:2px }
+.af-bt2{ grid-template-columns:repeat(2,minmax(0,1fr)) } .af-bt2 .al-v{ min-height:44px }
+.af-sol{ margin:4px 0 0; font-size:11px; color:var(--muted); text-align:center }
+/* in verticale il campo resta orizzontale: largo quanto lo schermo, i tasti sotto */
+@media (orientation:portrait){
+  .af-gira{ display:block } .af-court .af-tk span, .af-sv .af-tk span{ display:none }
+  .af-top{ flex-wrap:wrap } .af-fond{ order:3; flex-basis:100% } .af-tit{ flex:1; max-width:none }
+  .af-corpo{ flex-direction:column } .af-campo-w{ flex:0 0 auto } .af-cw{ flex:0 0 auto; height:62vw; min-height:0 }
+  .af-voti-w{ flex:1 1 auto; justify-content:flex-start }
+}
+/* telefono in orizzontale: tasti piu' bassi, le scritte lunghe solo dove servono */
+@media (orientation:landscape) and (max-height:480px){
+  .af-voti .al-v{ min-height:42px; padding:4px } .af-voti:not(.af-bt2) .al-v span{ display:none } .af-voti .al-v b{ font-size:18px }
+  .af-bt2 .al-v{ min-height:40px } .af-bt2 .al-v span{ font-size:10px } .af-bt4 .al-v{ min-height:36px }
 }
 @media print{ #alFull{ display:none !important } }
 /* 19 dicembre: versione vecchia */
@@ -4014,6 +4041,9 @@ th[data-ord]{ cursor:pointer; user-select:none } th.ord-giu::after{ content:' �
 .so.mia{ border-color:rgba(249,115,22,.55); box-shadow:inset 3px 0 0 var(--orange) }
 .so-h{ display:flex; align-items:center; gap:10px; margin-bottom:6px }
 .so-st{ flex:0 0 auto; border-radius:50%; object-fit:contain; background:#fff; border:1px solid var(--line) }
+.so-st.so-in{ vertical-align:middle; margin:-2px 6px 0 0 }
+.mq-sc .so-st.so-in, .vt-sq .so-st.so-in{ display:block; margin:0 0 6px }
+.mq-sc b:last-child .so-st.so-in{ margin-left:auto }
 .so-ini{ display:inline-flex; align-items:center; justify-content:center; font-weight:800; color:#e2e8f0; background:linear-gradient(135deg,#334155,#1e293b) }
 .so-n{ flex:1 1 auto; min-width:0 } .so-n b{ display:block; font-size:15px; line-height:1.2 } .so-n span{ font-size:12px; color:var(--muted) }
 .so-lg{ flex:0 0 auto; cursor:pointer }
@@ -20804,7 +20834,8 @@ var ClickScout = {
         var ms=/^Set\s*(\d)/i.exec(r.c.map(function(c){ return c.t; }).filter(function(t){ return /^Set/i.test(t.replace(/\s/g,''))||/^Set\s*\d/i.test(t); })[0]||'');
         if(ms){
           var ps={set:+ms[1]};
-          r.c.forEach(function(c){ if(c.x>300){ var k=assegna(c); if(k) ps[k]=c.t; } });
+          /* 21 dicembre: da 280 (non 300) entra anche Battuta Tot, centrata a 291; Er.Av. sta a 268 */
+          r.c.forEach(function(c){ if(c.x>280){ var k=assegna(c); if(k) ps[k]=c.t; } });
           sq.perSet.push(ps); return;
         }
         if(/^\d{1,2}$/.test(c0.t) && c0.x<40){
@@ -22627,7 +22658,7 @@ var Fipav = {
     var riga=function(nome, set, chi, l){
       var vince=gioc && ((chi===0 && g.sh>g.sa) || (chi===1 && g.sa>g.sh));
       return '<div class="fp-sq'+(vince?' vince':'')+(lato===l?' mia':'')+'">'+
-        '<span class="fp-nome">'+esc(nome)+'</span>'+
+        '<span class="fp-nome">'+Societa.stemmaSq(nome, c, 20, true)+esc(nome)+'</span>'+
         '<span class="fp-set">'+(gioc?set:'')+'</span>'+
         '<span class="fp-pz">'+P.map(function(x){
           return '<i'+(x[chi]>x[1-chi]?' class="v"':'')+'>'+x[chi]+'</i>';
@@ -22681,7 +22712,7 @@ var Fipav = {
       corpo='<div class="tblwrap"><table class="tbl"><thead><tr><th>#</th><th>Squadra</th><th class="n">Pt</th><th class="n">G</th>'+
         '<th class="n">V</th><th class="n">P</th><th class="n">SV</th><th class="n">SP</th><th class="n">PF</th><th class="n">PS</th></tr></thead><tbody>'+
         C.map(function(t,i){ var mia=c.mia && self.somiglia(t.n,c.mia)>=0.5;
-          return '<tr class="'+(mia?'mia':'')+'"><td>'+(i+1)+'</td><td>'+(mia?'<b class="fp-mia">'+esc(t.n)+'</b>':esc(t.n))+'</td><td class="n"><b>'+t.pt+'</b></td>'+
+          return '<tr class="'+(mia?'mia':'')+'"><td>'+(i+1)+'</td><td>'+Societa.stemmaSq(t.n, c, 18, true)+(mia?'<b class="fp-mia">'+esc(t.n)+'</b>':esc(t.n))+'</td><td class="n"><b>'+t.pt+'</b></td>'+
             '<td class="n">'+t.g+'</td><td class="n">'+t.v+'</td><td class="n">'+t.p+'</td><td class="n">'+t.sv+'</td><td class="n">'+t.sp+'</td>'+
             '<td class="n">'+t.pf+'</td><td class="n">'+t.ps+'</td></tr>'; }).join('')+
         '</tbody></table></div><p class="hint">Calcolata dai risultati letti: 3 punti per il 3–0 e il 3–1, 2 e 1 al tie-break. '+
@@ -22885,14 +22916,14 @@ var Vetrina = {
     var h=Calendario.avvisi(c).replace('data-calvisto="1"','data-va="calvisto"')+'<section class="vt-hero">';
     if(p){
       var avv=this.avversaria(p, mia), va=V.filter(function(v){ return v.nome===avv; })[0], casa=p.casa===mia;
-      var lato=function(n, v, mio){ return '<div class="vt-sq'+(mio?' mia':'')+'"><b>'+esc(n)+'</b>'+(v&&v.pos?'<span>'+v.pos.i+'ª · '+v.pos.x.pt+' pt</span>':'')+'</div>'; };
+      var lato=function(n, v, mio){ return '<div class="vt-sq'+(mio?' mia':'')+'">'+Societa.stemmaSq(n, c, 48)+'<b>'+esc(n)+'</b>'+(v&&v.pos?'<span>'+v.pos.i+'ª · '+v.pos.x.pt+' pt</span>':'')+'</div>'; };
       h+='<div class="vt-hx"><span class="vt-occ">'+(Fipav.inCorso(p)?'<span class="vt-live">● In corso adesso</span>':'La tua prossima gara · '+esc(this.giorni(p.data)))+'</span>'+
         '<span class="vt-qd">'+esc([this.quando(p), p.palestra, p.g?p.g+'ª giornata':''].filter(Boolean).join(' · '))+'</span>'+
         '<div class="vt-vs">'+(casa ? lato(mia, vm, true)+'<i class="vt-rete" aria-hidden="true"></i>'+lato(avv, va) : lato(avv, va)+'<i class="vt-rete" aria-hidden="true"></i>'+lato(mia, vm, true))+'</div></div>'+
         '<div class="vt-hb">'+(puoG?'<button class="btn btn-primary vt-big" data-va="rilg" data-num="'+esc(p.num)+'" type="button">Scoutizza la gara</button>':'')+
         '<button class="btn btn-ghost" data-va="sel" data-n="'+esc(avv)+'" data-tab="rie" type="button">Studia '+esc(avv)+'</button></div>';
     } else if(mia){
-      h+='<div class="vt-hx"><span class="vt-occ">La tua squadra</span><div class="vt-vs">'+'<div class="vt-sq mia"><b>'+esc(mia)+'</b><span>'+(vm&&vm.pos?vm.pos.i+'ª · '+vm.pos.x.pt+' pt':'')+'</span></div></div>'+
+      h+='<div class="vt-hx"><span class="vt-occ">La tua squadra</span><div class="vt-vs">'+'<div class="vt-sq mia">'+Societa.stemmaSq(mia, c, 48)+'<b>'+esc(mia)+'</b><span>'+(vm&&vm.pos?vm.pos.i+'ª · '+vm.pos.x.pt+' pt':'')+'</span></div></div>'+
         '<span class="vt-qd">'+(vm&&vm.ultima?'Ultima: '+this.esito(vm.ultima, mia).replace(/<[^>]+>/g,''):'')+' · nessuna gara in calendario</span></div>';
     } else {
       h+='<div class="vt-hx"><span class="vt-occ">'+esc(c.nome)+'</span><span class="vt-qd">Indica la tua squadra: le sue gare passano davanti a tutto.</span></div>'+
@@ -22911,7 +22942,7 @@ var Vetrina = {
       V.map(function(v){
         var r=self.statoRosa(v.t), on=v.nome===self.sel;
         return '<button class="vt-cr'+(on?' on':'')+(v.mia?' mia':'')+'" data-va="sel" data-n="'+esc(v.nome)+'" data-cerca="'+esc(self.norm(v.nome))+'" type="button" aria-pressed="'+on+'">'+
-          '<b>'+(v.pos?v.pos.i:'–')+'</b><span class="vt-cn">'+(Societa.logo(Societa.di(v.nome, c))?Societa.stemma(Societa.di(v.nome, c), 18)+' ':'')+esc(v.nome)+'</span><b>'+(v.pos?v.pos.x.pt:'')+'</b><span class="vt-mu">'+(v.pos?v.pos.x.v+'–'+v.pos.x.p:'')+'</span>'+
+          '<b>'+(v.pos?v.pos.i:'–')+'</b><span class="vt-cn">'+Societa.stemmaSq(v.nome, c, 18, true)+esc(v.nome)+'</span><b>'+(v.pos?v.pos.x.pt:'')+'</b><span class="vt-mu">'+(v.pos?v.pos.x.v+'–'+v.pos.x.p:'')+'</span>'+
           self.badgeRosa(v.t, v.nome, r, v.mia)+'</button>';
       }).join('')+
       (DbTeams.list().some(function(t){ return !self.legataIn(t); }) ? '<button class="vt-link" data-va="altre" type="button">Squadre fuori dai campionati →</button>' : '')+
@@ -22947,7 +22978,7 @@ var Vetrina = {
   rigaPiccola:function(c, g, nome){
     var casa=g.casa===nome, gioc=g.sh!=null, noi=casa?g.sh:g.sa, loro=casa?g.sa:g.sh;
     return '<div class="vt-g'+(gioc?(noi>loro?' v':' p'):' dg')+'"><span class="vt-gd">'+esc(this.quando(g).replace(/ \d\d:\d\d$/,''))+'</span>'+
-      '<span class="vt-go">'+(casa?'con ':'a ')+esc(casa?g.ospite:g.casa)+'</span>'+
+      '<span class="vt-go">'+(casa?'con ':'a ')+Societa.stemmaSq(casa?g.ospite:g.casa, c, 18, true)+esc(casa?g.ospite:g.casa)+'</span>'+
       (gioc ? '<b>'+noi+'–'+loro+'</b>' : '<span class="vt-mu">'+esc(g.ora||'')+'</span>')+'</div>';
   },
   schedaSq:function(c, v, mia, pMia){
@@ -22955,7 +22986,7 @@ var Vetrina = {
     var tipo = v.mia ? 'La tua squadra' : ((pMia && this.avversaria(pMia, mia)===nome) ? 'Avversaria · prossima gara' : 'Avversaria');
     var G=this.gareDi(c, nome), P=this.partiteDi(nome, c), N=this.numeri(P), T=N.T, r=this.statoRosa(t);
     var pc=function(a,b){ return b ? Math.round(100*a/b)+'%' : '—'; };
-    var h='<div class="vt-sh"><div style="flex:1;min-width:0"><span class="vt-occ'+(v.mia?'':' avv')+'">'+tipo+'</span><h2>'+esc(nome)+'</h2></div>'+
+    var h='<div class="vt-sh"><div style="flex:1;min-width:0"><span class="vt-occ'+(v.mia?'':' avv')+'">'+tipo+'</span><h2>'+Societa.stemmaSq(nome, c, 34)+esc(nome)+'</h2></div>'+
       (!mia && puo ? '<button class="btn btn-sm btn-ghost" data-va="ilamia" data-n="'+esc(nome)+'" type="button">È la mia squadra</button>' : '')+'</div>';
     var tabs=[['rie','Riepilogo'],['rosa','Rosa · '+(r.n||0)],['par','Partite · '+G.length],['num','Numeri'+(P.length?' · '+P.length+(P.length===1?' gara':' gare'):'')]];
     if(!v.mia) tabs.push(['piano','Piano gara']);
@@ -22985,7 +23016,7 @@ var Vetrina = {
         var casa=g.casa===nome, gioc=g.sh!=null, noi=casa?g.sh:g.sa, loro=casa?g.sa:g.sh, ril=Fipav.rilevata(c,g), tab=Fipav.tabellino(c,g);
         var az = ril ? '<i class="tagst ok">rilevata</i>' : (Ruoli.puo('gara')?'<button class="btn btn-sm '+(gioc?'btn-ghost':'btn-primary')+'" data-va="rilg" data-num="'+esc(g.num)+'" type="button">Rileva</button>':'');
         az += tab ? '<i class="tagst ok">tabellino</i>' : (gioc?'<button class="btn btn-sm btn-ghost" data-va="tabg" data-num="'+esc(g.num)+'" type="button">Tabellino</button>':'');
-        return '<div class="vp-g'+(gioc?(noi>loro?' v':' p'):'')+'"><span class="vp-d">'+esc(self.quando(g)||'—')+'</span><span class="vp-o">'+(casa?'con ':'a ')+esc(casa?g.ospite:g.casa)+'</span>'+
+        return '<div class="vp-g'+(gioc?(noi>loro?' v':' p'):'')+'"><span class="vp-d">'+esc(self.quando(g)||'—')+'</span><span class="vp-o">'+(casa?'con ':'a ')+Societa.stemmaSq(casa?g.ospite:g.casa, c, 18, true)+esc(casa?g.ospite:g.casa)+'</span>'+
           '<span class="vp-s">'+(gioc?'<b>'+noi+'–'+loro+'</b>':'')+'</span><span class="vp-t">'+az+'</span></div>'; }).join('')+'</div>' : '<p class="sub">Nessuna partita in calendario.</p>';
     } else {
       if(!P.length) h+='<p class="sub">Ancora nessuna partita con dati. Rileva una sua gara o carica un tabellino (anche un file DataVolley) e qui compaiono attacco, ricezione, battuta e chi segna.</p>';
@@ -23790,8 +23821,11 @@ var Allena = {
   },
   annulla:function(){
     var s=this.seduta(); if(!s || !s.tocchi.length) return;
-    var x=s.tocchi.pop(); s.agg=nowIso(); this.save(); this.render();
-    $('#alUltimo').textContent='Tolto: '+this.nomeFond(x.f)+' '+x.v;
+    var x=s.tocchi.pop();
+    /* 21 dicembre: battuta e ricezione segnate insieme si tolgono insieme */
+    var y=(x.cp && s.tocchi.length && s.tocchi[s.tocchi.length-1].cp===x.cp) ? s.tocchi.pop() : null;
+    s.agg=nowIso(); this.save(); this.render();
+    $('#alUltimo').textContent='Tolto: '+this.nomeFond(x.f)+' '+x.v+(y?' e '+this.nomeFond(y.f).toLowerCase()+' '+y.v:'');
   },
   nomeFond:function(f){ var n=''; FOND_ALL.forEach(function(x){ if(x[0]===f) n=x[1]; }); return n; },
   togli:function(id){
@@ -24383,6 +24417,16 @@ var Societa = {
     var p=this.norm(n).split(' ').filter(Boolean), ini=(p[0]||'?').charAt(0)+(p[1]?p[1].charAt(0):'');
     return '<span class="so-st so-ini" aria-hidden="true" style="'+st+'font-size:'+Math.round(px*0.38)+'px">'+esc(ini.toUpperCase())+'</span>';
   },
+  /** 21 dicembre: lo stemma di una squadra di campionato (logo della sua
+   *  societa', o le iniziali). soloLogo: niente se il logo non c'e' */
+  stemmaSq:function(nome, c, px, soloLogo){
+    try{
+      if(!nome) return '';
+      var s=this.di(nome, c||null);
+      if(soloLogo && !this.logo(s)) return '';
+      return this.stemma(s, px||20).replace('class="so-st', 'class="so-st so-in');
+    }catch(e){ return ''; }
+  },
   mettiLogo:function(n, file, fatto){
     if(!Ruoli.puo('rose')) return nego('rose');
     if(!/^image\//.test(file.type||'')){ toast('Scegli un\u2019immagine','err'); return; }
@@ -24626,7 +24670,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.26.0';
+var APP_VER = '2.27.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -24797,16 +24841,42 @@ var MieSquadre = {
 /* ---------- l'appello di ogni seduta ---------- */
 /* =========================================================
    19 dicembre: la rilevazione dell'allenamento a schermo intero,
-   come in partita. In alto i fondamentali, al centro il campo con
-   le giocatrici (si trascinano nelle zone o si toccano per sceglierle,
-   le altre aspettano in panchina), in basso i tasti del voto.
-   La disposizione resta nella seduta (s.campo = {zona: id}); ogni
-   tocco si porta dietro la zona da cui e' partito.
+   come in partita.
+   21 dicembre: il campo intero, in orizzontale, con la rete al centro
+   (meta' A a sinistra, meta' B a destra), visto come in partita.
+   - Battuta e ricezione: le ricevitrici stanno nelle zone 1, 6 e 5 di
+     tutte e due le meta', chi batte fuori dal campo, all'altezza delle
+     zone 1, 6 e 5 della sua meta'. Si tocca chi batte (resta scelta),
+     poi chi riceve e il voto della ricezione: il voto del servizio
+     viene da solo, con la stessa tabella della partita (SRV_DA_REC).
+     Errore in battuta e ace si segnano a parte.
+   - Gli altri fondamentali: sei zone per meta', come prima.
+   Le disposizioni restano nella seduta: s.campo {A1..A6, B1..B6} per
+   il gioco, s.ricez {A1,A6,A5,B1,B6,B5, SA1..SB5} per la ricezione.
    ========================================================= */
 var AllenaFull = {
-  aperto:false, sel:'',
-  ZONE:[4,3,2,5,6,1],
-  zonaDi:function(s, pid){ if(!s || !s.campo || !pid) return 0; var z=0; Object.keys(s.campo).forEach(function(k){ if(s.campo[k]===pid) z=+k; }); return z; },
+  aperto:false, sel:'', batte:'',
+  /* le celle delle due meta', riga per riga: A guarda a destra, B a sinistra */
+  GRIGLIA:{A:[5,4,6,3,1,2], B:[2,1,3,6,4,5]},
+  BATTUTA:{A:[5,6,1], B:[1,6,5]},
+  RIC:{1:1, 6:1, 5:1},
+  ric:function(){ return Allena.fond==='S' || Allena.fond==='R'; },
+  /** la disposizione in uso: quella del gioco o quella della ricezione */
+  mappa:function(s, ric){
+    if(ric==null) ric=this.ric();
+    if(ric) return s.ricez||(s.ricez={});
+    var C=s.campo||(s.campo={});
+    /* le sedute di prima: {zona: id} su meta' campo -> meta' A */
+    Object.keys(C).forEach(function(k){ if(/^\d$/.test(k)){ if(!C['A'+k]) C['A'+k]=C[k]; delete C[k]; } });
+    return C;
+  },
+  chiaveDi:function(M, pid){ var out=''; Object.keys(M||{}).forEach(function(k){ if(M[k]===pid) out=k; }); return out; },
+  /** la zona (1-6) da cui parte il tocco, per Allena.segna */
+  zonaDi:function(s, pid){
+    if(!s || !pid) return 0;
+    var k=this.chiaveDi(this.mappa(s), pid);
+    return k ? +k.slice(-1) : 0;
+  },
   apri:function(){
     var s=Allena.seduta();
     if(!s){ toast('Scegli la data e la squadra','err'); return; }
@@ -24818,65 +24888,147 @@ var AllenaFull = {
       this.lega(d);
     }
     this.aperto=true; d.classList.remove('hide'); document.documentElement.classList.add('al-full');
-    try{ if(document.documentElement.requestFullscreen && !document.fullscreenElement && !window.__vsNoCambio) document.documentElement.requestFullscreen().catch(function(){}); }catch(e){}
+    try{
+      if(document.documentElement.requestFullscreen && !document.fullscreenElement && !window.__vsNoCambio)
+        document.documentElement.requestFullscreen().then(function(){
+          /* in orizzontale, dove il sistema lo permette (Android a schermo intero) */
+          try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); }catch(e){}
+        }).catch(function(){});
+    }catch(e){}
     this.render();
   },
   chiudi:function(){
     this.aperto=false; var d=document.getElementById('alFull'); if(d) d.classList.add('hide');
     document.documentElement.classList.remove('al-full');
+    try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
     try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){}
     Allena.render();
   },
   render:function(){
     var d=document.getElementById('alFull'); if(!d || !this.aperto) return;
     var s=Allena.seduta(); if(!s){ this.chiudi(); return; }
-    var self=this, puo=Ruoli.puo('allena'), R=Appello.presenti(s, Allena.rosa(s.squadraId)), C=s.campo||{};
-    var inCampo={}; Object.keys(C).forEach(function(z){ if(R.some(function(p){ return p.id===C[z]; })) inCampo[C[z]]=+z; else delete C[z]; });
+    var self=this, puo=Ruoli.puo('allena'), R=Appello.presenti(s, Allena.rosa(s.squadraId)), ric=this.ric();
+    var M=this.mappa(s, ric), pos={};
+    Object.keys(M).forEach(function(k){ if(R.some(function(p){ return p.id===M[k]; }) && !pos[M[k]]) pos[M[k]]=k; else delete M[k]; });
+    if(this.batte && (!pos[this.batte] || pos[this.batte].charAt(0)!=='S')) this.batte='';
+    if(ric && Allena.atl && (!pos[Allena.atl] || pos[Allena.atl].charAt(0)==='S')) Allena.atl='';
     var FON=Allena.fondAttivi(), f=Allena.fond;
+    var conta=function(p, ff){ return Allena.conta(s.tocchi.filter(function(t){ return t.a===p.id && t.f===ff; })); };
     var tok=function(p){
-      var c=Allena.conta(s.tocchi.filter(function(t){ return t.a===p.id && t.f===f; }));
-      return '<button type="button" class="af-tk'+(Allena.atl===p.id?' on':'')+'" data-afp="'+esc(p.id)+'" aria-pressed="'+(Allena.atl===p.id)+'" aria-label="'+esc(Allena.nomeAtl(p))+'">'+
+      var k=pos[p.id]||'', srv=k.charAt(0)==='S', ff=ric ? (srv?'S':(k?'R':f)) : f, c=conta(p, ff);
+      var on=(Allena.atl===p.id && !srv), sv=(self.batte===p.id);
+      return '<button type="button" class="af-tk'+(on?' on':'')+(sv?' srv':'')+(self.sel===p.id && !on && !sv?' sel':'')+'" data-afp="'+esc(p.id)+'" aria-pressed="'+(on||sv)+'" aria-label="'+esc(Allena.nomeAtl(p))+'">'+
         (p.foto?'<img src="'+p.foto+'" alt="">':'')+'<b>'+esc(p.number||'')+'</b><span>'+esc(p.surname||'')+'</span>'+
-        (c.n?'<i>'+c.n+' · '+Soglie.pc('allena', f, c.pcPos)+'</i>':'')+'</button>';
+        (c.n?'<i>'+c.n+' · '+Soglie.pc('allena', ff, c.pcPos)+'</i>':'')+'</button>';
     };
-    var zona=function(z){
-      var pid=C[z], p=pid ? R.filter(function(x){ return x.id===pid; })[0] : null;
-      return '<div class="af-z" data-afz="'+z+'"><span class="af-zn">'+z+'</span>'+(p?tok(p):'<span class="af-vuota">'+(self.sel?'metti qui':'')+'</span>')+'</div>';
+    var guida=self.sel && !pos[self.sel];   /* "metti qui" solo per chi arriva dalla panchina */
+    var chi=function(k){ var pid=M[k]; return pid ? R.filter(function(x){ return x.id===pid; })[0] : null; };
+    var cella=function(lato, z){
+      var k=lato+z, spenta=ric && !self.RIC[z], p=spenta ? null : chi(k);
+      return '<div class="af-z'+(spenta?' off':'')+(z<=4 && z>=2?' av':'')+'"'+(spenta?'':' data-afz="'+k+'"')+'><span class="af-zn">'+z+'</span>'+
+        (p?tok(p):'<span class="af-vuota">'+(!spenta && guida?'metti qui':'')+'</span>')+'</div>';
     };
-    var panca=R.filter(function(p){ return !inCampo[p.id]; });
-    var TT=Allena.tasti(f), liv={'#':4,'+':3,'!':2,'-':1,'=':0};
-    var p0=R.filter(function(x){ return x.id===Allena.atl; })[0];
+    var meta=function(lato){ return '<div class="af-half af-'+lato+'"><span class="af-lt">'+lato+'</span>'+self.GRIGLIA[lato].map(function(z){ return cella(lato, z); }).join('')+'</div>'; };
+    var battuta=function(lato){
+      return '<div class="af-sv af-sv'+lato+'" aria-label="Al servizio, metà '+lato+'">'+self.BATTUTA[lato].map(function(z){
+        var k='S'+lato+z, p=chi(k);
+        return '<div class="af-z af-sz" data-afz="'+k+'"><span class="af-zn">'+z+'</span>'+(p?tok(p):'<span class="af-vuota">'+(guida?'batte qui':'')+'</span>')+'</div>';
+      }).join('')+'</div>';
+    };
+    var panca=R.filter(function(p){ return !pos[p.id]; });
+    var liv={'#':4,'+':3,'!':2,'-':1,'=':0,'/':1};
+    var p0=R.filter(function(x){ return x.id===Allena.atl; })[0], pb=R.filter(function(x){ return x.id===self.batte; })[0];
+    var voti='', stato='';
+    if(ric){
+      var TR=Allena.tasti('R').filter(function(v){ return v!=='EB'; });
+      stato=(pb ? 'Batte <b>'+esc(Allena.nomeAtl(pb))+'</b>' : 'Tocca chi batte (fuori dal campo)')+
+        ' · '+(p0 ? 'riceve <b>'+esc(Allena.nomeAtl(p0))+'</b>' : 'poi chi riceve');
+      voti='<div class="af-voti" style="grid-template-columns:repeat('+Math.min(TR.length,3)+',minmax(0,1fr))">'+TR.map(function(v){
+          var sv=SRV_DA_REC[v]||'';
+          return '<button type="button" class="al-v v'+liv[v]+'" data-afr="'+esc(v)+'"'+(puo && p0?'':' disabled')+'><b>'+esc(v)+'</b><span>'+esc(Allena.dice('R', v))+'</span>'+
+            (pb && sv ? '<em>battuta '+esc(sv)+'</em>' : '')+'</button>';
+        }).join('')+'</div>'+
+        '<div class="af-voti af-bt2">'+
+          '<button type="button" class="al-v v0" data-afs="="'+(puo && pb?'':' disabled')+'><b>=</b><span>errore in battuta</span></button>'+
+          '<button type="button" class="al-v v4" data-afs="#"'+(puo && pb?'':' disabled')+'><b>#</b><span>ace, nessuna la tocca</span></button>'+
+          (!pb && Allena.tasti('R').indexOf('EB')>=0 ? '<button type="button" class="al-v veb" data-afv="EB"'+(puo?'':' disabled')+'><b>EB</b><span>errore in battuta (senza battitrice)</span></button>' : '')+
+        '</div>';
+      if(f==='S'){
+        var TS=Allena.tasti('S').filter(function(v){ return v!=='='&&v!=='#'; });
+        voti+='<p class="af-sol">Solo battuta (senza ricezione)</p><div class="af-voti af-bt4" style="grid-template-columns:repeat('+Math.max(1,TS.length)+',minmax(0,1fr))">'+TS.map(function(v){
+          return '<button type="button" class="al-v v'+liv[v]+'" data-afs="'+esc(v)+'"'+(puo && pb?'':' disabled')+'><b>'+esc(v)+'</b><span>'+esc(Allena.dice('S', v))+'</span></button>';
+        }).join('')+'</div>';
+      }
+    } else {
+      var TT=Allena.tasti(f);
+      stato=p0 ? '<b>'+esc(Allena.nomeAtl(p0))+'</b> · '+esc(Allena.nomeFond(f)) : 'Tocca una giocatrice';
+      voti='<div class="af-voti" style="grid-template-columns:repeat('+Math.min(TT.length,3)+',minmax(0,1fr))">'+TT.map(function(v){
+        if(v==='EB') return '<button type="button" class="al-v veb" data-afv="EB"'+(puo?'':' disabled')+'><b>EB</b><span>errore in battuta</span></button>';
+        return '<button type="button" class="al-v v'+liv[v]+'" data-afv="'+esc(v)+'"'+(puo && p0?'':' disabled')+'><b>'+esc(v)+'</b><span>'+esc(Allena.dice(f, v))+'</span></button>';
+      }).join('')+'</div>';
+    }
     d.innerHTML=
       '<div class="af-top">'+
         '<button type="button" class="af-x" data-afx="1" aria-label="Chiudi lo schermo intero">✕</button>'+
         '<div class="af-tit"><b>'+esc(s.squadra||'')+'</b><span>'+esc(s.data||'')+' · '+s.tocchi.length+(s.tocchi.length===1?' tocco':' tocchi')+'</span></div>'+
+        '<div class="af-fond" role="group" aria-label="Fondamentale">'+FON.map(function(x){
+          var n=s.tocchi.filter(function(t){ return t.f===x[0] && t.v!=='EB'; }).length;
+          return '<button type="button" data-aff="'+x[0]+'"'+(x[0]===f?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(x[1])+(n?' <em>'+n+'</em>':'')+'</button>';
+        }).join('')+'</div>'+
         '<button type="button" class="af-und" data-afund="1"'+(puo && s.tocchi.length?'':' disabled')+' aria-label="Annulla l’ultimo">↶</button>'+
       '</div>'+
-      '<div class="af-fond" role="group" aria-label="Fondamentale">'+FON.map(function(x){
-        var n=s.tocchi.filter(function(t){ return t.f===x[0]; }).length;
-        return '<button type="button" data-aff="'+x[0]+'"'+(x[0]===f?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(x[1])+(n?' <em>'+n+'</em>':'')+'</button>';
-      }).join('')+'</div>'+
+      '<p class="af-gira">Gira il telefono: il campo intero si vede in orizzontale.</p>'+
       '<div class="af-corpo">'+
-        '<div class="af-campo-w"><div class="af-rete" aria-hidden="true"><span>rete</span></div>'+
-        '<div class="af-campo">'+this.ZONE.map(zona).join('')+'</div>'+
-        '<div class="af-panca" data-afz="0"><span class="af-pt">'+(panca.length?'In panchina · trascina in campo o tocca':'Tutte in campo')+'</span><div class="af-pl">'+panca.map(tok).join('')+'</div></div></div>'+
-        '<div class="af-voti-w">'+
-          '<p class="af-ult" aria-live="polite">'+(p0 ? '<b>'+esc(Allena.nomeAtl(p0))+'</b> · '+esc(Allena.nomeFond(f)) : 'Tocca una giocatrice')+'</p>'+
-          '<div class="af-voti" style="grid-template-columns:repeat('+Math.min(TT.length,3)+',minmax(0,1fr))">'+TT.map(function(v){
-            if(v==='EB') return '<button type="button" class="al-v veb" data-afv="EB"'+(puo?'':' disabled')+'><b>EB</b><span>errore in battuta</span></button>';
-            return '<button type="button" class="al-v v'+liv[v]+'" data-afv="'+esc(v)+'"'+(puo && p0?'':' disabled')+'><b>'+esc(v)+'</b><span>'+esc(Allena.dice(f, v))+'</span></button>';
-          }).join('')+'</div>'+
+        '<div class="af-campo-w">'+
+          '<div class="af-cw'+(ric?' ric':'')+'">'+(ric?battuta('A'):'')+
+            '<div class="af-court">'+meta('A')+'<div class="af-net" aria-hidden="true"></div>'+meta('B')+'</div>'+
+            (ric?battuta('B'):'')+'</div>'+
+          '<div class="af-panca" data-afz="0"><span class="af-pt">'+(panca.length?(ric?'In panchina · trascina in ricezione (zone 1, 6, 5) o al servizio':'In panchina · trascina in campo o tocca'):'Tutte in campo')+'</span><div class="af-pl">'+panca.map(tok).join('')+'</div></div>'+
         '</div>'+
+        '<div class="af-voti-w"><p class="af-ult" aria-live="polite">'+stato+'</p>'+voti+'</div>'+
       '</div>';
   },
-  metti:function(pid, z){
+  metti:function(pid, k){
     var s=Allena.seduta(); if(!s || !pid) return;
     if(!Ruoli.puo('allena')) return nego('allena');
-    var C=s.campo||(s.campo={}), da=this.zonaDi(s, pid);
-    if(z){ var altra=C[z]; if(da){ if(altra) C[da]=altra; else delete C[da]; } else if(altra){ /* chi era li' torna in panchina */ }
-      C[z]=pid; }
-    else if(da) delete C[da];
+    var M=this.mappa(s), da=this.chiaveDi(M, pid);
+    k=String(k||'0');
+    if(k!=='0'){ var altra=M[k]; if(da){ if(altra) M[da]=altra; else delete M[da]; } M[k]=pid; }
+    else if(da) delete M[da];
+    if(this.batte===pid && k.charAt(0)!=='S') this.batte='';
+    if(Allena.atl===pid && this.ric() && k.charAt(0)==='S') Allena.atl='';
+    this.sel='';
     s.agg=nowIso(); Allena.save(); this.render();
+  },
+  /** battuta e ricezione come in partita: il voto della ricezione da' quello del servizio */
+  segnaRic:function(v){
+    if(!Ruoli.puo('allena')) return nego('allena');
+    var s=Allena.seduta(); if(!s) return;
+    var rec=Allena.atl, srv=this.batte; if(!rec){ toast('Tocca chi riceve','err'); return; }
+    var M=this.mappa(s, true), kr=this.chiaveDi(M, rec), ks=srv ? this.chiaveDi(M, srv) : '';
+    var t=Date.now(), cp=srv ? 'c'+t : '';
+    var sv=SRV_DA_REC[v]||'!';
+    if(srv) s.tocchi.push({a:srv, f:'S', v:sv, t:t, z:+ks.slice(-1)||0, l:ks.charAt(1), cp:cp, dr:1});
+    var tr={a:rec, f:'R', v:v, t:t, z:+kr.slice(-1)||0, l:kr.charAt(0)}; if(cp){ tr.cp=cp; tr.s=srv; }
+    s.tocchi.push(tr);
+    s.agg=nowIso(); Allena.save();
+    var R=Allena.rosa(s.squadraId), nm=function(id){ var p=R.filter(function(x){ return x.id===id; })[0]; return p ? Allena.nomeAtl(p) : ''; };
+    var u=$('#alUltimo'); if(u) u.textContent=nm(rec)+' · ricezione '+v+(srv?' · battuta di '+nm(srv)+' '+sv:'');
+    Allena.atl=''; this.sel=''; Allena.render(); this.render();
+  },
+  /** il servizio da solo: errore, ace o un voto senza ricezione */
+  segnaSrv:function(v){
+    if(!Ruoli.puo('allena')) return nego('allena');
+    var s=Allena.seduta(), srv=this.batte; if(!s) return;
+    if(!srv){ toast('Tocca chi batte','err'); return; }
+    var ks=this.chiaveDi(this.mappa(s, true), srv), t=Date.now(), cp='c'+t;
+    s.tocchi.push({a:srv, f:'S', v:v, t:t, z:+ks.slice(-1)||0, l:ks.charAt(1), cp:cp});
+    /* l'errore in battuta conta anche nel riepilogo della ricezione (EB) */
+    if(v==='=') s.tocchi.push({a:'', f:'R', v:'EB', t:t, cp:cp, s:srv});
+    s.agg=nowIso(); Allena.save();
+    var p=Allena.rosa(s.squadraId).filter(function(x){ return x.id===srv; })[0];
+    var u=$('#alUltimo'); if(u) u.textContent=(p?Allena.nomeAtl(p):'')+' · battuta '+v+' '+(VOTI_DICE.S[v]||'');
+    Allena.atl=''; this.sel=''; Allena.render(); this.render();
   },
   lega:function(d){
     var self=this, drag=null;
@@ -24885,15 +25037,22 @@ var AllenaFull = {
       var b;
       if(e.target.closest('[data-afx]')){ self.chiudi(); return; }
       if(e.target.closest('[data-afund]')){ Allena.annulla(); self.render(); return; }
-      if((b=e.target.closest('[data-aff]'))){ Allena.fond=b.dataset.aff; Allena.render(); self.render(); return; }
+      if((b=e.target.closest('[data-aff]'))){ Allena.fond=b.dataset.aff; self.sel=''; Allena.render(); self.render(); return; }
+      if((b=e.target.closest('[data-afr]'))){ self.segnaRic(b.dataset.afr); self.lampo(b); return; }
+      if((b=e.target.closest('[data-afs]'))){ self.segnaSrv(b.dataset.afs); self.lampo(b); return; }
       if((b=e.target.closest('[data-afv]'))){ Allena.segna(b.dataset.afv); self.lampo(b); self.render(); return; }
       if((b=e.target.closest('[data-afp]'))){
-        var pid=b.dataset.afp;
-        Allena.atl=pid; self.sel=pid; Allena.render(); self.render(); return;
+        var pid=b.dataset.afp, s=Allena.seduta(), k=s ? self.chiaveDi(self.mappa(s), pid) : '';
+        if(self.ric()){
+          if(k.charAt(0)==='S') self.batte=(self.batte===pid ? '' : pid);
+          else if(k) Allena.atl=(Allena.atl===pid ? '' : pid);
+          self.sel=(self.sel===pid ? '' : pid);
+        } else { Allena.atl=pid; self.sel=pid; }
+        Allena.render(); self.render(); return;
       }
-      if((b=e.target.closest('[data-afz]')) && self.sel){ self.metti(self.sel, +b.dataset.afz); return; }
+      if((b=e.target.closest('[data-afz]')) && self.sel){ self.metti(self.sel, b.dataset.afz); return; }
     });
-    /* trascinare: dal campo o dalla panchina a una zona (o in panchina) */
+    /* trascinare: dalla panchina o dal campo a una zona (o in panchina) */
     d.addEventListener('pointerdown', function(e){
       var t=e.target.closest('[data-afp]'); if(!t || e.button>0) return;
       drag={pid:t.dataset.afp, x:e.clientX, y:e.clientY, el:t, mosso:false, fan:null};
@@ -24907,18 +25066,19 @@ var AllenaFull = {
         drag.el.classList.add('af-via'); try{ d.setPointerCapture(e.pointerId); }catch(x){}
       }
       e.preventDefault();
-      drag.fan.style.left=(e.clientX-34)+'px'; drag.fan.style.top=(e.clientY-34)+'px';
+      var r=drag.fan.getBoundingClientRect();
+      drag.fan.style.left=(e.clientX-r.width/2)+'px'; drag.fan.style.top=(e.clientY-r.height/2)+'px';
       [].forEach.call(d.querySelectorAll('.af-sopra'), function(z){ z.classList.remove('af-sopra'); });
       var sotto=document.elementFromPoint(e.clientX, e.clientY), z=sotto && sotto.closest && sotto.closest('[data-afz]');
       if(z) z.classList.add('af-sopra');
     });
     var fine=function(e){
       if(!drag) return;
-      var g=drag; 
+      var g=drag;
       if(g.mosso){
         if(g.fan) g.fan.remove();
         var sotto=document.elementFromPoint(e.clientX, e.clientY), z=sotto && sotto.closest && sotto.closest('[data-afz]');
-        if(z) self.metti(g.pid, +z.dataset.afz); else self.render();
+        if(z) self.metti(g.pid, z.dataset.afz); else self.render();
         setTimeout(function(){ drag=null; }, 0);
       } else drag=null;
     };
@@ -25716,6 +25876,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.27.0','21 dic 2026','I loghi delle società in Oggi e in Campionati (gara in primo piano, scheda della squadra, calendario, classifica, risultati), per tutti i profili. Allenamento a schermo intero col campo intero in orizzontale: in battuta e ricezione le ricevitrici nelle zone 1, 6 e 5 delle due metà e chi batte fuori dal campo; si segna la ricezione e la battuta prende il voto da sola, come in partita. Dai tabellini PDF di Click&Scout si legge anche Battuta Tot di ogni set.'],
   ['2.26.0','19 dic 2026','Rilevazione dell\'allenamento a schermo intero: il campo con le giocatrici, da trascinare nelle zone o da toccare. Ogni profilo vede solo il suo lavoro: il Match analyst non vede l\'Allenamento. Le versioni vecchie si fermano e chiedono di aggiornare.'],
   ['2.25.0','15 dic 2026','Admin più pulito: Persone in ordine, la società com\'è nel foglio dentro «Vedi società», un Oggi con le cose da sistemare. Gara, Rilevazione, Tabellino e Analisi in una voce sola, «Partita». Schermata di caricamento al cambio di profilo. L\'atleta cambia da sé la sua foto. Classifica allineata sul telefono.'],
   ['2.24.0','14 dic 2026','Profili riordinati: Admin, Allenatore, Match analyst e Atleta. Una persona può averne più d\'uno e passare dall\'uno all\'altro. All\'Allenatore si assegnano le sue squadre. Niente più scheda Staff: il profilo sta in Impostazioni › Profilo. L\'atleta vede i suoi campionati.'],
@@ -26256,19 +26417,19 @@ var MiaApp = {
         h+='<div class="mq-card mq-camp"><div class="mq-hd"><b>'+esc(Vetrina.breve ? Vetrina.breve(c.nome) : c.nome)+'</b><span class="mq-sub">'+esc(x.t.gruppo||x.t.nome)+'</span></div>';
         if(pos) h+='<div class="mq-g2">'+self.tile('Posizione', pos.i+'ª', 'su '+CL.length+' squadre')+self.tile('Punti', pos.r.pt, pos.r.v+' vinte · '+pos.r.p+' perse')+'</div>';
         if(CL.length) h+='<details class="mq-cl"'+(T.length===1?' open':'')+'><summary>Classifica</summary><table class="mq-tab"><thead><tr><th>#</th><th>Squadra</th><th class="n">Pt</th><th class="n">G</th><th class="n">V–P</th></tr></thead><tbody>'+
-          CL.map(function(r, i){ return '<tr'+(noi[r.n]?' class="noi"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n"><b>'+r.pt+'</b></td><td class="n">'+r.g+'</td><td class="n">'+r.v+'–'+r.p+'</td></tr>'; }).join('')+
+          CL.map(function(r, i){ return '<tr'+(noi[r.n]?' class="noi"':'')+'><td>'+(i+1)+'</td><td>'+Societa.stemmaSq(r.n, c, 18, true)+esc(r.n)+'</td><td class="n"><b>'+r.pt+'</b></td><td class="n">'+r.g+'</td><td class="n">'+r.v+'–'+r.p+'</td></tr>'; }).join('')+
           '</tbody></table></details>';
         var gi=Gs.filter(function(p){ return p.g.sh!=null && (p.g.sh>=3 || p.g.sa>=3); }).reverse();
         var pr=Gs.filter(function(p){ return p.g.sh==null && p.g.data>=oggi; }).slice(0,3);
         if(pr.length) h+='<h3 class="mq-h3">Prossime gare</h3><div class="mq-list">'+pr.map(function(p){
           var avv=p.lato==='casa'?p.g.ospite:p.g.casa;
-          return '<div class="mq-riga"><span>'+esc(self.giorno(p.g.data, {weekday:'short', day:'numeric', month:'short'}))+(p.g.ora?' · '+esc(p.g.ora):'')+'</span><b>'+esc(avv)+'</b><span class="mq-sub">'+(p.lato==='casa'?'in casa':'in trasferta')+(p.g.palestra?' · '+esc(p.g.palestra):'')+'</span></div>';
+          return '<div class="mq-riga"><span>'+esc(self.giorno(p.g.data, {weekday:'short', day:'numeric', month:'short'}))+(p.g.ora?' · '+esc(p.g.ora):'')+'</span><b>'+Societa.stemmaSq(avv, c, 20, true)+esc(avv)+'</b><span class="mq-sub">'+(p.lato==='casa'?'in casa':'in trasferta')+(p.g.palestra?' · '+esc(p.g.palestra):'')+'</span></div>';
         }).join('')+'</div>';
         if(gi.length) h+='<h3 class="mq-h3">Risultati</h3><div class="mq-list">'+gi.map(function(p){
           var avv=p.lato==='casa'?p.g.ospite:p.g.casa, a=p.lato==='casa'?p.g.sh:p.g.sa, b=p.lato==='casa'?p.g.sa:p.g.sh;
           var i=-1; R.forEach(function(r, j){ var f=r.m && r.m.fipav; if(f && f.c===c.id && String(f.num)===String(p.g.num)) i=j; });
           var mio=i>=0 ? R[i].g : null, pt=mio ? (mio.atkPt||0)+(mio.ace||0)+(mio.muri||0) : null;
-          var corpo='<span>'+esc(self.giorno(p.g.data, {day:'numeric', month:'short'}))+' · '+esc(avv)+'</span><b class="'+(a>b?'v':'p')+'">'+a+'–'+b+'</b>'+
+          var corpo='<span>'+esc(self.giorno(p.g.data, {day:'numeric', month:'short'}))+' · '+Societa.stemmaSq(avv, c, 18, true)+esc(avv)+'</span><b class="'+(a>b?'v':'p')+'">'+a+'–'+b+'</b>'+
             '<span class="mq-sub">'+(mio ? 'i tuoi punti: '+pt+' · i tuoi numeri →' : (p.lato==='casa'?'in casa':'in trasferta'))+'</span>';
           return i>=0 ? '<button type="button" data-mqpar="'+i+'">'+corpo+'</button>' : '<div class="mq-riga">'+corpo+'</div>';
         }).join('')+'</div>';
@@ -26435,7 +26596,7 @@ var MiaApp = {
     if(pg){
       var g=pg.g, avv=pg.lato==='casa' ? g.ospite : g.casa, gg=-this.giorniDa(g.data), mappa=Calendario.mappa(g);
       h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':(gg<=60?'fra '+gg+' giorni':'in calendario')))+'</span>'+
-        '<div class="mq-gr"><b>con '+esc(avv)+'</b><span class="mq-sub">'+(pg.lato==='casa'?'in casa':'in trasferta')+'</span></div>'+
+        '<div class="mq-gr"><b>'+Societa.stemmaSq(avv, pg.c, 32)+'con '+esc(avv)+'</b><span class="mq-sub">'+(pg.lato==='casa'?'in casa':'in trasferta')+'</span></div>'+
         '<span class="mq-sub">'+esc(this.giorno(g.data))+(g.ora?' · '+esc(g.ora):'')+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
         '<div class="mq-az">'+(mappa?'<a class="mq-bt pri" href="'+esc(mappa)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+
         '<button type="button" class="mq-bt" data-mqics="1">Nel mio calendario</button></div></div>';
@@ -26739,7 +26900,7 @@ var Oggi = {
     if(s && area==='gara'){
       var v=Match.setVinti();
       h+='<div class="mq-card mq-gara"><span class="mq-occ">Partita in corso · set '+s.n+'</span>'+
-        '<div class="mq-sc"><b>'+esc(Teams.breve('home',18))+'</b><b class="mq-num">'+s.scoreHome+'–'+s.scoreAway+'</b><b>'+esc(Teams.breve('away',18))+'</b></div>'+
+        '<div class="mq-sc"><b>'+Societa.stemmaSq(Teams.nome('home'), null, 40)+esc(Teams.breve('home',18))+'</b><b class="mq-num">'+s.scoreHome+'–'+s.scoreAway+'</b><b>'+Societa.stemmaSq(Teams.nome('away'), null, 40)+esc(Teams.breve('away',18))+'</b></div>'+
         '<span class="mq-sub">Set '+v.home+'–'+v.away+'</span>'+
         '<div class="mq-az">'+(Ruoli.vedeScheda('rilevazione')?'<button type="button" class="mq-bt pri" data-ogvai="rilevazione">Riprendi la rilevazione</button>':'')+
         (Ruoli.vedeScheda('panchina')?'<button type="button" class="mq-bt'+(Ruoli.vedeScheda('rilevazione')?'':' pri')+'" data-ogvai="panchina">Panchina</button>':'')+'</div></div>';
@@ -26750,7 +26911,7 @@ var Oggi = {
       var g=P.g, avv=Vetrina.avversaria(g, P.mia), gg=Math.round((new Date(g.data+'T12:00:00')-new Date(oggiLocale()+'T12:00:00'))/864e5);
       var map=Calendario.mappa(g);
       h+='<div class="mq-card mq-gara"><span class="mq-occ">Prossima gara · '+(gg<=0?'oggi':(gg===1?'domani':(gg<=60?'fra '+gg+' giorni':'in calendario')))+'</span>'+
-        '<div class="mq-gr"><b>'+esc(P.mia)+' – '+esc(avv)+'</b><span class="mq-sub">'+(g.casa===P.mia?'in casa':'in trasferta')+'</span></div>'+
+        '<div class="mq-gr"><b>'+Societa.stemmaSq(P.mia, P.c, 30)+esc(P.mia)+' – '+Societa.stemmaSq(avv, P.c, 30)+esc(avv)+'</b><span class="mq-sub">'+(g.casa===P.mia?'in casa':'in trasferta')+'</span></div>'+
         '<span class="mq-sub">'+esc(Vetrina.quando(g))+(g.palestra?' · '+esc(g.palestra):'')+'</span>'+
         '<div class="mq-az">'+(Ruoli.puo('gara') && gg<=1 ? '<button type="button" class="mq-bt pri" data-ogril="'+esc(P.c.id)+'|'+esc(g.num)+'">Scoutizza la gara</button>' : '')+
         (ruolo!=='admin' ? '<button type="button" class="mq-bt'+(Ruoli.puo('gara') && gg<=1?'':' pri')+'" data-ogstudia="'+esc(P.c.id)+'|'+esc(avv)+'">Studia '+esc(avv)+'</button>' : '')+
