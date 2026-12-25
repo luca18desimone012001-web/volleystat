@@ -171,6 +171,22 @@ header{
 .r5-tt>b{ padding-bottom:10px; color:var(--muted) }
 @media (max-width:560px){ .r5-tt{ grid-template-columns:1fr } .r5-tt>b{ padding:0; text-align:center } .r5-dir li{ grid-template-columns:86px 40px 1fr } }
 
+/* report stampato: niente pulsanti e scelte, colori anche su carta */
+.r5-stampa .da-bar, .r5-stampa .r5-tt, .r5-stampa .r5-azioni{ display:none !important }
+.r5-male{ color:#ff8a8a !important }
+.r5-azioni{ margin-top:12px; gap:8px; flex-wrap:wrap }
+@media print{ .r5-stampa .r5-win{ color:#0a7a4f !important } .r5-male{ color:#b42318 !important } .r5-stampa svg{ max-width:100% } }
+
+/* la crescita delle atlete */
+.cr-g{ width:100%; max-width:560px; height:auto; display:block; margin:6px 0 2px }
+.cr-leg{ display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); margin-bottom:10px }
+.cr-leg i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px }
+.cr-frase{ font-size:13px; line-height:1.9; margin:4px 0 6px }
+.cr-d{ display:inline-block; padding:1px 8px; border-radius:999px; background:rgba(255,255,255,.06); margin:0 4px 4px 0; font-weight:700; font-size:12.5px }
+.cr-d.su{ background:rgba(57,217,138,.14); color:#5fe0b0 } .cr-d.giu{ background:rgba(255,99,99,.14); color:#ff8a8a }
+html.chiaro .cr-d.su{ color:#0a7a4f } html.chiaro .cr-d.giu{ color:#b42318 }
+.sg-sq{ margin-bottom:6px }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -15733,6 +15749,7 @@ var TestaATesta = {
       var dd=String(m.ts||'').slice(0,10).split('-'); return '<li><span>'+esc(dd.length===3?dd[2]+'/'+dd[1]+'/'+dd[0]:'')+'</span><b class="'+((+sa)>(+sb)?'r5-win':'')+'">'+sa+'–'+sb+'</b><em>'+esc(m.casa)+' – '+esc(m.ospite)+'</em></li>';
     }).join('')+'</ul>' : '<p class="sub">Non si sono ancora incontrate (in archivio).</p>');
     h+='<p class="hint">Medie sulle partite in archivio e nel database (anche dai tabellini PDF). In verde chi fa meglio. Con poche partite i numeri si muovono molto.</p>';
+    if(!this.inStampa) h+='<div class="row r5-azioni"><button type="button" class="btn btn-sm btn-primary" data-repavv="b">Report PDF su '+esc(this.b)+'</button><button type="button" class="btn btn-sm btn-ghost" data-repavv="a">Report PDF su '+esc(this.a)+'</button></div>';
     return h;
   },
   render:function(){
@@ -15740,10 +15757,132 @@ var TestaATesta = {
     try{ b.innerHTML=this.html(); }catch(e){ b.innerHTML=Analisi.vuoto('Confronto non disponibile.'); if(window.console) console.error(e); }
     if(this.inited) return; this.inited=true;
     var self=this;
+    b.addEventListener('click', function(e){
+      var t=e.target.closest('[data-repavv]'); if(!t) return;
+      ReportAvv.apri(t.dataset.repavv==='a' ? self.a : self.b);
+    });
     b.addEventListener('change', function(e){
       if(e.target.id==='ttA'){ self.a=e.target.value; self.render(); }
       if(e.target.id==='ttB'){ self.b=e.target.value; self.render(); }
     });
+  }
+};
+
+/* =========================================================
+   26 dicembre: i nuovi report anche nel PDF.
+   Report5.stampa: le pagine dalla partita rilevata (chiamate,
+   ripetizioni, punti critici, efficienza).
+   ReportAvv: il report sull'avversaria da tutte le partite in
+   archivio e nel database, anche solo dai tabellini PDF.
+   ========================================================= */
+Report5.pagina=function(titolo, sub, corpo){
+  return '<section class="rpage r5-stampa"><h2 class="rh">'+esc(titolo)+'</h2>'+(sub?'<p class="rsub">'+esc(sub)+'</p>':'')+corpo+'</section>';
+};
+Report5.stampa=function(team){
+  var self=this, out='', prima=this.team, met=this.metrica;
+  var prova=function(fn){ try{ return fn(); }catch(e){ if(window.console) console.error(e); return ''; } };
+  this.team=team;
+  var c=prova(function(){ return self.chiamata(); });
+  if(c && self.attacchi(team).length) out+=this.pagina('Come attaccano: per chiamata', 'Quanto si gioca e quanto rende ogni combinazione e ogni base del centro.', c);
+  var r=prova(function(){ return self.ripeti(team); });
+  if(r) out+=this.pagina('La palleggiatrice: ripetizioni', 'Dopo un punto, un errore o una murata: l’attacco dopo va alla stessa attaccante?', r);
+  var k=prova(function(){ return self.critici(); });
+  if(k) out+=this.pagina('Punti critici', 'Dal 20 in poi (dal 10 nel tie-break), rispetto al resto del set.', k);
+  this.metrica='so';
+  var l=prova(function(){ return self.linea(); });
+  if(l) out+=this.pagina('L’efficienza durante la partita', 'Side-out a blocchi di rally: quando calano e quando ripartono.', l);
+  this.team=prima; this.metrica=met;
+  return out;
+};
+
+var ReportAvv = {
+  pc:function(a,b){ return b ? Math.round(100*a/b) : null; },
+  fmt:function(v, u){ return v==null ? '—' : v+(u||''); },
+  data:function(ts){ var d=String(ts||'').slice(0,10).split('-'); return d.length===3 ? d[2]+'/'+d[1]+'/'+d[0] : ''; },
+  /* tutte le partite di quella squadra, dalla piu' vecchia */
+  partite:function(nome){
+    var T=TestaATesta;
+    return T.partite().filter(function(m){ return T.lato(m, nome); }).sort(function(a,b){ return String(a.ts).localeCompare(String(b.ts)); });
+  },
+  giocatrici:function(nome, M){
+    var T=TestaATesta, G={};
+    M.forEach(function(m){
+      var l=T.lato(m, nome);
+      ((m.gioc||{})[l]||[]).forEach(function(g){
+        var k=(window.Stagione && Stagione.chiaveG) ? Stagione.chiaveG(g) : String(g.num);
+        var x=G[k]||(G[k]={nome:String(g.nome||('#'+g.num)), num:g.num, partite:0, punti:0, atkN:0, atkPt:0, atkEr:0, srvN:0, ace:0, srvEr:0, ricN:0, ricPos:0, ricEr:0, muri:0});
+        var gioca=(g.atkN||0)+(g.ricN||0)+(g.srvN||0)+(g.muri||0)>0;
+        if(gioca) x.partite++;
+        ['atkN','atkPt','atkEr','srvN','ace','srvEr','ricN','ricPos','ricEr','muri'].forEach(function(f){ x[f]+=(+g[f]||0); });
+        x.punti += g.punti!=null && g.punti!=='' ? (+g.punti||0) : (+g.atkPt||0)+(+g.ace||0)+(+g.muri||0);
+        if(String(g.nome||'').length>x.nome.length) x.nome=String(g.nome);
+      });
+    });
+    return Object.keys(G).map(function(k){ return G[k]; }).filter(function(x){ return x.partite; });
+  },
+  tab:function(testa, righe){
+    return '<div class="tblwrap"><table class="tbl r5-tab"><thead><tr>'+testa.map(function(t, i){ return '<th'+(i?' class="n"':'')+'>'+t+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      righe.map(function(r){ return '<tr>'+r.map(function(c, i){ return '<td'+(i?' class="n"':'')+'>'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>';
+  },
+  html:function(nome){
+    var self=this, T=TestaATesta, M=this.partite(nome);
+    if(!M.length) return '';
+    var mia=(Cfg.myTeams&&Cfg.myTeams[0]) || '';
+    var S=T.numeri(nome), G=this.giocatrici(nome, M);
+    var oggi=new Date(), data=('0'+oggi.getDate()).slice(-2)+'/'+('0'+(oggi.getMonth()+1)).slice(-2)+'/'+oggi.getFullYear();
+    var h='<section class="rpage rcover"><p class="rkick">Report avversaria · stagione</p><h1>'+esc(nome)+'</h1>'+
+      '<p class="rsub">preparato da '+esc(mia||'—')+' · '+esc(data)+'</p>'+
+      '<div class="rmeta"><div><b>'+S.n+'</b><span>partite in archivio</span></div><div><b>'+S.v+'–'+(S.n-S.v)+'</b><span>vinte – perse</span></div><div><b>'+S.sv+'–'+S.sp+'</b><span>set vinti – persi</span></div></div>'+
+      '<div class="rmeta"><div><b>'+this.fmt(S.mSo,'%')+'</b><span>side-out medio</span></div><div><b>'+this.fmt(S.mBp,'%')+'</b><span>break point medio</span></div><div><b>'+this.fmt(S.mAe,'%')+'</b><span>efficienza attacco</span></div><div><b>'+this.fmt(S.mRp,'%')+'</b><span>ricezione positiva</span></div></div>'+
+      '<p class="rnote">Dalle partite in archivio e nel database, anche solo dai tabellini PDF. Con poche partite i numeri si muovono molto: leggili come indizi.</p></section>';
+    /* partita per partita */
+    h+=Report5.pagina('Partita per partita', 'Come è andata ogni gara, dalla più vecchia.', this.tab(['Data','Contro','Set','Side-out','Break point','Eff. attacco','Ricezione +'], M.map(function(m){
+      var l=T.lato(m, nome), k=(m.kpi||{})[l]||{}, s1=l==='home'?m.setH:m.setA, s2=l==='home'?m.setA:m.setH;
+      if(window.CsKpi) CsKpi.sistema(m);
+      return [esc(self.data(m.ts)), esc(l==='home'?m.ospite:m.casa), '<b'+((+s1)>(+s2)?' class="r5-win"':'')+'>'+(s1||0)+'–'+(s2||0)+'</b>', esc(k.soT?k.so:'—'), esc(k.bpT?k.bp:'—'), k.atkEff!=null&&k.atkEff!==''?esc(k.atkEff+'%'):'—', esc(k.ricTot?k.ricPos:'—')];
+    })));
+    /* chi attacca */
+    var A=G.filter(function(g){ return g.atkN>=5; }).sort(function(a,b){ return b.atkN-a.atkN; }).slice(0,10);
+    var totA=G.reduce(function(a,g){ return a+g.atkN; },0);
+    if(A.length) h+=Report5.pagina('Chi attacca', 'Le attaccanti più cercate: quanta palla prendono e quanto rendono.', this.tab(['Giocatrice','Partite','Attacchi','% della squadra','Punto %','Efficienza','Punti a partita'], A.map(function(g){
+      var e=self.pc(g.atkPt-g.atkEr, g.atkN);
+      return [esc(g.nome), g.partite, g.atkN, self.fmt(self.pc(g.atkN, totA),'%'), self.fmt(self.pc(g.atkPt, g.atkN),'%'), '<span class="'+(e>=25?'r5-win':(e<10?'r5-male':''))+'">'+self.fmt(e,'%')+'</span>', (g.punti/g.partite).toFixed(1)];
+    })));
+    /* chi servire */
+    var R=G.filter(function(g){ return g.ricN>=8; }).sort(function(a,b){ return self.pc(a.ricPos,a.ricN)-self.pc(b.ricPos,b.ricN); });
+    if(R.length) h+=Report5.pagina('Chi servire', 'Chi riceve: in cima chi tiene di meno (positiva più bassa).', this.tab(['Giocatrice','Ricezioni','Positiva','Errori','Errori %'], R.map(function(g){
+      var p=self.pc(g.ricPos, g.ricN);
+      return [esc(g.nome), g.ricN, '<span class="'+(p<40?'r5-male':(p>=55?'r5-win':''))+'">'+self.fmt(p,'%')+'</span>', g.ricEr, self.fmt(self.pc(g.ricEr, g.ricN),'%')];
+    })));
+    /* battuta e muro */
+    var B=G.filter(function(g){ return g.srvN>=5 || g.muri>=2; }).sort(function(a,b){ return (b.ace+b.muri)-(a.ace+a.muri); }).slice(0,10);
+    if(B.length) h+=Report5.pagina('Battuta e muro', 'Chi fa male al servizio e chi chiude a muro.', this.tab(['Giocatrice','Battute','Ace','Errori','Muri punto','Muri a partita'], B.map(function(g){
+      return [esc(g.nome), g.srvN, g.ace, g.srvEr, g.muri, (g.muri/g.partite).toFixed(1)];
+    })));
+    /* contro di noi */
+    if(mia && !T.stessa(mia, nome)){
+      var pa=T.a, pb=T.b; T.a=''; T.b='';
+      var lista=T.squadre(), A0=lista.filter(function(n){ return T.stessa(n, mia); })[0];
+      if(A0){ T.a=A0; T.b=nome; T.inStampa=true; var tt=''; try{ tt=T.html(); }catch(e){} T.inStampa=false; if(tt) h+=Report5.pagina('Testa a testa con '+A0, 'Le medie della stagione e le partite fra le due.', tt); }
+      T.a=pa; T.b=pb;
+    }
+    /* la partita rilevata contro di loro, se e' quella aperta */
+    try{
+      var lato=T.stessa(Teams.nome('home'), nome) ? 'home' : (T.stessa(Teams.nome('away'), nome) ? 'away' : '');
+      if(lato && Acts.list && Acts.list.length) h+=Report5.stampa(lato);
+    }catch(e){}
+    return h;
+  },
+  apri:function(nome){
+    var h=this.html(nome);
+    if(!h){ toast('Nessuna partita in archivio per '+nome, 'err'); return; }
+    if(App.view!=='analisi') App.go('analisi');
+    $('#repBody').innerHTML=h;
+    $('#repPre').classList.remove('hide');
+    document.body.classList.add('report-aperto');
+    if(window.Report) Report.aperto=true;
+    try{ $('#repPre').scrollIntoView({block:'start'}); }catch(e){}
+    toast('Report pronto · usa “Stampa o salva in PDF”','ok');
   }
 };
 
@@ -19968,7 +20107,7 @@ var Report = {
     /* --- una pagina per rotazione --- */
     var rot = Analisi.schedaRot(team, true);
 
-    $('#repBody').innerHTML = testa + srv + rot;
+    $('#repBody').innerHTML = testa + srv + rot + (window.Report5 ? Report5.stampa(team) : '');
     $('#repPre').classList.remove('hide');
     document.body.classList.add('report-aperto');
     this.aperto=true;
@@ -20976,6 +21115,248 @@ var CS_MODELLI = [[42,13,30,12,"3","Av+QH+v0LgC8fAA9ZAAtAAA8AAC4AKvQAP+QAAW4AAAu
    4. le caselle si rimettono in righe e colonne con la loro posizione
       sulla pagina.
    ========================================================= */
+/* 26 dicembre: i tabellini con il testo dentro (stampati di nuovo dal browser,
+   salvati come PDF da un'altra app). Click&Scout mette ogni casella come
+   immagine; questi invece hanno lettere vere. Si leggono le lettere con la
+   loro posizione e si rifanno le stesse caselle che il lettore conosce. */
+var CsTesto = {
+  /* colonne del tabellino di Click&Scout 1.0.49 (x del centro): il lettore
+     abbina i numeri a queste */
+  COL_CS:[148,161,174,188,201,226,246,267,291,311,333,360,377,402,435,464,484,501,517,541,578],
+
+  /* ---------- pezzi di PDF ---------- */
+  tok:function(s){
+    var T=[], i=0, n=s.length, c;
+    var spazio=function(c){ return c===' '||c==='\n'||c==='\r'||c==='\t'||c==='\f'||c==='\0'; };
+    var delim='()<>[]{}/%';
+    while(i<n){
+      c=s.charAt(i);
+      if(spazio(c)){ i++; continue; }
+      if(c==='%'){ while(i<n && s.charAt(i)!=='\n' && s.charAt(i)!=='\r') i++; continue; }
+      if(c==='('){
+        var lv=1, out=''; i++;
+        while(i<n && lv>0){
+          c=s.charAt(i);
+          if(c==='\\'){
+            var d=s.charAt(i+1);
+            if(d==='n'){ out+='\n'; i+=2; } else if(d==='r'){ out+='\r'; i+=2; } else if(d==='t'){ out+='\t'; i+=2; }
+            else if(d==='b'){ out+='\b'; i+=2; } else if(d==='f'){ out+='\f'; i+=2; }
+            else if(/[0-7]/.test(d)){ var o=/^[0-7]{1,3}/.exec(s.substr(i+1,3))[0]; out+=String.fromCharCode(parseInt(o,8)&255); i+=1+o.length; }
+            else if(d==='\r'||d==='\n'){ i+=2; if(d==='\r' && s.charAt(i)==='\n') i++; }
+            else { out+=d; i+=2; }
+            continue;
+          }
+          if(c==='(') lv++; else if(c===')'){ lv--; if(!lv){ i++; break; } }
+          out+=c; i++;
+        }
+        T.push({s:out}); continue;
+      }
+      if(c==='<' && s.charAt(i+1)==='<'){ T.push({o:'<<'}); i+=2; continue; }
+      if(c==='>' && s.charAt(i+1)==='>'){ T.push({o:'>>'}); i+=2; continue; }
+      if(c==='<'){
+        var e=s.indexOf('>', i), h=s.slice(i+1, e).replace(/[^0-9a-fA-F]/g,''), str='';
+        if(h.length%2) h+='0';
+        for(var k=0;k<h.length;k+=2) str+=String.fromCharCode(parseInt(h.substr(k,2),16));
+        T.push({s:str}); i=e+1; continue;
+      }
+      if(c==='['||c===']'||c==='{'||c==='}'){ T.push({o:c}); i++; continue; }
+      var j=i+1;
+      while(j<n && !spazio(s.charAt(j)) && delim.indexOf(s.charAt(j))<0) j++;
+      var w=s.slice(i, j); i=j;
+      if(w.charAt(0)==='/') T.push({nm:w.slice(1)});
+      else if(/^[+\-]?(\d+\.?\d*|\.\d+)$/.test(w)) T.push({n:parseFloat(w)});
+      else T.push({o:w});
+    }
+    return T;
+  },
+  /* la mappa dei codici in lettere (ToUnicode) */
+  cmap:function(s){
+    var M={}, m, re;
+    var u=function(h){ var t=''; for(var k=0;k+4<=h.length;k+=4) t+=String.fromCharCode(parseInt(h.substr(k,4),16)); return t; };
+    var blocchi=s.split(/beginbfchar/).slice(1);
+    blocchi.forEach(function(b){
+      b=b.split('endbfchar')[0]; re=/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g;
+      while((m=re.exec(b))) M[parseInt(m[1],16)]=u(m[2]);
+    });
+    s.split(/beginbfrange/).slice(1).forEach(function(b){
+      b=b.split('endbfrange')[0];
+      re=/<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(<([0-9a-fA-F]+)>|\[([^\]]*)\])/g;
+      while((m=re.exec(b))){
+        var a=parseInt(m[1],16), z=parseInt(m[2],16);
+        if(m[4]){ var base=parseInt(m[4],16); for(var k=a;k<=z && k-a<2000;k++) M[k]=String.fromCharCode(base+k-a); }
+        else { var L=(m[5].match(/<([0-9a-fA-F]+)>/g)||[]); for(var q=0;q<L.length;q++) M[a+q]=u(L[q].replace(/[<>]/g,'')); }
+      }
+    });
+    return M;
+  },
+  /* lettere con posizione da una pagina: Promise di [{ch,x,y,w,h}] in coordinate di lettura */
+  lettere:function(cs, O, res, alto){
+    var self=this, CS=ClickScout;
+    var ref=function(t){ var m=/^\s*(\d+)\s+0\s+R/.exec(t||''); return m ? O[m[1]] : null; };
+    var fr=/\/Font\s*(<<[\s\S]*?>>|\d+\s+0\s+R)/.exec(res||''), fonti={};
+    if(fr){
+      var fd=fr[1].charAt(0)==='<' ? fr[1] : (ref(fr[1])||{dict:''}).dict, re=/\/([A-Za-z0-9_.\-+]+)\s+(\d+)\s+0\s+R/g, m;
+      while((m=re.exec(fd))) fonti[m[1]]=O[m[2]];
+    }
+    var nomi=Object.keys(fonti);
+    return Promise.all(nomi.map(function(k){
+      var o=fonti[k]; if(!o) return Promise.resolve(null);
+      var d=o.dict, tu=/\/ToUnicode\s+(\d+)\s+0\s+R/.exec(d);
+      var info={tipo:(/\/Subtype\s*\/(\w+)/.exec(d)||[])[1]||'', first:+((/\/FirstChar\s+(\d+)/.exec(d)||[])[1]||0), W:[], fm:0.001};
+      var wd=/\/Widths\s*\[([^\]]*)\]/.exec(d);
+      if(!wd){ var wr=/\/Widths\s+(\d+)\s+0\s+R/.exec(d); if(wr && O[wr[1]]) wd=/\[([^\]]*)\]/.exec(O[wr[1]].dict); }
+      if(wd) info.W=wd[1].trim().split(/\s+/).map(parseFloat);
+      var fm=/\/FontMatrix\s*\[\s*([\d.eE+\-]+)/.exec(d); if(fm) info.fm=Math.abs(parseFloat(fm[1]));
+      if(info.tipo==='Type0') info.due=true;
+      if(!tu || !O[tu[1]] || !O[tu[1]].dati) return Promise.resolve(info);
+      return CS.flusso(O[tu[1]]).then(function(u){ info.map=self.cmap(CS.testo(u)); return info; }, function(){ return info; });
+    })).then(function(L){
+      var F={}; nomi.forEach(function(k, i){ F[k]=L[i]; });
+      return self.esegui(cs, F, alto);
+    });
+  },
+  mul:function(a,b){ return [a[0]*b[0]+a[1]*b[2], a[0]*b[1]+a[1]*b[3], a[2]*b[0]+a[3]*b[2], a[2]*b[1]+a[3]*b[3], a[4]*b[0]+a[5]*b[2]+b[4], a[4]*b[1]+a[5]*b[3]+b[5]]; },
+  esegui:function(cs, F, alto){
+    var self=this, T=this.tok(cs), out=[], st=[], ops=[];
+    var g={ctm:[1,0,0,1,0,0]}, tm=[1,0,0,1,0,0], tlm=[1,0,0,1,0,0], font=null, tfs=1, tc=0, tw=0, th=1, tl=0, rise=0;
+    var mostra=function(str){
+      if(!font) return;
+      var step=font.due ? 2 : 1;
+      for(var i=0;i<str.length;i+=step){
+        var code=step===2 ? (str.charCodeAt(i)<<8)|str.charCodeAt(i+1) : str.charCodeAt(i);
+        var ch=font.map && font.map[code]!=null ? font.map[code] : (font.due ? '' : String.fromCharCode(code));
+        var w0=font.W.length && font.W[code-font.first]!=null ? font.W[code-font.first]*font.fm : (font.due ? 0.5 : 0.5);
+        var M=self.mul(tm, g.ctm), sx=Math.sqrt(M[0]*M[0]+M[1]*M[1]), sy=Math.sqrt(M[2]*M[2]+M[3]*M[3]);
+        var adv=(w0*tfs+tc+(!font.due && code===32 ? tw : 0))*th;
+        if(ch && ch!=='\u0000') out.push({ch:ch, x:M[4], y:alto-M[5], w:Math.abs(w0*tfs*th)*sx, h:Math.abs(tfs)*sy});
+        tm=self.mul([1,0,0,1,adv,0], tm);
+      }
+    };
+    for(var i=0;i<T.length;i++){
+      var t=T[i];
+      if(t.o==null || t.o==='[' || t.o==='<<' ){
+        if(t.o==='['){ var arr=[]; i++; while(i<T.length && T[i].o!==']'){ arr.push(T[i]); i++; } ops.push({a:arr}); continue; }
+        if(t.o==='<<'){ var lv=1; while(i+1<T.length && lv>0){ i++; if(T[i].o==='<<') lv++; else if(T[i].o==='>>') lv--; } ops.push({d:1}); continue; }
+        ops.push(t); continue;
+      }
+      var o=t.o, N=ops.map(function(x){ return x.n; });
+      var nn=function(k){ return N.slice(-k); };
+      switch(o){
+        case 'q': st.push(g.ctm.slice()); break;
+        case 'Q': g.ctm=st.pop()||[1,0,0,1,0,0]; break;
+        case 'cm': var v=nn(6); if(v.length===6 && v.every(isFinite)) g.ctm=self.mul(v, g.ctm); break;
+        case 'BT': tm=[1,0,0,1,0,0]; tlm=[1,0,0,1,0,0]; break;
+        case 'Tf': var f=ops.length>=2 ? ops[ops.length-2] : null; font=f && f.nm ? F[f.nm]||null : null; tfs=N[N.length-1]||1; break;
+        case 'Tm': var mv=nn(6); if(mv.length===6){ tm=mv.slice(); tlm=mv.slice(); } break;
+        case 'Td': var a=nn(2); tlm=self.mul([1,0,0,1,a[0],a[1]], tlm); tm=tlm.slice(); break;
+        case 'TD': var b=nn(2); tl=-b[1]; tlm=self.mul([1,0,0,1,b[0],b[1]], tlm); tm=tlm.slice(); break;
+        case 'T*': tlm=self.mul([1,0,0,1,0,-tl], tlm); tm=tlm.slice(); break;
+        case 'TL': tl=N[N.length-1]||0; break;
+        case 'Tc': tc=N[N.length-1]||0; break;
+        case 'Tw': tw=N[N.length-1]||0; break;
+        case 'Tz': th=(N[N.length-1]||100)/100; break;
+        case 'Ts': rise=N[N.length-1]||0; break;
+        case 'Tj': var s1=ops[ops.length-1]; if(s1 && s1.s!=null) mostra(s1.s); break;
+        case "'": tlm=self.mul([1,0,0,1,0,-tl], tlm); tm=tlm.slice(); var s2=ops[ops.length-1]; if(s2 && s2.s!=null) mostra(s2.s); break;
+        case '"': tw=N[N.length-3]||0; tc=N[N.length-2]||0; tlm=self.mul([1,0,0,1,0,-tl], tlm); tm=tlm.slice(); var s3=ops[ops.length-1]; if(s3 && s3.s!=null) mostra(s3.s); break;
+        case 'TJ':
+          var A=ops[ops.length-1]; if(A && A.a) A.a.forEach(function(e){
+            if(e.s!=null) mostra(e.s);
+            else if(e.n!=null) tm=self.mul([1,0,0,1,-e.n/1000*tfs*th,0], tm);
+          });
+          break;
+      }
+      ops=[];
+    }
+    return out;
+  },
+
+  /* ---------- dalle lettere alle caselle ---------- */
+  parole:function(L){
+    /* righe per altezza della linea di base, poi parole per distanza */
+    var l=L.filter(function(c){ return c.ch.trim() || c.ch===' '; }).sort(function(a,b){ return a.y-b.y || a.x-b.x; }), R=[];
+    l.forEach(function(c){
+      var r=R.length ? R[R.length-1] : null;
+      if(r && Math.abs(c.y-r.y)<=Math.max(1.2, c.h*0.25)) r.c.push(c); else R.push({y:c.y, c:[c]});
+    });
+    var P=[];
+    R.forEach(function(r){
+      r.c.sort(function(a,b){ return a.x-b.x; });
+      var cur=null;
+      r.c.forEach(function(c){
+        if(c.ch===' '){ if(cur) cur.sp=true; return; }
+        var gap=cur ? c.x-cur.x1 : 1e9, h=c.h||8;
+        /* tre punti (o mezza lettera) fra due parole della stessa frase; di piu' e' un'altra casella */
+        if(cur && gap < Math.min(3.2, h*0.42)){ if(cur.sp || gap>h*0.18) cur.t+=' '; cur.t+=c.ch; cur.x1=c.x+c.w; cur.sp=false; }
+        else { cur={t:c.ch, x0:c.x, x1:c.x+c.w, y:r.y, h:h, sp:false}; P.push(cur); }
+      });
+    });
+    P.forEach(function(p){ p.t=p.t.replace(/\s+/g,' ').trim(); p.x=(p.x0+p.x1)/2; });
+    return P.filter(function(p){ return p.t; });
+  },
+  /* le caselle come le farebbe il lettore di Click&Scout */
+  caselle:function(L, largo, alto){
+    var self=this, P=this.parole(L);
+    /* numero e nome attaccati ("1 BUONO Federica"): si separano */
+    var Q=[];
+    P.forEach(function(p){
+      var m=/^(\d{1,2}) (\D.*)$/.exec(p.t);
+      if(m && p.x0<45){ var w=(p.x1-p.x0)*m[1].length/p.t.length; Q.push({t:m[1], x0:p.x0, x1:p.x0+w, x:p.x0+w/2, y:p.y, h:p.h}); Q.push({t:m[2], x0:p.x0+w+2, x1:p.x1, x:(p.x0+w+2+p.x1)/2, y:p.y, h:p.h}); }
+      else Q.push(p);
+    });
+    P=Q;
+    /* via le righe del browser in cima e in fondo (nome del file, indirizzo, data, pagina) */
+    P=P.filter(function(p){ return p.y>14 && (!alto || p.y<alto-14) && !/:\/\//.test(p.t) && !/^\d+\s*(di|of|\/)\s*\d+$/.test(p.t); });
+    var R=ClickScout.righe(P.map(function(p){ return {x:p.x, y:p.y, t:p.t, p:p}; }), 2.2);
+    var teste=R.filter(function(r){ return /\bBP\b/.test(r.txt) && /V-P/.test(r.txt) && /Pos%/.test(r.txt) && r.c[0].t==='1' && r.c.length>=self.COL_CS.length; });
+    if(!teste.length) return P.map(function(p){ return {x:p.x, y:p.y, w:p.x1-p.x0, h:p.h, t:p.t, ink:1, hp:0}; });
+    var out=[];
+    var fuori=R.filter(function(r){ return r.y<teste[0].y-2; });
+    fuori.forEach(function(r){ r.c.forEach(function(c){
+      var p=c.p, x=p.x;
+      /* in alto a destra i nomi delle squadre, scritti da sinistra: il lettore li cerca oltre 430 */
+      if(p.x0>largo*0.6 && /[A-Za-z]{3}/.test(p.t) && !/Durata|Punteggi|Finali|^Set$/i.test(p.t)) x=Math.max(x, 440);
+      out.push({x:x, y:p.y, w:p.x1-p.x0, h:p.h, t:p.t, ink:1, hp:0});
+    }); });
+    teste.forEach(function(H, k){
+      var fine=k+1<teste.length ? teste[k+1].y-2 : 1e9;
+      var col=H.c.slice(-self.COL_CS.length).map(function(c){ return c.x; });
+      var x0=col[0];
+      var blocco=R.filter(function(r){ return r.y>=teste[k].y-2 && r.y<fine; });
+      /* la riga dell'allenatore: il nome sta sotto, sulla riga del Set 1 */
+      var all=null;
+      blocco.forEach(function(r){
+        var cc=r.c.slice();
+        if(cc.some(function(c){ return /^allenatore$/i.test(c.t); })){
+          all=r; out.push({x:30, y:r.y, w:30, h:8, t:'allenatore', ink:1, hp:0});
+          return;
+        }
+        if(all && r.y>all.y && r.y-all.y<14 && cc[0] && cc[0].x<x0-30 && /[A-Za-z]{3}/.test(cc[0].t) && !/^assistente/i.test(cc[0].t)){
+          out.push({x:110, y:all.y, w:60, h:8, t:cc[0].t, ink:1, hp:0}); cc.shift(); all=null;
+        }
+        if(/^assistente$/i.test(cc[0] && cc[0].t)) cc.shift();
+        cc.forEach(function(c){
+          var p=c.p, x=p.x, t=p.t;
+          if(/^[LC]$/.test(t) && p.x<x0-3) x=38;
+          else if(/^Set\s*\d$/i.test(t)) x=183;
+          else if(p.x>=x0-7){
+            var best=-1, d=1e9; col.forEach(function(cx, i){ var dd=Math.abs(cx-p.x); if(dd<d){ d=dd; best=i; } });
+            if(best>=0 && d<9) x=self.COL_CS[best];
+            else if(r===H) x=self.COL_CS[0];
+          }
+          else if(/^\d{1,2}$/.test(t) && p.x<40) x=26;
+          else if(/[A-Za-z]/.test(t) && p.x<x0-20) x=Math.min(91, x);
+          out.push({x:x, y:p.y, w:p.x1-p.x0, h:p.h, t:t, ink:1, hp:0});
+        });
+      });
+    });
+    /* niente doppioni fra blocchi */
+    var visti={};
+    return out.filter(function(c){ var k=c.t+'@'+c.x.toFixed(1)+'@'+c.y.toFixed(1); if(visti[k]) return false; visti[k]=1; return true; });
+  }
+};
+
+
 var ClickScout = {
   TPL:null,
   /* ---------- modelli ---------- */
@@ -21129,7 +21510,14 @@ var ClickScout = {
             cas.push({x:c.x, y:c.y, w:c.w, h:c.h, t:r.t, ink:r.ink, hp:im.h});
           });
           box.forEach(function(b){ var c=self.centro(b.M); cas.push({x:c.x, y:c.y, w:c.w, h:c.h, t:'\u25ad', ink:1, hp:0}); });
-          return cas;
+          /* 26 dicembre: poche caselle-immagine ma lettere vere (PDF ristampato o salvato da un'altra app) */
+          if(cas.length>=40 || typeof CsTesto==='undefined') return cas;
+          var mb=/\/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)/.exec(p.dict)||/\/MediaBox\s*\[\s*([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)\s+([\d.\-]+)/.exec(s)||[0,0,0,612,792];
+          var largo=Math.abs(mb[3]-mb[1]), alto=Math.abs(mb[4]-mb[2]);
+          return CsTesto.lettere(cs, O, res, alto).then(function(L){
+            var C=CsTesto.caselle(L, largo, alto); C.testo=true;
+            return C.length>cas.length ? C : cas;
+          }).catch(function(){ return cas; });
         });
       });
     }));
@@ -21559,6 +21947,63 @@ var ClickScout = {
     if(Teams.data && self.stessoNome(Teams.nome(l), nome)) return Teams.data[l]||[];
     return Teams.data[l]||[];
   },
+  /* 26 dicembre: i nomi letti male ("?asmine", "E?uatore") o scritti in un altro modo
+     si prendono dalla rosa (la mia o quella del database) e dalle partite gia' importate */
+  sistemaNomi:function(x){
+    var self=this, n=0;
+    var bene=function(s){ return s && !/\?/.test(s); };
+    var jolly=function(s, c){
+      if(!s || !c) return false;
+      var re=new RegExp('^'+String(s).replace(/[.*+^${}()|[\]\\]/g,'\\$&').replace(/\?/g,'.')+'$','i');
+      return re.test(c);
+    };
+    ['casa','ospite'].forEach(function(lato){
+      var l=lato==='casa' ? 'home' : 'away', nome=x[lato];
+      var ros=[];
+      try{
+        if(x.mia===l) ros=self.rosaMia(nome, l)||[];
+        else if(window.DbTeams && DbTeams.list){
+          var t=(DbTeams.list()||[]).filter(function(t){ return self.stessoNome(t.nome||t.name, nome); })[0];
+          if(t) ros=t.rosa||t.players||[];
+        }
+      }catch(e){ ros=[]; }
+      /* chi ha gia' giocato con quella squadra, nelle partite importate */
+      var storia=[];
+      try{
+        (window.Stagione ? Stagione.list() : []).concat(window.Raccolta ? Raccolta.list() : []).forEach(function(m){
+          ['home','away'].forEach(function(k){
+            if(!self.stessoNome(k==='home'?m.casa:m.ospite, nome)) return;
+            ((m.gioc||{})[k]||[]).forEach(function(g){
+              /* g.nome e' "#18 Santamato", g.nomeProprio il nome ("Jasmine") */
+              var cg=String(g.nome||'').replace(/^#\S+\s*/,'').trim();
+              if(bene(cg) && cg.length>1) storia.push({num:String(g.num), nome:cg.toUpperCase()+(bene(g.nomeProprio)?' '+g.nomeProprio:'')});
+            });
+          });
+        });
+      }catch(e){}
+      x.righe.filter(function(r){ return r.squadra===lato; }).forEach(function(r){
+        var prima=r.cognome+' '+r.nome, cg=r.cognome||'', nm=r.nome||'';
+        var p=(ros||[]).filter(function(p){ return String(p.number)===String(r.numero); })[0];
+        if(p && p.surname && !/^n\.\d+$/.test(p.surname) && (jolly(cg, p.surname) || self.somiglia(p.surname, cg)>=0.6)){
+          cg=self.bello(p.surname);
+          if(p.firstName && (!nm || /\?/.test(nm) || jolly(nm, p.firstName))) nm=p.firstName;
+        }
+        if(/\?/.test(cg+nm)){
+          /* la stessa maglia nelle partite di prima, poi chiunque della rosa con lo stesso schema */
+          var tutti=storia.filter(function(s){ return s.num===String(r.numero); }).map(function(s){ return s.nome; })
+            .concat((ros||[]).map(function(p){ return (p.surname||'').toUpperCase()+' '+(p.firstName||''); }));
+          for(var i=0;i<tutti.length;i++){
+            var parti=self.pulisci(tutti[i]).split(' '), c=[], f=[];
+            parti.forEach(function(q){ if(!f.length && q===q.toUpperCase() && /[A-Z]/.test(q)) c.push(q); else f.push(q); });
+            var C=self.bello(c.join(' ')), N=f.join(' ');
+            if(jolly(cg, C) && (!nm || !N || jolly(nm, N))){ cg=C; if(N) nm=N; break; }
+          }
+        }
+        if(cg+' '+nm!==prima){ r.cognome=cg; r.nome=nm; r.sistemato=true; n++; }
+      });
+    });
+    return n;
+  },
   /** chi e' nella rosa: numero di maglia e cognome che si somiglia */
   inRosa:function(ros, r){
     var self=this, c=(ros||[]).filter(function(p){ return String(p.number)===String(r.numero); });
@@ -21628,12 +22073,14 @@ var ClickScout = {
       }); });
       if(trovato) x[k]=trovato;
     });
+    var sistemati=0; try{ sistemati=this.sistemaNomi(x); }catch(e){}
     var righeIn=x.righe;
     x.completa=function(m){ self.completa(m, x, righeIn, docs, gia); };
     x.titolo = gia ? 'Aggiorna la partita (Click&Scout)' : 'Partita da Click&Scout';
     x.avviso = gia
       ? ('C’è già: '+gia.m.casa+' – '+gia.m.ospite+' del '+String(gia.m.ts).slice(0,10)+(gia.m.cs?(' ('+(gia.m.cs.stato||'')+')'):'')+'. Salvando la sostituisci con questa versione.')
       : ('Letti: '+x.docs.join(' e ')+'. Controlla numeri e nomi, poi salva.');
+    if(sistemati) x.avviso+=' '+(sistemati===1 ? 'Un nome sistemato' : sistemati+' nomi sistemati')+' con la rosa o con le partite di prima.';
     Raccolta.modulo(x);
   },
   /** dopo "Salva": i dati che il modulo non mostra */
@@ -25189,7 +25636,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.29.0';
+var APP_VER = '2.30.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -25208,17 +25655,41 @@ var Soglie = {
   /* partita: le percentuali che l'app mostra */
   GARA_V:[['ric','Ricezione positiva'],['atkP','Attacco punto'],['eff','Efficienza attacco'],['ace','Ace su battute'],['so','Side-out'],['bp','Break point']],
   GARA:{ric:[35,50,60], atkP:[30,40,50], eff:[10,25,35], ace:[4,8,12], so:[50,60,70], bp:[25,35,45]},
-  dati:function(){
-    var r=Parametri.di(this.K), s=(r && r.soglie)||{};
-    var out={allena:{}, gara:{}}, self=this;
-    Object.keys(this.ALLENA).forEach(function(k){ out.allena[k]=(s.allena&&s.allena[k])||self.ALLENA[k].slice(); });
-    Object.keys(this.GARA).forEach(function(k){ out.gara[k]=(s.gara&&s.gara[k])||self.GARA[k].slice(); });
+  /* 26 dicembre: soglie diverse per squadra (Under 13 non e' la Serie C).
+     Una squadra senza soglie sue usa quelle della societa'. */
+  scelta:'',
+  tutto:function(){ var r=Parametri.di(this.K); return (r && r.soglie)||{}; },
+  dati:function(sq){
+    var s=this.tutto(), out={allena:{}, gara:{}}, self=this;
+    if(sq===undefined) sq=this.contesto();
+    var p=(sq && s.per && s.per[sq]) || null;
+    Object.keys(this.ALLENA).forEach(function(k){ out.allena[k]=((p&&p.allena&&p.allena[k])||(s.allena&&s.allena[k])||self.ALLENA[k]).slice(); });
+    Object.keys(this.GARA).forEach(function(k){ out.gara[k]=((p&&p.gara&&p.gara[k])||(s.gara&&s.gara[k])||self.GARA[k]).slice(); });
     return out;
   },
-  salva:function(d){
+  /** ha soglie sue? */
+  sue:function(sq){ var s=this.tutto(); return !!(sq && s.per && s.per[sq]); },
+  /** la squadra di cui si stanno guardando i numeri */
+  contesto:function(){
+    try{
+      if(this.ctx!=null) return this.ctx;
+      if(Ruoli.mio()==='atleta'){ var a=String(Cfg.atletaId||'').split(':'); return a.length===2 ? a[0] : ''; }
+      var v=window.App ? App.view : '';
+      if(v==='allenamento' || v==='storicoall'){ var s=Allena.seduta(); if(s && s.squadraId) return s.squadraId; var t=Allena.squadraPredefinita(); return t ? t.id : ''; }
+      if(v==='atlete' && window.Atlete && Atlete.sq) return Atlete.sq;
+      var m=(Teams.mia && Teams.mia()) || 'home';
+      return (Teams.data && Teams.data[m+'ClubId']) || '';
+    }catch(e){ return ''; }
+  },
+  /** con una squadra in mano: le sue soglie per tutto quello che si disegna dentro */
+  con:function(sq, fn){ var p=this.ctx; this.ctx=sq||''; try{ return fn(); } finally { this.ctx=p; } },
+  salva:function(d, sq){
     var r=Parametri.di(this.K);
     if(!r){ r={id:'par-_soglie', k:this.K, misure:[]}; Parametri.list().push(r); }
-    r.soglie=d; r.agg=nowIso(); Parametri.save();
+    var s=JSON.parse(JSON.stringify(r.soglie||{}));
+    if(sq){ s.per=s.per||{}; if(d) s.per[sq]=d; else delete s.per[sq]; }
+    else { s.allena=d.allena; s.gara=d.gara; }
+    r.soglie=s; r.agg=nowIso(); Parametri.save();
   },
   /** la classe del colore: sg-neg (sotto la negativa), sg-med, sg-pos, sg-ott */
   cls:function(ambito, k, pc){
@@ -25232,7 +25703,16 @@ var Soglie = {
     return '<span class="sg '+c+'">'+(testo!=null?testo:(pc==null?'—':pc+'%'))+'</span>';
   },
   html:function(){
-    var d=this.dati(), self=this, puo=Ruoli.puo('allena') || Ruoli.rilevaQualcosa();
+    var self=this, puo=Ruoli.puo('allena') || Ruoli.rilevaQualcosa();
+    var sq=[]; try{ sq=Allena.squadre(); }catch(e){}
+    if(this.scelta && !sq.some(function(t){ return t.id===self.scelta; })) this.scelta='';
+    var d=this.dati(this.scelta||'');
+    var nomeSq=function(t){ return (t.nome||t.name||'')+(t.gruppo?' · '+t.gruppo:''); };
+    var scegli=sq.length ? '<div class="chips sg-sq">'+['<button type="button" class="chip chip-sm'+(!this.scelta?' on':'')+'" data-sgsq="">Società (tutte)</button>'].concat(sq.map(function(t){
+        return '<button type="button" class="chip chip-sm'+(self.scelta===t.id?' on':'')+'" data-sgsq="'+esc(t.id)+'">'+esc(nomeSq(t))+(self.sue(t.id)?' ✎':'')+'</button>'; })).join('')+'</div>'+
+      '<p class="hint">'+(this.scelta
+        ? (this.sue(this.scelta) ? 'Questa squadra ha soglie sue: valgono per le sue sedute, le sue atlete e le sue partite.' : 'Questa squadra usa le soglie della società. Cambia un numero e diventano sue.')
+        : 'Valgono per tutte le squadre che non hanno soglie proprie.')+'</p>' : '';
     var riga=function(amb, k, nome){
       var t=d[amb][k];
       return '<tr><td>'+esc(nome)+'</td>'+[0,1,2].map(function(i){
@@ -25243,27 +25723,36 @@ var Soglie = {
       return '<div class="tblwrap"><table class="tbl sg-t"><thead><tr><th></th><th class="n">Negativa</th><th class="n">Positiva</th><th class="n">Ottimale</th><th class="n">Esempio</th></tr></thead><tbody>'+
         righe.map(function(r){ return riga(amb, r[0], r[1]); }).join('')+'</tbody></table></div>';
     };
-    return '<h3 class="sg-h">In allenamento <span class="sub">· percentuale di positive (perfette e positive)</span></h3>'+
+    return scegli+'<h3 class="sg-h">In allenamento <span class="sub">· percentuale di positive (perfette e positive)</span></h3>'+
       tab('allena', FOND_ALL)+
       '<h3 class="sg-h">In partita</h3>'+tab('gara', this.GARA_V)+
       '<p class="hint">Sotto la negativa il numero è <span class="sg sg-neg">rosso</span>, fra negativa e positiva <span class="sg sg-med">giallo</span>, '+
       'fra positiva e ottimale <span class="sg sg-pos">verde</span>, dall’ottimale in su <span class="sg sg-ott">azzurro</span>. '+
-      'Valgono per tutta la società e arrivano su ogni dispositivo.</p>'+
-      (puo?'<button class="btn btn-sm btn-ghost" id="sgDef" type="button">Torna ai valori di partenza</button>':'');
+      'Arrivano su ogni dispositivo.</p>'+
+      (puo ? (this.scelta && this.sue(this.scelta)
+        ? '<button class="btn btn-sm btn-ghost" id="sgSoc" type="button">Usa le soglie della società</button>'
+        : '<button class="btn btn-sm btn-ghost" id="sgDef" type="button">Torna ai valori di partenza</button>') : '');
   },
   render:function(){ var b=$('#sgBox'); if(b) b.innerHTML=this.html(); },
   lega:function(){
     var self=this, b=$('#sgBox'); if(!b || b.__legato) return; b.__legato=true;
     b.addEventListener('change', function(e){
       var i=e.target.closest('.sg-in'); if(!i) return;
-      var d=self.dati(), t=d[i.dataset.amb][i.dataset.k].slice();
+      var d=self.dati(self.scelta||''), t=d[i.dataset.amb][i.dataset.k].slice();
       t[+i.dataset.i]=Math.round(+i.value||0);
       if(!(t[0]<=t[1] && t[1]<=t[2])){ toast('Negativa ≤ positiva ≤ ottimale','err'); self.render(); return; }
-      d[i.dataset.amb][i.dataset.k]=t; self.salva(d); self.render(); ridisegnaSoglie();
+      d[i.dataset.amb][i.dataset.k]=t; self.salva(d, self.scelta||''); self.render(); ridisegnaSoglie();
     });
     b.addEventListener('click', function(e){
+      var q=e.target.closest('[data-sgsq]'); if(q){ self.scelta=q.dataset.sgsq; self.render(); return; }
+      if(e.target.id==='sgSoc'){
+        var sq=self.scelta, mie=self.dati(sq);
+        self.salva(null, sq); self.render(); ridisegnaSoglie();
+        fatto('Soglie della società', function(){ self.salva(mie, sq); self.render(); ridisegnaSoglie(); });
+        return;
+      }
       if(e.target.id!=='sgDef') return;
-      var prima=self.dati();
+      var prima=self.dati('');
       self.salva({allena:JSON.parse(JSON.stringify(self.ALLENA)), gara:JSON.parse(JSON.stringify(self.GARA))});
       self.render(); ridisegnaSoglie();
       fatto('Soglie di partenza', function(){ self.salva(prima); self.render(); ridisegnaSoglie(); });
@@ -26397,6 +26886,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.30.0','26 dic 2026','Tabellini PDF ristampati o salvati dal browser: ora si leggono anche quelli (prima solo gli originali di Click&Scout). Nomi letti male (\u201c?asmine\u201d) sistemati da soli con la rosa o con le partite già importate. Report PDF sull\'avversaria anche dai soli tabellini: partita per partita, chi attacca, chi servire, battuta e muro, testa a testa (in Stagione › Testa a testa); nel report della partita rilevata anche chiamate, ripetizioni, punti critici ed efficienza. La crescita di ogni atleta mese per mese, in allenamento e in gara. Soglie di valutazione diverse per ogni squadra (Impostazioni › Soglie).'],
   ['2.29.0','25 dic 2026','Cinque nuovi report. In Analisi: Distribuzione per chiamata (quanto si gioca e quanto rende ogni combinazione e ogni base del centro, su palla buona e sporca), Ripetizioni della palleggiatrice (dopo un punto, un errore o una murata torna sulla stessa attaccante?), Punti critici (dal 20 in poi: rally vinti, side-out, break point, attacco, chi decide, palle set) e L\'efficienza durante la partita (side-out, attacco e ricezione blocco per blocco). In Stagione: Testa a testa fra due squadre qualsiasi. Ritocchi: grafici che si adattano al telefono, barra in basso su una riga, barre della pagina atleta più strette.'],
   ['2.28.0','21 dic 2026','Stagione: una giocatrice non abbinata alla rosa non si ripete più a ogni partita; in trasferta l\'avversaria è quella giusta; side-out e break point dei tabellini Click&Scout contati sui punti (mai più oltre il 100%). Campionati divisi fra serie e categoria. L\'allenatore parte da Allenamento e passa a Gara dalla testata. L\'admin non carica, non modifica e non rileva tabellini. Nella pagina dell\'atleta, spiegazioni accanto ai numeri.'],
   ['2.27.0','21 dic 2026','I loghi delle società in Oggi e in Campionati (gara in primo piano, scheda della squadra, calendario, classifica, risultati), per tutti i profili. Allenamento a schermo intero col campo intero in orizzontale: in battuta e ricezione le ricevitrici nelle zone 1, 6 e 5 delle due metà e chi batte fuori dal campo; si segna la ricezione e la battuta prende il voto da sola, come in partita. Dai tabellini PDF di Click&Scout si legge anche Battuta Tot di ogni set.'],
@@ -27198,6 +27688,9 @@ var MiaApp = {
     if(F.length>1) h+='<div class="mq-seg" role="tablist" aria-label="Fonte dei dati">'+F.map(function(x){ return '<button type="button" role="tab" aria-selected="'+(self.fonte===x[0])+'" class="'+(self.fonte===x[0]?'on':'')+'" data-mqfonte="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
     if(this.fonte!=='gare') h+=this.statAllena(D);
     if(this.fonte!=='allena') h+=this.statGare(D);
+    /* 26 dicembre: la mia crescita, mese per mese */
+    try{ var cr=Soglie.con(D.sq, function(){ return Crescita.html(self.sedute(D), self.partite(D).R, self.fonte!=='gare' && !self.nasc('allena'), self.fonte!=='allena' && !self.nasc('gara')); });
+      if(cr) h+='<div class="mq-card mq-cresc">'+cr+this.spiega('Ogni riga è un mese. Il numero è la percentuale dei tuoi tocchi buoni (in allenamento) o dei tuoi attacchi e ricezioni buone (in partita). Le frecce dicono quanto sei cresciuta dal primo mese.')+'</div>'; }catch(e){}
     if(!this.nasc('allena') || !this.nasc('gara')) h+='<button type="button" class="mq-bt" data-atanalisi="1">Analisi a scelta: sedute e partite</button>';
     return h;
   },
@@ -27518,6 +28011,79 @@ var Oggi = {
   }
 };
 
+/* =========================================================
+   26 dicembre: LA CRESCITA. Come cambia un'atleta mese per mese,
+   da settembre a giugno: in allenamento (positive per fondamentale)
+   e in gara (attacco, ricezione, punti). Pensata per il giovanile:
+   non quanto vale oggi, ma quanto e' cresciuta.
+   ========================================================= */
+var Crescita = {
+  MESI:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
+  COL:{S:'#c98500', R:'#3987e5', A:'#d95926', P:'#199e70', B:'#d55181', D:'#8b7cf6'},
+  mese:function(d){ return String(d||'').slice(0,7); },
+  etichetta:function(m){ var p=m.split('-'); return this.MESI[(+p[1]||1)-1]+' '+String(p[0]).slice(2); },
+  /** S: sedute dell'atleta [{s,T}]; R: partite [{m,g,ts}] */
+  dati:function(S, R){
+    var self=this, per={};
+    var M=function(k){ return per[k]||(per[k]={k:k, sedute:0, T:[], partite:0, G:[]}); };
+    (S||[]).forEach(function(x){ var m=M(self.mese(x.s.data)); m.sedute++; m.T=m.T.concat(x.T); });
+    (R||[]).forEach(function(x){ if(x.inCorso) return; var m=M(self.mese(x.ts)); m.partite++; m.G.push(x.g); });
+    return Object.keys(per).filter(function(k){ return /^\d{4}-\d{2}$/.test(k); }).sort().map(function(k){ return per[k]; });
+  },
+  grafico:function(L, fond){
+    var self=this, W=360, H=150, PL=30, PR=8, PT=10, PB=24, n=L.length;
+    var x=function(i){ return PL+(n<2?0:i*(W-PL-PR)/(n-1)); }, y=function(v){ return PT+(100-v)/100*(H-PT-PB); };
+    var g='<svg class="cr-g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Positive in allenamento mese per mese">';
+    [0,50,100].forEach(function(v){ g+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+VIZ.grid+'"/><text x="'+(PL-4)+'" y="'+(y(v)+3)+'" text-anchor="end" font-size="9" fill="'+VIZ.ink2+'">'+v+'%</text>'; });
+    L.forEach(function(m, i){ g+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9" fill="'+VIZ.ink2+'">'+esc(self.etichetta(m.k))+'</text>'; });
+    fond.forEach(function(f){
+      var P=L.map(function(m, i){ var q=m.T.filter(function(t){ return t.f===f[0]; }), c=Allena.conta(q); return c.n>=5 ? [x(i), y(c.pcPos), c.pcPos] : null; });
+      var d='', su=false;
+      P.forEach(function(p){ if(!p){ su=false; return; } d+=(su?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '; su=true; });
+      if(d) g+='<path d="'+d+'" fill="none" stroke="'+self.COL[f[0]]+'" stroke-width="2.2" stroke-linejoin="round"/>';
+      P.forEach(function(p){ if(p) g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="'+self.COL[f[0]]+'"><title>'+esc(f[1])+': '+p[2]+'%</title></circle>'; });
+    });
+    return g+'</svg><div class="cr-leg">'+fond.map(function(f){ return '<span><i style="background:'+self.COL[f[0]]+'"></i>'+esc(f[1])+'</span>'; }).join('')+'</div>';
+  },
+  html:function(S, R, conAll, conGara){
+    var self=this, L=this.dati(conAll?S:[], conGara?R:[]);
+    if(!L.length) return '';
+    var h='<h4 class="at-h">La crescita <span class="sub" style="text-transform:none;letter-spacing:0">· mese per mese</span></h4>';
+    if(L.length<2) return h+'<div class="empty">La crescita si vede dal secondo mese con sedute o partite: per ora c’è solo '+esc(this.etichetta(L[0].k))+'.</div>';
+    var tutti=[]; L.forEach(function(m){ tutti=tutti.concat(m.T); });
+    var fond=FOND_ALL.filter(function(f){ return tutti.filter(function(t){ return t.f===f[0]; }).length>=10; });
+    /* cosa e' cambiato: primo e ultimo mese con abbastanza tocchi */
+    var frasi=[];
+    fond.forEach(function(f){
+      var V=L.map(function(m){ var c=Allena.conta(m.T.filter(function(t){ return t.f===f[0]; })); return c.n>=5 ? {k:m.k, v:c.pcPos} : null; }).filter(Boolean);
+      if(V.length<2) return;
+      var d=V[V.length-1].v-V[0].v;
+      frasi.push('<span class="cr-d '+(d>=3?'su':(d<=-3?'giu':''))+'">'+esc(f[1])+' '+(d>0?'+':'')+d+'</span>');
+    });
+    var gm=L.filter(function(m){ return m.partite; });
+    if(gm.length>=2){
+      var a=SchedaAtleta.somma(gm[0].G), b=SchedaAtleta.somma(gm[gm.length-1].G);
+      if(a.atkN>=5 && b.atkN>=5){ var d1=Math.round(100*(b.atkP-a.atkP)); frasi.push('<span class="cr-d '+(d1>=3?'su':(d1<=-3?'giu':''))+'">Attacco in gara '+(d1>0?'+':'')+d1+'</span>'); }
+      if(a.ricN>=5 && b.ricN>=5){ var d2=Math.round(100*(b.ric-a.ric)); frasi.push('<span class="cr-d '+(d2>=3?'su':(d2<=-3?'giu':''))+'">Ricezione in gara '+(d2>0?'+':'')+d2+'</span>'); }
+    }
+    if(frasi.length) h+='<p class="cr-frase">Da '+esc(this.etichetta(L[0].k))+' a '+esc(this.etichetta(L[L.length-1].k))+' (punti percentuali): '+frasi.join(' ')+'</p>';
+    if(fond.length) h+=this.grafico(L, fond);
+    /* la tabella dei mesi */
+    var colG=gm.length>0;
+    h+='<div class="tblwrap"><table class="tbl cr-t"><thead><tr><th>Mese</th>'+(fond.length?'<th class="n">Sedute</th>':'')+fond.map(function(f){ return '<th class="n">'+esc(f[1])+'</th>'; }).join('')+
+      (colG?'<th class="n">Partite</th><th class="n">Attacco punto</th><th class="n">Ricezione +</th><th class="n">Punti a gara</th>':'')+'</tr></thead><tbody>'+
+      L.slice().reverse().map(function(m){
+        var g=m.partite ? SchedaAtleta.somma(m.G) : null;
+        return '<tr><td>'+esc(self.etichetta(m.k))+'</td>'+(fond.length?'<td class="n">'+(m.sedute||'—')+'</td>':'')+
+          fond.map(function(f){ var c=Allena.conta(m.T.filter(function(t){ return t.f===f[0]; })); return '<td class="n">'+(c.n?Soglie.pc('allena', f[0], c.pcPos)+' <span class="sub">('+c.n+')</span>':'—')+'</td>'; }).join('')+
+          (colG ? (g ? '<td class="n">'+m.partite+'</td><td class="n">'+(g.atkN?Soglie.pc('gara','atkP', Math.round(100*g.atkP))+' <span class="sub">('+g.atkN+')</span>':'—')+'</td><td class="n">'+(g.ricN?Soglie.pc('gara','ric', Math.round(100*g.ric))+' <span class="sub">('+g.ricN+')</span>':'—')+'</td><td class="n">'+(g.pt/m.partite).toFixed(1)+'</td>'
+                     : '<td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td>') : '')+'</tr>';
+      }).join('')+'</tbody></table></div>';
+    h+='<p class="hint">In allenamento: positive (perfette e positive) sui tocchi del mese; il grafico mostra i mesi con almeno 5 tocchi. In gara: le partite in archivio. I colori seguono le soglie della squadra.</p>';
+    return h;
+  }
+};
+
 var Atlete = {
   sq:'', pid:'', inited:false,
   chiave:function(sq, pid){ return sq+':'+pid; },
@@ -27728,6 +28294,9 @@ var Atlete = {
     if(!Obiettivi.nascosto('gara')) h+='<h4 class="at-h">In gara</h4>'+(kg ? ('<div class="at-gara">'+SchedaAtleta.html(kg)+'</div>'+
         '<button class="btn btn-sm btn-ghost" data-atgara="'+esc(kg)+'" type="button">Stampa o manda la scheda di gara</button>')
       : '<div class="empty">Nessuna partita archiviata con #'+esc(p.number||'')+' '+esc(p.surname||'')+'.</div>');
+
+    /* 26 dicembre: la crescita mese per mese */
+    try{ h+=Soglie.con(sq, function(){ return Crescita.html(S, kg ? SchedaAtleta.righe(kg) : [], !Obiettivi.nascosto('allena'), !Obiettivi.nascosto('gara')); }); }catch(e){ if(window.console) console.error(e); }
 
     /* misure */
     var M=((Parametri.di(k)||Parametri.di(this.chiave(t.id,pid))||{}).misure)||[];
