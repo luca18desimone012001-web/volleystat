@@ -136,6 +136,41 @@ header{
    serve sapere di se' stessi: il nome dell'app lo sai gia'. */
 .sq-gruppo{ flex-basis:100%; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:6px 2px 0 }
 .sq-gruppo:first-child{ margin-top:0 }
+/* 25 dicembre: i cinque report nuovi */
+.r5-bar{ display:inline-block; vertical-align:middle; width:64px; height:7px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; margin-right:6px }
+.r5-bar i{ display:block; height:100% }
+.r5-tab td,.r5-tab th{ white-space:nowrap } .r5-tab td:last-child{ white-space:normal }
+.r5-due{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:12px 0 4px }
+.r5-due>div{ background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:12px; padding:10px 12px }
+.r5-due p{ margin:4px 0 0; font-size:13.5px }
+.r5-lab{ display:block; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted) }
+.r5-met{ margin-bottom:8px } .r5-leg{ display:flex; gap:14px; font-size:12px; color:var(--muted); margin:2px 0 6px } .r5-leg i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px }
+.r5-line{ width:100%; height:auto; max-height:300px }
+/* i grafici disegnati stretti non si allargano più fino a scritte giganti */
+#anTrend .viz{ max-height:300px; width:100%; }
+.r5-righe{ display:grid; gap:8px; margin:4px 0 6px }
+.r5-riga{ display:grid; grid-template-columns:170px minmax(60px,1fr) 46px 64px; gap:8px; align-items:center; font-size:13.5px }
+.r5-riga .r5-bar{ width:100%; height:9px } .r5-riga b{ text-align:right } .r5-riga em{ font-style:normal; font-size:11.5px; color:var(--muted) }
+.r5-let{ margin:8px 0 0; padding:8px 10px; border-radius:10px; background:rgba(201,133,0,.12); color:#fcd38a; font-size:13px }
+.r5-crit td b{ font-size:14px } .r5-crit .dim{ color:var(--muted) }
+.r5-d{ display:inline-block; font-size:11px; font-weight:800; padding:0 5px; border-radius:6px } .r5-d.su{ background:rgba(25,158,112,.18); color:#5fe0b0 } .r5-d.giu{ background:rgba(217,89,38,.18); color:#ff9b74 }
+.r5-tt{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; margin-bottom:12px } .r5-tt label{ display:flex; flex-direction:column; gap:4px; flex:1 1 200px; font-size:12px; color:var(--muted) } .r5-tt b{ padding-bottom:10px; color:var(--muted); font-weight:600 }
+.r5-vs{ table-layout:fixed } .r5-vs th,.r5-vs td{ padding:9px 10px } .r5-vs tbody th{ text-align:center; font-weight:600; color:var(--muted); font-size:12.5px; width:38% } .r5-vs thead th{ font-size:13px }
+.r5-vs td{ font-weight:700; font-size:15px } .r5-win{ color:#5fe0b0 !important }
+.r5-dir{ list-style:none; margin:0; padding:0; display:grid; gap:6px } .r5-dir li{ display:grid; grid-template-columns:96px 54px 1fr; gap:8px; align-items:center; font-size:13px; padding:6px 0; border-bottom:1px solid var(--line) } .r5-dir em{ font-style:normal; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+@media (max-width:560px){ .r5-riga{ grid-template-columns:1fr 46px; } .r5-riga .r5-bar{ grid-column:1 / -1; order:3 } .r5-riga em{ display:none } .r5-dir li{ grid-template-columns:82px 44px 1fr } }
+@media print{ .r5-bar{ background:#e2e8f0 } .r5-let{ background:#fef3c7; color:#78350f } .r5-d.su{ color:#065f46 } .r5-d.giu{ color:#9a3412 } .r5-win{ color:#065f46 !important } }
+
+/* punti critici: una tabella per squadra */
+.r5-crit{ width:100% }
+@media (max-width:560px){ .r5-crit th, .r5-crit td{ padding:7px 5px; font-size:13px } }
+
+/* testa a testa: scelta delle squadre */
+.r5-tt{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:end; margin-bottom:12px }
+.r5-tt label{ display:flex; flex-direction:column; gap:4px; min-width:0 } .r5-tt select{ width:100%; min-width:0 }
+.r5-tt>b{ padding-bottom:10px; color:var(--muted) }
+@media (max-width:560px){ .r5-tt{ grid-template-columns:1fr } .r5-tt>b{ padding:0; text-align:center } .r5-dir li{ grid-template-columns:86px 40px 1fr } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -1994,6 +2029,7 @@ body.semplice.pieno #disfa{ bottom:calc(var(--safe-b) + 96px) }
     min-height:var(--nav-h); position:relative;
   }
   #navBasso button .ic{ width:23px; height:23px; display:block; }
+  #navBasso button .et{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
   #navBasso button .ic svg{ width:100%; height:100%; display:block; }
   #navBasso button .ic svg *{ stroke:currentColor; }
   #navBasso button.on{ color:var(--orange); }
@@ -4239,7 +4275,8 @@ body.mq-on section[data-view="atlete"] > .card{ background:none; border:0; box-s
 .mq-tile{ text-align:left; font:inherit; color:inherit } button.mq-tile{ cursor:pointer } .mq-tile[data-on]{ border-color:#2a4a7a; background:#13243f }
 .mq-ring{ display:flex; align-items:center; gap:10px } .mq-ring .mq-sub{ display:block; font-size:11.5px }
 .mq-pres{ display:flex; gap:3px } .mq-pres i{ flex:1; height:18px; border-radius:4px; background:var(--mq-line) } .mq-pres i.si{ background:var(--blue) }
-.mq-bars{ display:flex; align-items:flex-end; gap:8px; height:110px }
+.mq-bars{ display:flex; align-items:flex-end; justify-content:center; gap:8px; height:110px }
+.mq-bars>div{ max-width:64px }
 .mq-bars>div{ flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; min-width:0 }
 .mq-bars i{ display:block; width:100%; max-height:70%; border-radius:6px 6px 2px 2px; background:#2a3f66 } .mq-bars i.on{ background:var(--blue) }
 .mq-bars em{ font-style:normal; font-size:10.5px; color:var(--muted) } .mq-bars span{ font-size:10.5px; color:var(--muted) } .mq-bars span.on{ color:var(--txt); font-weight:700 }
@@ -5531,6 +5568,12 @@ window.VSSplash=function(nome, forza, sesso){
         <div id="anReg"></div>
       </div>
 
+      <div class="card" data-ang="squadra">
+        <h2>Punti critici</h2>
+        <p class="sub">Il finale dei set (da 20, da 10 nel tie-break) e i punteggi stretti: chi tiene e chi cala, chi decide, le palle set.</p>
+        <div id="anCrit"></div>
+      </div>
+
       <div class="card" data-ang="battuta">
         <h2>Battuta</h2>
         <p class="sub">Knockout% e break point per zona, tipo e bersaglio. Gli ace contano poco.</p>
@@ -5547,6 +5590,18 @@ window.VSSplash=function(nome, forza, sesso){
         <h2>Distribuzione alzate</h2>
         <p class="sub">Dove alza la palleggiatrice: prima linea 4-3-2, seconda linea da 5, pipe e da 1. Quota degli attacchi ed efficienza per zona, poi rotazione per rotazione.</p>
         <div id="anDa"></div>
+      </div>
+
+      <div class="card" data-ang="alzata">
+        <h2>Distribuzione per chiamata</h2>
+        <p class="sub">Quanto si gioca e quanto rende ogni combinazione, e cosa succede all’attacco con il centro su ogni base. Su palla buona e su palla sporca.</p>
+        <div id="anCall"></div>
+      </div>
+
+      <div class="card" data-ang="alzata">
+        <h2>Ripetizioni della palleggiatrice</h2>
+        <p class="sub">Dopo un punto, un errore o una murata: l’attacco dopo va alla stessa attaccante o cambia?</p>
+        <div id="anRip"></div>
       </div>
 
       <div class="card" data-ang="alzata">
@@ -5628,6 +5683,12 @@ window.VSSplash=function(nome, forza, sesso){
         <div id="anTrend"></div>
       </div>
 
+      <div class="card" data-ang="squadra">
+        <h2>L’efficienza durante la partita</h2>
+        <p class="sub">Side-out, attacco e ricezione blocco per blocco: quando si cala e quando si riparte.</p>
+        <div id="anLinea"></div>
+      </div>
+
       <div class="card" data-ang="rotazioni">
         <h2>Side-out per rotazione</h2>
         <p class="sub">Quanto spesso il cambio palla riesce, rotazione per rotazione.</p>
@@ -5698,6 +5759,12 @@ window.VSSplash=function(nome, forza, sesso){
         <h2>Le avversarie</h2>
         <p class="sub">Chi abbiamo già incontrato, e com’è andata.</p>
         <div id="stagAvv"></div>
+      </div>
+
+      <div class="card">
+        <h2>Testa a testa</h2>
+        <p class="sub">Due squadre a confronto su tutta la stagione: le medie di ciascuna e le partite fra loro.</p>
+        <div id="stagTt"></div>
       </div>
 
       <div class="card">
@@ -8009,6 +8076,7 @@ var Match = {
   load:function(){
     var d = Store.get(MATCH_KEY, null);
     this.data = (d && d.sets) ? d : {sets:[], cur:-1};
+    this.data.sets.forEach(function(x){ if(!x.subs) x.subs=[]; if(!x.timeouts) x.timeouts=[]; if(!x.points) x.points=[]; });
   },
   save:function(){
     Store.set(MATCH_KEY, this.data);
@@ -15048,7 +15116,8 @@ var Analisi = {
 
   /* ---------- andamento del set ---------- */
   trend:function(s){
-    var pts=s.points, W=560, H=190, P=30;
+    var sez=document.querySelector('section[data-view="analisi"]'), lw=sez&&sez.clientWidth ? sez.clientWidth-60 : 560;
+    var pts=s.points, W=Math.max(320, Math.min(760, lw)), H=W<500?170:200, P=30;
     var d=[], max=1;
     pts.forEach(function(p){
       var v=p.scoreHome-p.scoreAway;
@@ -15145,6 +15214,7 @@ var Analisi = {
       ? this.trend(s) : this.vuoto('Nessun set con punti registrati.');
 
     $('#anRot').innerHTML=this.duo(function(t){ return self.sideout(t); });
+    if(window.Report5) Report5.render();
   }
 };
 
@@ -15320,6 +15390,360 @@ var DistAlz = {
       '.v3{background:#86efac}.v2{background:#bbf7d0}.v1{background:#ecfdf5}.r1{background:#fecaca}.r2{background:#fca5a5}.da-tot{text-align:center;font-size:10px;color:#475569}'+
       '.da-rot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.da-ri{break-inside:avoid}.da-lista{margin:4px 0 0 16px;padding:0;font-size:10px}.da-lista em{float:right;font-style:normal}'+
       'table{border-collapse:collapse;width:100%;font-size:11px}th,td{border-bottom:1px solid #e2e8f0;padding:3px 5px;text-align:left}.n{text-align:right}.hint{font-size:10px;color:#475569}.da-h3{font-size:13px;margin:12px 0 6px}';
+  }
+};
+
+/* =========================================================
+   25 dicembre: i cinque report che mancavano rispetto ai
+   programmi da Serie A.
+   - Chiamata: distribuzione per combinazione e per base del centro
+   - Linea: l'efficienza che cambia durante la partita
+   - Ripeti: dopo un punto o un errore la palleggiatrice torna sulla
+     stessa attaccante?
+   - Critici: finali di set e punteggi stretti
+   - TestaATesta (Stagione): due squadre a confronto su tutta la stagione
+   Tutti leggono le azioni rilevate (Acts) e i punti del set (Match);
+   i filtri generali di Analisi valgono anche qui.
+   ========================================================= */
+var Report5 = {
+  /* ---------- pezzi comuni ---------- */
+  eff:function(p, e, m, n){ return n ? Math.round((p-e-m)/n*100) : null; },
+  pc:function(a, b){ return b ? Math.round(a/b*100) : null; },
+  pcT:function(v){ return v==null ? '—' : v+'%'; },
+  tinta:function(eff, n){ return (window.DistAlz && n>=3) ? DistAlz.tinta(eff, n) : ''; },
+  nomeG:function(a){ return Analisi.nomeDi(a.playerId, a.playerNumber, a.team); },
+  attacchi:function(team){ return Analisi.azioniDi(team).filter(function(a){ return a.fundamental==='attacco'; }); },
+  ordina:function(L){ return L.slice().sort(function(a,b){ return String(a.ts).localeCompare(String(b.ts)); }); },
+  /* i punti dei set (Match), uno per rally, col punteggio prima del punto */
+  punti:function(){
+    var out=[], set=Analisi.set;
+    ((Match.data && Match.data.sets) || []).forEach(function(s){
+      if(set && String(s.n)!==String(set)) return;
+      (s.points||[]).forEach(function(p, i){
+        var h=(+p.scoreHome||0)-(p.team==='home'?1:0), a=(+p.scoreAway||0)-(p.team==='away'?1:0);
+        out.push({set:s.n, i:i, team:p.team, serve:p.serve, rallyId:p.rallyId||'', h:h, a:a, tb:(s.n>=5)});
+      });
+    });
+    return out;
+  },
+  barra:function(v, col){ v=Math.max(0, Math.min(100, v||0)); return '<span class="r5-bar"><i style="width:'+v+'%;background:'+(col||VIZ.s1)+'"></i></span>'; },
+
+  /* =========================================================
+     1. DISTRIBUZIONE PER CHIAMATA
+     ========================================================= */
+  team:'',
+  squadra:function(){ if(!this.team) this.team=(window.Teams && Teams.altraDiMia) ? Teams.altraDiMia() : 'away'; return this.team; },
+  conta:function(L, chiave){
+    var self=this, d={}, n=L.length;
+    L.forEach(function(a){
+      var k=chiave(a)||'—';
+      if(!d[k]) d[k]={k:k, n:0, p:0, e:0, m:0, chi:{}};
+      var x=d[k]; x.n++;
+      if(a.outcome==='#') x.p++; else if(a.outcome==='=') x.e++; else if(a.outcome==='/') x.m++;
+      var c=self.nomeG(a); x.chi[c]=(x.chi[c]||0)+1;
+    });
+    return Object.keys(d).map(function(k){
+      var x=d[k]; x.q=n ? Math.round(x.n/n*100) : 0; x.eff=self.eff(x.p, x.e, x.m, x.n);
+      x.top=Object.keys(x.chi).sort(function(a,b){ return x.chi[b]-x.chi[a]; })[0]||'';
+      return x;
+    }).sort(function(a,b){ return b.n-a.n; });
+  },
+  tabChiamata:function(R, intest){
+    var self=this;
+    return '<div class="tblwrap"><table class="tbl r5-tab da-tab"><thead><tr><th>'+esc(intest)+'</th><th class="n">N</th><th class="n">%</th><th class="n" title="punti">#</th><th class="n" title="errori">=</th><th class="n" title="murati">/</th><th class="n">EFF</th><th>Chi la gioca di più</th></tr></thead><tbody>'+
+      R.map(function(x){
+        return '<tr><td><b>'+esc(x.k)+'</b></td><td class="n">'+x.n+'</td><td class="n">'+self.barra(x.q, VIZ.s1)+' '+x.q+'%</td><td class="n">'+x.p+'</td><td class="n">'+x.e+'</td><td class="n">'+x.m+'</td>'+
+          '<td class="n da-e '+self.tinta(x.eff, x.n)+'">'+self.pcT(x.eff)+'</td><td>'+esc(x.top)+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  },
+  chiamata:function(){
+    var self=this, t=this.squadra();
+    var tasti='<div class="da-bar"><div class="chips">'+['home','away'].map(function(x){ return '<button type="button" class="chip chip-sm'+(x===t?' on':'')+'" data-r5team="'+x+'">'+esc(Teams.breve(x,18))+'</button>'; }).join('')+'</div></div>';
+    var L=this.attacchi(t);
+    if(!L.length) return tasti+Analisi.vuoto('Nessun attacco registrato per questa squadra.');
+    var conTipo=L.filter(function(a){ return a.type; });
+    var h=tasti;
+    if(conTipo.length) h+='<h3 class="da-h3">Per combinazione <span class="sub">'+conTipo.length+' attacchi su '+L.length+' con la combinazione</span></h3>'+this.tabChiamata(this.conta(conTipo, function(a){ return a.type; }), 'Combinazione');
+    else h+=Analisi.vuoto('Nessun attacco con la combinazione indicata: si sceglie in rilevazione approfondita, dopo l’alzata.');
+    /* la base del centro: cosa succede all'attacco (di chiunque) quando il centro parte su quella base */
+    var conBase=L.filter(function(a){ return Analisi.extra(a).base; });
+    if(conBase.length){
+      h+='<h3 class="da-h3">Per base del centro <span class="sub">l’attacco di tutta la squadra quando il centro parte su quella base</span></h3>'+
+        this.tabChiamata(this.conta(conBase, function(a){ return Analisi.extra(a).base; }), 'Base');
+    }
+    /* chiamata e qualita' della palla: su palla buona e su palla sporca */
+    var q=function(a){ var e=Analisi.extra(a), v=a.fundamental==='attacco' ? (e.qualita||e.ricezione||'') : ''; return v ? (['#','+'].indexOf(v)>=0 ? 'buona' : 'sporca') : ''; };
+    var buone=conTipo.filter(function(a){ return q(a)==='buona'; }), sporche=conTipo.filter(function(a){ return q(a)==='sporca'; });
+    if(buone.length && sporche.length){
+      var top=function(X){ var r=self.conta(X, function(a){ return a.type; }).slice(0,3); return r.map(function(x){ return esc(x.k)+' <b>'+x.q+'%</b>'; }).join(' · '); };
+      h+='<div class="r5-due"><div><span class="r5-lab">Su palla buona (# +)</span><p>'+top(buone)+'</p></div><div><span class="r5-lab">Su palla sporca</span><p>'+top(sporche)+'</p></div></div>';
+    }
+    h+='<p class="hint">Combinazione e base si scelgono in rilevazione approfondita. EFF = punti − errori − murati, sugli attacchi: verde rende, rosso no. '+
+       'Una combinazione molto giocata e rossa è dove aspettarla a muro.</p>';
+    return h;
+  },
+
+  /* =========================================================
+     2. L'EFFICIENZA DURANTE LA PARTITA
+     Blocchi di 6 rally in ordine: side-out, efficienza d'attacco e
+     ricezione positiva di ogni squadra, blocco per blocco.
+     ========================================================= */
+  BLOCCO:8,
+  linea:function(){
+    var self=this, P=this.punti();
+    if(P.length<this.BLOCCO*2) return Analisi.vuoto('Servono almeno '+(this.BLOCCO*2)+' punti giocati per vedere l’andamento.');
+    var att={}, ric={};
+    ['home','away'].forEach(function(t){
+      Analisi.azioniDi(t).forEach(function(a){
+        if(!a.rallyId) return;
+        if(a.fundamental==='attacco') (att[a.rallyId]=att[a.rallyId]||[]).push(a);
+        else if(a.fundamental==='ricezione') (ric[a.rallyId]=ric[a.rallyId]||[]).push(a);
+      });
+    });
+    var B=[], cur=null;
+    P.forEach(function(p, i){
+      if(!cur || cur.n>=self.BLOCCO || cur.set!==p.set){ cur={set:p.set, n:0, da:p.h+'-'+p.a, so:{home:[0,0],away:[0,0]}, at:{home:[0,0,0,0],away:[0,0,0,0]}, rc:{home:[0,0],away:[0,0]}}; B.push(cur); }
+      cur.n++; cur.a=(p.h+(p.team==='home'?1:0))+'-'+(p.a+(p.team==='away'?1:0));
+      var ricevente=p.serve==='home' ? 'away' : 'home';
+      cur.so[ricevente][1]++; if(p.team===ricevente) cur.so[ricevente][0]++;
+      (att[p.rallyId]||[]).forEach(function(a){ var x=cur.at[a.team]; x[3]++; if(a.outcome==='#') x[0]++; else if(a.outcome==='=') x[1]++; else if(a.outcome==='/') x[2]++; });
+      (ric[p.rallyId]||[]).forEach(function(a){ var x=cur.rc[a.team]; x[1]++; if(a.outcome==='#'||a.outcome==='+') x[0]++; });
+    });
+    var M=this.metrica||'so';
+    var val=function(b, t){
+      if(M==='so') return self.pc(b.so[t][0], b.so[t][1]);
+      if(M==='att'){ var x=b.at[t]; return x[3]>=2 ? self.eff(x[0],x[1],x[2],x[3]) : null; }
+      var r=b.rc[t]; return r[1]>=2 ? self.pc(r[0], r[1]) : null;
+    };
+    var box=document.querySelector('#anLinea'), cw=box&&box.clientWidth ? box.clientWidth : 1000;
+    var W=Math.max(320, Math.min(1000, cw)), H=W<600?220:240, PL=36, PR=10, PT=14, PB=40, n=B.length, passo=Math.max(1, Math.ceil(n*44/(W-PL-PR)));
+    var lo=M==='att' ? -50 : 0, hi=100;
+    var x=function(i){ return PL+(n===1?0:(i/(n-1))*(W-PL-PR)); };
+    var y=function(v){ return PT+(1-(v-lo)/(hi-lo))*(H-PT-PB); };
+    var g='<svg viewBox="0 0 '+W+' '+H+'" class="viz r5-line" role="img" aria-label="Andamento durante la partita">';
+    [lo, (lo+hi)/2, hi].forEach(function(v){ g+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+VIZ.grid+'"/><text x="'+(PL-6)+'" y="'+(y(v)+3.5)+'" text-anchor="end" font-size="11" fill="'+VIZ.ink2+'">'+v+'%</text>'; });
+    if(M==='att') g+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="'+VIZ.ink2+'" stroke-dasharray="3 3"/>';
+    var setPrima=null;
+    B.forEach(function(b, i){
+      if(b.set!==setPrima){
+        if(i) g+='<line x1="'+((x(i)+x(i-1))/2)+'" x2="'+((x(i)+x(i-1))/2)+'" y1="'+PT+'" y2="'+(H-PB)+'" stroke="'+VIZ.ink2+'" stroke-opacity=".45"/>';
+        g+='<text x="'+(i?((x(i)+x(i-1))/2+4):PL)+'" y="'+(H-PB+31)+'" font-size="11.5" font-weight="700" fill="'+VIZ.ink2+'">'+b.set+'º set</text>';
+        setPrima=b.set;
+      }
+      if(i%passo===0) g+='<text x="'+x(i)+'" y="'+(H-PB+14)+'" text-anchor="middle" font-size="10" fill="'+VIZ.ink2+'">'+esc(b.a)+'</text>';
+    });
+    ['home','away'].forEach(function(t){
+      var col=Analisi.colore(t), via='', punti='';
+      B.forEach(function(b, i){
+        var v=val(b, t); if(v==null){ return; }
+        via+=(via?'L':'M')+x(i).toFixed(1)+' '+y(Math.max(lo,v)).toFixed(1)+' ';
+        punti+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(Math.max(lo,v)).toFixed(1)+'" r="3.5" fill="'+col+'"><title>'+esc(Teams.breve(t,20))+' · '+b.set+'º set fino al '+esc(b.a)+': '+v+'%</title></circle>';
+      });
+      if(via) g+='<path d="'+via+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>'+punti;
+    });
+    g+='</svg>';
+    var nomi={so:'Side-out',att:'Efficienza attacco',ric:'Ricezione positiva'};
+    var tasti='<div class="chips r5-met" role="group" aria-label="Indicatore">'+Object.keys(nomi).map(function(k){ return '<button type="button" class="chip chip-sm'+(k===M?' on':'')+'" data-r5met="'+k+'">'+nomi[k]+'</button>'; }).join('')+'</div>';
+    var leg='<div class="r5-leg">'+['home','away'].map(function(t){ return '<span><i style="background:'+Analisi.colore(t)+'"></i>'+esc(Teams.breve(t,20))+'</span>'; }).join('')+'</div>';
+    /* il momento peggiore della mia squadra */
+    var mia=Teams.mia()||'home', peg=null;
+    B.forEach(function(b){ var v=val(b, mia); if(v!=null && (peg===null || v<peg.v)) peg={v:v, b:b}; });
+    var nota=peg ? '<p class="hint">Il momento peggiore di '+esc(Teams.breve(mia,20))+': '+peg.b.set+'º set, dal '+esc(peg.b.da)+' al '+esc(peg.b.a)+' ('+nomi[M].toLowerCase()+' '+peg.v+'%).</p>' : '';
+    return tasti+leg+g+'<p class="hint">Ogni punto è un blocco di '+this.BLOCCO+' rally; sotto c’è il punteggio alla fine del blocco.</p>'+nota;
+  },
+
+  /* =========================================================
+     3. LE RIPETIZIONI DELLA PALLEGGIATRICE
+     Due attacchi di fila della stessa squadra, nello stesso set: il
+     secondo va alla stessa attaccante del primo?
+     ========================================================= */
+  ripeti:function(team){
+    var self=this, L=this.ordina(this.attacchi(team).filter(function(a){ return a.playerId || a.playerNumber; }));
+    if(L.length<6) return Analisi.vuoto('Servono almeno 6 attacchi con l’attaccante indicata.');
+    var cat=function(o){ return o==='#' ? 'punto' : (o==='=' ? 'errore' : (o==='/' ? 'murata' : 'continua')); };
+    var C={punto:[0,0], errore:[0,0], murata:[0,0], continua:[0,0]}, per={}, tot=[0,0];
+    for(var i=1;i<L.length;i++){
+      var a=L[i-1], b=L[i];
+      if(String(a.setNumber)!==String(b.setNumber)) continue;
+      var stessa=(a.playerId||('n'+a.playerNumber))===(b.playerId||('n'+b.playerNumber));
+      var k=cat(a.outcome); C[k][1]++; tot[1]++; if(stessa){ C[k][0]++; tot[0]++; }
+      var chi=this.nomeG(a);
+      if(!per[chi]) per[chi]={punto:[0,0], errore:[0,0]};
+      if(k==='punto' || k==='errore' || k==='murata'){ var kk=k==='punto'?'punto':'errore'; per[chi][kk][1]++; if(stessa) per[chi][kk][0]++; }
+    }
+    if(!tot[1]) return Analisi.vuoto('Nessuna coppia di attacchi nello stesso set.');
+    var media=this.pc(tot[0], tot[1]);
+    var nomi={punto:'Dopo un punto', errore:'Dopo un errore', murata:'Dopo una murata', continua:'Dopo una palla continuata'};
+    var h='<div class="r5-righe">'+Object.keys(nomi).filter(function(k){ return C[k][1]; }).map(function(k){
+      var v=self.pc(C[k][0], C[k][1]), d=v-media;
+      return '<div class="r5-riga"><span>'+nomi[k]+'</span>'+self.barra(v, d>=10 ? VIZ.s2 : (d<=-10 ? VIZ.s1 : VIZ.ink2))+'<b>'+v+'%</b><em>'+C[k][0]+' su '+C[k][1]+'</em></div>';
+    }).join('')+'</div>';
+    h+='<p class="hint">Quanto spesso l’attacco dopo va alla stessa attaccante. In media: '+media+'%.</p>';
+    var righe=Object.keys(per).map(function(n){ return {n:n, p:per[n].punto, e:per[n].errore}; })
+      .filter(function(r){ return r.p[1]+r.e[1]>=3; }).sort(function(a,b){ return (b.p[1]+b.e[1])-(a.p[1]+a.e[1]); }).slice(0,8);
+    if(righe.length) h+='<div class="tblwrap"><table class="tbl r5-tab da-tab"><thead><tr><th>Attaccante</th><th class="n">Dopo il suo punto ci torna</th><th class="n">Dopo il suo errore ci torna</th></tr></thead><tbody>'+
+      righe.map(function(r){ var f=function(x){ return x[1] ? self.pc(x[0],x[1])+'% <span class="sub">('+x[0]+'/'+x[1]+')</span>' : '—'; }; return '<tr><td>'+esc(r.n)+'</td><td class="n">'+f(r.p)+'</td><td class="n">'+f(r.e)+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    var lettura='';
+    if(C.punto[1]>=4 && this.pc(C.punto[0],C.punto[1])>=media+15) lettura='Dopo un punto torna spesso sulla stessa: a muro aspettala lì.';
+    else if(C.errore[1]>=4 && this.pc(C.errore[0],C.errore[1])>=media+15) lettura='Dopo un errore insiste sulla stessa attaccante: è la sua giocatrice di fiducia.';
+    else if(C.errore[1]>=4 && this.pc(C.errore[0],C.errore[1])<=media-15) lettura='Dopo un errore cambia quasi sempre attaccante.';
+    return h+(lettura?'<p class="r5-let">'+lettura+'</p>':'');
+  },
+
+  /* =========================================================
+     4. PUNTI CRITICI
+     Finale di set: da 20 (15 nel tie-break dal 10). Stretto: scarto
+     di 2 punti o meno nel finale.
+     ========================================================= */
+  critico:function(p){ var q=Math.max(p.h, p.a); return q>=(p.tb?10:20); },
+  stretto:function(p){ return this.critico(p) && Math.abs(p.h-p.a)<=2; },
+  critici:function(){
+    var self=this, P=this.punti();
+    if(!P.length) return Analisi.vuoto('Nessun punto registrato.');
+    var F=P.filter(function(p){ return self.critico(p); }), S=P.filter(function(p){ return self.stretto(p); }), R=P.filter(function(p){ return !self.critico(p); });
+    if(!F.length) return Analisi.vuoto('Ancora nessun finale di set (da 20 in poi).');
+    var vinti=function(L, t){ return self.pc(L.filter(function(p){ return p.team===t; }).length, L.length); };
+    var so=function(L, t){ var X=L.filter(function(p){ return p.serve!==t; }); return self.pc(X.filter(function(p){ return p.team===t; }).length, X.length); };
+    var bp=function(L, t){ var X=L.filter(function(p){ return p.serve===t; }); return self.pc(X.filter(function(p){ return p.team===t; }).length, X.length); };
+    var idF={}; F.forEach(function(p){ if(p.rallyId) idF[p.rallyId]=1; });
+    var att=function(t, dentro){
+      var L=self.attacchi(t).filter(function(a){ return !!idF[a.rallyId]===dentro && a.rallyId; });
+      var p=0,e=0,m=0; L.forEach(function(a){ if(a.outcome==='#') p++; else if(a.outcome==='=') e++; else if(a.outcome==='/') m++; });
+      return L.length>=2 ? self.eff(p,e,m,L.length) : null;
+    };
+    var cella=function(v, rif){ if(v==null) return '<td class="n">—</td>'; var d=rif==null?0:v-rif; return '<td class="n"><b>'+v+'%</b>'+(rif!=null && Math.abs(d)>=5 ? ' <span class="r5-d '+(d>0?'su':'giu')+'">'+(d>0?'+':'')+d+'</span>' : '')+'</td>'; };
+    /* una tabella per squadra: si legge anche sul telefono */
+    var tab=function(t){
+      var x='<table class="tbl r5-tab r5-crit"><thead><tr><th></th><th class="n">nel finale</th><th class="n">resto del set</th></tr></thead><tbody>';
+      [['Rally vinti', vinti], ['Side-out', so], ['Break point', bp]].forEach(function(r){ var a=r[1](F,t), b=r[1](R,t); x+='<tr><td>'+r[0]+'</td>'+cella(a,b)+'<td class="n dim">'+self.pcT(b)+'</td></tr>'; });
+      var a=att(t,true), b=att(t,false); x+='<tr><td>Efficienza attacco</td>'+cella(a,b)+'<td class="n dim">'+self.pcT(b)+'</td></tr>';
+      return x+'</tbody></table>';
+    };
+    var h=Analisi.duo(tab);
+    h+='<p class="hint">'+F.length+' punti giocati nel finale dei set (da 20 in poi, da 10 nel tie-break), '+S.length+' a punteggio stretto (scarto di 2 o meno). Il numero piccolo dice quanto cambia rispetto al resto del set.</p>';
+    /* chi decide il finale */
+    var dec=function(t){
+      var A=Analisi.azioniDi(t).filter(function(a){ return a.rallyId && idF[a.rallyId]; }), d={};
+      A.forEach(function(a){
+        var n=self.nomeG(a); if(!d[n]) d[n]={n:n, pt:0, er:0};
+        if(a.outcome==='#' && ['attacco','servizio','muro'].indexOf(a.fundamental)>=0) d[n].pt++;
+        if(a.outcome==='=' || (a.fundamental==='attacco' && a.outcome==='/')) d[n].er++;
+      });
+      var L=Object.keys(d).map(function(k){ return d[k]; });
+      var top=L.filter(function(x){ return x.pt; }).sort(function(a,b){ return b.pt-a.pt; }).slice(0,3);
+      var err=L.filter(function(x){ return x.er; }).sort(function(a,b){ return b.er-a.er; }).slice(0,3);
+      return '<div><span class="r5-lab">Punti nel finale</span><p>'+(top.length?top.map(function(x){ return esc(x.n)+' <b>'+x.pt+'</b>'; }).join(' · '):'—')+'</p>'+
+        '<span class="r5-lab">Errori nel finale</span><p>'+(err.length?err.map(function(x){ return esc(x.n)+' <b>'+x.er+'</b>'; }).join(' · '):'—')+'</p></div>';
+    };
+    h+=Analisi.duo(dec);
+    /* palle set */
+    var ps=P.filter(function(p){ var lim=p.tb?15:25; return (p.h>=lim-1 && p.h>p.a) || (p.a>=lim-1 && p.a>p.h); });
+    if(ps.length){
+      var conv={home:[0,0], away:[0,0]};
+      ps.forEach(function(p){ var chi=p.h>p.a?'home':'away'; conv[chi][1]++; if(p.team===chi) conv[chi][0]++; });
+      h+='<div class="r5-due">'+['home','away'].map(function(t){ return '<div><span class="r5-lab">Palle set di '+esc(Teams.breve(t,16))+'</span><p><b>'+conv[t][0]+'</b> trasformate su '+conv[t][1]+'</p></div>'; }).join('')+'</div>';
+    }
+    return h;
+  },
+
+  /* ---------- dentro Analisi ---------- */
+  inited:false,
+  render:function(){
+    var self=this, put=function(id, fn){ var b=$(id); if(!b) return; try{ b.innerHTML=fn(); }catch(e){ b.innerHTML=Analisi.vuoto('Report non disponibile.'); if(window.console) console.error(e); } };
+    put('#anCall', function(){ return self.chiamata(); });
+    put('#anLinea', function(){ return self.linea(); });
+    put('#anRip', function(){ return Analisi.duo(function(t){ return self.ripeti(t); }); });
+    put('#anCrit', function(){ return self.critici(); });
+    if(this.inited) return; this.inited=true;
+    document.addEventListener('click', function(e){
+      var b=e.target.closest('[data-r5team]'); if(b){ self.team=b.dataset.r5team; put('#anCall', function(){ return self.chiamata(); }); return; }
+      b=e.target.closest('[data-r5met]'); if(b){ self.metrica=b.dataset.r5met; put('#anLinea', function(){ return self.linea(); }); }
+    });
+  }
+};
+
+/* =========================================================
+   25 dicembre: TESTA A TESTA. Due squadre a confronto su tutta la
+   stagione, con le partite dell'archivio (le mie) e del database
+   (quelle delle altre squadre, dai tabellini).
+   ========================================================= */
+var TestaATesta = {
+  a:'', b:'', inited:false,
+  norm:function(n){ return String(n||'').toLowerCase().replace(/\b(a\.?s\.?d\.?|s\.?s\.?d\.?|volley|pallavolo|asd|ssd)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim(); },
+  stessa:function(x, y){ x=this.norm(x); y=this.norm(y); return !!x && !!y && (x===y || x.indexOf(y)===0 || y.indexOf(x)===0); },
+  partite:function(){
+    var L=[];
+    (Stagione.list()||[]).forEach(function(m){ L.push(m); });
+    (window.Raccolta ? Raccolta.list() : []).forEach(function(m){ L.push(m); });
+    return L.filter(function(m){ return m && m.casa && m.ospite; });
+  },
+  squadre:function(){
+    var self=this, d={};
+    this.partite().forEach(function(m){ [m.casa, m.ospite].forEach(function(n){ var k=self.norm(n); if(k && !d[k]) d[k]=n; }); });
+    return Object.keys(d).map(function(k){ return d[k]; }).sort(function(a,b){ return a.localeCompare(b,'it'); });
+  },
+  lato:function(m, n){ return this.stessa(m.casa, n) ? 'home' : (this.stessa(m.ospite, n) ? 'away' : ''); },
+  numeri:function(n){
+    var self=this, M=this.partite().filter(function(m){ return self.lato(m, n); });
+    var s={n:M.length, v:0, sv:0, sp:0, so:[], bp:[], ae:[], rp:[], er:[]};
+    M.forEach(function(m){
+      if(window.CsKpi) CsKpi.sistema(m);
+      var l=self.lato(m, n), o=l==='home'?'away':'home', k=(m.kpi||{})[l]||{};
+      var mio=l==='home'?m.setH:m.setA, suo=l==='home'?m.setA:m.setH;
+      s.sv+=(+mio||0); s.sp+=(+suo||0); if((+mio||0)>(+suo||0)) s.v++;
+      if(k.soT) s.so.push(parseFloat(k.so)); if(k.bpT) s.bp.push(parseFloat(k.bp));
+      if(k.atkEff!=null && k.atkEff!=='') s.ae.push(parseFloat(k.atkEff)); if(k.ricTot) s.rp.push(parseFloat(k.ricPos));
+      if(k.err!=null && k.err!=='') s.er.push(+k.err);
+    });
+    var med=function(L){ L=L.filter(function(v){ return !isNaN(v); }); return L.length ? Math.round(L.reduce(function(a,b){ return a+b; },0)/L.length) : null; };
+    s.mSo=med(s.so); s.mBp=med(s.bp); s.mAe=med(s.ae); s.mRp=med(s.rp); s.mEr=med(s.er);
+    return s;
+  },
+  html:function(){
+    var self=this, T=this.squadre();
+    if(T.length<2) return Analisi.vuoto('Servono partite di almeno due squadre in archivio o nel database.');
+    var mia=(Cfg.myTeams&&Cfg.myTeams[0]) || '';
+    if(!this.a || !T.some(function(n){ return n===self.a; })) this.a=T.filter(function(n){ return mia && self.stessa(n, mia); })[0] || T[0];
+    if(!this.b || this.b===this.a || !T.some(function(n){ return n===self.b; })){
+      var avv=this.partite().filter(function(m){ return self.lato(m, self.a); }).map(function(m){ return self.lato(m, self.a)==='home'?m.ospite:m.casa; });
+      this.b=avv[avv.length-1] || T.filter(function(n){ return n!==self.a; })[0];
+    }
+    var sel=function(id, v){ return '<select id="'+id+'">'+T.map(function(n){ return '<option'+(n===v?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>'; };
+    var A=this.numeri(this.a), B=this.numeri(this.b);
+    var riga=function(nome, x, y, piu, unita){
+      var fx=x==null?'—':x+(unita||''), fy=y==null?'—':y+(unita||'');
+      var meglio = (x==null||y==null||x===y) ? '' : ((piu ? x>y : x<y) ? 'a' : 'b');
+      return '<tr><td class="n'+(meglio==='a'?' r5-win':'')+'">'+fx+'</td><th>'+nome+'</th><td class="'+(meglio==='b'?'r5-win':'')+'">'+fy+'</td></tr>';
+    };
+    var h='<div class="r5-tt"><label><span>Squadra</span>'+sel('ttA', this.a)+'</label><b>contro</b><label><span>Squadra</span>'+sel('ttB', this.b)+'</label></div>';
+    h+='<div class="tblwrap"><table class="tbl r5-vs"><thead><tr><th class="n">'+esc(this.a)+'</th><th></th><th>'+esc(this.b)+'</th></tr></thead><tbody>'+
+      riga('Partite in archivio', A.n, B.n, true)+
+      riga('Vinte', A.v, B.v, true)+
+      riga('Set vinti – persi', A.sv+'–'+A.sp, B.sv+'–'+B.sp, true)+
+      riga('Side-out medio', A.mSo, B.mSo, true, '%')+
+      riga('Break point medio', A.mBp, B.mBp, true, '%')+
+      riga('Efficienza attacco', A.mAe, B.mAe, true, '%')+
+      riga('Ricezione positiva', A.mRp, B.mRp, true, '%')+
+      riga('Errori a partita', A.mEr, B.mEr, false)+
+      '</tbody></table></div>';
+    var dir=this.partite().filter(function(m){ return self.lato(m, self.a) && self.lato(m, self.b); })
+      .sort(function(x,y){ return String(x.ts).localeCompare(String(y.ts)); });
+    h+='<h3 class="da-h3">Partite fra le due</h3>'+(dir.length ? '<ul class="r5-dir">'+dir.map(function(m){
+      var la=self.lato(m, self.a), sa=la==='home'?m.setH:m.setA, sb=la==='home'?m.setA:m.setH;
+      var dd=String(m.ts||'').slice(0,10).split('-'); return '<li><span>'+esc(dd.length===3?dd[2]+'/'+dd[1]+'/'+dd[0]:'')+'</span><b class="'+((+sa)>(+sb)?'r5-win':'')+'">'+sa+'–'+sb+'</b><em>'+esc(m.casa)+' – '+esc(m.ospite)+'</em></li>';
+    }).join('')+'</ul>' : '<p class="sub">Non si sono ancora incontrate (in archivio).</p>');
+    h+='<p class="hint">Medie sulle partite in archivio e nel database (anche dai tabellini PDF). In verde chi fa meglio. Con poche partite i numeri si muovono molto.</p>';
+    return h;
+  },
+  render:function(){
+    var b=$('#stagTt'); if(!b) return;
+    try{ b.innerHTML=this.html(); }catch(e){ b.innerHTML=Analisi.vuoto('Confronto non disponibile.'); if(window.console) console.error(e); }
+    if(this.inited) return; this.inited=true;
+    var self=this;
+    b.addEventListener('change', function(e){
+      if(e.target.id==='ttA'){ self.a=e.target.value; self.render(); }
+      if(e.target.id==='ttB'){ self.b=e.target.value; self.render(); }
+    });
   }
 };
 
@@ -18287,6 +18711,7 @@ var Stagione = {
       var h; try{ h=self[x[1]](); }catch(e){ h=Analisi.vuoto('Questo riquadro non si \u00e8 potuto disegnare con queste partite.'); if(window.console) console.warn('Stagione.'+x[1], e); }
       var el=$(x[0]); if(el) el.innerHTML=nota+h;
     });
+    if(window.TestaATesta) TestaATesta.render();
     var vv=0, pp=0;
     l.forEach(function(m){
       var mia=Stagione.lat(m);
@@ -19867,6 +20292,7 @@ var Nav = {
   voci:function(){
     var self=this, v=App.view;
     var ordine=tabsPerMe();                 /* già nell'ordine dell'incarico */
+    if(!this.CORTO) this.CORTO={storicoall:'Storico', campionati:'Campionati', impostazioni:'Opzioni'};
     var m={}; ordine.forEach(function(t){ m[t[0]]=t[1]; });
     var P=this.PARTITA.filter(function(k){ return m[k]; }), uniti=P.length>1;
     var lavoro=[], servizio=[];
@@ -19878,7 +20304,7 @@ var Nav = {
     var sotto  =lavoro.slice(this.IN_BARRA).concat(servizio);
     var out=inBarra.map(function(k){
       if(k==='__partita') return {k:'__partita', et:'Partita', ico:self.ICO.gara, on:P.indexOf(v)>=0, gruppo:P};
-      return {k:k, et:m[k], ico:self.ICO[k]||self.ICO.piu, on:(v===k)};
+      return {k:k, et:(self.CORTO[k]||m[k]), ico:self.ICO[k]||self.ICO.piu, on:(v===k)};
     });
     if(sotto.length) out.push({k:'__altro', et:'Altro', ico:this.ICO.piu,
                                on:sotto.indexOf(v)>=0, gruppo:sotto});
@@ -19894,7 +20320,7 @@ var Nav = {
 
     nb.innerHTML = voci.map(function(x){
       return '<button type="button" data-nav="'+x.k+'"'+(x.on?' class="on" aria-current="page"':'')+'>'+
-        '<span class="ic" aria-hidden="true">'+x.ico+'</span>'+esc(x.et==='Campionati e squadre'?'Campionati':x.et)+'</button>';
+        '<span class="ic" aria-hidden="true">'+x.ico+'</span><span class="et">'+esc(x.et==='Campionati e squadre'?'Campionati':x.et)+'</span></button>';
     }).join('');
     /* quattro voci o cinque: la griglia segue, non si lascia buchi */
     nb.style.gridTemplateColumns='repeat('+voci.length+',1fr)';
@@ -24763,7 +25189,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.28.0';
+var APP_VER = '2.29.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -25971,6 +26397,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.29.0','25 dic 2026','Cinque nuovi report. In Analisi: Distribuzione per chiamata (quanto si gioca e quanto rende ogni combinazione e ogni base del centro, su palla buona e sporca), Ripetizioni della palleggiatrice (dopo un punto, un errore o una murata torna sulla stessa attaccante?), Punti critici (dal 20 in poi: rally vinti, side-out, break point, attacco, chi decide, palle set) e L\'efficienza durante la partita (side-out, attacco e ricezione blocco per blocco). In Stagione: Testa a testa fra due squadre qualsiasi. Ritocchi: grafici che si adattano al telefono, barra in basso su una riga, barre della pagina atleta più strette.'],
   ['2.28.0','21 dic 2026','Stagione: una giocatrice non abbinata alla rosa non si ripete più a ogni partita; in trasferta l\'avversaria è quella giusta; side-out e break point dei tabellini Click&Scout contati sui punti (mai più oltre il 100%). Campionati divisi fra serie e categoria. L\'allenatore parte da Allenamento e passa a Gara dalla testata. L\'admin non carica, non modifica e non rileva tabellini. Nella pagina dell\'atleta, spiegazioni accanto ai numeri.'],
   ['2.27.0','21 dic 2026','I loghi delle società in Oggi e in Campionati (gara in primo piano, scheda della squadra, calendario, classifica, risultati), per tutti i profili. Allenamento a schermo intero col campo intero in orizzontale: in battuta e ricezione le ricevitrici nelle zone 1, 6 e 5 delle due metà e chi batte fuori dal campo; si segna la ricezione e la battuta prende il voto da sola, come in partita. Dai tabellini PDF di Click&Scout si legge anche Battuta Tot di ogni set.'],
   ['2.26.0','19 dic 2026','Rilevazione dell\'allenamento a schermo intero: il campo con le giocatrici, da trascinare nelle zone o da toccare. Ogni profilo vede solo il suo lavoro: il Match analyst non vede l\'Allenamento. Le versioni vecchie si fermano e chiedono di aggiornare.'],
