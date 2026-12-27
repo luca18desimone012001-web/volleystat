@@ -5772,7 +5772,7 @@ window.VSSplash=function(nome, forza, sesso){
           <button class="btn btn-green no-print" id="btnStagAdd" type="button"
                   style="flex:0 0 auto">Archivia questa gara</button>
             <button class="btn btn-sm btn-ghost" id="btnStagSchede" type="button" style="flex:0 0 auto">Schede atlete</button>
-          <label class="btn btn-sm btn-blue no-print" style="flex:0 0 auto; cursor:pointer" title="Tabellino e/o Statistiche Generali di Click&amp;Scout: anche delle partite che non hai rilevato tu. Puoi sceglierli insieme; il definitivo sostituisce il provvisorio.">📄 Carica tabellino PDF<input id="stagPdf" type="file" multiple accept=".pdf,application/pdf" hidden></label>
+          <label class="btn btn-sm btn-blue no-print" style="flex:0 0 auto; cursor:pointer" title="Tabellino e/o Statistiche Generali di Click&amp;Scout: anche delle partite che non hai rilevato tu. Puoi sceglierli insieme; il definitivo sostituisce il provvisorio.">📄 Carica tabellino PDF o DataVolley<input id="stagPdf" type="file" multiple accept=".pdf,.dvw,application/pdf" hidden></label>
           <button class="btn btn-sm btn-ghost no-print" id="btnStagCsv" type="button"
                   style="flex:0 0 auto">Esporta CSV</button>
         </div>
@@ -14310,19 +14310,39 @@ var Rivedi = {
     var S=(m.sets||[]).map(function(s, i){ return {n:s.n||i+1, scoreHome:s.h, scoreAway:s.a, winner:s.h>s.a?'home':'away', points:[], subs:[], timeouts:[]}; });
     return {sets:S, cur:S.length-1, fine:true};
   },
-  entra:function(rec, m){
-    var self=this;
+  /* lo scambio, senza niente a schermo: lo usano entra e l'import dei file DataVolley */
+  scambia:function(rec, m){
     this.orig={acts:Acts.list, match:Match.data, teams:Teams.data, mia:Cfg.miaSquadra, tipo:Cfg.tipoGara,
-               an:{set:Analisi.set, lato:Analisi.lato, chi:Analisi.chi, gruppo:Analisi.gruppo, tipo:Analisi.tipo}, vista:App.view};
+               an:{set:Analisi.set, lato:Analisi.lato, chi:Analisi.chi, gruppo:Analisi.gruppo, tipo:Analisi.tipo, filtri:Analisi.filtri}, vista:App.view};
     this.attivo={m:m, rec:rec};
     this.rally=(rec.rallies||[]).map(function(r){ return Object.assign({}, r, {sessionCode:''}); });
     Acts.list=(rec.acts||[]).map(function(a){ return Object.assign({}, a, {sessionCode:''}); });
     Match.data=this.partita(rec, m);
     Teams.data=this.rose(rec, m);
-    /* chi rilegge la memoria (Acts.load, Match.load...) trova la partita che si rivede */
     this.v={}; this.v[ACT_KEY]=Acts.list; this.v[MATCH_KEY]=Match.data; this.v[K.teams]=Teams.data;
     Cfg.miaSquadra=rec.mia||m.mia||'home'; Cfg.tipoGara=rec.tipo||'';
-    Analisi.set=0; Analisi.chi=''; Analisi.lato=Teams.altraDiMia ? Teams.altraDiMia() : 'away';
+    Analisi.set=0; Analisi.chi='';
+  },
+  ripristina:function(){
+    var o=this.orig;
+    this.attivo=null; this.rally=null; this.v=null;
+    Acts.list=o.acts; Match.data=o.match; Teams.data=o.teams; Cfg.miaSquadra=o.mia; Cfg.tipoGara=o.tipo;
+    Analisi.set=o.an.set; Analisi.lato=o.an.lato; Analisi.chi=o.an.chi; Analisi.gruppo=o.an.gruppo; Analisi.tipo=o.an.tipo; Analisi.filtri=o.an.filtri;
+    this.orig=null;
+  },
+  /** fa qualcosa sulla partita di rec, poi rimette tutto com'era */
+  con:function(rec, m, fn){
+    var dentro=this.attivo ? {rec:this.attivo.rec, m:this.attivo.m} : null;
+    if(dentro) this.ripristina();
+    this.scambia(rec, m);
+    var F=Analisi.filtri, vuoti={}; if(F) Object.keys(F).forEach(function(k){ vuoti[k]=Array.isArray(F[k])?[]:(typeof F[k]==='boolean'?false:''); });
+    Analisi.filtri=F ? vuoti : F;
+    try{ fn(); } finally { this.ripristina(); if(dentro) this.scambia(dentro.rec, dentro.m); }
+  },
+  entra:function(rec, m){
+    var self=this;
+    this.scambia(rec, m);
+    Analisi.lato=Teams.altraDiMia ? Teams.altraDiMia() : 'away';
     document.body.classList.add('rivedendo');
     this.fascia();
     /* si apre sulle traiettorie d'attacco: e' quello che si viene a rivedere */
@@ -14334,11 +14354,7 @@ var Rivedi = {
   },
   esci:function(zitto){
     if(!this.attivo) return;
-    var o=this.orig;
-    this.attivo=null; this.rally=null; this.v=null;
-    Acts.list=o.acts; Match.data=o.match; Teams.data=o.teams; Cfg.miaSquadra=o.mia; Cfg.tipoGara=o.tipo;
-    Analisi.set=o.an.set; Analisi.lato=o.an.lato; Analisi.chi=o.an.chi; Analisi.gruppo=o.an.gruppo; Analisi.tipo=o.an.tipo;
-    this.orig=null;
+    this.ripristina();
     document.body.classList.remove('rivedendo');
     var f=document.getElementById('rivFascia'); if(f) f.remove();
     if(window.Analisi && Analisi.inited && App.view==='analisi') Analisi.render();
@@ -14351,7 +14367,7 @@ var Rivedi = {
       f.addEventListener('click', function(e){ if(e.target.closest('[data-rivesci]')){ Rivedi.esci(); App.go('stagione'); } }); }
     var mia=Stagione.lat(m), a=mia==='home'?m.setH:m.setA, b=mia==='home'?m.setA:m.setH, d=String(m.ts||'').slice(0,10).split('-');
     f.innerHTML='<span class="rv-ico" aria-hidden="true">⏪</span><span class="rv-t">Stai rivedendo <b>'+esc(m.casa)+' – '+esc(m.ospite)+'</b> '+a+'–'+b+(d.length===3?' del '+d[2]+'/'+d[1]+'/'+d[0]:'')+
-      '<span class="rv-sub">'+(this.attivo.rec.fonte==='foglio'?'azioni scaricate dal foglio':'azioni salvate su questo dispositivo')+' · la partita in corso non si tocca</span></span>'+
+      '<span class="rv-sub">'+(this.attivo.rec.fonte==='foglio'?'azioni scaricate dal foglio':(this.attivo.rec.fonte==='file DataVolley'?'dal file DataVolley':'azioni salvate su questo dispositivo'))+' · la partita in corso non si tocca</span></span>'+
       '<button type="button" class="btn btn-sm btn-primary" data-rivesci="1">Chiudi</button>';
   },
   /* il pulsante in archivio */
@@ -14359,6 +14375,184 @@ var Rivedi = {
     if(!TabEdit.rilevata(m)) return '';
     var ora=m.sessione===Cfg.sessionCode && Acts.list.length && !this.attivo;
     return '<button class="btn btn-sm btn-acc" data-striv="'+m.id+'" type="button" title="'+(ora?'È la partita aperta adesso':(this.ha[m.sessione]?'Azioni salvate su questo dispositivo':'Le azioni si scaricano dal foglio'))+'">Rivedi in Analisi</button> ';
+  }
+};
+
+
+/* =========================================================
+   27 dicembre: il file DataVolley / Click&Scout (.dvw) diventa una
+   PARTITA COMPLETA, non solo un tabellino: ogni tocco del rally con
+   voto, zone e coordinate, le rotazioni, il punteggio punto per punto,
+   i cambi. Va in Archivio come una gara rilevata e si rivede in Analisi
+   (traiettorie, zone, coni, filtri, rotazioni).
+
+   Coordinate DataVolley: indice a 4 cifre = riga*100 + colonna, riga 1..101
+   lungo il campo, colonna 1..100 in larghezza. Sono normalizzate su chi
+   fa l'azione: lui sta in alto (righe basse), la rete e' a riga 50,5,
+   l'avversario sotto. Le linee di fondo sono a righe 7,2 e 93,8, le
+   laterali a colonne 12,5 e 87,5; dalla parte della colonna bassa c'e'
+   la zona 4 di chi agisce.
+   ========================================================= */
+var DvwPartita = {
+  FOND:{S:'servizio', R:'ricezione', A:'attacco', B:'muro', D:'difesa', E:'alzata', F:'free ball'},
+  PALLA:{H:'Palla alta', M:'Mezza', Q:'Veloce', T:'Tesa', U:'Super', N:'Spinta', O:'Altro'},
+  /* indice DataVolley -> punto sul campo dell'app (180x90, casa a sinistra) */
+  punto:function(idx, team){
+    idx=parseInt(idx,10);
+    if(!(idx>0)) return null;
+    var riga=Math.floor(idx/100), col=idx%100;
+    if(!riga && !col) return null;
+    var d=(50.5-riga)/4.811, w=(col-12.5)/8.333;          /* metri: dalla rete verso il proprio fondo, dalla laterale della zona 4 */
+    var u=86/9;
+    return team==='home' ? [Math.round((90-d*u)*10)/10, Math.round((2+w*u)*10)/10]
+                         : [Math.round((90+d*u)*10)/10, Math.round((88-w*u)*10)/10];
+  },
+  /* le combinazioni dichiarate nel file: codice -> nome */
+  combinazioni:function(S){
+    var C={};
+    (S['3ATTACKCOMBINATION']||[]).forEach(function(l){ var f=l.split(';'); if(f[0]) C[f[0].trim()]=(f[4]||f[0]).trim(); });
+    return C;
+  },
+  leggi:function(testo, nomeFile){
+    var S=Dvw.sezioni(testo), self=this;
+    if(!S['3SCOUT']) throw new Error('Nel file non ci sono i tocchi della partita');
+    var dv=Dvw.leggi(testo);                       /* squadre, data, parziali, tabellino */
+    var C=this.combinazioni(S);
+    /* le rose, con id stabili */
+    var rosa=function(sez, pre){
+      return (S[sez]||[]).map(function(l){ var a=Dvw.atleta(l); if(!a) return null;
+        return {id:pre+a.numero, number:a.numero, surname:a.cognome, firstName:a.nome||'', role:a.ruolo||''}; }).filter(Boolean);
+    };
+    var teams={homeName:dv.casa, awayName:dv.ospite, home:rosa('3PLAYERS-H','dvh'), away:rosa('3PLAYERS-V','dva'), homeClubId:'', awayClubId:''};
+    var ruolo={}; teams.home.concat(teams.away).forEach(function(p){ ruolo[p.id]=p.role; });
+    var ora=String(((S['3MATCH']||[])[0]||'').split(';')[1]||'').replace(/\./g,':');
+    var base=Date.parse((dv.data||'2000-01-01')+'T'+(/^\d{2}:\d{2}:\d{2}$/.test(ora)?ora:'12:00:00'));
+    var tsDi=function(hms){ if(!/^\d{2}\.\d{2}\.\d{2}$/.test(hms||'')) return null; return new Date(Date.parse((dv.data||'2000-01-01')+'T'+hms.replace(/\./g,':'))).toISOString(); };
+    var acts=[], rallies=[], sets=[], set=null, rally=null, sc={home:0, away:0}, n=0, sesB=0;
+    var nuovoSet=function(num, f){
+      set={n:num, points:[], scoreHome:0, scoreAway:0, winner:'', closed:false, subs:[], timeouts:[],
+           lineup:f ? f.slice(14,20).map(function(x){ return 'dvh'+parseInt(x,10); }) : [], lineupAway:f ? f.slice(20,26).map(function(x){ return 'dva'+parseInt(x,10); }) : []};
+      sets.push(set); sc={home:0, away:0};
+    };
+    var apriRally=function(){ rally={id:'dvr'+(++n), tocchi:[], serve:'', setN:set.n, sh:sc.home, sa:sc.away, giro:0}; };
+    (S['3SCOUT']||[]).forEach(function(riga){
+      var f=riga.split(';'), cod=(f[0]||'').trim();
+      if(!cod) return;
+      var t=cod.charAt(0)==='*' ? 'home' : (cod.charAt(0)==='a' ? 'away' : '');
+      var setN=parseInt(f[8],10)||1;
+      if(/^\*\*\dset/i.test(cod)){ if(set){ set.closed=true; set.winner=set.scoreHome>set.scoreAway?'home':'away'; } set=null; rally=null; return; }
+      if(!t) return;
+      var c1=cod.slice(1);
+      if(!set || set.n!==setN) nuovoSet(setN, f);
+      if(!set.lineup.length && f.length>25) { set.lineup=f.slice(14,20).map(function(x){ return 'dvh'+parseInt(x,10); }); set.lineupAway=f.slice(20,26).map(function(x){ return 'dva'+parseInt(x,10); }); }
+      /* punto */
+      var mp=/^p(\d{1,2}):(\d{1,2})/.exec(c1);
+      if(mp){
+        var h=+mp[1], a=+mp[2];
+        var serve=(rally && rally.serve) || (set.points.length ? set.points[set.points.length-1].team : '');
+        var prima={h:sc.home, a:sc.away};
+        sc={home:h, away:a}; set.scoreHome=h; set.scoreAway=a;
+        var rid=rally ? rally.id : 'dvr'+(++n);
+        set.points.push({i:set.points.length+1, team:t, serve:serve||t, rallyId:rid, phase:(serve===t)?'BP':'SO',
+          rotHome:'P'+(f[9]||''), rotAway:'P'+(f[10]||''), scoreHome:h, scoreAway:a, ts:tsDi(f[7])||''});
+        rallies.push({rallyId:rid, sessionCode:'', setNumber:set.n, serveTeam:serve||t, wonBy:t, scoreHome:prima.h, scoreAway:prima.a,
+          phase:(serve===t)?'break':'side-out', touches:'[]'});
+        rally=null; return;
+      }
+      /* cambio e time-out */
+      var mc=/^c(\d{1,2}):(\d{1,2})/.exec(c1);
+      if(mc){ set.subs.push({team:t, out:(t==='home'?'dvh':'dva')+(+mc[1]), in:(t==='home'?'dvh':'dva')+(+mc[2]), scoreHome:sc.home, scoreAway:sc.away}); return; }
+      if(c1==='T'){ set.timeouts.push({team:t, scoreHome:sc.home, scoreAway:sc.away}); return; }
+      /* un tocco */
+      var m=/^(\d{2}|\$\$)([SRAEBDF])([HMQTUNO])([#+!\-\/=])(.*)$/.exec(c1);
+      if(!m) return;
+      if(!rally) apriRally();
+      var num=m[1]==='$$' ? '' : String(parseInt(m[1],10)), fo=m[2], v=m[4], resto=m[5]||'';
+      var combo=resto.slice(0,2), zp=resto.charAt(3), za=resto.charAt(4), sub=resto.charAt(5), nmuri=resto.charAt(7);
+      var tocco={t:t, f:fo, v:v};
+      if(fo==='S') rally.serve=t;
+      var pid=num ? (t==='home'?'dvh':'dva')+num : '';
+      var ex={dvw:1};
+      var p1=self.punto(f[4], t), p3=self.punto(f[6], t);
+      var tipo='';
+      if(fo==='S'){
+        if(p1){ ex.x0=p1[0]; ex.y0=p1[1]; } if(p3){ ex.x=p3[0]; ex.y=p3[1]; }
+        tipo={H:'Float', M:'Float', Q:'Salto', T:'Salto float', U:'Salto', N:'Float', O:'Altro'}[m[3]]||'';
+      }
+      if(fo==='A'){
+        /* da dove arriva l'alzata: l'ultimo tocco di questa squadra prima dell'attacco */
+        rally.giro++;
+        var prec=null;
+        for(var i=rally.tocchi.length-1;i>=0;i--){ var q=rally.tocchi[i]; if(q.t!==t) break; if(q.f==='R'||q.f==='D'||q.f==='F'){ prec=q; break; } }
+        var orig = prec ? (prec.f==='R' ? 'cambio palla' : (prec.f==='F' ? 'free ball' : 'contrattacco')) : (rally.serve && rally.serve!==t && rally.giro===1 ? 'cambio palla' : 'contrattacco');
+        ex.origine=orig; ex.fonte=rally.giro>=3 ? 'azione lunga' : orig; ex.scambio=rally.giro;
+        if(prec && /^[#+!\-]$/.test(prec.v)) ex.qualita=prec.v;
+        if(prec && prec.f==='R') ex.ricezione=prec.v;
+        if(/^\d$/.test(nmuri)) ex.muri=nmuri;
+        if(p1){ ex.x1=p1[0]; ex.y1=p1[1]; } if(p3){ ex.x2=p3[0]; ex.y2=p3[1]; }
+        var pm=self.punto(f[5], t); if(pm){ ex.xm=pm[0]; ex.ym=pm[1]; }
+        tipo = (combo && combo!=='~~') ? (C[combo]||combo) : (self.PALLA[m[3]]||'');
+      }
+      if(sub && sub!=='~') ex.subTo=sub;
+      rally.tocchi.push(tocco);
+      var fase = fo==='S' ? 'battuta' : (rally.serve && rally.serve!==t && rally.giro<=1 ? 'side-out' : 'transition');
+      acts.push({id:'dv'+acts.length, k:rally.id+'|'+t+'|'+acts.length, sessionCode:'', ts:tsDi(f[7])||new Date(base+acts.length*1000).toISOString(),
+        team:t, setNumber:set.n, rallyId:rally.id, rotation:'P'+(t==='home'?f[9]:f[10]),
+        scoreHome:sc.home, scoreAway:sc.away, fundamental:self.FOND[fo], playerId:pid, playerNumber:num, playerRole:ruolo[pid]||'',
+        type:tipo, zoneFrom:/\d/.test(zp)?zp:'', zoneTo:/\d/.test(za)?za:'', outcome:v, phase:fase, extra:JSON.stringify(ex)});
+    });
+    if(set && !set.closed && set.points.length){ set.closed=true; set.winner=set.scoreHome>set.scoreAway?'home':'away'; }
+    sets=sets.filter(function(s){ return s.points.length; });
+    if(!acts.length) throw new Error('Nel file non ci sono tocchi');
+    var conXY=acts.filter(function(a){ return a.fundamental==='attacco' && /"x2"/.test(a.extra); }).length;
+    /* un codice di gara stabile: lo stesso file non entra due volte */
+    var impronta=String(dv.data)+'|'+dv.casa+'|'+dv.ospite+'|'+dv.parziali;
+    var hsh=0; for(var j=0;j<impronta.length;j++) hsh=((hsh<<5)-hsh+impronta.charCodeAt(j))|0;
+    var ses='DV-'+(dv.data||'').replace(/-/g,'')+'-'+(hsh>>>0).toString(36).toUpperCase();
+    return {dv:dv, ses:ses, acts:acts, rallies:rallies, match:{sets:sets, cur:sets.length-1, fine:true}, teams:teams, conXY:conXY, file:nomeFile||''};
+  },
+  /** quale delle due e' la mia */
+  mia:function(dv){
+    var miei=[]; try{ miei=ClickScout.mieiNomi(); }catch(e){}
+    var mio=String(Teams.nome((Teams.mia&&Teams.mia())||'home')||''); if(mio) miei.push(mio);
+    var eMio=function(n){ return miei.some(function(x){ return ClickScout.stessoNome(n, x) || Fipav.somiglia(n, x)>=0.6; }); };
+    return eMio(dv.casa) ? 'home' : (eMio(dv.ospite) ? 'away' : '');
+  },
+  /** in archivio, con le azioni da rivedere */
+  importa:function(testo, nomeFile, poi){
+    var self=this, P;
+    try{ P=this.leggi(testo, nomeFile); }catch(e){ toast(e.message||'File DataVolley non leggibile','err'); return false; }
+    var mia=this.mia(P.dv);
+    if(!mia){
+      /* nessuna delle due e' la mia: chiedo quale, oppure tabellino nel database */
+      scegliTra('Quale delle due è la tua squadra?\n\n'+P.dv.casa+' – '+P.dv.ospite, [{t:P.dv.casa, s:'in casa'}, {t:P.dv.ospite, s:'in trasferta'}, {t:'Nessuna delle due', s:'solo il tabellino, nel database delle altre squadre'}], function(i){
+        if(i===2){ if(window.Raccolta) Raccolta.modulo({data:P.dv.data, casa:P.dv.casa, ospite:P.dv.ospite, parziali:P.dv.parziali, campionato:P.dv.campionato, righe:P.dv.righe, fonte:'DataVolley '+nomeFile, mia:''}); return; }
+        self.salva(P, i===0?'home':'away', poi);
+      });
+      return true;
+    }
+    this.salva(P, mia, poi);
+    return true;
+  },
+  salva:function(P, mia, poi){
+    var rec={ses:P.ses, ts:nowIso(), acts:P.acts, rallies:P.rallies, match:P.match, teams:P.teams, mia:mia, tipo:'', fonte:'file DataVolley'};
+    var m0={id:'', ts:(P.dv.data||'')+'T12:00:00', sessione:P.ses, casa:P.dv.casa, ospite:P.dv.ospite, mia:mia, sets:[]};
+    /* il riassunto per l'archivio si calcola come per una gara rilevata, sulla partita del file */
+    var x=null;
+    Rivedi.con(rec, m0, function(){ x=Stagione.istantanea(); });
+    if(!x){ toast('Non sono riuscito a leggere la partita','err'); return; }
+    x.ts=m0.ts; x.sessione=P.ses; x.mia=mia; x.stagione=Cfg.season||x.stagione; x.dvw=P.file||true;
+    x.campionato=P.dv.campionato||''; x.operatori=[];
+    if(!Stagione.d) Stagione.load();
+    var gia=null; Stagione.d.forEach(function(m){ if(m.sessione===P.ses) gia=m; });
+    if(gia){ x.id=gia.id; Stagione.d[Stagione.d.indexOf(gia)]=x; } else Stagione.d.push(x);
+    Stagione.save();
+    Idb.apri(function(){ Idb.metti('archivio', rec); Rivedi.ha[P.ses]=1; });
+    if(Stagione.inited) Stagione.render();
+    var mieiSet=mia==='home'?x.setH:x.setA, loro=mia==='home'?x.setA:x.setH;
+    toast((gia?'Aggiornata in archivio: ':'In archivio: ')+x.casa+' – '+x.ospite+' '+mieiSet+'–'+loro+' · '+P.acts.length+' tocchi, '+P.conXY+' attacchi con traiettoria','ok');
+    if(poi) poi(x);
+    return x;
   }
 };
 
@@ -19244,7 +19438,14 @@ var Stagione = {
       $('#btnStagAdd').addEventListener('click', function(){ Stagione.archivia(); });
       $('#btnStagCsv').addEventListener('click', function(){ Stagione.csv(); });
       $('#btnStagSchede').addEventListener('click', function(){ SchedaAtleta.apri(''); });
-      $('#stagPdf').addEventListener('change', function(){ if(this.files && this.files.length) ClickScout.importa(this.files); this.value=''; });
+      $('#stagPdf').addEventListener('change', function(){
+        if(this.files && this.files.length){
+          var pdf=[], dvw=[];
+          [].slice.call(this.files).forEach(function(f){ (/\.dvw$/i.test(f.name) ? dvw : pdf).push(f); });
+          if(pdf.length) ClickScout.importa(pdf);
+          dvw.forEach(function(f){ Raccolta.importaFile(f); });
+        }
+        this.value=''; });
       Raccolta.avvia();
       Fipav.avvia();
       Archivio.nota();
@@ -22834,6 +23035,8 @@ var Raccolta = {
           self.render(); if(window.Stagione && Stagione.inited) Stagione.render();
           toast(n+(n===1?' partita importata':' partite importate'),'ok');
         } else if(eDvw){
+          /* 27 dicembre: con i tocchi del rally e' una partita completa, da rivedere in Analisi */
+          if(window.DvwPartita && /\n\s*[*a](\d{2}|\$\$)[SRABDEF][HMQTUNO][#+!\-\/=]/.test(t)){ DvwPartita.importa(t, file.name); return; }
           /* DataVolley: tutto dal file, si controlla e si salva */
           var dv=Dvw.leggi(t);
           var mio=String(Teams.nome((Teams.mia&&Teams.mia())||'home')||'');
@@ -25119,6 +25322,11 @@ var Dvw = {
   atleta:function(l){
     var f=l.split(';'), num=String(parseInt(f[1],10));
     if(num==='NaN') return null;
+    /* squadra;numero;indice;set1..set5;sigla;COGNOME;NOME;soprannome;ruolo speciale;ruolo;straniero */
+    if(f.length>13 && String(f[9]||'').trim()){
+      var rs=String(f[13]||'').trim(), sp=String(f[12]||'').trim().toUpperCase();
+      return {numero:num, cognome:String(f[9]).trim(), nome:String(f[10]||'').trim(), ruolo:sp==='L' ? 'L' : (this.RUOLO[rs]||'')};
+    }
     var nomi=[], ruolo='';
     for(var i=8;i<f.length;i++){
       var x=String(f[i]||'').trim();
@@ -26116,7 +26324,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.32.0';
+var APP_VER = '2.33.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27366,6 +27574,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.33.0','27 dic 2026','I file DataVolley / Click&Scout (.dvw) entrano come partite complete: ogni tocco con voto, zone e coordinate, rotazioni, punteggio punto per punto e cambi. Vanno in Archivio con il pulsante \u201cRivedi in Analisi\u201d: traiettorie, zone, coni e tutti i filtri, anche rotazione, provenienza dell\u2019alzata e voto del primo tocco. Si caricano da Stagione \u203a Carica tabellino PDF o DataVolley, o da Importa file.'],
   ['2.32.0','27 dic 2026','Rivedi in Analisi le partite già finite: in Stagione › Archivio ogni gara rilevata ha il pulsante “Rivedi in Analisi”, con traiettorie, zone, coni e tutti i filtri. Le azioni ora si conservano sul dispositivo quando la gara si archivia o se ne comincia un\u2019altra; per le partite di prima si scaricano dal foglio Google con il codice della gara. Mentre rivedi, la partita in corso non si tocca.'],
   ['2.31.0','27 dic 2026','Traiettorie d\'attacco divise per Zone o per Coni (come Data Volley), con la zona principale evidenziata. Nelle zone: colpi, %, punto %, efficienza e chi ci tira. Nei coni: TOT, PTS ed EFF per ogni direzione dalla zona di partenza, cono principale, efficienza più alta in verde e più bassa in rosso. Filtri: tipo d\'attacco, alzata da ricezione, difesa o free ball, voto del primo tocco, esito (punto, positivo, esclamativo, negativo, murato, errore) e rotazione.'],
   ['2.30.0','26 dic 2026','Tabellini PDF ristampati o salvati dal browser: ora si leggono anche quelli (prima solo gli originali di Click&Scout). Nomi letti male (\u201c?asmine\u201d) sistemati da soli con la rosa o con le partite già importate. Report PDF sull\'avversaria anche dai soli tabellini: partita per partita, chi attacca, chi servire, battuta e muro, testa a testa (in Stagione › Testa a testa); nel report della partita rilevata anche chiamate, ripetizioni, punti critici ed efficienza. La crescita di ogni atleta mese per mese, in allenamento e in gara. Soglie di valutazione diverse per ogni squadra (Impostazioni › Soglie).'],
