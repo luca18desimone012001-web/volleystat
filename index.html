@@ -187,6 +187,33 @@ header{
 html.chiaro .cr-d.su{ color:#0a7a4f } html.chiaro .cr-d.giu{ color:#b42318 }
 .sg-sq{ margin-bottom:6px }
 
+/* traiettorie d'attacco: zone e coni */
+.av-box{ display:flex; flex-direction:column; gap:6px; margin:0 0 10px; padding:10px 12px; border:1px solid var(--line,rgba(255,255,255,.08)); border-radius:14px; background:rgba(255,255,255,.02) }
+.av-f{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0 }
+.av-l{ flex:0 0 96px; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
+.av-f .chips{ flex:1 1 0; min-width:0; flex-wrap:wrap }
+.av-n{ opacity:.6; font-weight:600; font-size:.9em; margin-left:2px }
+.av-seg{ display:inline-flex; border:1px solid var(--line,rgba(255,255,255,.12)); border-radius:999px; overflow:hidden }
+.av-seg button{ background:transparent; color:inherit; border:0; padding:6px 16px; font:inherit; font-weight:700; cursor:pointer }
+.av-seg button.on{ background:var(--accent,#ff6b1a); color:#fff }
+.chip[disabled]{ opacity:.35; cursor:default }
+.av-campo{ margin-top:4px }
+.av-t td{ vertical-align:top }
+.av-pr td{ background:rgba(255,107,26,.10) }
+.av-fuori td{ color:var(--muted) }
+.av-tag{ display:inline-block; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:rgba(255,107,26,.18); color:#ff9a5c; margin-left:4px; text-transform:uppercase; letter-spacing:.03em }
+.av-tag.av-ok{ background:rgba(34,197,94,.16); color:#4ade80 } .av-tag.av-ko{ background:rgba(239,68,68,.16); color:#f87171 }
+.av-leg .av-dash{ background:repeating-linear-gradient(90deg,#ef4444 0 5px,transparent 5px 8px) !important }
+.av-som{ margin:0 0 6px }
+@media (max-width:560px){ .av-l{ flex-basis:100% } .av-box{ padding:8px 10px } }
+@media print{ .av-box{ display:none } }
+
+/* il riquadro delle traiettorie mette i figli in riga: la tabella resta tabella */
+#anTraj .tblwrap{ display:block; width:100%; overflow-x:auto }
+#anTraj .av-t{ display:table !important; width:100% } #anTraj .av-t thead{ display:table-header-group } #anTraj .av-t tbody{ display:table-row-group }
+.av-chi{ display:none; font-size:11.5px; color:var(--muted); margin-top:2px }
+@media (max-width:640px){ #anTraj .av-t th:last-child, #anTraj .av-t td:last-child{ display:none } .av-chi{ display:block } #anTraj .av-t td, #anTraj .av-t th{ padding:7px 4px } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -5664,7 +5691,7 @@ window.VSSplash=function(nome, forza, sesso){
 
       <div class="card" data-ang="attacco">
         <h2>Traiettorie</h2>
-        <p class="sub">Ogni riga è un pallone giocato: verde punto, rosso errore, grigio palla continuata.</p>
+        <p class="sub">Ogni riga è un pallone giocato: verde punto, rosso errore, viola murato, grigio palla continuata. Con Attacco: divise per zone o per coni, con i filtri.</p>
         <div class="row" style="align-items:center; margin-bottom:10px">
           <div class="chips" id="anLato">
             <button class="chip chip-sm on" data-l="" type="button">Tutte e due</button>
@@ -5678,6 +5705,7 @@ window.VSSplash=function(nome, forza, sesso){
           </div>
           <select id="anChi" style="flex:0 1 260px"></select>
         </div>
+        <div id="anAv"></div>
         <div id="anTraj"></div>
       </div>
 
@@ -13898,6 +13926,266 @@ var VIZ = {
   ink:'#e9eef6', ink2:'#8293ad', grid:'#1e2940'
 };
 
+/* =========================================================
+   27 dicembre: TRAIETTORIE D'ATTACCO divise per ZONE o per CONI
+   (come Data Volley). Le traiettorie si vedono sempre; sopra si
+   sceglie la lettura: le 6 zone d'arrivo con colpi, punti ed
+   efficienza, oppure i coni dalla zona di partenza con TOT, PTS
+   ed EFF per ogni direzione. Filtri: tipo d'attacco, provenienza
+   dell'alzata (ricezione, difesa, free ball), voto del primo tocco,
+   esito dell'attacco, rotazione.
+   ========================================================= */
+var AttaccoVista = {
+  vista:'zone', combo:'', prov:'', primo:'', rot:'', zp:'', esiti:['#','+','!','-','/','='],
+  ESITI:[['#','Punto'],['+','Positivo'],['!','Esclamativo'],['-','Negativo'],['/','Murato'],['=','Errore']],
+  PROV:[['','Tutte'],['ricezione','Ricezione'],['difesa','Difesa'],['free','Free ball']],
+  PRIMO:[['','Tutti'],['#','Perfetta'],['+','Positiva'],['!','Esclamativa'],['-','Negativa']],
+  NCONI:7,
+  /* da dove arriva l'alzata: cambio palla = ricezione, contrattacco = difesa */
+  provenienza:function(e){
+    var o=String(e.origine||e.fonte||'').toLowerCase();
+    if(/free/.test(o)) return 'free';
+    if(/contrattacco|difesa/.test(o)) return 'difesa';
+    if(/cambio|ricez/.test(o)) return 'ricezione';
+    return '';
+  },
+  primoTocco:function(e){ var q=e.qualita||e.ricezione||''; return /^[#+!\-]$/.test(q) ? q : ''; },
+  /* tutti gli attacchi (anche di seconda) dopo squadra, atleta e set, prima dei filtri di qui */
+  base:function(){
+    var A=Analisi, out=[];
+    ['home','away'].forEach(function(t){
+      if(A.lato && A.lato!==t) return;
+      A.azioniDi(t).forEach(function(a){
+        if(a.fundamental!=='attacco' && a.fundamental!=='secondo tocco') return;
+        if(A.chi && a.playerId!==A.chi) return;
+        var e=A.extra(a);
+        var x1=e.x1!=null ? +e.x1 : null, y1=e.y1!=null ? +e.y1 : null, x2=e.x2!=null ? +e.x2 : null, y2=e.y2!=null ? +e.y2 : null;
+        var zp=String(a.zoneFrom||'') || (x1!=null ? zonaXY(t, x1, y1) : '');
+        out.push({a:a, e:e, t:t, opp:t==='home'?'away':'home', o:a.outcome||'', combo:a.type||(a.fundamental==='secondo tocco'?'Secondo tocco':'Senza combinazione'),
+          prov:this.provenienza(e), primo:this.primoTocco(e), rot:a.rotation||'', zp:zp,
+          p1:(x1!=null && y1!=null) ? [x1,y1] : null, p2:(x2!=null && y2!=null) ? [x2,y2] : null,
+          chi:A.nomeDi(a.playerId, a.playerNumber, t)});
+      }, this);
+    }, this);
+    return out;
+  },
+  passa:function(r, salta){
+    if(salta!=='combo' && this.combo && r.combo!==this.combo) return false;
+    if(salta!=='prov' && this.prov && r.prov!==this.prov) return false;
+    if(salta!=='primo' && this.primo && r.primo!==this.primo) return false;
+    if(salta!=='rot' && this.rot && r.rot!==this.rot) return false;
+    if(salta!=='esito' && this.esiti.indexOf(r.o)<0) return false;
+    return true;
+  },
+  righe:function(){ var self=this; return this.base().filter(function(r){ return self.passa(r); }); },
+  /* la zona d'arrivo: solo se la palla cade nella meta' avversaria */
+  zonaArrivo:function(r){
+    if(!r.p2) return '';
+    var x=r.p2[0], y=r.p2[1];
+    if(y<2 || y>88) return '';
+    if(r.opp==='away' && (x<90 || x>178)) return '';
+    if(r.opp==='home' && (x<2 || x>90)) return '';
+    return zonaXY(r.opp, x, y);
+  },
+  eff:function(L){ if(!L.length) return null; var p=0, m=0; L.forEach(function(r){ if(r.o==='#') p++; else if(r.o==='='||r.o==='/') m++; }); return Math.round((p-m)/L.length*100); },
+  punti:function(L){ return L.filter(function(r){ return r.o==='#'; }).length; },
+  chiTira:function(L, n){
+    var c={}; L.forEach(function(r){ c[r.chi]=(c[r.chi]||0)+1; });
+    return Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0, n||3).map(function(k){ return {nome:k, n:c[k]}; });
+  },
+  breve:function(nome){ var s=String(nome||'').replace(/^#?\d+\s*/,'').split(/\s+/)[0]||nome; return s.length>9 ? s.slice(0,8)+'.' : s; },
+  col:function(e){ return e==null ? '#64748b' : (e>=35 ? '#16a34a' : (e>=10 ? '#84cc16' : (e>=-10 ? '#f59e0b' : '#ef4444'))); },
+
+  /* ---------- i controlli ---------- */
+  chips:function(nome, L, val, conta){
+    return '<div class="av-f"><span class="av-l">'+esc(nome)+'</span><div class="chips">'+L.map(function(x){
+      var n=(conta && x[0]!=='') ? conta(x[0]) : null;
+      return '<button type="button" class="chip chip-sm'+(String(val)===String(x[0])?' on':'')+'" data-av="'+nome.replace(/\W/g,'')+'" data-v="'+esc(x[0])+'"'+(n===0?' disabled':'')+'>'+esc(x[1])+(n!=null&&x[0]!==''?' <span class="av-n">'+n+'</span>':'')+'</button>';
+    }).join('')+'</div></div>';
+  },
+  controlli:function(){
+    var self=this, B=this.base();
+    var cnt=function(campo, salta){ var L=B.filter(function(r){ return self.passa(r, salta); }); return function(v){ return L.filter(function(r){ return r[campo]===v; }).length; }; };
+    var combi={}; B.forEach(function(r){ combi[r.combo]=(combi[r.combo]||0)+1; });
+    var CL=[['','Tutti']].concat(Object.keys(combi).sort(function(a,b){ return combi[b]-combi[a]; }).map(function(k){ return [k,k]; }));
+    if(this.combo && !combi[this.combo]) this.combo='';
+    var h='<div class="av-box">';
+    h+='<div class="av-f"><span class="av-l">Vista</span><div class="seg av-seg" role="tablist">'+
+      [['zone','Zone'],['coni','Coni']].map(function(x){ return '<button type="button" role="tab" aria-selected="'+(self.vista===x[0])+'" class="'+(self.vista===x[0]?'on':'')+'" data-av="Vista" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div></div>';
+    h+=this.chips('Tipo d\u2019attacco', CL, this.combo, cnt('combo','combo'));
+    h+=this.chips('Alzata da', this.PROV, this.prov, cnt('prov','prov'));
+    h+=this.chips('Primo tocco', this.PRIMO, this.primo, cnt('primo','primo'));
+    h+='<div class="av-f"><span class="av-l">Esito</span><div class="chips">'+this.ESITI.map(function(x){
+      var n=cnt('o','esito')(x[0]);
+      return '<button type="button" class="chip chip-sm av-es'+(self.esiti.indexOf(x[0])>=0?' on':'')+'" data-av="Esito" data-v="'+esc(x[0])+'" aria-pressed="'+(self.esiti.indexOf(x[0])>=0)+'">'+esc(x[1])+' <span class="av-n">'+n+'</span></button>';
+    }).join('')+'<button type="button" class="chip chip-sm chip-ghost" data-av="EsitoTutti" data-v="">'+(this.esiti.length===6?'Nessuno':'Tutti')+'</button></div></div>';
+    h+=this.chips('Rotazione', [['','Tutte'],['P1','P1'],['P2','P2'],['P3','P3'],['P4','P4'],['P5','P5'],['P6','P6']], this.rot, cnt('rot','rot'));
+    return h+'</div>';
+  },
+  clic:function(b){
+    var k=b.dataset.av, v=b.dataset.v;
+    if(k==='Vista') this.vista=v;
+    else if(k==='Tipodattacco') this.combo=v;
+    else if(k==='Alzatada') this.prov=v;
+    else if(k==='Primotocco') this.primo=v;
+    else if(k==='Rotazione') this.rot=v;
+    else if(k==='Partenza') this.zp=v;
+    else if(k==='Esito'){ var i=this.esiti.indexOf(v); if(i>=0) this.esiti.splice(i,1); else this.esiti.push(v); }
+    else if(k==='EsitoTutti') this.esiti = this.esiti.length===6 ? [] : this.ESITI.map(function(x){ return x[0]; });
+    else return false;
+    return true;
+  },
+
+  /* ---------- il campo con le traiettorie ---------- */
+  /* sul telefono, con una squadra sola, si guarda solo la meta' che conta */
+  taglio:function(da, a){ return (Analisi.lato && window.innerWidth<700) ? [da, a] : null; },
+  campo:function(L, sopra, forti, vb){
+    var C=CampoStile.c(), A=Analisi;
+    var box=vb ? (vb[0].toFixed(1)+' -2 '+(vb[1]-vb[0]).toFixed(1)+' 94') : '-16 -2 212 94';
+    var g='<svg viewBox="'+box+'" class="viz av-campo'+(vb?' av-tagliato':'')+'" role="img" aria-label="Traiettorie d\u2019attacco">';
+    g+='<rect x="-16" y="-2" width="212" height="94" rx="3" fill="'+C.fondo+'"/>';
+    g+='<rect x="2" y="2" width="86" height="86" fill="'+C.metaH+'" opacity="'+CampoStile.op(.4)+'"/>';
+    g+='<rect x="92" y="2" width="86" height="86" fill="'+C.metaA+'" opacity="'+CampoStile.op(.4)+'"/>'+CampoStile.trama(2,2,176,86);
+    g+='<g fill="none" stroke="'+C.linee+'" stroke-width=".7"><rect x="2" y="2" width="176" height="86"/><line x1="60" y1="2" x2="60" y2="88"/><line x1="120" y1="2" x2="120" y2="88"/></g>';
+    g+='<g fill="none" stroke="'+C.linee+'" stroke-width=".4" stroke-dasharray="2 2.2" opacity=".55"><line x1="2" y1="30.7" x2="178" y2="30.7"/><line x1="2" y1="59.3" x2="178" y2="59.3"/></g>';
+    g+='<line x1="90" y1="0" x2="90" y2="90" stroke="#eef2f7" stroke-width="1.3"/>';
+    g+='<text x="45" y="-0.2" text-anchor="middle" fill="'+VIZ.s2+'" font-size="4" font-weight="800">'+esc(A.nome('home').toUpperCase().slice(0,22))+'</text>';
+    g+='<text x="135" y="-0.2" text-anchor="middle" fill="'+VIZ.s1+'" font-size="4" font-weight="800">'+esc(A.nome('away').toUpperCase().slice(0,22))+'</text>';
+    g+=sopra.sotto||'';
+    /* le traiettorie, sempre */
+    L.forEach(function(r){
+      if(!r.p1 || !r.p2) return;
+      var c=A.coloreEsito(r.o), f=!forti || forti(r), op=f ? (r.o==='#'?.7:.42) : .1;
+      g+='<line x1="'+r.p1[0]+'" y1="'+r.p1[1]+'" x2="'+r.p2[0]+'" y2="'+r.p2[1]+'" stroke="'+c+'" stroke-width="'+(r.o==='#'?.85:.6)+'" opacity="'+op+'"><title>'+esc(r.chi+' · '+r.combo+' '+r.o)+'</title></line>'+
+         '<circle cx="'+r.p2[0]+'" cy="'+r.p2[1]+'" r="1.2" fill="'+c+'" opacity="'+(f?.85:.15)+'"/>';
+    });
+    g+=sopra.sopra||'';
+    return g+'</svg>';
+  },
+
+  /* ---------- ZONE ---------- */
+  zone:function(L){
+    var self=this, R=Direzioni.R, sotto='', sopra='', tab=[];
+    ['home','away'].forEach(function(t){
+      var M=L.filter(function(r){ return r.t===t; }); if(!M.length) return;
+      var opp=t==='home'?'away':'home', per={}, fuori=[];
+      var senza=0;
+      M.forEach(function(r){ if(!r.p2){ senza++; return; } var z=self.zonaArrivo(r); if(z){ (per[z]=per[z]||[]).push(r); } else fuori.push(r); });
+      var dentro=M.length-fuori.length-senza, princ='', mx=0;
+      ['4','3','2','5','6','1'].forEach(function(z){ var n=(per[z]||[]).length; if(n>mx){ mx=n; princ=z; } });
+      ['4','3','2','5','6','1'].forEach(function(z){
+        var Z=per[z]||[], q=R[opp][z], n=Z.length, pc=M.length?Math.round(100*n/M.length):0, e=self.eff(Z);
+        var pp=n ? Math.round(100*self.punti(Z)/n) : null, cx=q[0]+q[2]/2, y=q[1];
+        sotto+='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+VIZ.s1+'" opacity="'+(n?(0.06+0.4*n/Math.max(1,mx)).toFixed(2):0)+'"/>';
+        if(!n) return;
+        var top=self.chiTira(Z, 2);
+        sopra+='<g class="av-z"><rect x="'+(cx-12.5)+'" y="'+(y+1.6)+'" width="25" height="'+(9.6+top.length*3.3)+'" rx="1.6" fill="#0b1220" opacity=".72"/>'+
+          '<text x="'+cx+'" y="'+(y+5.2)+'" text-anchor="middle" font-size="3.4" font-weight="800" fill="#fff">'+n+' · '+pc+'%</text>'+
+          '<text x="'+cx+'" y="'+(y+9)+'" text-anchor="middle" font-size="2.6" fill="#cbd5e1">pt '+pp+'% · <tspan fill="'+self.col(e)+'" font-weight="800">eff '+(e>0?'+':'')+e+'%</tspan></text>'+
+          top.map(function(p, i){ return '<text x="'+cx+'" y="'+(y+12.4+i*3.3)+'" text-anchor="middle" font-size="2.5" fill="#e2e8f0">'+esc(self.breve(p.nome))+' '+p.n+'</text>'; }).join('')+'</g>';
+        if(z===princ) sopra+='<rect x="'+(q[0]+.5)+'" y="'+(q[1]+.5)+'" width="'+(q[2]-1)+'" height="'+(q[3]-1)+'" fill="none" stroke="#ff6b1a" stroke-width="1.3" rx="1"/>'+
+          '<text x="'+(cx)+'" y="'+(q[1]+q[3]-1.8)+'" text-anchor="middle" font-size="2.4" font-weight="800" fill="#ff6b1a" letter-spacing=".2">ZONA PRINCIPALE</text>';
+        tab.push({t:t, z:z, n:n, pc:pc, pp:pp, e:e, top:top, princ:z===princ});
+      });
+      tab.push({t:t, fuori:fuori.length, tot:M.length, dentro:dentro, senza:senza});
+    });
+    var svg=this.campo(L, {sotto:sotto, sopra:sopra}, null, Analisi.lato==='home' ? this.taglio(84, 182) : (Analisi.lato==='away' ? this.taglio(-2, 96) : null));
+    /* la tabella: si legge anche sul telefono */
+    var h='<div class="tblwrap"><table class="tbl av-t"><thead><tr><th>Zona d\u2019arrivo</th><th class="n">Colpi</th><th class="n">%</th><th class="n">Punto %</th><th class="n">Eff.</th><th>Chi ci tira</th></tr></thead><tbody>';
+    var due=!Analisi.lato;
+    tab.forEach(function(r){
+      if(r.fuori!=null){
+        if(r.fuori) h+='<tr class="av-fuori"><td>'+(due?esc(Teams.breve(r.t,16))+' · ':'')+'fuori o in rete</td><td class="n">'+r.fuori+'</td><td class="n">'+Math.round(100*r.fuori/r.tot)+'%</td><td class="n">—</td><td class="n">—</td><td></td></tr>';
+        if(r.senza) h+='<tr class="av-fuori"><td>'+(due?esc(Teams.breve(r.t,16))+' · ':'')+'senza punto di caduta</td><td class="n">'+r.senza+'</td><td class="n">'+Math.round(100*r.senza/r.tot)+'%</td><td class="n">—</td><td class="n">—</td><td></td></tr>';
+        return;
+      }
+      h+='<tr'+(r.princ?' class="av-pr"':'')+'><td>'+(due?esc(Teams.breve(r.t,16))+' · ':'')+'zona '+r.z+(r.princ?' <span class="av-tag">principale</span>':'')+'<div class="av-chi">'+r.top.map(function(p){ return esc(p.nome)+' '+p.n; }).join(', ')+'</div></td><td class="n">'+r.n+'</td><td class="n">'+r.pc+'%</td><td class="n">'+r.pp+'%</td><td class="n" style="color:'+self.col(r.e)+';font-weight:800">'+(r.e>0?'+':'')+r.e+'%</td><td>'+r.top.map(function(p){ return esc(p.nome)+' '+p.n; }).join(', ')+'</td></tr>';
+    });
+    return svg+h+'</tbody></table></div>';
+  },
+
+  /* ---------- CONI ---------- */
+  coni:function(L){
+    var self=this, sotto='', sopra='', tab=[], scelta=[];
+    /* le zone di partenza con i loro attacchi */
+    var zps={}; L.forEach(function(r){ if(r.p1 && r.p2 && r.zp) (zps[r.t+'|'+r.zp]=zps[r.t+'|'+r.zp]||[]).push(r); });
+    var chiavi=Object.keys(zps).sort(function(a,b){ return zps[b].length-zps[a].length; });
+    if(this.zp && this.zp!=='tutte' && !chiavi.some(function(k){ return k.split('|')[1]===self.zp; })) this.zp='';
+    var zona=this.zp || (chiavi[0] ? chiavi[0].split('|')[1] : '');
+    var zone=[]; chiavi.forEach(function(k){ var z=k.split('|')[1]; if(zone.indexOf(z)<0) zone.push(z); });
+    var due=!Analisi.lato;
+    var pulsanti='<div class="av-f"><span class="av-l">Partenza</span><div class="chips">'+zone.map(function(z){
+      var n=0; chiavi.forEach(function(k){ if(k.split('|')[1]===z) n+=zps[k].length; });
+      return '<button type="button" class="chip chip-sm'+(zona===z?' on':'')+'" data-av="Partenza" data-v="'+esc(z)+'">zona '+esc(z)+' <span class="av-n">'+n+'</span></button>';
+    }).join('')+(zone.length>1?'<button type="button" class="chip chip-sm'+(zona==='tutte'?' on':'')+'" data-av="Partenza" data-v="tutte">Tutte</button>':'')+'</div></div>';
+    chiavi.forEach(function(k){
+      var t=k.split('|')[0], z=k.split('|')[1];
+      if(zona!=='tutte' && z!==zona) return;
+      var M=zps[k], solo=(zona!=='tutte');
+      /* il vertice: dove partono in media gli attacchi di quella zona */
+      var ox=0, oy=0; M.forEach(function(r){ ox+=r.p1[0]; oy+=r.p1[1]; }); ox/=M.length; oy/=M.length;
+      var dir=t==='home'?1:-1, fondo=t==='home'?178:2;
+      /* il ventaglio copre la meta' avversaria: angoli verso i suoi quattro spigoli */
+      var ang=function(x,y){ return Math.atan2(y-oy, (x-ox)*dir); };
+      var near=t==='home'?92:88;
+      var a0=Math.min(ang(near,2), ang(fondo,2)), a1=Math.max(ang(near,88), ang(fondo,88));
+      var K=self.NCONI, w=(a1-a0)/K, cono=[];
+      for(var i=0;i<K;i++) cono.push([]);
+      M.forEach(function(r){ var a=ang(r.p2[0], r.p2[1]); var i=Math.floor((a-a0)/w); i=Math.max(0, Math.min(K-1, i)); cono[i].push(r); });
+      var punta=function(a, lung){ return [ox+Math.cos(a)*lung*dir, oy+Math.sin(a)*lung]; };
+      var lunghezza=Math.abs(fondo-ox)+8;
+      /* i bordi dei coni, tratteggiati */
+      if(solo) for(var b=0;b<=K;b++){ var aa=a0+b*w, pb=punta(aa, lunghezza/Math.max(.35, Math.cos(aa))); pb[1]=Math.max(0, Math.min(90, pb[1]));
+        sotto+='<line x1="'+ox.toFixed(1)+'" y1="'+oy.toFixed(1)+'" x2="'+pb[0].toFixed(1)+'" y2="'+pb[1].toFixed(1)+'" stroke="#fff" stroke-width=".35" stroke-dasharray="1.6 1.4" opacity=".7"/>';
+        var pl=punta(a0+(b+.5)*w, lunghezza*.98/Math.max(.35, Math.cos(a0+(b+.5)*w))); if(b<K && pl[1]>3 && pl[1]<89) sotto+='<text x="'+pl[0].toFixed(1)+'" y="'+pl[1].toFixed(1)+'" font-size="3.4" font-weight="800" fill="#fff" opacity=".75" text-anchor="middle">'+(b+1)+'</text>'; }
+      /* il cono principale, il migliore e il peggiore */
+      var pieni=cono.map(function(c, i){ return {i:i, c:c, n:c.length, e:self.eff(c)}; }).filter(function(x){ return x.n; });
+      var princ=pieni.slice().sort(function(a,b){ return b.n-a.n; })[0];
+      var bastano=pieni.filter(function(x){ return x.n>=2; }); if(!bastano.length) bastano=pieni;
+      var mig=bastano.slice().sort(function(a,b){ return b.e-a.e || b.n-a.n; })[0], peg=bastano.slice().sort(function(a,b){ return a.e-b.e || b.n-a.n; })[0];
+      if(mig && peg && mig.i===peg.i) peg=null;
+      var mx=princ ? princ.n : 1;
+      pieni.forEach(function(x){
+        var mxp=0, myp=0; x.c.forEach(function(r){ mxp+=r.p2[0]; myp+=r.p2[1]; }); mxp/=x.n; myp/=x.n;
+        var stile = x===princ ? {c:'#ffd166', w:1.2+2.4*x.n/mx, d:''} : (mig && x.i===mig.i ? {c:'#22c55e', w:1+1.6*x.n/mx, d:''} : (peg && x.i===peg.i ? {c:'#ef4444', w:.9+1.2*x.n/mx, d:' stroke-dasharray="2.4 1.6"'} : {c:'#e2e8f0', w:.5+1.4*x.n/mx, d:''}));
+        if(x===princ && mig && x.i===mig.i){ stile.c='#22c55e'; stile.w+=.6; }
+        sopra+='<line x1="'+ox.toFixed(1)+'" y1="'+oy.toFixed(1)+'" x2="'+mxp.toFixed(1)+'" y2="'+myp.toFixed(1)+'" stroke="'+stile.c+'" stroke-width="'+stile.w.toFixed(2)+'" stroke-linecap="round"'+stile.d+'><title>cono '+(x.i+1)+': '+x.n+' colpi, eff '+x.e+'%</title></line>';
+        var tx=mxp+(t==='home'?1.5:-1.5), ty=Math.max(4, Math.min(84, myp-3)), anc=t==='home'?'start':'end';
+        if(tx>176) { tx=mxp-1.5; anc='end'; } if(tx<4){ tx=mxp+1.5; anc='start'; }
+        if(solo) sopra+='<g class="av-cl"><text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="2.9" font-weight="800" fill="#0b1220" stroke="#fff" stroke-width=".8" paint-order="stroke" text-anchor="'+anc+'">TOT '+x.n+'/'+M.length+'</text>'+
+          '<text x="'+tx.toFixed(1)+'" y="'+(ty+3).toFixed(1)+'" font-size="2.6" font-weight="700" fill="#0b1220" stroke="#fff" stroke-width=".7" paint-order="stroke" text-anchor="'+anc+'">PTS '+self.punti(x.c)+'</text>'+
+          '<text x="'+tx.toFixed(1)+'" y="'+(ty+6).toFixed(1)+'" font-size="2.6" font-weight="800" fill="'+self.col(x.e)+'" stroke="#fff" stroke-width=".7" paint-order="stroke" text-anchor="'+anc+'">EFF '+x.e+'%</text></g>';
+        tab.push({t:t, z:z, i:x.i+1, n:x.n, tot:M.length, pt:self.punti(x.c), e:x.e, top:self.chiTira(x.c, 2), princ:x===princ, mig:mig&&x.i===mig.i, peg:peg&&x.i===peg.i});
+      });
+      sopra+='<circle cx="'+ox.toFixed(1)+'" cy="'+oy.toFixed(1)+'" r="1.8" fill="#ff6b1a" stroke="#fff" stroke-width=".5"/>';
+      scelta.push({t:t, z:z, n:M.length});
+    });
+    var vbx=null;
+    if(Analisi.lato && scelta.length){ var xs=[]; L.forEach(function(r){ if(r.p1 && (zona==='tutte' || r.zp===zona)) xs.push(r.p1[0]); });
+      if(Analisi.lato==='home') vbx=this.taglio(Math.max(-16, Math.min.apply(null, xs)-8), 182); else vbx=this.taglio(-2, Math.min(196, Math.max.apply(null, xs)+8)); }
+    var svg=this.campo(L, {sotto:sotto, sopra:sopra}, zona==='tutte' ? null : function(r){ return r.zp===zona; }, vbx);
+    var leg='<div class="leg av-leg"><span><i style="background:#ffd166"></i>cono principale</span><span><i style="background:#22c55e"></i>efficienza più alta</span><span><i class="av-dash"></i>efficienza più bassa</span><span><i style="background:#ff6b1a;border-radius:50%"></i>partenza</span></div>';
+    var h='<div class="tblwrap"><table class="tbl av-t"><thead><tr><th>Cono</th><th class="n">Colpi</th><th class="n">%</th><th class="n">Punti</th><th class="n">Eff.</th><th>Chi ci tira</th></tr></thead><tbody>'+
+      tab.map(function(r){
+        var tag=(r.princ?' <span class="av-tag">principale</span>':'')+(r.mig?' <span class="av-tag av-ok">eff max</span>':'')+(r.peg?' <span class="av-tag av-ko">eff min</span>':'');
+        return '<tr'+(r.princ?' class="av-pr"':'')+'><td>'+(due?esc(Teams.breve(r.t,14))+' · ':'')+'da zona '+esc(r.z)+' · cono '+r.i+tag+'<div class="av-chi">'+r.top.map(function(p){ return esc(p.nome)+' '+p.n; }).join(', ')+'</div></td><td class="n">'+r.n+'</td><td class="n">'+Math.round(100*r.n/r.tot)+'%</td><td class="n">'+r.pt+'</td><td class="n" style="color:'+self.col(r.e)+';font-weight:800">'+(r.e>0?'+':'')+r.e+'%</td><td>'+r.top.map(function(p){ return esc(p.nome)+' '+p.n; }).join(', ')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+    return pulsanti+svg+leg+(tab.length?h:'');
+  },
+
+  html:function(){
+    var L=this.righe(), B=this.base(), senza=L.filter(function(r){ return !r.p1 || !r.p2; }).length;
+    var testa='<p class="hint av-som">'+Analisi.plurale(L.length,'attacchi')+' su '+B.length+' con questi filtri'+
+      (senza?' · '+senza+' senza traiettoria (rilevazione semplice) contano nei numeri ma non si vedono sul campo':'')+'.</p>';
+    if(!L.length) return testa+Analisi.vuoto('Nessun attacco con questi filtri.');
+    var corpo=this.vista==='coni' ? this.coni(L) : this.zone(L);
+    var leg='<div class="leg">'+[['#22c55e','punto'],['#ef4444','errore'],['#a855f7','murato'],['#64748b','positivo, esclamativo, negativo']].map(function(l){ return '<span><i style="background:'+l[0]+'"></i>'+l[1]+'</span>'; }).join('')+'</div>';
+    return testa+corpo+leg+'<p class="hint">'+(this.vista==='coni'
+      ? 'Ogni cono è una direzione dalla zona di partenza: TOT colpi in quella direzione sul totale della zona, PTS punti, EFF = (punti − errori − murati) / colpi. Lo spessore dice quanto si gioca.'
+      : 'In ogni zona: colpi e % sul totale, punto %, efficienza = (punti − errori − murati) / colpi, e chi ci tira di più. La zona principale è quella con più colpi.')+'</p>';
+  }
+};
+
 var Analisi = {
   set:0, chi:'', tipo:'attacco', lato:'home', schTeam:'away', inited:false,
   gruppo:'squadra',
@@ -13981,6 +14269,11 @@ var Analisi = {
         if(b){ Analisi.lato=b.dataset.l; Analisi.chi=''; Analisi.render(); }
       });
       $('#anChi').addEventListener('change', function(){ Analisi.chi=$('#anChi').value; Analisi.render(); });
+      /* traiettorie d'attacco: vista e filtri */
+      ['#anAv','#anTraj'].forEach(function(id){ var el=$(id); if(el) el.addEventListener('click', function(e){
+        var b=e.target.closest('[data-av]'); if(!b || b.disabled) return;
+        if(AttaccoVista.clic(b)) Analisi.disegnaTraj();
+      }); });
       Report.lega();
       $('#btnFiltri').addEventListener('click', function(){
         Analisi.filtriAperti=!Analisi.filtriAperti;
@@ -15068,6 +15361,11 @@ var Analisi = {
   },
 
   /* ---------- traiettorie ---------- */
+  /* 27 dicembre: solo il riquadro delle traiettorie, senza ridisegnare tutta l'analisi */
+  disegnaTraj:function(){
+    var c=$('#anAv'); if(c) c.innerHTML=(this.tipo==='attacco' && window.AttaccoVista) ? AttaccoVista.controlli() : '';
+    $('#anTraj').innerHTML=this.traiettorie();
+  },
   coloreEsito:function(o){
     if(o==='#') return '#22c55e';
     if(o==='=') return '#ef4444';
@@ -15096,6 +15394,7 @@ var Analisi = {
     return out;
   },
   traiettorie:function(){
+    if(this.tipo==='attacco' && window.AttaccoVista) return AttaccoVista.html();
     var self=this, righe=this.righeTraiettoria();
     var g='<svg viewBox="-16 -2 212 94" class="viz" role="img">';
     g+='<rect x="-16" y="-2" width="212" height="94" rx="3" fill="'+CampoStile.c().fondo+'"/>';
@@ -15219,7 +15518,7 @@ var Analisi = {
           return '<option value="'+esc(r.p.id)+'"'+(self.chi===r.p.id?' selected':'')+'>#'+
                  esc(r.p.number)+' '+esc(r.p.surname)+(self.lato?'':' · '+esc(self.nome(r.t)))+'</option>';
         }).join('');
-    $('#anTraj').innerHTML=this.traiettorie();
+    this.disegnaTraj();
 
     var s=null;
     if(Match.data && Match.data.sets){
@@ -25636,7 +25935,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.30.0';
+var APP_VER = '2.31.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -26886,6 +27185,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.31.0','27 dic 2026','Traiettorie d\'attacco divise per Zone o per Coni (come Data Volley), con la zona principale evidenziata. Nelle zone: colpi, %, punto %, efficienza e chi ci tira. Nei coni: TOT, PTS ed EFF per ogni direzione dalla zona di partenza, cono principale, efficienza più alta in verde e più bassa in rosso. Filtri: tipo d\'attacco, alzata da ricezione, difesa o free ball, voto del primo tocco, esito (punto, positivo, esclamativo, negativo, murato, errore) e rotazione.'],
   ['2.30.0','26 dic 2026','Tabellini PDF ristampati o salvati dal browser: ora si leggono anche quelli (prima solo gli originali di Click&Scout). Nomi letti male (\u201c?asmine\u201d) sistemati da soli con la rosa o con le partite già importate. Report PDF sull\'avversaria anche dai soli tabellini: partita per partita, chi attacca, chi servire, battuta e muro, testa a testa (in Stagione › Testa a testa); nel report della partita rilevata anche chiamate, ripetizioni, punti critici ed efficienza. La crescita di ogni atleta mese per mese, in allenamento e in gara. Soglie di valutazione diverse per ogni squadra (Impostazioni › Soglie).'],
   ['2.29.0','25 dic 2026','Cinque nuovi report. In Analisi: Distribuzione per chiamata (quanto si gioca e quanto rende ogni combinazione e ogni base del centro, su palla buona e sporca), Ripetizioni della palleggiatrice (dopo un punto, un errore o una murata torna sulla stessa attaccante?), Punti critici (dal 20 in poi: rally vinti, side-out, break point, attacco, chi decide, palle set) e L\'efficienza durante la partita (side-out, attacco e ricezione blocco per blocco). In Stagione: Testa a testa fra due squadre qualsiasi. Ritocchi: grafici che si adattano al telefono, barra in basso su una riga, barre della pagina atleta più strette.'],
   ['2.28.0','21 dic 2026','Stagione: una giocatrice non abbinata alla rosa non si ripete più a ogni partita; in trasferta l\'avversaria è quella giusta; side-out e break point dei tabellini Click&Scout contati sui punti (mai più oltre il 100%). Campionati divisi fra serie e categoria. L\'allenatore parte da Allenamento e passa a Gara dalla testata. L\'admin non carica, non modifica e non rileva tabellini. Nella pagina dell\'atleta, spiegazioni accanto ai numeri.'],
