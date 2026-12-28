@@ -225,6 +225,107 @@ body.rivedendo main{ padding-bottom:90px }
 @media (max-width:560px){ #rivFascia{ padding:7px 10px; font-size:12.5px; gap:8px } #rivFascia .rv-sub{ display:none } #rivFascia .rv-ico{ font-size:15px } }
 @media print{ #rivFascia{ display:none } }
 
+/* ---------- 2.34.0 ---------- */
+/* la barra di Gara · Rilevazione · Tabellino · Analisi: stessa larghezza su ogni scheda */
+.subp{ box-sizing:border-box; width:min(1072px, calc(100vw - 20px)); left:50%; transform:translateX(-50%) }
+.subp button{ flex:1 1 0; min-width:0 }
+main.wide > .subp, main > .subp{ margin-left:0; margin-right:0 }
+/* calendario dei campionati: logo e nome a sinistra */
+.fp-sq .fp-nome{ display:flex; align-items:center; gap:7px; justify-content:flex-start; text-align:left; min-width:0 }
+.fp-sq .fp-nome .so-st, .fp-sq .fp-nome .so-ini{ flex:0 0 auto; margin:0 }
+.vt-go, .vp-o{ display:inline-flex; align-items:center; gap:6px; text-align:left }
+/* fasi */
+.vt-fasi{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:-2px 0 12px }
+.vt-fasi .vf-t{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:4px }
+.vt-fasi .chip i{ font-style:normal; font-size:10.5px; opacity:.75; margin-left:4px }
+.vt-fasi .vf-att{ border-style:dashed }
+.vf-card h2{ margin:4px 0 10px }
+.vf-wait{ border:1px dashed rgba(251,146,60,.55); background:rgba(251,146,60,.08); border-radius:12px; padding:12px 14px }
+.vf-wait p{ margin:6px 0 0; line-height:1.45 }
+/* nuova partita guidata */
+.ng-pass{ display:flex; align-items:center; gap:9px; margin:0 0 8px; font-weight:750; font-size:15px }
+.ng-pass b{ display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:26px; padding:0 6px; border-radius:13px; background:#ff6b2c; color:#111; font-size:13px }
+.ng-l{ display:flex; flex-direction:column; gap:8px; margin-bottom:8px }
+.ng-g{ display:grid; grid-template-columns:64px minmax(0,1fr) 16px; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#172135; color:inherit; font:inherit; cursor:pointer; min-height:56px }
+.ng-g:hover, .ng-g:focus-visible{ border-color:#ff6b2c }
+.ng-q{ display:flex; flex-direction:column; line-height:1.2 } .ng-q b{ font-size:14px } .ng-q i{ font-style:normal; font-size:12px; color:var(--muted) }
+.ng-t{ display:flex; flex-direction:column; gap:2px; min-width:0 } .ng-t b{ display:flex; align-items:center; gap:6px; overflow-wrap:anywhere }
+.ng-v{ font-size:22px; color:var(--muted) }
+.ng-pr{ border-style:dashed; margin-top:4px }
+.ng-f{ display:grid; gap:12px } .ng-f input, .ng-f select{ width:100% }
+.ng-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.ng-cart{ display:flex; flex-direction:column; gap:3px; margin:12px 14px 0; padding:10px 12px; border-radius:10px; border:1px dashed rgba(251,146,60,.6); background:rgba(251,146,60,.08) }
+.ng-cart span{ font-size:13px; color:var(--muted) }
+/* formazione guidata */
+.fg-sis{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:8px }
+.fg-s{ display:flex; flex-direction:column; gap:3px; text-align:left; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:#172135; color:inherit; font:inherit; cursor:pointer }
+.fg-s b{ font-size:18px } .fg-ss{ font-weight:650; font-size:13px } .fg-sd{ font-size:12.5px; color:var(--muted); line-height:1.4 }
+.fg-s.on{ border-color:#ff6b2c; background:rgba(255,107,44,.1) }
+.fg-campo{ position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:24px 8px 8px; border-radius:12px; background:#3a2a12; border:1px solid rgba(217,119,6,.35) }
+.fg-rete{ position:absolute; left:8px; right:8px; top:6px; text-align:center; font-size:10px; font-weight:800; letter-spacing:.2em; color:var(--muted); border-bottom:2px solid rgba(255,255,255,.55); padding-bottom:2px }
+.fg-z{ display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; min-height:54px; padding:6px; border-radius:9px; border:1px solid var(--line); background:#111a2b; color:inherit; font:inherit; text-align:center }
+.fg-z i{ font-style:normal; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em }
+.fg-z b{ font-size:13px; overflow-wrap:anywhere }
+.fg-z.on{ border-color:#ff6b2c; box-shadow:0 0 0 2px rgba(255,107,44,.35) }
+.fg-z.ok b{ color:#fde68a }
+.fg-sc .fg-z{ cursor:pointer; min-height:64px } .fg-sc .fg-z:hover{ border-color:#ff6b2c } .fg-sc .fg-z b{ font-size:18px }
+.fg-l{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:7px; margin:0 0 8px }
+.fg-p{ display:grid; grid-template-columns:38px minmax(0,1fr); grid-template-rows:auto auto; column-gap:8px; align-items:center; text-align:left; padding:8px 10px; border-radius:11px; border:1px solid var(--line); background:#172135; color:inherit; font:inherit; cursor:pointer; min-height:52px }
+.fg-p b{ grid-row:span 2; font-size:20px; text-align:center } .fg-p span{ font-weight:650; overflow-wrap:anywhere } .fg-p i{ font-style:normal; font-size:11.5px; color:var(--muted) }
+.fg-p:hover, .fg-p:focus-visible{ border-color:#ff6b2c }
+/* programma dell'allenamento */
+.pa input, .pa textarea{ width:100% }
+.pa-at{ display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:6px }
+.pa-a{ display:flex; gap:7px; align-items:center; padding:7px 9px; border-radius:9px; border:1px solid rgba(34,197,94,.45); background:rgba(34,197,94,.1); color:inherit; font:inherit; cursor:pointer; text-align:left; min-height:40px }
+.pa-a b{ min-width:22px } .pa-a.no{ border-color:rgba(239,68,68,.45); background:rgba(239,68,68,.08); opacity:.7; text-decoration:line-through }
+#alPiano{ border-left:3px solid #ff6b2c }
+/* atleta: scegli il campionato */
+.mq-csel{ display:flex; gap:6px; overflow-x:auto; margin:0 0 12px; padding-bottom:2px; scrollbar-width:none }
+.mq-csel::-webkit-scrollbar{ display:none }
+.mq-csel button{ flex:0 0 auto; min-height:40px; padding:0 14px; border-radius:20px; border:1px solid var(--line); background:rgba(255,255,255,.05); color:inherit; font:inherit; font-weight:650; font-size:13.5px; cursor:pointer; white-space:nowrap }
+.mq-csel button.on{ background:#ff6b2c; border-color:#ff6b2c; color:#111 }
+/* tabellino */
+.tb-main{ display:flex; gap:4px; padding:4px; margin:0 0 12px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line) }
+.tb-main button{ flex:1 1 0; min-width:0; min-height:42px; border:0; border-radius:9px; background:transparent; color:inherit; font:inherit; font-size:14.5px; font-weight:700; opacity:.72; cursor:pointer }
+.tb-main button.on{ background:#ff6b2c; color:#111; opacity:1 }
+#btnTbRef, #btnTbGen, #btnTbDir, #btnTbSch, #btnTbStampa, #btnTbPdf, #btnTbCsv{ display:none !important }
+@media screen{
+  section[data-tbm="referto"] > .card:not(#tbRefCard):not(#tbSetsCard){ display:none }
+  section[data-tbm="referto"] #tbSetsCard{ display:block }
+  section[data-tbm="statistiche"] #tbRefCard, section[data-tbm="statistiche"] #tbExp{ display:none }
+  section[data-tbm="esporta"] > .card:not(#tbExp){ display:none }
+  section[data-tbm="referto"] #tbExp{ display:none }
+}
+.tb-ex{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:10px }
+.tb-exi{ display:flex; flex-direction:column; gap:6px; padding:12px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03) }
+.tb-exi .btn{ margin-top:auto; align-self:flex-start }
+@media print{
+  body.solosch main > *:not(section[data-view="tabellino"]){ display:none !important }
+  body.solosch section[data-view="tabellino"] > :not(#tbSchCard){ display:none !important }
+  body.solosch #tbSchCard{ display:block !important }
+  body.solosch #tbSchCard > h2, body.solosch #tbSchCard > .sub{ display:none !important }
+}
+/* analisi */
+.an-bar{ display:flex; flex-wrap:wrap; gap:10px 16px; align-items:flex-end; margin:0 0 10px }
+.an-f{ display:flex; flex-direction:column; gap:4px; min-width:0 }
+.an-f > i{ font-style:normal; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.an-f select{ min-height:38px; min-width:110px }
+.an-fg select{ min-width:190px; max-width:100% }
+.an-f .chips{ margin:0 }
+#anbSet #anSet{ margin:0 }
+#anLato, #anChi{ display:none !important }
+.duo.uno{ grid-template-columns:1fr !important }
+.an-tb td.n, .an-tb th.n{ text-align:right }
+.an-tb tr.tot td{ border-top:1px solid var(--line); font-weight:700 }
+@media (max-width:600px){
+  .an-bar{ gap:8px 10px } .an-fg{ flex:1 1 100% } .an-fg select{ width:100% }
+  .tb-main button{ font-size:13px }
+}
+
+html.palestra .ng-g, html.palestra .fg-s, html.palestra .fg-p, html.palestra .fg-z{ background:#fff; color:#0f172a }
+.an-st{ margin-left:auto; align-self:flex-end }
+@media (max-width:600px){ .an-st{ margin-left:0 } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -5053,6 +5154,47 @@ window.VSSplash=function(nome, forza, sesso){
         </div>
       </div>
 
+      <!-- 28 dicembre: i dati della gara vengono prima della formazione del primo set -->
+      <details class="sheet acc" id="gaDatiBox">
+        <summary style="padding:14px">Dati della gara <span class="count" id="gaDatiSub">da compilare</span></summary>
+        <div class="body" style="padding-top:0">
+          <p class="sub" style="margin:0 0 12px">Servono al report, all’archivio di stagione
+            e a ritrovare questa partita fra sei mesi.</p>
+          <div class="inline">
+            <div><label for="gaNum">Numero incontro</label>
+              <input id="gaNum" autocomplete="off" placeholder="2104"></div>
+            <div style="grid-column:span 2"><label for="gaCamp">Campionato</label>
+              <input id="gaCamp" autocomplete="off" placeholder="Si scrive da solo dal calendario"></div>
+            <div><label for="gaGior">Giornata</label>
+              <input id="gaGior" autocomplete="off" placeholder="7ª di andata"></div>
+            <div><label for="gaData">Data e ora</label>
+              <input id="gaData" type="datetime-local"></div>
+            <div><label for="gaLuogo">Impianto</label>
+              <input id="gaLuogo" autocomplete="off" placeholder="PalaAssi"></div>
+            <div><label for="gaCitta">Città</label>
+              <input id="gaCitta" autocomplete="off" placeholder="Trani"></div>
+            <div><label for="gaFase">Fase</label>
+              <input id="gaFase" autocomplete="off" placeholder="Regular season"></div>
+            <div><label for="gaArb1">Primo arbitro</label><input id="gaArb1" autocomplete="off"></div>
+            <div><label for="gaArb2">Secondo arbitro</label><input id="gaArb2" autocomplete="off"></div>
+            <div><label for="gaSpett">Spettatori</label>
+              <input id="gaSpett" type="number" inputmode="numeric" min="0" placeholder="120"></div>
+            <div><label for="gaAllH" id="lbAllH">Allenatore casa</label>
+              <input id="gaAllH" autocomplete="off"></div>
+            <div><label for="gaAssH" id="lbAssH">Assistente casa</label>
+              <input id="gaAssH" autocomplete="off"></div>
+            <div></div>
+            <div><label for="gaAllA" id="lbAllA">Allenatore ospite</label>
+              <input id="gaAllA" autocomplete="off"></div>
+            <div><label for="gaAssA" id="lbAssA">Assistente ospite</label>
+              <input id="gaAssA" autocomplete="off"></div>
+            <div></div>
+            <div style="grid-column:span 3"><label for="gaNote">Note</label>
+              <input id="gaNote" autocomplete="off" placeholder="Campo scivoloso, rete bassa…"></div>
+          </div>
+        </div>
+      </details>
+
       <!-- Inizio set: la formazione e' un campo, non sei tendine in fila. -->
       <div class="sheet hide" id="setStart">
         <div class="shead">
@@ -5274,47 +5416,7 @@ window.VSSplash=function(nome, forza, sesso){
         </div>
       </div>
 
-      <!-- I dati di gara servono al report e all'archivio, non alla panchina:
-           stanno in fondo, chiusi. -->
-      <details class="sheet acc" id="gaDatiBox">
-        <summary style="padding:14px">Dati della gara <span class="count" id="gaDatiSub">da compilare</span></summary>
-        <div class="body" style="padding-top:0">
-          <p class="sub" style="margin:0 0 12px">Servono al report, all’archivio di stagione
-            e a ritrovare questa partita fra sei mesi.</p>
-          <div class="inline">
-            <div><label for="gaNum">Numero incontro</label>
-              <input id="gaNum" autocomplete="off" placeholder="2104"></div>
-            <div style="grid-column:span 2"><label for="gaCamp">Campionato</label>
-              <input id="gaCamp" autocomplete="off" placeholder="Serie C femminile girone B"></div>
-            <div><label for="gaGior">Giornata</label>
-              <input id="gaGior" autocomplete="off" placeholder="7ª di andata"></div>
-            <div><label for="gaData">Data e ora</label>
-              <input id="gaData" type="datetime-local"></div>
-            <div><label for="gaLuogo">Impianto</label>
-              <input id="gaLuogo" autocomplete="off" placeholder="PalaAssi"></div>
-            <div><label for="gaCitta">Città</label>
-              <input id="gaCitta" autocomplete="off" placeholder="Trani"></div>
-            <div><label for="gaFase">Fase</label>
-              <input id="gaFase" autocomplete="off" placeholder="Regular season"></div>
-            <div><label for="gaArb1">Primo arbitro</label><input id="gaArb1" autocomplete="off"></div>
-            <div><label for="gaArb2">Secondo arbitro</label><input id="gaArb2" autocomplete="off"></div>
-            <div><label for="gaSpett">Spettatori</label>
-              <input id="gaSpett" type="number" inputmode="numeric" min="0" placeholder="120"></div>
-            <div><label for="gaAllH" id="lbAllH">Allenatore casa</label>
-              <input id="gaAllH" autocomplete="off"></div>
-            <div><label for="gaAssH" id="lbAssH">Assistente casa</label>
-              <input id="gaAssH" autocomplete="off"></div>
-            <div></div>
-            <div><label for="gaAllA" id="lbAllA">Allenatore ospite</label>
-              <input id="gaAllA" autocomplete="off"></div>
-            <div><label for="gaAssA" id="lbAssA">Assistente ospite</label>
-              <input id="gaAssA" autocomplete="off"></div>
-            <div></div>
-            <div style="grid-column:span 3"><label for="gaNote">Note</label>
-              <input id="gaNote" autocomplete="off" placeholder="Campo scivoloso, rete bassa…"></div>
-          </div>
-        </div>
-      </details>
+
     </section>
 
 
@@ -5830,6 +5932,7 @@ window.VSSplash=function(nome, forza, sesso){
     </section>
 
     <section data-view="allenamento" class="hide">
+      <div class="card hide" id="alPiano"></div>
       <div class="card al-seduta">
         <div class="inline">
           <div><label for="alData">Data della seduta</label><input id="alData" type="date"></div>
@@ -5856,8 +5959,15 @@ window.VSSplash=function(nome, forza, sesso){
       <div class="card"><div class="row" style="align-items:center;gap:8px;margin-bottom:8px"><h2 style="margin:0;flex:1">Questa seduta</h2>
         <button class="btn btn-sm btn-ghost" id="alAvvisa" type="button" title="Le atlete rilevate ricevono sul telefono l’avviso che le loro rilevazioni sono pronte">📣 Avvisa le atlete</button>
         <button class="btn btn-sm btn-ghost" id="alReport" type="button">📄 Report PDF</button></div><div id="alRiep"></div></div>
-      <div class="card ca-card"><h2>Calendario degli allenamenti</h2><div id="calBox"></div></div>
       <div class="card"><h2>Sedute</h2><div id="alStorico"></div></div>
+    </section>
+
+    <!-- 28 dicembre: il calendario degli allenamenti, separato da dove si rileva la seduta -->
+    <section data-view="calall" class="hide">
+      <div class="card ca-card"><h2>Calendario allenamenti</h2>
+        <p class="sub">Settimana tipo, allenamenti spostati o in più, e per ogni allenamento il programma della seduta e chi ci sarà.
+          In <b>Allenamento</b> trovi il programma di oggi in cima.</p>
+        <div id="calBox"></div></div>
     </section>
 
     <section data-view="storicoall" class="hide">
@@ -8429,7 +8539,7 @@ var Match = {
              String.fromCharCode(65+Math.floor(Math.random()*26))+
              String(Math.floor(Math.random()*90)+10);
     if(pre) prop=pre.code;
-    chiedi('Codice della nuova gara\n\n'+
+    (pre && pre.auto ? function(t, v, f){ f(v); } : chiedi)('Codice della nuova gara\n\n'+
       'Serve a tenere separate le partite sul foglio Google: deve essere diverso '+
       'da quello di prima e uguale per tutti i dispositivi di questa partita.', prop, function(code){
 
@@ -8446,8 +8556,9 @@ var Match = {
     if(window.Idb){ Idb.svuotaSessione('azioni', sesVecchia); Idb.svuotaSessione('rally', sesVecchia); }
     this.serveFirst='home'; this.rallyCorrente='';
     var g=Store.get('vsp.gara.v1', {})||{};
-    Store.set('vsp.gara.v1', Object.assign({gaCamp:g.gaCamp||'', gaGior:'', gaData:'', gaOra:'',
-      gaLuogo:g.gaLuogo||'', gaFase:g.gaFase||'', gaArb1:'', gaArb2:'', gaSpett:'', gaNote:'', gaNum:''}, pre ? pre.gara : {}));
+    /* 28 dicembre: niente campionato o impianto della gara di prima (sembrava sempre Serie C) */
+    Store.set('vsp.gara.v1', Object.assign({gaCamp:'', gaGior:'', gaData:'', gaOra:'',
+      gaLuogo:'', gaFase:'', gaArb1:'', gaArb2:'', gaSpett:'', gaNote:'', gaNum:''}, pre ? pre.gara : {}));
     if(pre) this.squadreDa(pre);
     this.caricaDati && this.caricaDati();
 
@@ -19872,10 +19983,10 @@ var INCARICHI = [
    schede:['admin','squadre','impostazioni']},
 
   {k:'allenatore', riga:'Le sue squadre', ico:'panchina', nome:'Allenatore', breve:'le sue squadre',
-   desc:'Le sue squadre: rose, formazioni, calendario, sedute, misure e obiettivi delle atlete, '+
-        'analisi e piano gara. In gara siede in panchina e, se non c’è il match analyst, tiene il punteggio.',
-   p:['punteggio','cambi','formazioni','rose','gara','archivia','allena','calendario'],
-   schede:['squadre','gara','rilevazione','panchina','tabellino','analisi','stagione','allenamento','storicoall','atlete','impostazioni']},
+   desc:'Le sue squadre: rose, calendario e programma degli allenamenti, sedute, misure e obiettivi delle atlete, '+
+        'analisi e piano gara. In gara siede in panchina e legge i numeri: la partita la prepara e la rileva il match analyst.',
+   p:['punteggio','cambi','formazioni','rose','archivia','allena','calendario'],
+   schede:['squadre','panchina','analisi','stagione','tabellino','allenamento','calall','storicoall','atlete','impostazioni']},
 
   /* Uno scout solo. Quali squadre scrive lo sceglie all'accesso e lo
      puo' cambiare in Gara: e' una condizione della serata, non un
@@ -21101,7 +21212,7 @@ var Nav = {
   /** la barra dentro la Partita */
   sotto:function(){
     var bar=document.getElementById('subPartita'); if(!bar) return;
-    var P=this.partitaDi(), v=App.view, dentro=P.length>1 && P.indexOf(v)>=0;
+    var P=this.partitaDi(), v=App.view, dentro=P.length>1 && (P.indexOf('gara')>=0 || P.indexOf('rilevazione')>=0) && P.indexOf(v)>=0;
     bar.classList.toggle('hide', !dentro);
     if(!dentro) return;
     this.ultimaP=v;
@@ -21114,14 +21225,15 @@ var Nav = {
     var ordine=tabsPerMe();                 /* già nell'ordine dell'incarico */
     if(!this.CORTO) this.CORTO={storicoall:'Storico', campionati:'Campionati', impostazioni:'Opzioni'};
     var m={}; ordine.forEach(function(t){ m[t[0]]=t[1]; });
-    var P=this.PARTITA.filter(function(k){ return m[k]; }), uniti=P.length>1;
+    var P=this.PARTITA.filter(function(k){ return m[k]; }), uniti=P.length>1 && (P.indexOf('gara')>=0 || P.indexOf('rilevazione')>=0);
     var lavoro=[], servizio=[];
     ordine.forEach(function(t){
       if(uniti && P.indexOf(t[0])>=0){ if(lavoro.indexOf('__partita')<0) lavoro.push('__partita'); return; }
       (self.SERVIZIO.indexOf(t[0])>=0 ? servizio : lavoro).push(t[0]);
     });
-    var inBarra=lavoro.slice(0, this.IN_BARRA);
-    var sotto  =lavoro.slice(this.IN_BARRA).concat(servizio);
+    var nB=uniti ? this.IN_BARRA : this.IN_BARRA+1;
+    var inBarra=lavoro.slice(0, nB);
+    var sotto  =lavoro.slice(nB).concat(servizio);
     var out=inBarra.map(function(k){
       if(k==='__partita') return {k:'__partita', et:'Partita', ico:self.ICO.gara, on:P.indexOf(v)>=0, gruppo:P};
       return {k:k, et:(self.CORTO[k]||m[k]), ico:self.ICO[k]||self.ICO.piu, on:(v===k)};
@@ -21296,7 +21408,7 @@ var NOMI_SCHEDE = [
   ['panchina','Panchina'], ['tabellino','Tabellino'], ['analisi','Analisi'],
   ['stagione','Stagione'], ['admin','Amministrazione'],
   ['staff','Staff e dispositivi'], ['impostazioni','Impostazioni'],
-  ['allenamento','Allenamento'], ['storicoall','Storico allenamenti'], ['atlete','Atlete']
+  ['allenamento','Allenamento'], ['calall','Calendario allenamenti'], ['storicoall','Storico allenamenti'], ['atlete','Atlete']
 ];
 
 function tabsPerMe(){
@@ -25100,20 +25212,24 @@ var Vetrina = {
     var self=this, L=this.campVisibili();
     /* nessun campionato scelto: quello con la mia squadra, o il primo */
     if(this.camp!=='_altre' && (!Fipav.trova(this.camp) || !L.some(function(c){ return c.id===self.camp; }))){
-      var m=L.filter(function(c){ return c.mia; })[0]||L[0];
+      var m=L.filter(function(c){ return c.mia && !c.padre; })[0]||L.filter(function(c){ return !c.padre; })[0];
       this.camp = m ? m.id : '_altre';
     }
-    this.nC=L.length;
+    /* 28 dicembre: le fasi successive (ottavi, quarti...) stanno dentro il loro campionato */
+    var Lp=L.filter(function(c){ return !c.padre; });
+    this.nC=Lp.length;
     var puo=Ruoli.puo('anagrafica');
-    var altre=DbTeams.list().some(function(t){ return !self.legataIn(t); });
-    var ordL=this.ordina(L), gr='';
-    $('#sqCamp').innerHTML=ordL.map(function(c){
+    var cur=Fipav.trova(this.camp), sel=cur ? (cur.padre||cur.id) : this.camp;
+    var ordL=this.ordina(Lp), gr='';
+    $('#sqCamp').innerHTML=
+      '<span class="sq-gruppo" role="presentation">Tutte le società</span><button class="chip'+(this.camp==='_altre'?' on':'')+'" data-sqc="_altre" role="tab" aria-selected="'+(this.camp==='_altre')+'" type="button" title="Tutte le squadre, per società e campionato">Società e squadre</button>'+
+      ordL.map(function(c){
       var tp=self.tipoCamp(c.nome), tit='';
       if(tp!==gr){ gr=tp; tit='<span class="sq-gruppo" role="presentation">'+(tp==='serie'?'Campionati di serie':'Campionati di categoria')+'</span>'; }
-      return tit+'<button class="chip'+(self.camp===c.id?' on':'')+'" data-sqc="'+esc(c.id)+'" role="tab" aria-selected="'+(self.camp===c.id)+'" type="button" title="'+esc(c.nome)+'">'+esc(self.breve(c.nome))+'</button>'; }).join('')+
-      (L.length ? '<span class="sq-gruppo" role="presentation">Tutte le società</span>' : '')+('<button class="chip'+(this.camp==='_altre'?' on':'')+'" data-sqc="_altre" role="tab" aria-selected="'+(this.camp==='_altre')+'" type="button" title="Tutte le squadre, per società e campionato">Società e squadre</button>')+
+      return tit+'<button class="chip'+(sel===c.id?' on':'')+'" data-sqc="'+esc(c.id)+'" role="tab" aria-selected="'+(sel===c.id)+'" type="button" title="'+esc(c.nome)+'">'+esc(self.breve(c.nome))+'</button>'; }).join('')+
       (puo ? '<button class="chip sq-piu" data-sqc="+" type="button">+ Campionato</button>' : '');
   },
+
   render:function(){
     var puo=Ruoli.puo('rose');
     var sec=document.querySelector('section[data-view="squadre"]');
@@ -26324,7 +26440,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.33.0';
+var APP_VER = '2.34.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27574,6 +27690,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.34.0','28 dic 2026','Nuova partita guidata: si sceglie dal calendario dei campionati con tutti i dati già scritti, oppure si scrive una gara provvisoria che si collega da sola quando esce in calendario. I dati della gara vengono prima della formazione. Formazione guidata: sistema di gioco (5-1, 4-2, 6-2, 6-0, con la spiegazione), palleggiatrice e sua zona, poi per ogni posto solo chi fa quel ruolo, libero facoltativo; “Come il set prima” e “Come l\u2019ultima volta contro questa squadra”. Fasi successive dentro il campionato (territoriale, ottavi, quarti, semifinali…) con il link del comitato, “in attesa” finché non esce. Tabellino in tre parti: Referto, Statistiche, Stampa ed esporta. Analisi in sette domande con una barra di filtri sola (squadra, set, rotazione, giocatrice), più Ricezione, Difesa e Direzioni per rotazione. Calendario allenamenti in una scheda sua, con il programma di ogni seduta e le presenze previste. Oggi più pulita; l\u2019allenatore in Gara vede Panchina, Analisi e Stagione; l\u2019atleta sceglie il campionato in alto. Le schede di Partita non cambiano più larghezza.'],
   ['2.33.0','27 dic 2026','I file DataVolley / Click&Scout (.dvw) entrano come partite complete: ogni tocco con voto, zone e coordinate, rotazioni, punteggio punto per punto e cambi. Vanno in Archivio con il pulsante \u201cRivedi in Analisi\u201d: traiettorie, zone, coni e tutti i filtri, anche rotazione, provenienza dell\u2019alzata e voto del primo tocco. Si caricano da Stagione \u203a Carica tabellino PDF o DataVolley, o da Importa file.'],
   ['2.32.0','27 dic 2026','Rivedi in Analisi le partite già finite: in Stagione › Archivio ogni gara rilevata ha il pulsante “Rivedi in Analisi”, con traiettorie, zone, coni e tutti i filtri. Le azioni ora si conservano sul dispositivo quando la gara si archivia o se ne comincia un\u2019altra; per le partite di prima si scaricano dal foglio Google con il codice della gara. Mentre rivedi, la partita in corso non si tocca.'],
   ['2.31.0','27 dic 2026','Traiettorie d\'attacco divise per Zone o per Coni (come Data Volley), con la zona principale evidenziata. Nelle zone: colpi, %, punto %, efficienza e chi ci tira. Nei coni: TOT, PTS ed EFF per ogni direzione dalla zona di partenza, cono principale, efficienza più alta in verde e più bassa in rosso. Filtri: tipo d\'attacco, alzata da ricezione, difesa o free ball, voto del primo tocco, esito (punto, positivo, esclamativo, negativo, murato, errore) e rotazione.'],
@@ -28609,7 +28726,7 @@ var Oggi = {
     var out=[];
     (window.Fipav ? Vetrina.campVisibili() : []).forEach(function(c){
       if(!Vetrina.mia(c)) return;
-      try{ Vetrina.daFare(c).forEach(function(x){ if(x.k!=='agg') out.push({c:c, x:x}); }); }catch(e){}
+      try{ Vetrina.daFare(c).forEach(function(x){ if(x.k!=='agg' && (x.k!=='tabg' || Ruoli.puo('gara'))) out.push({c:c, x:x}); }); }catch(e){}
     });
     return out;
   },
@@ -28643,7 +28760,8 @@ var Oggi = {
         (map?'<a class="mq-bt" href="'+esc(map)+'" target="_blank" rel="noopener">Come arrivo</a>':'')+'</div></div>';
     }
     /* allenamento di oggi */
-    if(Ruoli.puo('allena') || area==='allenamento'){
+    /* 28 dicembre: in Gara l'allenamento di oggi non serve */
+    if(area==='allenamento' || (!Area.usa() && Ruoli.puo('allena'))){
       var S=Allena.list().filter(function(x){ return x.data===oggiLocale(); });
       var tocchi=S.reduce(function(a,x){ return a+(x.tocchi||[]).length; },0);
       var CO=CalAll.oggi();
@@ -28669,15 +28787,16 @@ var Oggi = {
     if(A.length) h+='<div class="mq-card"><div class="mq-hd"><b>Avvisi</b><button type="button" class="mq-link" data-ogavvisi="1">Tutti →</button></div>'+
       A.slice(0,2).map(function(a){ return '<span><b>'+esc(a.titolo)+'</b><br><span class="mq-sub">'+esc(a.testo||'')+'</span></span>'; }).join('')+'</div>';
     /* le scorciatoie del proprio mestiere */
+    /* 28 dicembre: le scorciatoie ripetevano la barra delle schede: restano solo all'Admin */
     var T=tabsPerMe().filter(function(t){ return t[0]!=='home'; });
-    h+='<div class="og-sc">'+T.map(function(t){
+    if(ruolo==='admin') h+='<div class="og-sc">'+T.map(function(t){
       return '<button type="button" data-ogvai="'+t[0]+'"><span class="ic" aria-hidden="true">'+(Nav.ICO[t[0]]||Nav.ICO.piu)+'</span><b>'+esc(t[0]==='squadre'?'Campionati':t[1])+'</b></button>';
     }).join('')+
     (Ruoli.puo('allena') && area==='gara' ? '<button type="button" data-ogall="1"><span class="ic" aria-hidden="true">'+Nav.ICO.allenamento+'</span><b>Allenamento</b></button>' : '')+
     (area==='allenamento' && Ruoli.schedeDi(ruolo) && Ruoli.schedeDi(ruolo).some(function(k){ return Area.ALL.indexOf(k)<0; }) ? '<button type="button" data-oggara="1"><span class="ic" aria-hidden="true">'+Nav.ICO.gara+'</span><b>Gara</b></button>' : '')+
     '</div>';
     /* palestra (non serve all'Admin: non va in palestra) */
-    if(Area.usa()) h+='<div class="mq-card og-pal"><div class="mq-hd"><b>Modalità palestra</b><button type="button" class="mq-bt'+(Cfg.palestra?' pri':'')+'" data-ogpal="1" aria-pressed="'+!!Cfg.palestra+'">'+(Cfg.palestra?'Attiva':'Spenta')+'</button></div>'+
+    if(false) h+='<div class="mq-card og-pal"><div class="mq-hd"><b>Modalità palestra</b><button type="button" class="mq-bt'+(Cfg.palestra?' pri':'')+'" data-ogpal="1" aria-pressed="'+!!Cfg.palestra+'">'+(Cfg.palestra?'Attiva':'Spenta')+'</button></div>'+
       '<span class="mq-sub">Pulsanti e scritte più grandi, contrasto più forte: per la panchina e la luce della palestra.</span></div>';
     return '<div class="mq og">'+h+'</div>';
   },
@@ -29004,7 +29123,7 @@ var Atlete = {
 /* ---------- Gara o Allenamento, all'ingresso ---------- */
 var Area = {
   /** le schede che vivono nell'area Allenamento */
-  ALL:['allenamento','storicoall','atlete','admin','impostazioni'],
+  ALL:['allenamento','calall','storicoall','atlete','admin','impostazioni'],
   /** 14 dicembre: Gara e Allenamento servono a chi ci lavora (Allenatore,
    *  Match analyst). L'Admin non ha aree; l'atleta sta in Allenamento. */
   usa:function(){ return Ruoli.mio()==='allenatore'; },
@@ -29021,7 +29140,7 @@ var Area = {
     if(!this.usa() && Ruoli.mio()!=='atleta') return true;
     var a=this.di();
     if(a==='allenamento') return this.ALL.indexOf(v)>=0;
-    return v!=='allenamento' && v!=='atlete' && v!=='storicoall';
+    return v!=='allenamento' && v!=='atlete' && v!=='storicoall' && v!=='calall';
   },
   /* 10 dicembre: passando a Gara o ad Allenamento, una schermata di
      caricamento (solo per chi puo' scegliere: l'atleta no) */
@@ -33710,6 +33829,813 @@ var Versione = {
     window.addEventListener('online', function(){ self.controlla(); });
   }
 };
+/* =========================================================
+   28 dicembre — 2.34.0
+   Pulizia delle schede, nuova partita guidata (dal calendario o
+   provvisoria), formazione guidata con il sistema di gioco, fasi
+   successive dei campionati, Tabellino e Analisi riprogettati,
+   calendario degli allenamenti in una scheda sua.
+   ========================================================= */
+
+/* ---------- la categoria dal nome del campionato ---------- */
+function livelloDa(nome){
+  var t=' '+String(nome||'').toLowerCase()+' ';
+  if(/under|\bu\s?1\d\b|\bu\s?2\d\b|giovan|minivolley/.test(t)) return 'G';
+  if(/serie\s*a\d?\b/.test(t)) return 'A';
+  if(/serie\s*b\d?\b/.test(t)) return 'B';
+  if(/serie\s*c\b/.test(t)) return 'C';
+  if(/serie\s*d\b|divisione/.test(t)) return 'D';
+  return '';
+}
+
+/* =========================================================
+   NUOVA PARTITA GUIDATA
+   Due strade: una gara del calendario dei campionati (i dati ci sono
+   gia' tutti) oppure una gara che nel calendario non c'e' ancora
+   (provvisoria). La provvisoria si collega da sola alla gara del
+   calendario quando il comitato la pubblica.
+   ========================================================= */
+var NuovaGara = {
+  K:'vsp.provvisorie.v1',
+  list:function(){ return Store.get(this.K, [])||[]; },
+  save:function(L){ Store.set(this.K, L); },
+  /** le gare delle mie squadre, dalla piu' vicina; anche quelle di pochi giorni fa */
+  gare:function(){
+    var out=[], oggi=oggiLocale(), da=CalAll.piu(oggi,-4), a=CalAll.piu(oggi,30);
+    (window.Vetrina ? Vetrina.campVisibili() : []).forEach(function(c){
+      if(!c.mia) return;
+      (c.gare||[]).forEach(function(g){
+        if(!g.data || g.data<da || g.data>a) return;
+        var lato=Fipav.lato(c, g); if(!lato) return;
+        if(g.sh!=null && (g.sh>=3 || g.sa>=3) && Fipav.rilevata(c, g)) return;
+        out.push({c:c, g:g, lato:lato});
+      });
+    });
+    return out.sort(function(p,q){
+      var dp=Math.abs(new Date(p.g.data)-new Date(oggi)), dq=Math.abs(new Date(q.g.data)-new Date(oggi));
+      var fp=p.g.data>=oggi?0:1, fq=q.g.data>=oggi?0:1;
+      return (fp-fq) || (dp-dq) || String(p.g.ora||'').localeCompare(String(q.g.ora||''));
+    });
+  },
+  nomeCamp:function(c){
+    var p=c.padre ? Fipav.trova(c.padre) : null;
+    return (p ? Vetrina.breve(p.nome)+' · '+(c.fase||'') : Vetrina.breve(c.nome));
+  },
+  apri:function(){
+    if(!Ruoli.puo('gara')) return nego('gara');
+    var self=this, G=this.gare().slice(0,8), oggi=oggiLocale();
+    var h='<div class="ng"><p class="ng-pass"><b>1</b> Quale partita rilevi?</p>';
+    if(G.length){
+      h+='<p class="sub" style="margin:0 0 8px">Dal calendario dei campionati: squadre, campionato, giornata, data, impianto e arbitri sono già scritti.</p><div class="ng-l">'+
+        G.map(function(x, i){
+          var g=x.g, avv=x.lato==='home'?g.ospite:g.casa, quando=g.data===oggi?'oggi':(g.data===CalAll.piu(oggi,1)?'domani':CalAll.bello(g.data));
+          return '<button type="button" class="ng-g" data-ngg="'+i+'"><span class="ng-q"><b>'+esc(quando)+'</b>'+(g.ora?'<i>'+esc(g.ora)+'</i>':'')+'</span>'+
+            '<span class="ng-t"><b>'+Societa.stemmaSq(avv, x.c, 22, true)+esc(avv)+'</b><span class="mq-sub">'+(x.lato==='home'?'in casa':'in trasferta')+' · '+esc(self.nomeCamp(x.c))+(g.g?' · '+esc(g.g)+'ª giornata':'')+'</span></span><span class="ng-v" aria-hidden="true">›</span></button>';
+        }).join('')+'</div>';
+    } else {
+      h+='<p class="empty" style="margin:0 0 8px">Nel calendario non ci sono gare delle tue squadre nei prossimi giorni. Se la partita non è ancora uscita, scrivila qui sotto: si collega da sola quando arriva in calendario.</p>';
+    }
+    h+='<button type="button" class="ng-g ng-pr" data-ngprov="1"><span class="ng-q"><b>＋</b></span><span class="ng-t"><b>Una partita che non è in calendario</b><span class="mq-sub">Amichevole, torneo, recupero o gara non ancora pubblicata: la scrivi tu, si corregge dopo</span></span><span class="ng-v" aria-hidden="true">›</span></button></div>';
+    Modale.apri('Nuova partita', h);
+    var box=document.querySelector('#modale .ng');
+    box.addEventListener('click', function(e){
+      var b=e.target.closest('[data-ngg]');
+      if(b){ var x=G[+b.dataset.ngg]; Modale.chiudi(); Fipav.rileva(x.c, x.g); return; }
+      if(e.target.closest('[data-ngprov]')) self.provvisoria();
+    });
+  },
+  /** le mie squadre (con la rosa) per il primo campo della provvisoria */
+  mie:function(){
+    var L=DbTeams.list().filter(function(t){ return (!window.MieSquadre || MieSquadre.mia(t)); });
+    if(Ruoli.mio()==='allenatore' && Ruoli.assegnate().length) L=L.filter(function(t){ return Ruoli.sua(t); });
+    return L.sort(function(a,b){ return ((b.rosa||[]).length?1:0)-((a.rosa||[]).length?1:0) || String(a.nome).localeCompare(b.nome); });
+  },
+  provvisoria:function(){
+    var self=this, M=this.mie(), oggi=oggiLocale();
+    var nomi={}; DbTeams.list().forEach(function(t){ nomi[t.nome]=1; }); Fipav.list().forEach(function(c){ Fipav.squadre(c).forEach(function(n){ nomi[n]=1; }); });
+    var C=Fipav.list();
+    var h='<div class="ng"><p class="ng-pass"><b>2</b> La partita provvisoria</p>'+
+      '<p class="sub" style="margin:0 0 10px">Scrivi quello che sai: il resto si aggiunge dopo in <b>Dati della gara</b>. Quando la gara compare nel calendario del campionato, la collego da sola.</p>'+
+      '<div class="ng-f">'+
+      '<div><label for="ngMia">La tua squadra</label><select id="ngMia">'+M.map(function(t){ return '<option value="'+esc(t.id)+'">'+esc(t.nome)+(t.gruppo?' · '+esc(t.gruppo):'')+'</option>'; }).join('')+'<option value="">Un’altra squadra…</option></select>'+
+        '<input id="ngMiaN" class="hide" maxlength="60" placeholder="Nome della tua squadra" style="margin-top:6px"></div>'+
+      '<div><label for="ngAvv">Avversaria</label><input id="ngAvv" maxlength="60" list="ngAvvL" placeholder="Nome della squadra avversaria" autocomplete="off"><datalist id="ngAvvL">'+Object.keys(nomi).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist></div>'+
+      '<div><label>Dove</label><div class="chips" id="ngDove"><button type="button" class="chip chip-sm on" data-ngd="casa">In casa</button><button type="button" class="chip chip-sm" data-ngd="trasferta">In trasferta</button></div></div>'+
+      '<div class="ng-2"><div><label for="ngData">Data</label><input id="ngData" type="date" value="'+esc(oggi)+'"></div><div><label for="ngOra">Ora</label><input id="ngOra" type="time"></div></div>'+
+      '<div><label for="ngCamp">Campionato</label><select id="ngCamp"><option value="">Nessuno (amichevole, torneo…)</option>'+C.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(self.nomeCamp(c))+'</option>'; }).join('')+'</select></div>'+
+      '<div><label for="ngLuogo">Impianto</label><input id="ngLuogo" maxlength="60" placeholder="Palestra"></div>'+
+      '</div><div class="askb"><button class="btn" id="ngIndietro" type="button">Indietro</button><button class="btn btn-acc" id="ngVai" type="button">Apri la partita</button></div></div>';
+    Modale.apri('Nuova partita', h);
+    var casa=true;
+    $('#ngDove').addEventListener('click', function(e){ var b=e.target.closest('[data-ngd]'); if(!b) return; casa=b.dataset.ngd==='casa'; [].forEach.call(this.children, function(x){ x.classList.toggle('on', x===b); }); });
+    $('#ngMia').addEventListener('change', function(){ $('#ngMiaN').classList.toggle('hide', !!this.value); });
+    if(!M.length) $('#ngMiaN').classList.remove('hide');
+    $('#ngIndietro').addEventListener('click', function(){ self.apri(); });
+    $('#ngVai').addEventListener('click', function(){
+      var tid=$('#ngMia').value, t=tid ? DbTeams.trova(tid) : null;
+      var mia=t ? t.nome : $('#ngMiaN').value.trim(), avv=$('#ngAvv').value.trim();
+      if(!mia){ toast('Scegli la tua squadra','err'); return; }
+      if(!avv){ toast('Scrivi l’avversaria','err'); $('#ngAvv').focus(); return; }
+      var data=$('#ngData').value||oggi, ora=$('#ngOra').value||'', cid=$('#ngCamp').value, c=cid?Fipav.trova(cid):null;
+      var av=null, v=0; DbTeams.list().forEach(function(x){ var s=Fipav.somiglia(avv, x.nome); if(s>v){ v=s; av=x; } }); if(v<0.6) av=null;
+      var lett='ABCDEFGHJKLMNPQRSTUVWXYZ', code='PR-'+data.replace(/-/g,'')+'-'+lett[Math.floor(Math.random()*lett.length)]+lett[Math.floor(Math.random()*lett.length)];
+      var rec={code:code, data:data, ora:ora, mia:mia, avv:avv, casa:casa, c:cid||'', luogo:$('#ngLuogo').value.trim(), creata:nowIso(), num:''};
+      var L=self.list(); L.push(rec); self.save(L);
+      Modale.chiudi();
+      var campN=c ? (c.padre ? (Fipav.trova(c.padre)||c).nome : c.nome) : '';
+      if(campN){ var lv=livelloDa(campN); if(lv){ Cfg.livello=lv; saveCfg(); } }
+      Match.nuova({code:code, auto:true, provvisoria:true, casa:casa?mia:avv, ospite:casa?avv:mia, mia:casa?'home':'away',
+        club:{home:casa?(t?t.id:''):(av?av.id:''), away:casa?(av?av.id:''):(t?t.id:'')},
+        gara:{gaCamp:campN, gaFase:c&&c.fase?c.fase:'', gaData:data+(ora?'T'+ora:''), gaLuogo:rec.luogo, gaNote:'Gara provvisoria: si collega al calendario quando viene pubblicata'}});
+      setTimeout(function(){ self.collega(); }, 300);
+    });
+  },
+  /** le provvisorie trovano la loro gara del calendario */
+  collega:function(){
+    var L=this.list(), n=0, self=this;
+    if(!L.length || !window.Fipav) return 0;
+    L.forEach(function(r){
+      if(r.num) return;
+      var trovata=null;
+      Fipav.list().forEach(function(c){
+        if(trovata || (r.c && c.id!==r.c && c.padre!==r.c && (Fipav.trova(r.c)||{}).padre!==c.id)) return;
+        (c.gare||[]).forEach(function(g){
+          if(trovata || !g.data) return;
+          var gg=Math.abs((new Date(g.data+'T12:00:00')-new Date(r.data+'T12:00:00'))/864e5); if(gg>1) return;
+          var noi=r.casa ? g.casa : g.ospite, loro=r.casa ? g.ospite : g.casa;
+          var ok=(Fipav.somiglia(noi, r.mia)>=0.5 && Fipav.somiglia(loro, r.avv)>=0.5) ||
+                 (Fipav.somiglia(g.casa, r.mia)>=0.5 && Fipav.somiglia(g.ospite, r.avv)>=0.5) ||
+                 (Fipav.somiglia(g.ospite, r.mia)>=0.5 && Fipav.somiglia(g.casa, r.avv)>=0.5);
+          if(ok && (!g.sessione || g.sessione===r.code)) trovata={c:c, g:g};
+        });
+      });
+      if(!trovata) return;
+      var c=trovata.c, g=trovata.g;
+      g.sessione=r.code; c.agg=nowIso(); r.num=String(g.num); r.c=c.id; n++;
+      var nomeC=c.padre ? (Fipav.trova(c.padre)||c).nome : c.nome;
+      try{
+        Stagione.list().forEach(function(m){ if(m.sessione===r.code){ m.fipav={c:c.id, num:g.num}; m.campionato=nomeC; m.agg=nowIso(); } });
+        Stagione.save();
+      }catch(e){}
+      if(Cfg.sessionCode===r.code){
+        var d=Store.get('vsp.gara.v1', {})||{};
+        d.gaNum=g.num; d.gaCamp=nomeC; if(g.g) d.gaGior=g.g+'ª giornata'; if(c.fase) d.gaFase=c.fase;
+        if(!d.gaLuogo && g.palestra) d.gaLuogo=g.palestra; if(!d.gaCitta && g.citta) d.gaCitta=g.citta;
+        if(g.arb1) d.gaArb1=g.arb1; if(g.arb2) d.gaArb2=g.arb2;
+        d.gaNote=String(d.gaNote||'').replace(/Gara provvisoria: si collega al calendario quando viene pubblicata/,'').trim();
+        Store.set('vsp.gara.v1', d);
+        try{ Match.caricaDati && Match.caricaDati(); Match.renderDati && Match.renderDati(); }catch(e){}
+      }
+    });
+    if(n){
+      this.save(L); Fipav.__nocoll=1; Fipav.save(); Fipav.__nocoll=0;
+      toast(n===1 ? 'La gara provvisoria è entrata nel calendario: l’ho collegata' : n+' gare provvisorie collegate al calendario','ok');
+    }
+    return n;
+  },
+  /** la gara aperta e' provvisoria e non ancora collegata? */
+  aperta:function(){ var s=Cfg.sessionCode||''; return this.list().filter(function(r){ return r.code===s && !r.num; })[0]||null; }
+};
+
+/* =========================================================
+   FORMAZIONE GUIDATA
+   Prima il sistema di gioco, poi la palleggiatrice e la sua zona:
+   gli altri posti li so io, e per ogni posto mostro solo chi fa quel
+   ruolo. Il libero alla fine, se c'e'.
+   ========================================================= */
+var FormGuidata = {
+  SIS:{
+    '5-1':{t:'5-1', s:'Una palleggiatrice', d:'Una palleggiatrice e un’opposta in diagonale, due schiacciatrici-ricevitrici e due centrali. Alza sempre la stessa, in prima e in seconda linea. È il sistema di quasi tutte le squadre dalla Serie D in su.', giro:['P','S','C','O','S','C']},
+    '4-2':{t:'4-2', s:'Due palleggiatrici, alza chi è davanti', d:'Due palleggiatrici in diagonale: alza quella in prima linea, così davanti attaccano in due. Più due schiacciatrici e due centrali. Tipico delle categorie giovanili.', giro:['P','S','C','P','S','C']},
+    '6-2':{t:'6-2', s:'Due palleggiatrici, alza chi è dietro', d:'Due palleggiatrici in diagonale, ma alza quella in seconda linea: chi è davanti attacca da opposta. In prima linea ci sono sempre tre attaccanti.', giro:['P','S','C','P','S','C']},
+    '6-0':{t:'6-0', s:'Senza palleggiatrice fissa', d:'Nessuna alzatrice fissa: alza chi passa in zona 2 o 3. Si usa con le più piccole, quando tutte imparano tutto.', giro:null}
+  },
+  NOME:{P:'Palleggiatrice', S:'Schiacciatrice', C:'Centrale', O:'Opposta', L:'Libero'},
+  PLUR:{P:'palleggiatrici', S:'schiacciatrici', C:'centrali', O:'opposte', L:'liberi'},
+  lato:'home', st:null,
+  rosa:function(){ return (Teams.data[this.lato]||[]).filter(function(p){ return p.stato!=='fuori'; }); },
+  avv:function(){ return Teams.nome(this.lato==='home'?'away':'home'); },
+  /** i sei (e il libero) del set prima */
+  setPrima:function(){
+    var S=(Match.data && Match.data.sets)||[], s=S[S.length-1]; if(!s) return null;
+    var ids=this.lato==='home' ? (s.startLineup||s.lineup) : (s.startLineupAway||s.lineupAway);
+    if(!ids || ids.length!==6) return null;
+    return {sei:ids.slice(), lib:this.lato==='home'?s.libero:s.liberoAway, sis:s.system||''};
+  },
+  /** l'ultima formazione di partenza contro questa avversaria */
+  controAvv:function(){
+    var self=this, d=Formazioni.locali()[Formazioni.chiave(this.lato)]||[], avv=this.avv(), R=this.rosa(), best=null;
+    d.forEach(function(x){ if(x.ses!==(Cfg.sessionCode||'') && Fipav.somiglia(x.avv, avv)>=0.6 && (!best || x.set<=best.set || x.ses!==best.ses)) best=x; });
+    if(!best) return null;
+    var trova=function(n){ return R.filter(function(p){ return String(p.number)===String(n); })[0]; };
+    var ids=best.sei.map(function(y){ var p=y && trova(y.n); return p ? p.id : ''; });
+    if(ids.some(function(x){ return !x; })) return null;
+    var lib=best.lib ? trova(best.lib.n) : null;
+    return {sei:ids, lib:lib?lib.id:'', quando:String(best.ts||'').slice(0,10)};
+  },
+  apri:function(lato){
+    if(!Ruoli.puo('formazioni')) return nego('formazioni');
+    this.lato=lato||'home';
+    if(!this.rosa().length){ toast('Prima serve la rosa di '+Teams.breve(this.lato,20),'err'); return; }
+    this.st={pass:'inizio', sis:($('#mSystem')&&$('#mSystem').value)||Cfg.sistemaGioco||'5-1', iP:-1, zP:0, sei:['','','','','',''], lib:'', tutte:false, q:0};
+    this.disegna();
+  },
+  /** in quale zona va chi, dato il sistema e la zona della palleggiatrice */
+  ruoli:function(){
+    var S=this.SIS[this.st.sis], z=this.st.zP; if(!S.giro || !z) return null;
+    var r=[]; for(var i=0;i<6;i++) r.push(S.giro[(i-(z-1)+6)%6]);
+    return r;
+  },
+  /** l'ordine dei passi: prima le schiacciatrici, poi i centrali, poi l'opposta */
+  coda:function(){
+    var R=this.ruoli(); if(!R) return [0,1,2,3,4,5];
+    var z=this.st.zP-1, ord={S:1, C:2, O:3, P:4}, q=[];
+    for(var i=0;i<6;i++) if(i!==z) q.push(i);
+    return q.sort(function(a,b){ return (ord[R[a]]-ord[R[b]]) || (a-b); });
+  },
+  fam:function(p){ return famiglia(p) || ruoloGen(p.role); },
+  nome:function(p){ return p ? '#'+esc(p.number)+' '+esc(p.surname||'') : ''; },
+  campo:function(evid){
+    var self=this, R=this.ruoli()||[], P=function(i){ var id=self.st.sei[i]; return id ? self.rosa().filter(function(x){ return x.id===id; })[0] : null; };
+    var z=function(n){ var i=n-1, p=P(i);
+      return '<div class="fg-z'+(evid===i?' on':'')+(p?' ok':'')+'"><i>Z'+n+(R[i]?' · '+self.NOME[R[i]].toLowerCase():'')+'</i><b>'+(p?self.nome(p):'—')+'</b></div>'; };
+    return '<div class="fg-campo"><div class="fg-rete">RETE</div>'+[4,3,2,5,6,1].map(z).join('')+'</div>';
+  },
+  lista:function(fam, escludi){
+    var self=this, R=this.rosa(), usati={};
+    this.st.sei.forEach(function(id){ if(id) usati[id]=1; }); if(escludi) usati[escludi]=1;
+    var lib=fam==='L';
+    var L=R.filter(function(p){ return !usati[p.id] && (lib ? true : self.fam(p)!=='L'); });
+    var giuste=L.filter(function(p){ return !fam || self.fam(p)===fam || (fam==='S' && self.fam(p)==='O' && false); });
+    var mostra=(this.st.tutte || !giuste.length) ? L : giuste;
+    mostra=mostra.slice().sort(function(a,b){ return ((self.fam(a)===fam)?0:1)-((self.fam(b)===fam)?0:1) || (parseInt(a.number,10)||99)-(parseInt(b.number,10)||99); });
+    return '<div class="fg-l">'+mostra.map(function(p){
+      return '<button type="button" class="fg-p" data-fgp="'+esc(p.id)+'"><b>'+esc(p.number)+'</b><span>'+esc(p.surname||'')+(p.firstName?' '+esc(p.firstName):'')+'</span><i>'+esc(self.NOME[self.fam(p)]||'')+'</i></button>';
+    }).join('')+'</div>'+
+    (giuste.length && giuste.length<L.length ? '<button type="button" class="btn btn-sm btn-ghost" data-fgtutte="1">'+(this.st.tutte?'Mostra solo '+(fam?this.PLUR[fam]:'il ruolo'):'Mostra tutta la rosa')+'</button>' : '')+
+    (!giuste.length && fam ? '<p class="hint">Nessuna '+esc(this.NOME[fam].toLowerCase())+' in rosa: scegli fra tutte.</p>' : '');
+  },
+  disegna:function(){
+    var self=this, st=this.st, h='', tit='Formazione · '+Teams.breve(this.lato, 22);
+    if(st.pass==='inizio'){
+      var sp=this.setPrima(), ca=this.controAvv();
+      h+='<p class="ng-pass"><b>1</b> Come giocate?</p><div class="fg-sis">'+Object.keys(this.SIS).map(function(k){ var S=self.SIS[k];
+        return '<button type="button" class="fg-s'+(st.sis===k?' on':'')+'" data-fgsis="'+k+'"><b>'+S.t+'</b><span class="fg-ss">'+esc(S.s)+'</span><span class="fg-sd">'+esc(S.d)+'</span></button>'; }).join('')+'</div>';
+      if(sp || ca) h+='<p class="sub" style="margin:12px 0 6px">Oppure, in un tocco:</p><div class="row" style="gap:8px;flex-wrap:wrap">'+
+        (sp?'<button type="button" class="btn btn-ghost" data-fgsc="prima">Come il set prima</button>':'')+
+        (ca?'<button type="button" class="btn btn-ghost" data-fgsc="avv">Come l’ultima volta contro '+esc(Teams.breve(this.lato==='home'?'away':'home',22))+(ca.quando?' ('+esc(CalAll.bello(ca.quando))+')':'')+'</button>':'')+'</div>';
+    } else if(st.pass==='pal'){
+      var due=st.sis==='4-2'||st.sis==='6-2';
+      h+='<p class="ng-pass"><b>2</b> '+(due?'La prima palleggiatrice':'La palleggiatrice')+'</p><p class="sub" style="margin:0 0 8px">Tocca chi alza'+(due?' (l’altra la scegli dopo: va in diagonale)':'')+'.</p>'+this.lista('P');
+    } else if(st.pass==='zona'){
+      var p=this.rosa().filter(function(x){ return x.id===st.iP; })[0];
+      h+='<p class="ng-pass"><b>3</b> In che zona parte '+this.nome(p)+'?</p><p class="sub" style="margin:0 0 8px">La rotazione prende il nome da qui: in zona 1 è P1. Le altre zone le riempio io con i ruoli giusti.</p>'+
+        '<div class="fg-campo fg-sc"><div class="fg-rete">RETE</div>'+[4,3,2,5,6,1].map(function(n){ return '<button type="button" class="fg-z" data-fgz="'+n+'"><i>Zona '+n+'</i><b>P'+n+'</b></button>'; }).join('')+'</div>';
+    } else if(st.pass==='posto'){
+      var Q=this.coda().filter(function(i){ return !st.sei[i]; }), i=Q[0], R=this.ruoli(), fam=R ? R[i] : '';
+      var tot=this.coda().length, fatti=tot-Q.length;
+      h+='<p class="ng-pass"><b>'+(4+fatti)+'</b> Zona '+(i+1)+(fam?' · '+esc(this.NOME[fam]):'')+'</p>'+this.campo(i)+'<p class="sub" style="margin:8px 0">'+(fam?'Ti mostro solo '+'le '+this.PLUR[fam]+' ancora libere.':'Tocca chi parte in zona '+(i+1)+'.')+'</p>'+this.lista(fam)+
+        '<div class="askb"><button class="btn" data-fgback="1" type="button">Indietro</button></div>';
+      st.q=i;
+    } else if(st.pass==='libero'){
+      h+='<p class="ng-pass"><b>Ultimo</b> Il libero</p>'+this.campo(-1)+'<p class="sub" style="margin:8px 0">Facoltativo: entra al posto del centrale in seconda linea.</p>'+this.lista('L')+
+        '<div class="askb"><button class="btn" data-fgback="1" type="button">Indietro</button><button class="btn btn-ghost" data-fglib="" type="button">Nessun libero</button></div>';
+    } else if(st.pass==='fine'){
+      var lp=st.lib ? this.rosa().filter(function(x){ return x.id===st.lib; })[0] : null;
+      h+='<p class="ng-pass"><b>✓</b> Ecco la formazione</p>'+this.campo(-1)+
+        '<p class="sub" style="margin:8px 0 0">Sistema <b>'+esc(st.sis)+'</b>'+(st.zP?' · rotazione di partenza <b>P'+st.zP+'</b>':'')+' · libero <b>'+(lp?this.nome(lp):'nessuno')+'</b></p>'+
+        '<div class="askb"><button class="btn" data-fgrifai="1" type="button">Rifalla</button><button class="btn btn-acc" data-fgok="1" type="button">Metti in campo</button></div>';
+    }
+    Modale.apri(tit, '<div class="ng fg">'+h+'</div>');
+    var box=document.querySelector('#modale .fg');
+    box.addEventListener('click', function(e){ self.clic(e); });
+  },
+  clic:function(e){
+    var t=e.target, b, st=this.st, self=this;
+    if((b=t.closest('[data-fgsis]'))){
+      st.sis=b.dataset.fgsis; Cfg.sistemaGioco=st.sis; saveCfg();
+      st.sei=['','','','','','']; st.iP=-1; st.zP=0; st.tutte=false;
+      st.pass = st.sis==='6-0' ? 'posto' : 'pal'; this.disegna(); return;
+    }
+    if((b=t.closest('[data-fgsc]'))){
+      var x=b.dataset.fgsc==='prima' ? this.setPrima() : this.controAvv(); if(!x) return;
+      st.sei=x.sei.slice(); st.lib=x.lib||''; if(x.sis) st.sis=x.sis;
+      var R=this.rosa(); st.zP=0;
+      x.sei.forEach(function(id, i){ var p=R.filter(function(q){ return q.id===id; })[0]; if(p && self.fam(p)==='P' && !st.zP) st.zP=i+1; });
+      st.pass='fine'; this.disegna(); return;
+    }
+    if(t.closest('[data-fgtutte]')){ st.tutte=!st.tutte; this.disegna(); return; }
+    if(t.closest('[data-fgrifai]')){ this.apri(this.lato); return; }
+    if(t.closest('[data-fgback]')){
+      if(st.pass==='libero'){ var Q=this.coda(); st.sei[Q[Q.length-1]]=''; st.pass='posto'; }
+      else if(st.pass==='posto'){
+        var C=this.coda(), fatti=C.filter(function(i){ return st.sei[i]; });
+        if(fatti.length){ st.sei[fatti[fatti.length-1]]=''; }
+        else if(st.sis==='6-0') st.pass='inizio';
+        else { st.sei[st.zP-1]=''; st.pass='zona'; }
+      }
+      st.tutte=false; this.disegna(); return;
+    }
+    if((b=t.closest('[data-fgz]'))){
+      st.zP=+b.dataset.fgz; st.sei=['','','','','','']; st.sei[st.zP-1]=st.iP;
+      /* nel 4-2 e nel 6-2 la seconda palleggiatrice va in diagonale */
+      st.pass='posto'; st.tutte=false; this.disegna(); return;
+    }
+    if((b=t.closest('[data-fglib]'))){ st.lib=b.dataset.fglib||''; st.pass='fine'; this.disegna(); return; }
+    if((b=t.closest('[data-fgp]'))){
+      var id=b.dataset.fgp; st.tutte=false;
+      if(st.pass==='pal'){ st.iP=id; st.pass='zona'; this.disegna(); return; }
+      if(st.pass==='libero'){ st.lib=id; st.pass='fine'; this.disegna(); return; }
+      if(st.pass==='posto'){
+        st.sei[st.q]=id;
+        if(st.sei.every(Boolean)) st.pass='libero';
+        this.disegna(); return;
+      }
+    }
+    if(t.closest('[data-fgok]')) this.applica();
+  },
+  applica:function(){
+    var st=this.st, lato=this.lato, pre=lato==='home'?'lu':'la';
+    var ms=$('#mSystem');
+    if(ms){ if(![].some.call(ms.options, function(o){ return o.value===st.sis; })){ var o=document.createElement('option'); o.textContent=st.sis; ms.appendChild(o); } ms.value=st.sis; }
+    try{ Match.render(); }catch(e){}
+    for(var k=1;k<=6;k++){ var sel=document.getElementById(pre+k); if(sel) sel.value=st.sei[k-1]; }
+    var lb=document.getElementById(lato==='home'?'mLibero':'mLiberoAway'); if(lb) lb.value=st.lib||'';
+    if(ms) ms.value=st.sis;
+    if(window.Rot) try{ Rot.aggiorna(); }catch(e){}
+    Modale.chiudi();
+    toast('Formazione '+Teams.breve(lato,18)+' in campo'+(st.zP?' · P'+st.zP:''),'ok');
+    var b=$('#btnStartSet'); if(b && lato==='home') try{ b.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+  }
+};
+
+/* =========================================================
+   FASI SUCCESSIVE DEI CAMPIONATI
+   Una fase (territoriale, ottavi, quarti, semifinali, finale) e' un
+   campionato figlio: ha il suo link e le sue gare, e si vede dentro
+   il campionato da cui viene. Finche' il comitato non pubblica il
+   link resta "in attesa".
+   ========================================================= */
+var Fasi = {
+  NOMI:['Fase territoriale','Ottavi di finale','Quarti di finale','Semifinali','Finale','Fase regionale','Final four'],
+  figli:function(c){ return c ? Fipav.list().filter(function(x){ return x.padre===c.id; }) : []; },
+  puo:function(){ return Ruoli.puo('anagrafica') || Ruoli.puo('rose'); },
+  barra:function(){
+    var bar=document.getElementById('vtFasi'); if(!bar) return;
+    var V=Vetrina, cur=V.campCor(), padre=cur ? (cur.padre ? Fipav.trova(cur.padre) : cur) : null;
+    if(!padre){ bar.classList.add('hide'); bar.innerHTML=''; return; }
+    var F=this.figli(padre);
+    if(!F.length && !this.puo()){ bar.classList.add('hide'); bar.innerHTML=''; return; }
+    bar.classList.remove('hide');
+    bar.innerHTML='<span class="vf-t">Fase</span>'+
+      '<button type="button" class="chip chip-sm'+(cur.id===padre.id?' on':'')+'" data-vfase="'+esc(padre.id)+'">'+(F.length?'Girone':'Girone · stagione regolare')+'</button>'+
+      F.map(function(f){ var att=!(f.gare||[]).length;
+        return '<button type="button" class="chip chip-sm'+(cur.id===f.id?' on':'')+(att?' vf-att':'')+'" data-vfase="'+esc(f.id)+'" title="'+(att?'In attesa del link':esc(f.nome))+'">'+esc(f.fase||f.nome)+(att?' <i>in attesa</i>':'')+'</button>'; }).join('')+
+      (this.puo() ? '<button type="button" class="chip chip-sm sq-piu" data-vfnuova="'+esc(padre.id)+'">+ Fase</button>' : '');
+  },
+  nuova:function(pid){
+    var p=Fipav.trova(pid), self=this; if(!p) return;
+    var usate={}; this.figli(p).forEach(function(f){ usate[f.fase]=1; });
+    var N=this.NOMI.filter(function(n){ return !usate[n]; });
+    scegliTra('Che fase aggiungi a '+Vetrina.breve(p.nome)+'?\n\nIl link lo metti quando il comitato pubblica il calendario della fase.',
+      N.map(function(n){ return {t:n}; }).concat([{t:'Un altro nome…', s:'per esempio “Coppa Puglia” o “Spareggi”'}]), function(i){
+        var crea=function(n){
+          n=String(n||'').trim(); if(!n) return;
+          var f={id:uid(), nome:p.nome+' · '+n, padre:p.id, fase:n, link:'', mia:p.mia||'', rose:JSON.parse(JSON.stringify(p.rose||{})), gare:[], creato:nowIso(), agg:nowIso()};
+          Fipav.list().push(f); Fipav.save(); Vetrina.camp=f.id; Vetrina.vista='pano'; Vetrina.render();
+          toast(n+' aggiunta: in attesa del link','ok');
+        };
+        if(i<N.length) crea(N[i]); else chiedi('Nome della fase', '', crea, {max:40, si:'Aggiungi', segnaposto:'Per esempio: Coppa Puglia'});
+      });
+  },
+  attesa:function(f){
+    var p=Fipav.trova(f.padre)||{nome:''}, puo=this.puo();
+    return '<div class="card vf-card"><span class="vt-occ">'+esc(Vetrina.breve(p.nome))+'</span><h2>'+esc(f.fase||f.nome)+'</h2>'+
+      '<div class="vf-wait"><b>⏳ In attesa del link</b><p>'+(f.link
+        ? 'Il link c’è: quando il comitato pubblica le gare, tocca <b>Leggi le gare</b>.'
+        : 'Il comitato non ha ancora pubblicato il calendario di questa fase. Quando esce, incolla qui il link della pagina delle gare (FIPAV Bari-Foggia o FIPAV Puglia) e leggo squadre, date e risultati.')+'</p>'+
+      (f.link ? '<p class="sub"><a href="'+esc(f.link)+'" target="_blank" rel="noopener">'+esc(f.link)+'</a></p>' : '')+'</div>'+
+      (puo ? '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">'+
+        (f.link ? '<button type="button" class="btn btn-primary" data-vfleggi="'+esc(f.id)+'">Leggi le gare</button>' : '')+
+        '<button type="button" class="btn '+(f.link?'btn-ghost':'btn-primary')+'" data-vflink="'+esc(f.id)+'">'+(f.link?'Cambia il link':'Aggiungi il link')+'</button>'+
+        '<button type="button" class="btn btn-ghost" data-vfnome="'+esc(f.id)+'">Rinomina</button>'+
+        '<button type="button" class="btn btn-ghost" data-vfvia="'+esc(f.id)+'">Togli la fase</button></div>' : '<p class="hint">Il link lo aggiunge chi gestisce i campionati.</p>')+'</div>';
+  },
+  clic:function(e){
+    var t=e.target, b, self=this;
+    if((b=t.closest('[data-vfase]'))){ Vetrina.camp=b.dataset.vfase; Vetrina.render(); return true; }
+    if((b=t.closest('[data-vfnuova]'))){ this.nuova(b.dataset.vfnuova); return true; }
+    if((b=t.closest('[data-vflink]'))){
+      var f=Fipav.trova(b.dataset.vflink); if(!f) return true;
+      chiedi('Link della pagina delle gare di '+(f.fase||f.nome)+'\n\nQuello del sito del comitato: FIPAV Bari-Foggia o FIPAV Puglia.', f.link||'', function(v){
+        v=String(v||'').trim(); if(v && !/^https?:\/\//i.test(v)){ toast('Serve un link che comincia con https://','err'); return; }
+        f.link=v; f.agg=nowIso(); Fipav.save(); Vetrina.render();
+        if(v){ toast('Link salvato','ok'); setTimeout(function(){ Fipav.incolla(f); }, 200); }
+      }, {max:400, si:'Salva il link', vuoto:true, segnaposto:'https://…'});
+      return true;
+    }
+    if((b=t.closest('[data-vfleggi]'))){ var g=Fipav.trova(b.dataset.vfleggi); if(g) Fipav.incolla(g); return true; }
+    if((b=t.closest('[data-vfnome]'))){
+      var h=Fipav.trova(b.dataset.vfnome); if(!h) return true;
+      chiedi('Nome della fase', h.fase||'', function(v){ v=String(v||'').trim(); if(!v) return; var p=Fipav.trova(h.padre); h.fase=v; h.nome=(p?p.nome+' · ':'')+v; h.agg=nowIso(); Fipav.save(); Vetrina.render(); }, {max:40, si:'Rinomina'});
+      return true;
+    }
+    if((b=t.closest('[data-vfvia]'))){
+      var x=Fipav.trova(b.dataset.vfvia); if(!x) return true;
+      conferma('Tolgo la fase '+(x.fase||x.nome)+'?\n\nLe sue gare spariscono dal calendario; le partite rilevate restano in Stagione.', function(){
+        Vetrina.camp=x.padre; Fipav.d=Fipav.list().filter(function(y){ return y.id!==x.id; }); Fipav.save(); Vetrina.render(); toast('Fase tolta','ok');
+      }, {si:'Togli', grave:true});
+      return true;
+    }
+    return false;
+  }
+};
+
+/* =========================================================
+   CALENDARIO ALLENAMENTI: programma della seduta e presenze previste
+   ========================================================= */
+var PianoAll = {
+  FOND:['Battuta','Ricezione','Alzata','Attacco','Muro','Difesa','Gioco','Fisico'],
+  chiave:function(o){ return o.data+'|'+o.i+(o.x?'|'+o.x:''); },
+  di:function(c, o){ return (c && c.piani && c.piani[this.chiave(o)]) || null; },
+  /** il programma di oggi della squadra della seduta */
+  oggi:function(sq){
+    var r=sq ? CalAll.di(sq) : null, c=r ? r.cal : null; if(!c) return null;
+    var oggi=oggiLocale(), O=CalAll.occorrenze(c, oggi, oggi).filter(function(o){ return o.stato!=='annullato'; });
+    for(var i=0;i<O.length;i++){ var p=this.di(c, O[i]); if(p) return {o:O[i], p:p, c:c}; }
+    return O.length ? {o:O[0], p:null, c:c} : null;
+  },
+  testo:function(p, sq){
+    if(!p) return '';
+    var R=Allena.rosa(sq), ass=(p.assenti||[]).length, tot=R.length;
+    return [p.tema?'Tema: '+esc(p.tema):'', (p.fond||[]).length?esc(p.fond.join(', ')):'', tot?'previste '+(tot-ass)+'/'+tot:''].filter(Boolean).join(' · ');
+  },
+  modale:function(r, o){
+    var self=this, c=r.cal, sq=CalAll.sq, R=Allena.rosa(sq), p=this.di(c, o)||{tema:'', fond:[], note:'', assenti:[]};
+    var h='<div class="ng pa">'+
+      '<p class="sub" style="margin:0 0 10px">'+esc(CalAll.bello(o.data))+' · '+esc(o.da)+'–'+esc(o.a)+(o.luogo?' · '+esc(o.luogo):'')+'</p>'+
+      '<label for="paTema">Tema della seduta</label><input id="paTema" maxlength="80" value="'+esc(p.tema||'')+'" placeholder="Per esempio: ricezione float da zona 1 e cambio palla">'+
+      '<label style="margin-top:10px">Fondamentali</label><div class="chips" id="paFond">'+this.FOND.map(function(f){ return '<button type="button" class="chip chip-sm'+((p.fond||[]).indexOf(f)>=0?' on':'')+'" data-paf="'+f+'">'+f+'</button>'; }).join('')+'</div>'+
+      '<label for="paNote" style="margin-top:10px">Esercizi e note</label><textarea id="paNote" rows="3" maxlength="600" placeholder="Riscaldamento, esercizi, partitella…">'+esc(p.note||'')+'</textarea>'+
+      (R.length ? '<label style="margin-top:10px">Presenze previste <span class="count" id="paCnt"></span></label><p class="hint" style="margin:0 0 6px">Tocca chi non ci sarà (infortunio, scuola, avviso arrivato).</p><div class="pa-at" id="paAt">'+
+        R.map(function(a){ var no=(p.assenti||[]).indexOf(a.id)>=0; return '<button type="button" class="pa-a'+(no?' no':'')+'" data-paa="'+esc(a.id)+'" aria-pressed="'+(!no)+'"><b>'+esc(a.number||'')+'</b><span>'+esc(a.surname||'')+'</span></button>'; }).join('')+'</div>' : '')+
+      '<div class="askb"><button class="btn" id="paNo" type="button">Lascia stare</button><button class="btn btn-acc" id="paSi" type="button">Salva il programma</button></div></div>';
+    Modale.apri('Programma dell’allenamento', h);
+    var conta=function(){ var n=document.querySelectorAll('#paAt .pa-a').length, no=document.querySelectorAll('#paAt .pa-a.no').length, e=$('#paCnt'); if(e) e.textContent=(n-no)+' su '+n; };
+    conta();
+    document.querySelector('#modale .pa').addEventListener('click', function(e){
+      var b;
+      if((b=e.target.closest('[data-paf]'))){ b.classList.toggle('on'); return; }
+      if((b=e.target.closest('[data-paa]'))){ b.classList.toggle('no'); b.setAttribute('aria-pressed', !b.classList.contains('no')); conta(); return; }
+    });
+    $('#paNo').addEventListener('click', function(){ Modale.chiudi(); });
+    $('#paSi').addEventListener('click', function(){
+      var x={tema:$('#paTema').value.trim(), note:$('#paNote').value.trim(),
+        fond:[].map.call(document.querySelectorAll('#paFond .chip.on'), function(b){ return b.dataset.paf; }),
+        assenti:[].map.call(document.querySelectorAll('#paAt .pa-a.no'), function(b){ return b.dataset.paa; }), agg:nowIso()};
+      c.piani=c.piani||{};
+      if(!x.tema && !x.note && !x.fond.length && !x.assenti.length) delete c.piani[self.chiave(o)]; else c.piani[self.chiave(o)]=x;
+      CalAll.salva(r); Modale.chiudi(); CalAll.render(); toast('Programma salvato','ok');
+    });
+  },
+  /** in Allenamento: il programma di oggi, in cima */
+  inSeduta:function(){
+    var box=document.getElementById('alPiano'); if(!box) return;
+    var sq=(window.Allena && Allena.seduta && Allena.seduta()) ? Allena.seduta().squadraId : ($('#alSq')?$('#alSq').value:'');
+    var x=sq ? this.oggi(sq) : null;
+    if(!x){ box.classList.add('hide'); box.innerHTML=''; return; }
+    var p=x.p, R=Allena.rosa(sq), ass=p ? R.filter(function(a){ return (p.assenti||[]).indexOf(a.id)>=0; }) : [];
+    box.classList.remove('hide');
+    box.innerHTML='<div class="row" style="align-items:center;gap:8px"><h2 style="margin:0;flex:1">Programma di oggi <span class="count">'+esc(x.o.da)+'–'+esc(x.o.a)+'</span></h2>'+
+      (Ruoli.vedeScheda('calall')?'<button type="button" class="btn btn-sm btn-ghost" data-pavai="1">Calendario</button>':'')+'</div>'+
+      (p ? ((p.tema?'<p style="margin:6px 0 0"><b>'+esc(p.tema)+'</b></p>':'')+((p.fond||[]).length?'<div class="chips" style="margin-top:6px">'+p.fond.map(function(f){ return '<span class="chip chip-sm on">'+esc(f)+'</span>'; }).join('')+'</div>':'')+
+            (p.note?'<p class="sub" style="white-space:pre-line;margin:6px 0 0">'+esc(p.note)+'</p>':'')+
+            (ass.length?'<p class="sub" style="margin:6px 0 0">Non ci saranno: '+ass.map(function(a){ return esc('#'+a.number+' '+(a.surname||'')); }).join(', ')+'</p>':''))
+         : '<p class="sub" style="margin:6px 0 0">Nessun programma scritto per oggi. Lo prepari nel <b>Calendario allenamenti</b>.</p>');
+    if(!box.__l){ box.__l=1; box.addEventListener('click', function(e){ if(e.target.closest('[data-pavai]')) App.go('calall'); }); }
+  }
+};
+
+/* =========================================================
+   TABELLINO: Referto · Statistiche · Stampa ed esporta
+   ========================================================= */
+var TabNuovo = {
+  modo:'referto', fatto:false,
+  prepara:function(){
+    if(this.fatto) return; this.fatto=true;
+    var sec=document.querySelector('section[data-view="tabellino"]'); if(!sec) return;
+    var nav=document.createElement('nav'); nav.className='tb-main no-print'; nav.id='tbMain'; nav.setAttribute('aria-label','Tabellino');
+    nav.innerHTML=[['referto','Referto'],['statistiche','Statistiche'],['esporta','Stampa ed esporta']].map(function(x){ return '<button type="button" data-tbm="'+x[0]+'">'+x[1]+'</button>'; }).join('');
+    sec.insertBefore(nav, sec.firstChild);
+    var head=sec.querySelector('.card'); if(head) head.id='tbHead';
+    var sets=$('#tbSets'); if(sets && sets.closest('.card')) sets.closest('.card').id='tbSetsCard';
+    var gen=$('#tbGenCard'); if(gen){ gen.dataset.tbg='generali'; gen.style.display=''; }
+    var sch=$('#tbSchCard'); if(sch){ sch.dataset.tbg='schede'; sch.style.display=''; }
+    var tn=$('#tbNav'); if(tn) tn.insertAdjacentHTML('beforeend','<button class="chip" data-tbg="generali" type="button">Tutte le valutazioni</button><button class="chip" data-tbg="schede" type="button">Schede giocatrici</button>');
+    Tab.GRUPPI.generali='La distribuzione completa delle valutazioni, fondamentale per fondamentale: squadra, giocatrice e set, come nel foglio Data Volley.';
+    Tab.GRUPPI.schede='Una scheda per giocatrice: i numeri della gara e dove ha messo attacchi e battute.';
+    var ex=document.createElement('div'); ex.className='card'; ex.id='tbExp';
+    ex.innerHTML='<h2>Stampa ed esporta</h2><p class="sub">Quello che esce dalla partita, per la società, l’allenatore e l’archivio.</p><div class="tb-ex">'+
+      [['stampa','Referto da stampare','Il tabellino federale, una pagina: si stampa o si salva in PDF.','Stampa il referto'],
+       ['pdf','Report PDF della partita','Referto, statistiche, rotazioni e direzioni in un documento.','Crea il report'],
+       ['schede','Schede delle giocatrici','Una pagina per atleta con i suoi numeri e i suoi palloni.','Stampa le schede'],
+       ['csv','Tutte le azioni in CSV','Per Excel o per un altro programma: un’azione per riga.','Esporta il CSV']].map(function(x){
+        return '<div class="tb-exi"><b>'+x[1]+'</b><span class="sub">'+x[2]+'</span><button type="button" class="btn '+(x[0]==='pdf'?'btn-blue':'btn-ghost')+'" data-tbex="'+x[0]+'">'+x[3]+'</button></div>'; }).join('')+'</div>';
+    sec.appendChild(ex);
+    nav.addEventListener('click', function(e){ var b=e.target.closest('[data-tbm]'); if(b){ TabNuovo.modo=b.dataset.tbm; TabNuovo.mostra(); window.scrollTo(0,0); } });
+    ex.addEventListener('click', function(e){
+      var b=e.target.closest('[data-tbex]'); if(!b) return;
+      var k=b.dataset.tbex;
+      if(k==='stampa') $('#btnTbStampa').click();
+      if(k==='pdf') $('#btnTbPdf').click();
+      if(k==='csv') $('#btnTbCsv').click();
+      if(k==='schede'){
+        $('#tbSch').innerHTML=Tab.schede(); var c=$('#tbSchCard'); c.classList.remove('hide'); c.style.display='';
+        document.body.classList.add('solosch');
+        setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('solosch'); TabNuovo.mostra(); }, 700); }, 120);
+      }
+    });
+  },
+  mostra:function(){
+    var sec=document.querySelector('section[data-view="tabellino"]'); if(!sec) return;
+    var m=this.modo;
+    sec.dataset.tbm=m;
+    $$('#tbMain [data-tbm]').forEach(function(b){ var on=b.dataset.tbm===m; b.classList.toggle('on', on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    var ref=$('#tbRefCard');
+    if(m==='referto'){ if(ref){ $('#tbRef').innerHTML=Tab.referto(); ref.style.display=''; } }
+    else if(ref) ref.style.display='none';
+    if(m==='statistiche') Tab.mostraGruppo();
+  }
+};
+
+/* =========================================================
+   ANALISI: sette domande e una barra di filtri sola
+   ========================================================= */
+var AnNuovo = {
+  fatto:false,
+  GRUPPI:[['panoramica','Panoramica'],['battuta','Battuta e ricezione'],['attacco','Attacco'],['alzata','Alzata'],['muro','Muro e difesa'],['rotazioni','Rotazioni'],['giocatrici','Giocatrici']],
+  DOVE:{anVs:'panoramica', anReg:'panoramica', anCrit:'panoramica', anTrend:'panoramica', anLinea:'panoramica',
+        anSrv:'battuta', anChiSrv:'battuta', anRic:'battuta',
+        anHit:'attacco', anHeat:'attacco', anTraj:'attacco', anDir:'attacco', anDirRot:'attacco',
+        anDa:'alzata', anCall:'alzata', anRip:'alzata', anEntro:'alzata', anDist:'alzata', anZone:'alzata',
+        anMuro:'muro', anDif:'muro',
+        anSched:'rotazioni', anGp:'rotazioni', anPlan:'rotazioni', anRot:'rotazioni',
+        anAeoe:'giocatrici', anRank:'giocatrici'},
+  prepara:function(){
+    if(this.fatto) return; this.fatto=true;
+    var sec=document.querySelector('section[data-view="analisi"]'); if(!sec) return;
+    var self=this;
+    /* i blocchi nuovi */
+    var dopo=function(id, html){ var el=$('#'+id), c=el && el.closest('.card'); if(c) c.insertAdjacentHTML('afterend', html); };
+    dopo('anChiSrv', '<div class="card" data-ang="battuta"><h2>Ricezione</h2><p class="sub">Chi riceve e come: positiva (# e +), perfetta (#) ed errori, giocatrice per giocatrice.</p><div id="anRic"></div></div>');
+    dopo('anMuro', '<div class="card" data-ang="muro"><h2>Difesa</h2><p class="sub">Le palle difese e come: chi tiene in piedi l’azione e chi la perde.</p><div id="anDif"></div></div>');
+    dopo('anDir', '<div class="card" data-ang="attacco"><h2>Direzioni per rotazione</h2><p class="sub">Dove attacca ogni squadra in ogni rotazione, palla buona contro tutto il resto. Prima stava nel Tabellino.</p><div id="anDirRot"></div></div>');
+    $$('[data-view="analisi"] .card[data-ang]').forEach(function(c){
+      Object.keys(self.DOVE).some(function(id){ if(c.querySelector('#'+id)){ c.dataset.ang=self.DOVE[id]; return true; } return false; });
+    });
+    /* le voci */
+    $('#anNav').innerHTML=this.GRUPPI.map(function(g){ return '<button class="chip" data-ang="'+g[0]+'" type="button">'+g[1]+'</button>'; }).join('');
+    Analisi.GRUPPI={
+      panoramica:'La partita in un colpo d\u2019occhio: il confronto, i punti fatti e regalati, i momenti decisivi, l\u2019andamento.',
+      battuta:'Da dove viene la pressione al servizio, su chi conviene servire e come riceve ciascuna.',
+      attacco:'Quanto rende l\u2019attacco, dove cade la palla, traiettorie per zone e coni, direzioni rotazione per rotazione.',
+      alzata:'Che cosa fa la palleggiatrice: a chi alza, su quale palla, quanto \u00e8 prevedibile.',
+      muro:'Il muro e la difesa: chi tocca, chi stoppa, chi tiene in piedi l\u2019azione.',
+      rotazioni:'La partita rotazione per rotazione: scheda avversaria, game plan, incroci, side-out.',
+      giocatrici:'Il rendimento di ciascuna atleta, e chi rende pi\u00f9 o meno di quanto ci si aspetta.'
+    };
+    if(!Analisi.GRUPPI[Analisi.gruppo]) Analisi.gruppo='panoramica';
+    /* la barra dei filtri: squadra, set, rotazione, giocatrice */
+    var head=sec.querySelector('.card'); head.classList.add('an-head');
+    var row=$('#anSet').parentNode;
+    var bar=document.createElement('div'); bar.className='an-bar no-print'; bar.id='anBar';
+    bar.innerHTML='<div class="an-f"><i>Squadra</i><div class="chips" id="anbLato"></div></div>'+
+      '<div class="an-f"><i>Set</i><div id="anbSet"></div></div>'+
+      '<div class="an-f"><i>Rotazione</i><select id="anbRot" aria-label="Rotazione"></select></div>'+
+      '<div class="an-f an-fg"><i>Giocatrice</i><select id="anbChi" aria-label="Giocatrice"></select></div>';
+    row.parentNode.insertBefore(bar, row);
+    $('#anbSet').appendChild($('#anSet'));
+    var bs=$('#btnStampa'); if(bs){ var w=document.createElement('div'); w.className='an-f an-st'; w.appendChild(bs); bar.appendChild(w); }
+    if(row && !row.querySelector('button, select, .chips')) row.remove();
+    var fr=sec.querySelector('.anfr'); if(fr){ $('#btnFiltri').textContent='Altri filtri'; }
+    bar.addEventListener('click', function(e){
+      var b=e.target.closest('[data-anbl]'); if(!b) return;
+      Analisi.lato=b.dataset.anbl; Analisi.chi=''; Analisi.render();
+    });
+    $('#anbRot').addEventListener('change', function(){ Analisi.filtri.rot=this.value; Analisi.render(); });
+    $('#anbChi').addEventListener('change', function(){
+      var v=this.value; Analisi.chi=v;
+      if(v){ var t=(Teams.data.home||[]).some(function(p){ return p.id===v; }) ? 'home' : 'away'; Analisi.lato=t; }
+      Analisi.render();
+    });
+    Analisi.lato='';
+  },
+  barra:function(){
+    var A=Analisi;
+    var L=$('#anbLato'); if(!L) return;
+    L.innerHTML=[['','Tutte e due'],['home',Teams.breve('home',16)],['away',Teams.breve('away',16)]].map(function(x){ return '<button type="button" class="chip chip-sm'+(A.lato===x[0]?' on':'')+'" data-anbl="'+x[0]+'">'+esc(x[1])+'</button>'; }).join('');
+    var R=$('#anbRot'), rr=A.filtri.rot||'';
+    R.innerHTML='<option value="">Tutte</option>'+['P1','P2','P3','P4','P5','P6'].map(function(r){ return '<option'+(rr===r?' selected':'')+'>'+r+'</option>'; }).join('');
+    var C=$('#anbChi'), ros=[];
+    ['home','away'].forEach(function(t){ if(A.lato && A.lato!==t) return; A.rosaDi(t).forEach(function(p){ ros.push({p:p, t:t}); }); });
+    if(A.chi && !ros.some(function(r){ return r.p.id===A.chi; })) A.chi='';
+    C.innerHTML='<option value="">Tutte</option>'+ros.sort(function(a,b){ return (a.t===b.t?0:(a.t==='home'?-1:1)) || (parseInt(a.p.number,10)||99)-(parseInt(b.p.number,10)||99); }).map(function(r){
+      return '<option value="'+esc(r.p.id)+'"'+(A.chi===r.p.id?' selected':'')+'>#'+esc(r.p.number)+' '+esc(r.p.surname||'')+(A.lato?'':' · '+esc(Teams.breve(r.t,12)))+'</option>'; }).join('');
+  },
+  conta:function(L){
+    var o={n:L.length}; ['#','+','!','-','/','='].forEach(function(k){ o[k]=L.filter(function(a){ return a.outcome===k; }).length; });
+    return o;
+  },
+  pc:function(a, b){ return b ? Math.round(a*100/b)+'%' : '—'; },
+  tabella:function(t, fond, cols){
+    var self=this, A=Analisi, L=A.azioniDi(t).filter(function(a){ return a.fundamental===fond; });
+    if(!L.length) return A.vuoto ? A.vuoto('Nessun tocco rilevato.') : '<p class="sub">Nessun tocco rilevato.</p>';
+    var per={};
+    L.forEach(function(a){ var k=a.playerId||('n'+a.playerNumber); (per[k]=per[k]||{id:a.playerId, num:a.playerNumber, L:[]}).L.push(a); });
+    var righe=Object.keys(per).map(function(k){ var x=per[k]; x.c=self.conta(x.L); return x; }).sort(function(a,b){ return b.c.n-a.c.n; });
+    var tot=this.conta(L);
+    var riga=function(nome, c, cl){ return '<tr'+(cl?' class="'+cl+'"':'')+'><td>'+nome+'</td><td class="n">'+c.n+'</td>'+cols.map(function(x){ return '<td class="n">'+x[1](c)+'</td>'; }).join('')+'</tr>'; };
+    return '<table class="tbl an-tb"><thead><tr><th>Giocatrice</th><th class="n">Tot</th>'+cols.map(function(x){ return '<th class="n">'+x[0]+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      righe.map(function(x){ return riga(esc(A.nomeDi(x.id, x.num, t)), x.c); }).join('')+riga('<b>Squadra</b>', tot, 'tot')+'</tbody></table>';
+  },
+  ric:function(t){
+    var self=this;
+    return this.tabella(t, 'ricezione', [['#',function(c){ return c['#']; }],['+',function(c){ return c['+']; }],['Pos%',function(c){ return '<b>'+self.pc(c['#']+c['+'], c.n)+'</b>'; }],['Perf%',function(c){ return self.pc(c['#'], c.n); }],['Err',function(c){ return c['=']; }]]);
+  },
+  dif:function(t){
+    var self=this;
+    return this.tabella(t, 'difesa', [['#',function(c){ return c['#']; }],['+',function(c){ return c['+']; }],['!',function(c){ return c['!']; }],['Pos%',function(c){ return '<b>'+self.pc(c['#']+c['+'], c.n)+'</b>'; }],['Err',function(c){ return c['=']; }]]);
+  },
+  render:function(){
+    var A=Analisi;
+    this.barra();
+    var r=$('#anRic'); if(r) r.innerHTML=A.duo(function(t){ return AnNuovo.ric(t); });
+    var d=$('#anDif'); if(d) d.innerHTML=A.duo(function(t){ return AnNuovo.dif(t); });
+    var dr=$('#anDirRot'); if(dr){ try{ dr.innerHTML=Tab.direzioni(); }catch(e){ dr.innerHTML='<p class="sub">Direzioni non disponibili.</p>'; } }
+  }
+};
+
+/* =========================================================
+   Gli agganci
+   ========================================================= */
+var V234 = {
+  avvia:function(){
+    var self=this;
+    try{ Nav.ICO.calall=Nav.ICO.stagione || Nav.ICO.allenamento; Nav.CORTO=Nav.CORTO||{storicoall:'Storico', campionati:'Campionati', impostazioni:'Opzioni'}; Nav.CORTO.calall='Calendario'; }catch(e){}
+
+    /* Nuova partita: la guidata */
+    var nuova=Match.nuova;
+    Match.nuovaLibera=function(){ return nuova.call(Match); };
+    Match.nuova=function(pre){
+      if(pre && pre.code){
+        if(pre.auto!==false) pre.auto=true;
+        var lv=livelloDa(pre.gara && pre.gara.gaCamp); if(lv){ Cfg.livello=lv; saveCfg(); }
+        return nuova.call(Match, pre);
+      }
+      if(!Ruoli.puo('gara')) return nuova.call(Match);
+      NuovaGara.apri();
+    };
+    /* le provvisorie si collegano quando arrivano le gare */
+    var fsave=Fipav.save;
+    Fipav.save=function(){ var r=fsave.apply(Fipav, arguments); if(!Fipav.__nocoll) setTimeout(function(){ try{ NuovaGara.collega(); }catch(e){} }, 50); return r; };
+
+    /* Campionati: le fasi */
+    var cv=Vetrina.campVisibili;
+    Vetrina.campVisibili=function(){
+      var R=cv.apply(Vetrina, arguments);
+      var figli=Fipav.list().filter(function(x){ return x.padre && R.indexOf(x)<0 && R.some(function(p){ return p.id===x.padre; }); });
+      return R.concat(figli);
+    };
+    var vr=Vetrina.render;
+    Vetrina.render=function(){
+      var r=vr.apply(Vetrina, arguments);
+      try{
+        var bar=$('#vtFasi'); if(!bar){ var vb=document.querySelector('section[data-view="squadre"] .vt-bar'); if(vb){ vb.insertAdjacentHTML('afterend','<div class="vt-fasi hide" id="vtFasi"></div>'); bar=$('#vtFasi'); bar.addEventListener('click', function(e){ Fasi.clic(e); }); } }
+        var tb=document.querySelector('#vtVista [data-vv="tab"]'), noTab=Ruoli.mio()==='allenatore';
+        if(tb) tb.classList.toggle('hide', noTab);
+        if(noTab && Vetrina.vista==='tab'){ Vetrina.vista='pano'; return Vetrina.render(); }
+        Fasi.barra();
+        var c=Vetrina.campCor();
+        if(c && c.padre && !(c.gare||[]).length){
+          var vp=$('#vtPano'); vp.classList.remove('hide'); vp.innerHTML=Fasi.attesa(c);
+          ['#fipavCard','#raccCard','#sqSheet'].forEach(function(s){ var x=$(s); if(x) x.classList.add('hide'); });
+          if(!vp.__vf){ vp.__vf=1; vp.addEventListener('click', function(e){ if(e.target.closest('.vf-card')) Fasi.clic(e); }); }
+        }
+      }catch(e){ if(window.console) console.error(e); }
+      return r;
+    };
+
+    /* Atleta: un campionato alla volta, scelto in alto */
+    var camp=MiaApp.camp;
+    MiaApp.camp=function(D){
+      var h=camp.apply(MiaApp, arguments), sep='<div class="mq-card mq-camp">';
+      var P=h.split(sep); if(P.length<=2) return h;
+      var testa=P.shift(), C=P.map(function(x){ var m=/<b>([^<]*)<\/b>/.exec(x); return {nome:m?m[1]:'Campionato', html:sep+x}; });
+      var i=Math.min(MiaApp.campSel||0, C.length-1);
+      return testa+'<div class="mq-csel" role="tablist" aria-label="Campionato">'+C.map(function(c, k){ return '<button type="button" role="tab" aria-selected="'+(k===i)+'" class="'+(k===i?'on':'')+'" data-mqcsel="'+k+'">'+c.nome+'</button>'; }).join('')+'</div>'+C[i].html;
+    };
+    var mc=MiaApp.clic;
+    MiaApp.clic=function(e){ var b=e.target.closest('[data-mqcsel]'); if(b){ MiaApp.campSel=+b.dataset.mqcsel; Atlete.render(); return true; } return mc.apply(MiaApp, arguments); };
+
+    /* Gara: formazione guidata e dati della gara */
+    var mr=Match.render;
+    Match.render=function(){
+      var r=mr.apply(Match, arguments);
+      try{ self.gara(); }catch(e){ if(window.console) console.error(e); }
+      return r;
+    };
+
+    /* Tabellino */
+    var ti=Tab.init;
+    Tab.init=function(){ TabNuovo.prepara(); var r=ti.apply(Tab, arguments); TabNuovo.mostra(); return r; };
+    var tmg=Tab.mostraGruppo;
+    Tab.mostraGruppo=function(){
+      var r=tmg.apply(Tab, arguments);
+      if(Tab.gruppo==='generali') $('#tbGen').innerHTML=Tab.generali();
+      if(Tab.gruppo==='schede') $('#tbSch').innerHTML=Tab.schede();
+      return r;
+    };
+
+    /* Analisi */
+    var ai=Analisi.init;
+    Analisi.init=function(){ AnNuovo.prepara(); return ai.apply(Analisi, arguments); };
+    var ar=Analisi.render;
+    Analisi.render=function(){ var r=ar.apply(Analisi, arguments); try{ AnNuovo.render(); }catch(e){ if(window.console) console.error(e); } return r; };
+    var amg=Analisi.mostraGruppo;
+    Analisi.mostraGruppo=function(){ if(AnNuovo.fatto && Analisi.gruppo==='squadra') Analisi.gruppo='panoramica'; if(AnNuovo.fatto && !Analisi.GRUPPI[Analisi.gruppo]) Analisi.gruppo='panoramica'; return amg.apply(Analisi, arguments); };
+    var pf=Analisi.passaFiltri;
+    Analisi.passaFiltri=function(a){ if(AnNuovo.fatto && Analisi.chi && a.playerId!==Analisi.chi) return false; return pf.apply(Analisi, arguments); };
+    var duo=Analisi.duo;
+    Analisi.duo=function(fn){
+      if(!AnNuovo.fatto || !Analisi.lato) return duo.apply(Analisi, arguments);
+      var t=Analisi.lato;
+      return '<div class="duo uno"><section class="duopan '+t+'"><header><i></i>'+esc(Analisi.nome(t))+'</header>'+fn(t)+'</section></div>';
+    };
+    var bf=Analisi.barraFiltri;
+    Analisi.barraFiltri=function(){ var h=bf.apply(Analisi, arguments); return AnNuovo.fatto ? h.replace(/<div class="fgrp"><i>Rotazione nostra<\/i>[\s\S]*?<\/div>/, '') : h; };
+
+    /* Allenamento: il programma di oggi */
+    var ali=Allena.init;
+    Allena.init=function(){ var r=ali.apply(Allena, arguments); try{ PianoAll.inSeduta(); }catch(e){} return r; };
+    /* Calendario: il programma per ogni allenamento */
+    var cvista=CalAll.vista;
+    CalAll.vista=function(c, mod){ CalAll._c=c; CalAll._mod=mod; return cvista.apply(CalAll, arguments); };
+    var eva=CalAll.evAll;
+    CalAll.evAll=function(o, sqn, mod){
+      var e=eva.apply(CalAll, arguments), c=CalAll._c, p=PianoAll.di(c, o);
+      if(p) e.sub=(e.sub?e.sub+' · ':'')+PianoAll.testo(p, CalAll.sq);
+      if(mod && o.stato!=='annullato') e.az='<button type="button" class="btn btn-sm '+(p?'btn-ghost':'btn-primary')+'" data-capr="'+esc(o.data)+'|'+o.i+'|'+esc(o.x||'')+'">'+(p?'Programma':'Prepara')+'</button>'+(e.az||'');
+      return e;
+    };
+    var cclic=CalAll.clic;
+    CalAll.clic=function(e){
+      var b=e.target.closest('[data-capr]');
+      if(b && CalAll.puo()){
+        var q=b.dataset.capr.split('|'), r=CalAll.di(CalAll.sq); if(!r) return;
+        var O=CalAll.occorrenze(r.cal, q[0], q[0]).filter(function(o){ return String(o.i)===q[1] && String(o.x||'')===q[2]; });
+        if(O[0]) PianoAll.modale(r, O[0]);
+        return;
+      }
+      return cclic.apply(CalAll, arguments);
+    };
+
+    /* le schede: il calendario allenamenti */
+    var go=App.go;
+    App.go=function(v){
+      var r=go.apply(App, arguments);
+      try{
+        if(App.view==='calall') CalAll.render();
+        if(App.view==='allenamento') PianoAll.inSeduta();
+        var mn=document.querySelector('main'); if(mn && App.view==='gara') mn.classList.add('large');
+      }catch(e){}
+      return r;
+    };
+    try{ NuovaGara.collega(); }catch(e){}
+  },
+
+  /** Gara: i pulsanti della formazione guidata e il cartello della provvisoria */
+  gara:function(){
+    var sh=$('#setStart'); if(!sh) return;
+    if(!$('#fgHome')){
+      var hb=$('#btnApriRapidaHome'); if(hb) hb.insertAdjacentHTML('beforebegin','<button class="btn btn-sm btn-primary" id="fgHome" type="button" style="flex:0 0 auto">Formazione guidata</button>');
+      var ab=$('#btnApriRapida'); if(ab) ab.insertAdjacentHTML('beforebegin','<button class="btn btn-sm btn-blue" id="fgAway" type="button" style="flex:0 0 auto;margin-right:7px">Formazione guidata</button>');
+      var g1=$('#fgHome'); if(g1) g1.addEventListener('click', function(){ FormGuidata.apri('home'); });
+      var g2=$('#fgAway'); if(g2) g2.addEventListener('click', function(){ FormGuidata.apri('away'); });
+      var ms=$('#mSystem'); if(ms && ![].some.call(ms.options, function(o){ return o.value==='6-0'; })){ var o=document.createElement('option'); o.textContent='6-0'; ms.appendChild(o); }
+      var sb=sh.querySelector('.shead p'); if(sb) sb.innerHTML='Usa <b>Formazione guidata</b>: scegli il sistema di gioco e la palleggiatrice, poi per ogni posto ti mostro solo chi fa quel ruolo. Oppure tocca i posti del campo uno per uno.';
+    }
+    var n=(Match.data && Match.data.sets && Match.data.sets.length)||0, b=$('#btnStartSet');
+    if(b && !Match.cur()) b.textContent='Inizia il '+(n+1)+'º set';
+    var t=$('#startTitle'); if(t && !Match.cur()) t.textContent=n ? 'Formazione del '+(n+1)+'º set' : 'Formazione del 1º set';
+    /* dati della gara aperti prima del primo set */
+    var d=$('#gaDatiBox'); if(d && !n && !d.__ap){ d.__ap=1; d.open=true; }
+    var pv=NuovaGara.aperta(), cart=$('#ngCart');
+    if(pv && !cart){ var gb=$('#garaSquadreBox'); if(gb) gb.insertAdjacentHTML('afterbegin','<div class="ng-cart" id="ngCart"><b>Gara provvisoria</b><span>Non è ancora nel calendario del campionato: quando il comitato la pubblica la collego da sola. Intanto correggi i dati qui sotto.</span></div>'); }
+    else if(!pv && cart) cart.remove();
+  }
+};
+
+try{ V234.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
