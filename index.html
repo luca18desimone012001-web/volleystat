@@ -350,6 +350,28 @@ section[data-view="gara"]:not(.crea) > #garaCrea{ display:none }
 .st-vuoto b{ display:block; font-size:17px; margin:0 0 8px }
 .st-vuoto p{ margin:0 0 10px; line-height:1.5 }
 
+/* ---------- 2.36.0: come giocare contro di loro ---------- */
+.pv-pag .rkick{ margin:0 0 4px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--orange) }
+.pv-pag h2{ margin:0 0 12px; font-size:22px }
+.pv-chiavi{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 12px; margin:0 0 14px; border-radius:12px; background:rgba(255,107,44,.12); border:1px solid rgba(255,107,44,.4) }
+.pv-chiavi span{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-right:4px }
+.pv-chiavi b{ font-weight:600; padding:4px 10px; border-radius:16px; background:rgba(255,255,255,.08) }
+.pv-b{ margin:0 0 14px; break-inside:avoid }
+.pv-b h3{ margin:0 0 6px; font-size:15px; border-bottom:1px solid var(--line); padding-bottom:4px }
+.pv-b ul{ list-style:none; margin:0; padding:0; display:grid; gap:7px }
+.pv-b li{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; padding:7px 0 7px 12px; border-left:3px solid var(--orange) }
+.pv-b li b{ grid-column:1 } .pv-b li span{ grid-column:1; font-size:13.5px; line-height:1.45; color:var(--muted) }
+.pv-b li i{ grid-column:2; grid-row:1 / span 2; align-self:center; font-style:normal; font-size:11.5px; color:var(--muted); white-space:nowrap }
+@media print{
+  .pv-pag .rkick{ color:#b45309 !important }
+  .pv-chiavi{ background:#fff7ed !important; border-color:#fdba74 !important }
+  .pv-chiavi b{ background:#ffedd5 !important; color:#111 !important }
+  .pv-b h3{ border-color:#ddd !important; color:#111 !important }
+  .pv-b li{ border-color:#ea580c !important }
+  .pv-b li b{ color:#111 !important } .pv-b li span, .pv-b li i{ color:#444 !important }
+}
+@media (max-width:560px){ .pv-b li{ grid-template-columns:1fr } .pv-b li i{ grid-column:1; grid-row:auto } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -8377,7 +8399,7 @@ var Match = {
     return p ? ('#'+p.number+' '+p.surname) : '—';
   },
   /* la giocatrice in posizione pos: a ogni rotazione tutte scalano di uno */
-  atPos:function(s,pos){ return s.lineup[(pos-1+s.rotHome)%6]; },
+  atPos:function(s,pos){ if(!s.lineup || s.lineup.length!==6) return null; return s.lineup[(pos-1+s.rotHome)%6]; },
   atPosAway:function(s,pos){
     if(!s.lineupAway || s.lineupAway.length!==6) return null;
     return s.lineupAway[(pos-1+s.rotAway)%6];
@@ -8795,16 +8817,16 @@ var Match = {
   ultimaFormazione:function(muto){
     var s=null;
     for(var i=this.data.sets.length-1;i>=0;i--){
-      if(this.data.sets[i].lineup && this.data.sets[i].lineup.length===6){ s=this.data.sets[i]; break; }
+      var si=this.data.sets[i]; if((si.lineup && si.lineup.length===6) || (si.lineupAway && si.lineupAway.length===6)){ s=si; break; }
     }
     if(!s){
       var r=Store.get('vsp.ultimaform.v1', null);
-      if(r && r.lineup) s=r;
+      if(r && ((r.lineup && r.lineup.length) || (r.lineupAway && r.lineupAway.length))) s=r;
     }
     if(!s){ if(!muto) toast('Non c\'è ancora una formazione da riprendere','err'); return false; }
     for(var k=1;k<=6;k++){
       var sel=document.getElementById('lu'+k);
-      if(sel && s.lineup[k-1]) sel.value=s.lineup[k-1];
+      if(sel && s.lineup && s.lineup[k-1]) sel.value=s.lineup[k-1];
     }
     if(s.libero && document.getElementById('mLibero')) $('#mLibero').value=s.libero;
     if(s.lineupAway && s.lineupAway.length===6){
@@ -8905,27 +8927,30 @@ var Match = {
       return;
     }
     if(!Ruoli.puo('formazioni')) return nego('formazioni');
-    if(!Teams.data.home.length){ toast('Prima inserisci la rosa in Squadre','err'); return; }
+    if(!Teams.data.home.length && !Teams.data.away.length){ toast('Prima inserisci la rosa in Squadre','err'); return; }
     var fine=this.vincitoreGara();
     if(fine){
       toast('La partita \u00e8 gi\u00e0 finita: '+this.nomeSq(fine)+' ha vinto tre set','err');
       return;
     }
     if(this.data.sets.length>=5){ toast('Una partita non pu\u00f2 avere pi\u00f9 di cinque set','err'); return; }
-    var lineup=[], seen={};
-    for(var p=1;p<=6;p++){
-      var v=$('#lu'+p).value;
-      if(!v){ toast('Manca la giocatrice in posizione '+p,'err'); return; }
-      if(seen[v]){ toast('Stessa giocatrice in due posizioni','err'); return; }
-      seen[v]=true; lineup.push(v);
-    }
+    /* 29 dicembre: la formazione dell'avversaria e' facoltativa, in casa
+       come in trasferta. Serve quella della propria squadra. */
+    var mia=Teams.mia(), lineup=[], seen={}, nLu=0;
+    for(var p=1;p<=6;p++){ var v=$('#lu'+p).value; lineup.push(v); if(v) nLu++; }
     var la=[], nLa=0;
     for(var q=1;q<=6;q++){ var vq=$('#la'+q).value; la.push(vq); if(vq) nLa++; }
-    if(nLa>0 && nLa<6){ toast('Formazione avversaria incompleta: o tutte e sei o nessuna','err'); return; }
+    var nomeLato=function(t){ return Teams.breve(t, 20); };
+    if(nLu>0 && nLu<6){ toast('Formazione di '+nomeLato('home')+' incompleta: o tutte e sei o nessuna','err'); return; }
+    if(nLa>0 && nLa<6){ toast('Formazione di '+nomeLato('away')+' incompleta: o tutte e sei o nessuna','err'); return; }
+    if(nLu===6){ for(var z0=0;z0<6;z0++){ if(seen[lineup[z0]]){ toast('Stessa giocatrice in due posizioni','err'); return; } seen[lineup[z0]]=true; } } else lineup=[];
     if(nLa===6){
       var dupA={};
-      for(var z=0;z<6;z++){ if(dupA[la[z]]){ toast('Stessa avversaria in due posizioni','err'); return; } dupA[la[z]]=true; }
+      for(var z=0;z<6;z++){ if(dupA[la[z]]){ toast('Stessa giocatrice in due posizioni','err'); return; } dupA[la[z]]=true; }
     }else la=[];
+    if(!lineup.length && !la.length){ toast('Metti la formazione della tua squadra','err'); return; }
+    if(mia==='home' && !lineup.length){ toast('Manca la formazione di '+nomeLato('home'),'err'); return; }
+    if(mia==='away' && !la.length){ toast('Manca la formazione di '+nomeLato('away'),'err'); return; }
 
     var s={
       n:this.data.sets.length+1, system:$('#mSystem').value, lineup:lineup,
@@ -9683,8 +9708,8 @@ var Match = {
     /* chi sta scrivendo vede i nomi veri, non "noi" e "loro" */
     var mia=Teams.mia();
     var lbH=$('#lbHome'), lbA=$('#lbAway');
-    if(lbH) lbH.textContent = (mia==='home'?'La tua formazione \u00b7 ':'Formazione in casa \u00b7 ')+Teams.breve('home',18);
-    if(lbA) lbA.textContent = (mia==='away'?'La tua formazione \u00b7 ':'Formazione ospite \u00b7 ')+Teams.breve('away',18);
+    if(lbH) lbH.textContent = (mia==='home'?'La tua formazione \u00b7 ':'Formazione in casa \u00b7 ')+Teams.breve('home',18)+(mia==='away'?' \u00b7 facoltativa':'');
+    if(lbA) lbA.textContent = (mia==='away'?'La tua formazione \u00b7 ':'Formazione ospite \u00b7 ')+Teams.breve('away',18)+(mia==='home'?' \u00b7 facoltativa':'');
     var lbLH=$('#lbLibH'), lbLA=$('#lbLibA');
     if(lbLH) lbLH.textContent='Libero '+Teams.breve('home',20);
     if(lbLA) lbLA.textContent='Libero '+Teams.breve('away',20);
@@ -9732,8 +9757,11 @@ var Match = {
       var html='', trova=(team==='home') ? Match.player : Match.playerAway;
       var at=function(z){ return team==='home' ? Match.atPos(s,z) : Match.atPosAway(s,z); };
       if(team==='away' && (!s.lineupAway || s.lineupAway.length!==6))
-        return '<p class="crt-t">'+esc(Teams.breve('away',18))+'</p>'+
-               '<div class="empty">Formazione avversaria non inserita.</div>';
+        return '<p class="crt-t">'+esc(Teams.breve('away',18))+' <b>'+esc(Match.rotAwayLabel(s))+'</b></p>'+
+               '<div class="empty">Formazione non inserita: conto solo la rotazione.</div>';
+      if(team==='home' && (!s.lineup || s.lineup.length!==6))
+        return '<p class="crt-t">'+esc(Teams.breve('home',18))+' <b>'+esc(Match.rotHomeLabel(s))+'</b></p>'+
+               '<div class="empty">Formazione non inserita: conto solo la rotazione.</div>';
       var serve = s.serve===team;
       [4,3,2,5,6,1].forEach(function(z){
         var p=trova.call(Match, at(z));
@@ -9789,7 +9817,7 @@ var Match = {
       .map(function(p){ return '<option value="'+p.id+'">#'+esc(p.number)+' '+esc(ruoloGen(p.role))+' '+
              esc(p.surname)+'</option>'; }).join('');
     var nReg=s.subs.filter(function(x){ return x.tipo!=='libero' && (x.team||'home')===team; }).length;
-    $('#btnSub').disabled = nReg>=6 || (!casa && (!s.lineupAway||s.lineupAway.length!==6));
+    $('#btnSub').disabled = nReg>=6 || (!casa && (!s.lineupAway||s.lineupAway.length!==6)) || (casa && (!s.lineup||s.lineup.length!==6));
     var to=s.timeouts||[];
     var tH=to.filter(function(t){ return t.team==='home'; }).length;
     var tA=to.filter(function(t){ return t.team==='away'; }).length;
@@ -17769,9 +17797,9 @@ var Banco = {
       if(cm){
         var c = s ? (s.subs||[]).filter(function(x){ return x.tipo!=='libero' && (x.team||'home')===t; }).length : 0;
         cm.querySelector('.tocnt').textContent=c+'/6';
-        var sei = t==='home' ? true : !!(s && s.lineupAway && s.lineupAway.length===6);
+        var sei = t==='home' ? !!(s && s.lineup && s.lineup.length===6) : !!(s && s.lineupAway && s.lineupAway.length===6);
         cm.disabled = !s || c>=6 || !pc || !sei;
-        cm.title = !sei ? 'Senza la formazione avversaria i cambi loro non si registrano' : '';
+        cm.title = !sei ? 'Senza la formazione i cambi di questa squadra non si registrano' : '';
       }
     });
     var ch=root.querySelector('[data-bchiudi]');
@@ -26464,7 +26492,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.35.0';
+var APP_VER = '2.36.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27714,6 +27742,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.36.0','28 dic 2026','Il set si inizia anche senza la formazione dell\u2019avversaria, in casa come in trasferta: basta quella della tua squadra, e per l\u2019altra conto solo la rotazione. Nel PDF di studio, subito dopo la copertina, la pagina “Come giocare contro di loro”: su chi servire, su chi pensare il muro, da che zona attaccano, a chi va la palla sporca, in che rotazione cercare il break, chi fa male al servizio e a muro. Tutto scritto dai numeri, con su quanti palloni.'],
   ['2.35.0','28 dic 2026','Quando si apre una finestra (formazione guidata, nuova gara, programma, conferme, menu Altro) la pagina sotto resta ferma. La scheda Gara serve a creare una gara da zero: le gare del calendario si aprono con “Scoutizza la gara” da Oggi o da Campionati. “Studia” prepara subito il PDF di studio dell\u2019avversaria; se di quella squadra non c\u2019è nessun dato, lo dice. Nella schermata di accesso c\u2019è il logo dell\u2019app.'],
   ['2.34.0','28 dic 2026','Nuova partita guidata: si sceglie dal calendario dei campionati con tutti i dati già scritti, oppure si scrive una gara provvisoria che si collega da sola quando esce in calendario. I dati della gara vengono prima della formazione. Formazione guidata: sistema di gioco (5-1, 4-2, 6-2, 6-0, con la spiegazione), palleggiatrice e sua zona, poi per ogni posto solo chi fa quel ruolo, libero facoltativo; “Come il set prima” e “Come l\u2019ultima volta contro questa squadra”. Fasi successive dentro il campionato (territoriale, ottavi, quarti, semifinali…) con il link del comitato, “in attesa” finché non esce. Tabellino in tre parti: Referto, Statistiche, Stampa ed esporta. Analisi in sette domande con una barra di filtri sola (squadra, set, rotazione, giocatrice), più Ricezione, Difesa e Direzioni per rotazione. Calendario allenamenti in una scheda sua, con il programma di ogni seduta e le presenze previste. Oggi più pulita; l\u2019allenatore in Gara vede Panchina, Analisi e Stagione; l\u2019atleta sceglie il campionato in alto. Le schede di Partita non cambiano più larghezza.'],
   ['2.33.0','27 dic 2026','I file DataVolley / Click&Scout (.dvw) entrano come partite complete: ogni tocco con voto, zone e coordinate, rotazioni, punteggio punto per punto e cambi. Vanno in Archivio con il pulsante \u201cRivedi in Analisi\u201d: traiettorie, zone, coni e tutti i filtri, anche rotazione, provenienza dell\u2019alzata e voto del primo tocco. Si caricano da Stagione \u203a Carica tabellino PDF o DataVolley, o da Importa file.'],
@@ -34855,6 +34884,119 @@ var V235 = {
 };
 
 try{ V235.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   28 dicembre notte — 2.36.0
+   1) Si inizia il set anche senza la formazione dell'avversaria
+      (in casa o in trasferta): basta quella della propria squadra.
+   2) Nel PDF di studio, subito dopo la copertina, la pagina
+      "Come giocare contro di loro", scritta dai numeri.
+   ========================================================= */
+var PianoAvv = {
+  pc:function(a,b){ return b ? Math.round(100*a/b) : null; },
+  /** le rotazioni di tutte le partite archiviate (e della gara aperta) sommate */
+  rotazioni:function(nome, M){
+    var T=TestaATesta, R={}, n=0;
+    M.forEach(function(m){ var l=T.lato(m, nome); var r=m.rot && m.rot[l]; if(r && Object.keys(r).length){ R=Analisi.rotSomma(R, r); n++; } });
+    try{
+      var lato=T.stessa(Teams.nome('home'), nome) ? 'home' : (T.stessa(Teams.nome('away'), nome) ? 'away' : '');
+      if(lato && Acts.list && Acts.list.some(function(a){ return a.team===lato; })){ R=Analisi.rotSomma(R, Analisi.rotDati(lato)); n++; }
+    }catch(e){}
+    delete R['\u2014'];
+    return {R:R, n:n};
+  },
+  voce:function(tit, testo, prova){
+    return '<li><b>'+tit+'</b><span>'+testo+'</span>'+(prova?'<i>'+prova+'</i>':'')+'</li>';
+  },
+  html:function(nome, M, G, S){
+    var self=this, pc=this.pc, chiavi=[], blocchi=[];
+    var nomeG=function(g){ return esc(String(g.nome||'').replace(/^#?(\d+)\s+/, '#$1 ')); };
+    /* --- in battuta: chi riceve peggio --- */
+    var ric=G.filter(function(g){ return g.ricN>=8; }).map(function(g){ g._p=pc(g.ricPos, g.ricN); return g; }).sort(function(a,b){ return a._p-b._p; });
+    var bat=[];
+    if(ric.length>=2 && ric[ric.length-1]._p-ric[0]._p>=8){
+      var a=ric[0];
+      chiavi.push('Battuta su <b>'+nomeG(a)+'</b>');
+      bat.push(this.voce('Servite su '+nomeG(a), 'È chi tiene di meno in ricezione: '+a._p+'% di positive'+(ric[1]?', contro il '+ric[ric.length-1]._p+'% di '+nomeG(ric[ric.length-1])+'.':'.'), 'su '+a.ricN+' ricezioni'));
+      if(ric[1] && ric[1]._p<ric[ric.length-1]._p) bat.push(this.voce('Seconda scelta: '+nomeG(ric[1]), ric[1]._p+'% di positive'+(ric[1].ricEr?', '+ric[1].ricEr+' errori':'')+'.', 'su '+ric[1].ricN+' ricezioni'));
+      var forte=ric[ric.length-1];
+      if(forte._p>=55) bat.push(this.voce('Evitate '+nomeG(forte), 'Riceve bene ('+forte._p+'% di positive): servirle addosso regala il cambio palla.', 'su '+forte.ricN+' ricezioni'));
+    }
+    if(S.mRp!=null){
+      if(S.mRp<45) bat.push(this.voce('Battuta forte', 'La ricezione di squadra soffre: '+S.mRp+'% di positive di media. Rischiare al servizio conviene.', S.n+' partite'));
+      else if(S.mRp>=60) bat.push(this.voce('Battuta precisa, non per forza forte', 'Ricevono bene ('+S.mRp+'% di positive): l’errore al servizio costa più dell’ace che si guadagna.', S.n+' partite'));
+    }
+    if(bat.length) blocchi.push(['In battuta', bat]);
+
+    /* --- a muro e in difesa: chi attacca --- */
+    var tot=G.reduce(function(s,g){ return s+g.atkN; },0), mur=[];
+    var att=G.filter(function(g){ return g.atkN>=10; }).sort(function(a,b){ return b.atkN-a.atkN; });
+    if(att.length){
+      var p=att[0], quota=pc(p.atkN, tot), e=pc(p.atkPt-p.atkEr, p.atkN);
+      chiavi.push('Muro su <b>'+nomeG(p)+'</b>');
+      mur.push(this.voce('La loro palla va a '+nomeG(p), 'Prende il '+quota+'% degli attacchi, con '+e+'% di efficienza e '+(p.punti/Math.max(1,p.partite)).toFixed(1)+' punti a partita. Il muro va pensato su di lei.', 'su '+p.atkN+' attacchi'));
+      var ef=att.filter(function(g){ return g.atkN>=15 && g!==p; }).map(function(g){ g._e=pc(g.atkPt-g.atkEr, g.atkN); return g; }).sort(function(a,b){ return b._e-a._e; })[0];
+      if(ef && ef._e>=e) mur.push(this.voce('Attenzione anche a '+nomeG(ef), 'Attacca meno ma rende di più: '+ef._e+'% di efficienza.', 'su '+ef.atkN+' attacchi'));
+    }
+    var RO=this.rotazioni(nome, M), R=RO.R, K=Object.keys(R);
+    if(K.length){
+      var da={}, nDa=0;
+      K.forEach(function(r){ Object.keys(R[r].da||{}).forEach(function(z){ da[z]=(da[z]||0)+R[r].da[z].n; nDa+=R[r].da[z].n; }); });
+      var zz=Object.keys(da).sort(function(a,b){ return da[b]-da[a]; });
+      if(nDa>=15 && zz.length) mur.push(this.voce('Attaccano soprattutto da zona '+zz[0], pc(da[zz[0]], nDa)+'% degli attacchi parte da lì'+(zz[1]?', poi zona '+zz[1]+' ('+pc(da[zz[1]], nDa)+'%)':'')+'.', 'su '+nDa+' attacchi con la zona'));
+      var sp={}, nSp=0;
+      K.forEach(function(r){ Object.keys(R[r].sporca||{}).forEach(function(k){ var x=R[r].sporca[k]; if(k==='?') return; sp[x.nome]=(sp[x.nome]||0)+x.n; nSp+=x.n; }); });
+      var ss=Object.keys(sp).sort(function(a,b){ return sp[b]-sp[a]; });
+      if(nSp>=8 && ss.length && pc(sp[ss[0]], nSp)>=40) mur.push(this.voce('Palla sporca: va a '+esc(ss[0]), 'Quando la ricezione non è buona la palleggiatrice la cerca nel '+pc(sp[ss[0]], nSp)+'% dei casi: lì il muro può chiudere a tre.', 'su '+nSp+' alzate da palla sporca'));
+    }
+    if(S.mAe!=null && S.mAe<15) mur.push(this.voce('Difendete e contrattaccate', 'L’attacco di squadra rende poco ('+S.mAe+'% di efficienza): tenere la palla in gioco li mette in difficoltà.', S.n+' partite'));
+    if(mur.length) blocchi.push(['A muro e in difesa', mur]);
+
+    /* --- rotazioni --- */
+    var rot=[], RR=K.filter(function(r){ return R[r].soT>=8; }).map(function(r){ return {r:r, so:pc(R[r].soOk, R[r].soT), n:R[r].soT}; }).sort(function(a,b){ return a.so-b.so; });
+    if(RR.length>=3){
+      var d=RR[0], f=RR[RR.length-1];
+      chiavi.push('Break in <b>'+esc(d.r)+'</b>');
+      rot.push(this.voce('Il break si cerca in '+esc(d.r), 'È la rotazione in cui fanno meno cambio palla: '+d.so+'%. Lì serve la battuta migliore.', 'su '+d.n+' ricezioni'));
+      if(RR[1] && RR[1].so<55) rot.push(this.voce('Anche '+esc(RR[1].r), RR[1].so+'% di cambio palla.', 'su '+RR[1].n+' ricezioni'));
+      rot.push(this.voce('In '+esc(f.r)+' sono più forti', 'Cambio palla al '+f.so+'%: limitare i danni, niente rischi inutili al servizio.', 'su '+f.n+' ricezioni'));
+    }
+    if(rot.length) blocchi.push(['Rotazioni', rot]);
+
+    /* --- quando battono loro --- */
+    var ric2=[], srv=G.filter(function(g){ return g.srvN>=10; });
+    var ace=srv.slice().sort(function(a,b){ return pc(b.ace,b.srvN)-pc(a.ace,a.srvN); })[0];
+    if(ace && ace.ace>=2) ric2.push(this.voce('In battuta fa male '+nomeG(ace), ace.ace+' ace su '+ace.srvN+' battute ('+pc(ace.ace, ace.srvN)+'%): quando serve lei, ricezione concentrata e alta.', ace.partite+' partite'));
+    var nS=srv.reduce(function(s,g){ return s+g.srvN; },0), eS=srv.reduce(function(s,g){ return s+g.srvEr; },0);
+    if(nS>=30 && pc(eS, nS)>=14) ric2.push(this.voce('Sbagliano spesso al servizio', pc(eS, nS)+'% di errori in battuta: pazienza in ricezione, molti punti arrivano da soli.', 'su '+nS+' battute'));
+    if(S.mBp!=null && S.mBp>=40) ric2.push(this.voce('Fanno tanti break', S.mBp+'% di break point di media: il nostro cambio palla deve essere pulito.', S.n+' partite'));
+    var mu=G.filter(function(g){ return g.muri>=3; }).sort(function(a,b){ return b.muri/b.partite-a.muri/a.partite; })[0];
+    if(mu) ric2.push(this.voce('Il loro muro: '+nomeG(mu), (mu.muri/mu.partite).toFixed(1)+' muri punto a partita: attaccate lontano da lei, o sulle mani per mandare fuori.', mu.muri+' muri in '+mu.partite+' partite'));
+    if(ric2.length) blocchi.push(['Quando battono e murano loro', ric2]);
+
+    if(!blocchi.length) return '<section class="rpage pv-pag"><p class="rkick">Come giocare contro di loro</p><h2>'+esc(nome)+'</h2><p class="rnote">I dati ci sono ma sono pochi per dare indicazioni affidabili: servono almeno un tabellino con le giocatrici o una partita rilevata. Le pagine seguenti mostrano quello che c’è.</p></section>';
+    return '<section class="rpage pv-pag"><p class="rkick">Come giocare contro di loro</p><h2>'+esc(nome)+'</h2>'+
+      (chiavi.length ? '<div class="pv-chiavi"><span>Le chiavi</span>'+chiavi.slice(0,4).map(function(c){ return '<b>'+c+'</b>'; }).join('')+'</div>' : '')+
+      blocchi.map(function(b){ return '<div class="pv-b"><h3>'+b[0]+'</h3><ul>'+b[1].join('')+'</ul></div>'; }).join('')+
+      '<p class="rnote">Indicazioni scritte dai numeri di '+S.n+(S.n===1?' partita':' partite')+(RO.n?' (rotazioni da '+RO.n+(RO.n===1?' partita rilevata':' partite rilevate')+')':'')+'. Sono indizi da confrontare con quello che si vede in campo, non regole.</p></section>';
+  }
+};
+
+var V236 = {
+  avvia:function(){
+    var rh=ReportAvv.html;
+    ReportAvv.html=function(nome){
+      var h=rh.apply(ReportAvv, arguments); if(!h) return h;
+      try{
+        var M=ReportAvv.partite(nome), G=ReportAvv.giocatrici(nome, M), S=TestaATesta.numeri(nome);
+        var p=PianoAvv.html(nome, M, G, S), i=h.indexOf('</section>');
+        if(i>0) h=h.slice(0, i+10)+p+h.slice(i+10);
+      }catch(e){ if(window.console) console.error(e); }
+      return h;
+    };
+  }
+};
+
+try{ V236.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
