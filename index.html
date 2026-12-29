@@ -372,6 +372,49 @@ section[data-view="gara"]:not(.crea) > #garaCrea{ display:none }
 }
 @media (max-width:560px){ .pv-b li{ grid-template-columns:1fr } .pv-b li i{ grid-column:1; grid-row:auto } }
 
+/* ---------- 2.37.0: rilevazione ---------- */
+/* i pulsanti di valutazione: piu' grandi, si prendono senza guardare */
+#gradeBar .grid8{ gap:9px }
+#gradeBar .grid8 button{ min-height:66px; border-radius:12px }
+#gradeBar .grid8 button b{ font-size:25px }
+#gradeBar .grid8 button span{ font-size:12px }
+@media (min-width:1000px) and (max-width:1200px){
+  #gradeBar .grid8 button{ min-height:60px } #gradeBar .grid8 button b{ font-size:22px } #gradeBar .grid8 button span{ font-size:11.5px }
+}
+/* foto nelle pedine */
+.tok.foto image{ pointer-events:none }
+.tok.foto circle.nb{ stroke:#0a1120; stroke-width:.7 }
+.tok.home.foto circle.nb{ fill:#f97316 } .tok.away.foto circle.nb{ fill:#3b82f6 } .tok.lib.foto circle.nb{ fill:#ef4444 }
+.tok.foto text.num{ font-size:4.6px !important; fill:#0a1120 }
+.tok.off.foto image{ opacity:.45 }
+/* tipo di servizio: sigla grande, nome piccolo */
+.pickhead .ph-l{ font-style:normal }
+.pick button[data-k="srvTipo"] b{ letter-spacing:.04em }
+/* telefono in orizzontale */
+@media (orientation:landscape) and (max-height:620px) and (pointer:coarse){
+  /* a schermo intero le schede di Partita lasciano il posto al campo */
+  body.pieno #subPartita{ display:none !important }
+  .live{ grid-template-columns:74px minmax(0,1fr) minmax(224px,268px) !important }
+  body.pieno .live{ height:calc(100dvh - var(--safe-b) - 14px) !important }
+  /* la colonna di sinistra: una striscia stretta, solo le sigle */
+  .colL .coltitle{ display:none }
+  .colL .ph-l{ display:none }
+  .colL .coltitle b{ font-size:9px; letter-spacing:.04em }
+  .colL .coltitle span{ display:block; font-size:9.5px; line-height:1.15; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .colL .pickhead{ font-size:8.5px; margin:5px 0 3px; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .colL .pick{ display:grid !important; grid-template-columns:1fr !important; gap:5px }
+  .colL .pick button{ width:100%; min-height:36px !important; padding:3px 2px !important; flex-direction:column; gap:0 }
+  .colL .pick button b{ font-size:15px !important; line-height:1.05; overflow-wrap:anywhere }
+  .colL .pick button span{ font-size:8.5px !important; line-height:1.1; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; opacity:.8 }
+  .colL .pick button[data-k="srvTipo"] span, .colL .pick button[data-k="srvZona"] span{ display:none }
+  /* valutazione: quattro per due, ma alte */
+  .colR .grid8{ grid-template-columns:repeat(4,1fr); gap:6px }
+  .grid8 button{ min-height:58px !important; padding:3px 2px !important }
+  .grid8 button b{ font-size:21px !important }
+  .grid8 button span{ font-size:10px !important }
+  .colR .coltitle{ padding:5px 8px }
+}
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -10592,9 +10635,9 @@ var MURI    = (Store.get('vsp.pers.muri.v1',null) || ['0','1','2','3']);
    [chiave, valore, simbolo, etichetta, famiglia di colore].
    Le celle 'sel' restano accese a mostrare la scelta fatta. */
 var GRID = {
-  srvDest:[['srvTipo','Flot a terra','F','Flot a terra','sel'],
+  srvDest:[['srvTipo','Flot a terra','FT','Flot a terra','sel'],
            ['srvTipo','Salto flot','SF','Salto flot','sel'],
-           ['srvTipo','Salto spin','SS','Salto spin','sel'],
+           ['srvTipo','Salto spin','SP','Salto spin','sel'],
            null,
            ['srvZona','1','1','Batte da 1','sel'],
            ['srvZona','6','6','Batte da 6','sel'],
@@ -12255,10 +12298,10 @@ var Scout = {
     var st=this.st, m=this.macro()[0], h='', self=this;
 
     if(m<=2){
-      h+='<p class="pickhead">TIPO DI SERVIZIO</p><div class="pick one">';
-      SRV_TIPI.forEach(function(t){ h+=self.pk('srvTipo',t,t,'',st.srv.tipo===t); });
-      h+='</div><p class="pickhead">ZONA DI BATTUTA</p><div class="pick">';
-      SRV_ZONE.forEach(function(z){ h+=self.pk('srvZona',z,z,'zona '+z,st.srv.zona===z); });
+      h+='<p class="pickhead"><i class="ph-l">TIPO DI </i>SERVIZIO</p><div class="pick one">';
+      SRV_TIPI.forEach(function(t){ h+=self.pk('srvTipo',t,srvSigla(t),t,st.srv.tipo===t); });
+      h+='</div><p class="pickhead">ZONA<i class="ph-l"> DI BATTUTA</i></p><div class="pick">';
+      SRV_ZONE.forEach(function(z){ h+=self.pk('srvZona',z,'Z'+z,'zona '+z,st.srv.zona===z); });
       h+='</div>';
       return h;
     }
@@ -26492,7 +26535,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.36.0';
+var APP_VER = '2.37.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27742,6 +27785,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.37.0','29 dic 2026','Rilevazione: a schermo intero su telefono e tablet lo schermo si gira in orizzontale da solo (dove il sistema lo permette). Sul telefono in orizzontale la colonna di sinistra è una striscia stretta con le sole sigle, e le schede di Partita lasciano il posto al campo. Battuta FT (flot a terra), SF (salto flot), SP (salto spin) e zona 1, 6, 5. Pulsanti di valutazione più grandi. Rilevando una squadra sola, la battuta avversaria parte dalla zona scelta (1, 6 o 5) e non più dal centro. Le foto delle giocatrici si vedono anche nelle pedine della rilevazione approfondita.'],
   ['2.36.0','28 dic 2026','Il set si inizia anche senza la formazione dell\u2019avversaria, in casa come in trasferta: basta quella della tua squadra, e per l\u2019altra conto solo la rotazione. Nel PDF di studio, subito dopo la copertina, la pagina “Come giocare contro di loro”: su chi servire, su chi pensare il muro, da che zona attaccano, a chi va la palla sporca, in che rotazione cercare il break, chi fa male al servizio e a muro. Tutto scritto dai numeri, con su quanti palloni.'],
   ['2.35.0','28 dic 2026','Quando si apre una finestra (formazione guidata, nuova gara, programma, conferme, menu Altro) la pagina sotto resta ferma. La scheda Gara serve a creare una gara da zero: le gare del calendario si aprono con “Scoutizza la gara” da Oggi o da Campionati. “Studia” prepara subito il PDF di studio dell\u2019avversaria; se di quella squadra non c\u2019è nessun dato, lo dice. Nella schermata di accesso c\u2019è il logo dell\u2019app.'],
   ['2.34.0','28 dic 2026','Nuova partita guidata: si sceglie dal calendario dei campionati con tutti i dati già scritti, oppure si scrive una gara provvisoria che si collega da sola quando esce in calendario. I dati della gara vengono prima della formazione. Formazione guidata: sistema di gioco (5-1, 4-2, 6-2, 6-0, con la spiegazione), palleggiatrice e sua zona, poi per ogni posto solo chi fa quel ruolo, libero facoltativo; “Come il set prima” e “Come l\u2019ultima volta contro questa squadra”. Fasi successive dentro il campionato (territoriale, ottavi, quarti, semifinali…) con il link del comitato, “in attesa” finché non esce. Tabellino in tre parti: Referto, Statistiche, Stampa ed esporta. Analisi in sette domande con una barra di filtri sola (squadra, set, rotazione, giocatrice), più Ricezione, Difesa e Direzioni per rotazione. Calendario allenamenti in una scheda sua, con il programma di ogni seduta e le presenze previste. Oggi più pulita; l\u2019allenatore in Gara vede Panchina, Analisi e Stagione; l\u2019atleta sceglie il campionato in alto. Le schede di Partita non cambiano più larghezza.'],
@@ -34997,6 +35041,118 @@ var V236 = {
 };
 
 try{ V236.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   29 dicembre — 2.37.0  (rilevazione)
+   - a schermo intero su telefono e tablet lo schermo va in orizzontale
+   - telefono in orizzontale: colonna di sinistra stretta, essenziale
+   - battuta FT / SF / SP e zona 1 - 6 - 5
+   - pulsanti di valutazione piu' grandi
+   - rilevando una squadra sola, la battuta avversaria parte dalla zona scelta
+   - le foto delle giocatrici anche nella rilevazione approfondita
+   ========================================================= */
+function srvSigla(t){
+  var S={'Flot a terra':'FT', 'Salto flot':'SF', 'Salto spin':'SP'};
+  if(S[t]) return S[t];
+  var p=String(t||'').trim().split(/\s+/);
+  return (p.length>1 ? p.map(function(x){ return x[0]; }).join('').slice(0,3) : String(t||'').slice(0,3)).toUpperCase();
+}
+
+var Orizz = {
+  touch:function(){ try{ return matchMedia('(pointer:coarse)').matches; }catch(e){ return false; } },
+  blocca:function(){
+    if(!this.touch()) return;
+    try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); }catch(e){}
+  },
+  sblocca:function(){
+    try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
+  },
+  /** a schermo intero e in Rilevazione: orizzontale; fuori: libero */
+  aggiorna:function(){
+    var full=!!(document.fullscreenElement || document.webkitFullscreenElement);
+    if(full && App.view==='rilevazione') this.blocca();
+    else if(!(document.documentElement.classList.contains('al-full'))) this.sblocca();
+  }
+};
+
+/* le foto stanno una volta sola in un disegno nascosto: le pedine le
+   richiamano, cosi' il campo si ridisegna leggero anche a ogni tocco */
+var FotoPedine = {
+  firma:'',
+  defs:function(){
+    var L=[];
+    ['home','away'].forEach(function(t){ (Teams.data[t]||[]).forEach(function(p){ if(p.foto && /^data:image\//.test(p.foto)) L.push(p); }); });
+    var f=L.map(function(p){ return p.id+':'+p.foto.length; }).join('|');
+    if(f===this.firma && document.getElementById('vsFotoDefs')) return;
+    this.firma=f;
+    var s=document.getElementById('vsFotoDefs');
+    if(!s){ s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.id='vsFotoDefs'; s.setAttribute('aria-hidden','true'); s.setAttribute('width','0'); s.setAttribute('height','0'); s.style.cssText='position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(s); }
+    s.innerHTML='<defs>'+L.map(function(p){ return '<image id="vf_'+FotoPedine.sic(p.id)+'" href="'+p.foto+'" width="16" height="16" preserveAspectRatio="xMidYMid slice"/>'; }).join('')+'</defs>';
+  },
+  sic:function(id){ return String(id).replace(/[^A-Za-z0-9_-]/g,'_'); },
+  ha:function(p){ return !!(p && p.foto && /^data:image\//.test(p.foto)); }
+};
+
+var V237 = {
+  avvia:function(){
+    /* orizzontale a schermo intero */
+    ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){ document.addEventListener(ev, function(){ Orizz.aggiorna(); }); });
+    var go=App.go;
+    App.go=function(v){ var r=go.apply(App, arguments); try{ Orizz.aggiorna(); }catch(e){} return r; };
+    var pi=App.pieno;
+    App.pieno=function(){
+      var r=pi.apply(App, arguments);
+      /* il permesso di girare lo schermo arriva solo dentro il tocco */
+      if(App.view==='rilevazione') setTimeout(function(){ Orizz.aggiorna(); }, 60);
+      return r;
+    };
+
+    /* la battuta avversaria senza pedine parte dalla zona scelta */
+    var po=Scout.posOf;
+    Scout.posOf=function(team, id){
+      var t=this.tokens();
+      for(var i=0;i<t.length;i++) if(t[i].team===team && t[i].p && t[i].p.id===id) return [t[i].x,t[i].y];
+      var st=this.st;
+      if(st && team===st.serve){
+        var yz={'1':74,'6':45,'5':16}[st.srv && st.srv.zona] || 74;
+        return team==='home' ? [-7, yz] : [187, 90-yz];
+      }
+      return po.apply(this, arguments);
+    };
+
+    /* le foto nelle pedine: le pedine con la foto ricevono l'immagine al
+       posto del cerchio pieno, e il numero in una pastiglia */
+    var sv=Scout.svgCourt;
+    Scout.svgCourt=function(){
+      var h=sv.apply(Scout, arguments), self=this, n=0;
+      if(Cfg.fotoPedine===false) return h;
+      var per={}; this.tokens().forEach(function(t){ if(t.p && FotoPedine.ha(t.p)) per[t.x+','+t.y]=t; });
+      if(!Object.keys(per).length) return h;
+      return h.replace(/<g class="(tok [^"]*)">\s*<circle cx="([-\d.]+)" cy="([-\d.]+)" r="8.2"\/>\s*<text class="num" x="[-\d.]+" y="[-\d.]+">([^<]*)<\/text>\s*<text class="rol"[^>]*>[^<]*<\/text>/g,
+        function(all, cls, cx, cy, num){
+          var t=per[cx+','+cy]; if(!t) return all;
+          var x=parseFloat(cx), y=parseFloat(cy), k='fc'+(n++), id='vf_'+FotoPedine.sic(t.p.id);
+          return '<g class="'+cls+' foto">'+
+            '<clipPath id="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="7.4"/></clipPath>'+
+            '<circle cx="'+x+'" cy="'+y+'" r="8.2"/>'+
+            '<image href="'+t.p.foto+'" x="'+(x-8)+'" y="'+(y-8)+'" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+k+')" data-c="'+x+' '+y+'"/>'+
+            '<circle class="nb" cx="'+(x+5.6)+'" cy="'+(y+5.6)+'" r="3.9"/>'+
+            '<text class="num" x="'+(x+5.6)+'" y="'+(y+5.9)+'">'+num+'</text>';
+        });
+    };
+    /* campo girato: la foto resta dritta come le scritte */
+    var gi=Scout.girato;
+    Scout.girato=function(svg){
+      var A=Match.angolo(); if(!A) return gi.apply(Scout, arguments);
+      var ruota=(360-A)%360;
+      svg=svg.replace(/<image ([^>]*)data-c="([-\d.]+) ([-\d.]+)"([^>]*)\/>/g, function(all, a, x, y, b){
+        return '<image '+a+'data-c="'+x+' '+y+'"'+b+' transform="rotate('+ruota+' '+x+' '+y+')"/>';
+      });
+      return gi.call(Scout, svg);
+    };
+  }
+};
+
+try{ V237.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
