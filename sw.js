@@ -3,7 +3,7 @@
    e l'app deve aprirsi lo stesso. I dati restano in localStorage come sempre;
    qui si mette al sicuro solo il programma. */
 
-const VERSIONE = 'volleystat-2.37.0-d4cc6612';
+const VERSIONE = 'volleystat-2.38.0-3a4d59b3';
 const GUSCIO = [
   './',
   './index.html',

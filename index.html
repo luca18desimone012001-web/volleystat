@@ -415,6 +415,124 @@ section[data-view="gara"]:not(.crea) > #garaCrea{ display:none }
   .colR .coltitle{ padding:5px 8px }
 }
 
+/* ===== 2.38.0 · la scheda Gara in passi ===== */
+section[data-view="gara"].gp{ display:flex; flex-direction:column; gap:var(--s3,12px) }
+section[data-view="gara"].gp > *{ margin-top:0 !important; margin-bottom:0 !important }
+section[data-view="gara"].gp > [data-gp], section[data-view="gara"].gp > #prepSheet, section[data-view="gara"].gp > #gpVia{ display:none !important }
+section[data-view="gara"].gp > #gpHead{ order:-1 }
+section[data-view="gara"].gp > #provaSheet{ order:3 }
+section[data-view="gara"].gp-crea #garaCrea .gp-usa ~ .gc-cal{ display:none }
+section[data-view="gara"].gp > #gpFoot{ order:99 }
+section[data-view="gara"].crea > #gpHead{ display:block !important }
+section[data-view="gara"]:not(.gp) > #gpHead, section[data-view="gara"]:not(.gp) > #gpFoot, section[data-view="gara"]:not(.gp) > #gpVia{ display:none !important }
+
+/* quale pezzo si vede, passo per passo */
+section[data-view="gara"].gp[data-gpstep="partita"] > [data-gp="partita"]:not(.hide),
+section[data-view="gara"].gp-wiz[data-gpstep="partita"] > [data-gp="dati"]:not(.hide),
+section[data-view="gara"].gp[data-gpstep="dati"] > [data-gp="dati"]:not(.hide),
+section[data-view="gara"].gp[data-gpstep="modo"] > [data-gp="modo"]:not(.hide),
+section[data-view="gara"].gp[data-gpstep="form"] > [data-gp="form"],
+section[data-view="gara"].gp-campo[data-gpstep="form"] > [data-gp="campo"]:not(.hide),
+section[data-view="gara"].gp-wiz[data-gpstep="via"] > #gpVia{ display:block !important }
+section[data-view="gara"].gp[data-gpstep="form"] > #setStart{ display:block !important }
+section[data-view="gara"].gp-campo[data-gpstep="form"] > #setStart{ order:1 }
+section[data-view="gara"].gp-campo[data-gpstep="form"] > [data-gp="campo"]{ order:2 }
+/* sul telefono chi batte si sceglie nel riepilogo; il pulsante vero e' nel piede */
+section[data-view="gara"].gp > #setStart > .sfoot{ display:none !important }
+section[data-view="gara"].gp-wiz #setStart .gp-srv,
+section[data-view="gara"].gp-chk #setStart .gp-srv{ display:none !important }
+
+/* testa: wizard */
+#gpHead .gp-wh{ display:flex; align-items:center; gap:12px; margin:2px 0 10px }
+#gpHead .gp-wh small{ display:block; color:var(--mut,#9aabc4); font-size:12.5px; font-weight:600 }
+#gpHead .gp-wh b{ display:block; font-size:20px; font-weight:800; line-height:1.2 }
+#gpHead .gp-back{ width:42px; height:42px; flex:0 0 auto; border-radius:12px; border:1px solid var(--line,#2d3e5c); background:var(--card,#141d30); color:inherit; font-size:24px; line-height:1; cursor:pointer }
+#gpHead .gp-bar{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px }
+#gpHead .gp-seg{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:6px; min-height:34px }
+#gpHead .gp-seg[disabled]{ cursor:default }
+#gpHead .gp-seg i{ display:block; height:5px; border-radius:3px; background:var(--line,#233149) }
+#gpHead .gp-seg.ok i{ background:#39d98a }
+#gpHead .gp-seg.on i{ background:var(--acc,#ff6b2c) }
+#gpHead .gp-seg span{ font-size:12px; color:var(--mut,#9aabc4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#gpHead .gp-seg.on span{ color:var(--acc2,#ff8a52); font-weight:700 }
+
+/* testa: lista di controllo */
+#gpHead .gp-ch{ display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin-bottom:12px }
+#gpHead .gp-tit small{ display:block; color:var(--mut,#9aabc4); font-size:13px; font-weight:600 }
+#gpHead .gp-tit b{ font-size:24px; font-weight:800 }
+#gpHead .gp-prog{ margin-left:auto; display:flex; align-items:center; gap:12px; min-width:260px }
+#gpHead .gp-prog div{ flex:1; height:10px; border-radius:5px; background:var(--line,#233149); overflow:hidden }
+#gpHead .gp-prog i{ display:block; height:100%; background:#39d98a; transition:width .25s }
+#gpHead .gp-prog span{ color:var(--mut,#9aabc4); font-size:14px; white-space:nowrap }
+#gpHead .gp-cards{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+#gpHead .gp-card{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:16px; background:var(--card,#141d30); border:1px solid var(--line,#233149); min-height:64px }
+#gpHead .gp-card.on{ border:2px solid var(--acc,#ff6b2c) }
+#gpHead .gp-card:hover{ border-color:#3c5078 }
+#gpHead .gp-card.on:hover{ border-color:var(--acc,#ff6b2c) }
+#gpHead .gp-ct{ flex:1; min-width:0 }
+#gpHead .gp-ct b{ display:block; font-size:15px }
+#gpHead .gp-ct span{ display:block; font-size:12.5px; color:var(--mut,#9aabc4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+#gpHead .gp-card em{ font-style:normal; font-size:12.5px; color:var(--mut,#9aabc4) }
+.gp-ok, .gp-n{ width:30px; height:30px; flex:0 0 auto; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:14px }
+.gp-ok{ background:#39d98a; color:#0a0e18 !important; font-family:system-ui,'Segoe UI Symbol',sans-serif }
+.gp-n{ border:2px solid #3c5078; color:var(--mut,#9aabc4) }
+.gp-n.on{ background:var(--acc,#ff6b2c); border-color:var(--acc,#ff6b2c); color:#111 }
+.gp-n.gp-fac{ border-style:dashed }
+
+/* testa: campo tra i set */
+#gpHead .gp-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px }
+#gpHead .gp-chips::-webkit-scrollbar{ display:none }
+#gpHead .gp-chip{ flex:0 0 auto; min-height:38px; padding:0 14px; border-radius:999px; border:1px solid var(--line,#2d3e5c); background:var(--card,#141d30); color:inherit; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap }
+#gpHead .gp-ct2{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:12px 0 2px; flex-wrap:wrap }
+#gpHead .gp-ct2 b{ font-size:20px; font-weight:800 }
+#gpHead .gp-ct2 span{ font-size:13px; color:var(--mut,#9aabc4) }
+
+/* riepilogo (passo Via sul telefono) */
+#gpVia .gp-vlist{ display:flex; flex-direction:column; gap:8px }
+#gpVia .gp-vr{ display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:14px; background:var(--bg2,#0f1626); border:1px solid var(--line,#233149) }
+#gpVia .gp-vr div{ flex:1; min-width:0 }
+#gpVia .gp-vr div b{ display:block; font-size:15px }
+#gpVia .gp-vr div span{ display:block; font-size:12.5px; color:var(--mut,#9aabc4) }
+.gp-cam, .gp-lnk{ all:unset; cursor:pointer; color:var(--acc2,#ff8a52); font-size:13px; font-weight:600 }
+.gp-lnk{ text-decoration:underline }
+#gpVia .gp-vserve{ display:flex; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap }
+.gp-sl{ font-size:13px; color:var(--mut,#9aabc4); margin-right:2px }
+.gp-sb{ min-height:42px; padding:0 14px; border-radius:12px; border:1px solid var(--line,#2d3e5c); background:var(--bg2,#0f1626); color:inherit; font:inherit; font-size:14px; font-weight:600; cursor:pointer }
+.gp-sb.on{ border:2px solid var(--acc,#ff6b2c); background:rgba(255,107,44,.12) }
+
+/* piede fisso */
+#gpFoot:empty{ display:none !important }
+section[data-view="gara"].gp > #gpFoot{ position:sticky; bottom:calc(var(--nav-h,0px) + var(--safe-b,0px)); z-index:20; display:flex; align-items:center; gap:10px; padding:10px 0; background:linear-gradient(to top, var(--bg,#0a0e18) 78%, transparent) }
+#gpFoot .gp-go{ flex:1; min-height:52px; font-size:16px; font-weight:800 }
+#gpFoot .gp-ind, #gpFoot .gp-ult{ flex:0 0 auto; min-height:52px }
+#gpFoot .gp-ind{ width:52px; font-size:22px; padding:0 }
+#gpFoot .gp-off{ background:var(--line,#2d3e5c); color:var(--mut,#9aabc4); border:0; cursor:pointer }
+#gpFoot .gp-manca{ color:var(--mut,#9aabc4); font-size:14px; margin-left:auto; text-align:right }
+#gpFoot .gp-serve{ display:flex; align-items:center; gap:6px }
+section[data-view="gara"].gp-chk > #gpFoot .gp-go, section[data-view="gara"].gp-campo > #gpFoot .gp-go{ flex:0 1 auto; padding:0 28px; margin-left:auto }
+section[data-view="gara"].gp-chk > #gpFoot .gp-manca + .gp-go{ margin-left:0 }
+section[data-view="gara"].gp-campo > #gpFoot .gp-manca{ margin-left:0 }
+
+/* gara nuova: "È nel calendario? Usa" */
+.gp-usa{ display:flex; align-items:center; gap:12px; padding:14px; border-radius:16px; background:rgba(46,134,240,.1); border:1px solid rgba(90,166,255,.45); margin-bottom:12px }
+.gp-usa .gp-cal{ font-size:22px }
+.gp-usa div{ flex:1; min-width:0 }
+.gp-usa b{ display:block }
+.gp-usa span{ display:block; font-size:13.5px; color:var(--mut,#c9d4e5) }
+.gp-usa .btn{ flex:0 0 auto }
+
+@media (max-width:899px){
+  #gpHead .gp-chips{ margin:0 -2px }
+  section[data-view="gara"].gp-campo > #gpFoot .gp-go{ flex:1; padding:0 12px; font-size:15px }
+}
+@media (max-width:1100px) and (min-width:900px){
+  #gpHead .gp-card em{ display:none }
+}
+/* gli avvisi dell'app installata stanno sopra il piede della scheda Gara */
+body.gp-piede #vsPwaPila{ bottom:calc(var(--nav-h,0px) + var(--safe-b,0px) + 92px) !important }
+section[data-view="gara"].gp{ min-height:calc(100dvh - var(--nav-h,0px) - 160px) }
+section[data-view="gara"].gp > #gpFoot{ margin-top:auto !important }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26535,7 +26653,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.37.0';
+var APP_VER = '2.38.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27785,6 +27903,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.38.0','29 dic 2026','Scheda Gara riprogettata. Sul telefono è un percorso in quattro passi: la partita, come rilevi, la formazione, poi il riepilogo con chi batte e “Inizia il 1º set”; il pulsante in fondo dice sempre cosa manca. Su tablet in orizzontale e computer è una lista di controllo con quattro voci (partita, dati della gara, come rilevi, formazione): quelle fatte restano su una riga con “Cambia”, si apre solo quella che manca. Se la gara è nel calendario dei prossimi giorni, nella gara nuova c’è “Usa” e si prende tutto da lì. Tra un set e l’altro la pagina è il campo: formazione del set dopo, “Come il set prima” e “Inizia il set”; squadre, modo di rilevare e dati si aprono dalle etichette in alto.'],
   ['2.37.0','29 dic 2026','Rilevazione: a schermo intero su telefono e tablet lo schermo si gira in orizzontale da solo (dove il sistema lo permette). Sul telefono in orizzontale la colonna di sinistra è una striscia stretta con le sole sigle, e le schede di Partita lasciano il posto al campo. Battuta FT (flot a terra), SF (salto flot), SP (salto spin) e zona 1, 6, 5. Pulsanti di valutazione più grandi. Rilevando una squadra sola, la battuta avversaria parte dalla zona scelta (1, 6 o 5) e non più dal centro. Le foto delle giocatrici si vedono anche nelle pedine della rilevazione approfondita.'],
   ['2.36.0','28 dic 2026','Il set si inizia anche senza la formazione dell\u2019avversaria, in casa come in trasferta: basta quella della tua squadra, e per l\u2019altra conto solo la rotazione. Nel PDF di studio, subito dopo la copertina, la pagina “Come giocare contro di loro”: su chi servire, su chi pensare il muro, da che zona attaccano, a chi va la palla sporca, in che rotazione cercare il break, chi fa male al servizio e a muro. Tutto scritto dai numeri, con su quanti palloni.'],
   ['2.35.0','28 dic 2026','Quando si apre una finestra (formazione guidata, nuova gara, programma, conferme, menu Altro) la pagina sotto resta ferma. La scheda Gara serve a creare una gara da zero: le gare del calendario si aprono con “Scoutizza la gara” da Oggi o da Campionati. “Studia” prepara subito il PDF di studio dell\u2019avversaria; se di quella squadra non c\u2019è nessun dato, lo dice. Nella schermata di accesso c\u2019è il logo dell\u2019app.'],
@@ -35153,6 +35272,310 @@ var V237 = {
 };
 
 try{ V237.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   29 dicembre sera — 2.38.0
+   La scheda Gara in passi. Sul telefono e' un wizard (Partita,
+   Come rilevi, Formazione, Via); su tablet in orizzontale e computer
+   e' una lista di controllo con quattro voci, dove si apre solo quella
+   che manca. Tra un set e l'altro la pagina e' il campo: la formazione
+   del set dopo, con "Come il set prima" e "Inizia il set".
+   I pezzi sono quelli di sempre (squadre, modo, dati, formazione):
+   cambia solo come sono messi in fila.
+   ========================================================= */
+var GaraPassi = {
+  step:'', sess:null, visti:{}, campoDet:'',
+  ORDWIZ:['partita','modo','form','via'],
+  ORDCHK:['partita','dati','modo','form'],
+  NOMI:{partita:'Partita', dati:'Dati della gara', modo:'Come rilevi', form:'Formazione', via:'Via'},
+  sec:function(){ return document.querySelector('section[data-view="gara"]'); },
+  largo:function(){ return (window.innerWidth||0)>=900; },
+  /** in che modo e' la scheda: crea, wiz, chk, campo, oppure spenta (set in corso) */
+  modo:function(){
+    try{ if(GaraCrea.attiva()) return 'crea'; }catch(e){}
+    if(!(window.Match && Match.data)) return '';
+    if(Match.cur && Match.cur()) return '';
+    if((Match.data.sets||[]).length) return 'campo';
+    return this.largo() ? 'chk' : 'wiz';
+  },
+  /* ---------- lo stato di ogni voce ---------- */
+  nLu:function(lato){
+    var p=lato==='away'?'la':'lu', n=0;
+    for(var i=1;i<=6;i++){ var s=document.getElementById(p+i); if(s && s.value) n++; }
+    return n;
+  },
+  stato:function(){
+    var nH=Teams.data.homeName||'', nA=Teams.data.awayName||'', mia=Teams.mia();
+    var rosa = mia ? (Teams.data[mia]||[]).length : ((Teams.data.home||[]).length + (Teams.data.away||[]).length);
+    var partita=!!(nH && nA && rosa);
+    var g=Store.get('vsp.gara.v1', {})||{};
+    var camp=(($('#gaCamp')||{}).value)||g.gaCamp||'', gio=(($('#gaGior')||{}).value)||g.gaGior||'', dat=(($('#gaData')||{}).value)||g.gaData||'';
+    var dati=!!(camp || dat);
+    var lu=this.nLu('home'), la=this.nLu('away'), manca, form;
+    if(mia==='home'){ form=lu===6; manca=6-lu; }
+    else if(mia==='away'){ form=la===6; manca=6-la; }
+    else { form=(lu===6||la===6); manca=6-Math.max(lu,la); }
+    var lib=$('#mLibero'), libOk=!lib || !!lib.value || lib.options.length<=1;
+    if(mia==='away'){ var la2=$('#mLiberoAway'); libOk=!la2 || !!la2.value || la2.options.length<=1; }
+    var sis=(($('#mSystem')||{}).value)||'5-1';
+    var rot=(mia==='away' ? $('#mAwayRot') : $('#mHomeRot'));
+    var rotT=rot && rot.selectedIndex>=0 && rot.options[rot.selectedIndex] ? rot.options[rot.selectedIndex].text : '';
+    var l0=Cfg.rilLati||'due';
+    return {
+      partita:partita, dati:dati, modo:true, form:form, manca:manca, libOk:libOk,
+      sPartita: partita ? (Teams.breve('home',22)+' – '+Teams.breve('away',22)+(mia ? ' · noi '+(mia==='home'?'in casa':'in trasferta') : ' · due squadre altrui'))
+                        : (!(nH&&nA) ? 'Scegli le due squadre' : 'Manca la rosa della tua squadra'),
+      sDati: dati ? [camp, gio, dat ? CalAll.bello(String(dat).slice(0,10))+(String(dat).length>10?' '+String(dat).slice(11,16):'') : ''].filter(Boolean).join(' · ') : 'Facoltativi: campionato, data, arbitri',
+      sModo: ((Cfg.modoRil==='semplice')?'Semplice':'Approfondita')+' · '+(l0==='due' ? 'tutte e due' : ('solo '+Teams.breve(l0,16))),
+      sForm: form ? (sis+(rotT?' · '+rotT.split(' ')[0]:'')+(libOk?'':' · libero da scegliere')) : ('Mancano '+manca+(manca===1?' posto':' posti')+(libOk?'':' e il libero'))
+    };
+  },
+  fatto:function(k, S){ S=S||this.stato(); return k==='via' ? (S.partita && S.form) : !!S[k]; },
+  /** la prima voce da fare */
+  primo:function(ord, S){
+    var self=this;
+    for(var i=0;i<ord.length;i++){
+      var k=ord[i];
+      if(k==='via') return 'via';
+      if(k==='dati') continue;
+      if(!self.fatto(k,S) || (k==='modo' && ord===self.ORDWIZ && !self.visti.modo)) return k;
+    }
+    return ord===this.ORDWIZ ? 'via' : 'form';
+  },
+  /* ---------- disegno ---------- */
+  tag:function(sec){
+    var M={garaSquadreBox:'partita', gaDatiBox:'dati', modoBox:'modo', vistaCard:'modo', provaSheet:'modo', setStart:'form'};
+    var hs=document.getElementById('setsH'), gh=hs ? hs.closest('.sheet') : null;
+    if(gh) gh.id = gh.id || 'gaHeadSheet';
+    [].forEach.call(sec.children, function(el){
+      var id=el.id;
+      if(id==='gpHead' || id==='gpFoot' || id==='garaCrea' || id==='setLive' || id==='prepSheet') return;
+      if(id==='gpVia'){ el.setAttribute('data-gp','via'); return; }
+      if(el===gh){ el.setAttribute('data-gp','campo'); return; }
+      el.setAttribute('data-gp', M[id] || el.getAttribute('data-gp') || 'partita');
+    });
+  },
+  render:function(){
+    var sec=this.sec(); if(!sec) return;
+    var m=(App.view==='gara') ? this.modo() : '';
+    ['gp','gp-crea','gp-wiz','gp-chk','gp-campo'].forEach(function(c){ sec.classList.remove(c); });
+    document.body.classList.toggle('gp-piede', !!m);
+    if(!m){ sec.removeAttribute('data-gpstep'); this.pulisci(sec); return; }
+    var code=String(Cfg.sessionCode||'');
+    if(this.sess!==code){ this.sess=code; this.visti={}; this.step=''; this.campoDet=''; }
+    this.prepara(sec);
+    this.tag(sec);
+    var S=this.stato();
+    sec.classList.add('gp','gp-'+m);
+    var st;
+    if(m==='crea') st='crea';
+    else if(m==='campo') st=this.campoDet || 'form';
+    else {
+      var ord = m==='wiz' ? this.ORDWIZ : this.ORDCHK;
+      if(m==='wiz' && this.step==='dati') this.step='partita';
+      if(m==='chk' && this.step==='via') this.step='form';
+      if(!this.step || ord.indexOf(this.step)<0) this.step=this.primo(ord, S);
+      st=this.step;
+    }
+    if(st!=='crea') this.visti[st]=1;
+    sec.setAttribute('data-gpstep', st);
+    if(m==='wiz' || m==='chk' || (m==='campo' && st!=='form')){
+      var mb=$('#modoBox'); if(mb && st==='modo') mb.open=true;
+      var gd=$('#gaDatiBox'); if(gd && (m==='chk' || m==='campo') && st==='dati') gd.open=true;
+    }
+    $('#gpHead').innerHTML=this.testa(m, st, S);
+    $('#gpFoot').innerHTML=this.piede(m, st, S);
+    if(st==='via') $('#gpVia').innerHTML=this.via(S);
+  },
+  pulisci:function(sec){
+    var h=$('#gpHead'), f=$('#gpFoot'); if(h) h.innerHTML=''; if(f) f.innerHTML='';
+  },
+  prepara:function(sec){
+    if(!$('#gpHead')){
+      var h=document.createElement('div'); h.id='gpHead'; sec.insertBefore(h, sec.firstChild);
+      var v=document.createElement('div'); v.id='gpVia'; v.className='sheet';
+      var ss=$('#setStart'); if(ss && ss.nextSibling) sec.insertBefore(v, ss.nextSibling); else sec.appendChild(v);
+      var f=document.createElement('div'); f.id='gpFoot'; sec.appendChild(f);
+      this.aggancia(sec);
+    }
+    var sc=$('#serveChips');
+    if(sc && !sc.classList.contains('gp-srv')){
+      sc.classList.add('gp-srv');
+      var l=sc.previousElementSibling; if(l && l.tagName==='LABEL'){ l.classList.add('gp-srv'); var hr=l.previousElementSibling; if(hr && hr.classList.contains('hr')) hr.classList.add('gp-srv'); }
+    }
+  },
+  pallino:function(k, ok, n, on){
+    if(ok && !on) return '<span class="gp-ok">✓</span>';
+    if(k==='dati' && !ok) return '<span class="gp-n gp-fac">–</span>';
+    return '<span class="gp-n'+(on?' on':'')+'">'+n+'</span>';
+  },
+  testa:function(m, st, S){
+    var self=this, h='';
+    if(m==='crea' || m==='wiz'){
+      var i=m==='crea' ? 0 : this.ORDWIZ.indexOf(st);
+      h+='<div class="gp-wh">';
+      if(i>0) h+='<button type="button" class="gp-back" data-gpgo="'+this.ORDWIZ[i-1]+'" aria-label="Indietro">‹</button>';
+      h+='<div><small>Nuova gara · passo '+(i+1)+' di 4</small><b>'+(['La partita','Come rilevi','Formazione del 1º set','Tutto pronto'][i])+'</b></div></div>';
+      h+='<div class="gp-bar">'+this.ORDWIZ.map(function(k, j){
+        var ok=(m!=='crea') && self.fatto(k,S) && k!=='via';
+        var cl=(j===i?'on':(j<i||ok?'ok':''));
+        var tap=(m!=='crea' && j!==i && (j<i || self.fatto(self.ORDWIZ[Math.max(0,j-1)],S)));
+        return '<button type="button" class="gp-seg '+cl+'"'+(tap?' data-gpgo="'+k+'"':' disabled')+'><i></i><span>'+(j<i||(ok&&j!==i)?'✓ ':'')+self.NOMI[k]+'</span></button>';
+      }).join('')+'</div>';
+      return h;
+    }
+    if(m==='chk'){
+      var nOk=this.ORDCHK.filter(function(k){ return self.fatto(k,S); }).length;
+      h+='<div class="gp-ch"><div class="gp-tit"><small>Prima del 1º set</small><b>'+esc(S.partita ? Teams.breve('home',26)+' – '+Teams.breve('away',26) : 'Nuova gara')+'</b></div>'+
+        '<div class="gp-prog"><div><i style="width:'+(nOk*25)+'%"></i></div><span><b>'+nOk+' su 4</b> pronte</span></div></div>';
+      h+='<div class="gp-cards">'+this.ORDCHK.map(function(k, j){
+        var ok=self.fatto(k,S), on=k===st;
+        var sum={partita:S.sPartita, dati:S.sDati, modo:S.sModo, form:S.sForm}[k];
+        return '<button type="button" class="gp-card'+(on?' on':'')+(ok?' ok':'')+'" data-gpgo="'+k+'">'+self.pallino(k, ok, j+1, on)+
+          '<span class="gp-ct"><b>'+self.NOMI[k]+'</b><span>'+esc(sum)+'</span></span>'+(on?'':'<em>'+(ok?'Cambia':'Apri')+'</em>')+'</button>';
+      }).join('')+'</div>';
+      return h;
+    }
+    /* campo: le etichette della gara in una riga, la pagina e' il campo */
+    var n=(Match.data.sets||[]).length, sh=0, sa=0;
+    (Match.data.sets||[]).forEach(function(s){ if(s.winner==='home') sh++; else if(s.winner==='away') sa++; });
+    if(st!=='form'){
+      h+='<div class="gp-wh"><button type="button" class="gp-back" data-gpcampo="form" aria-label="Torna al campo">‹</button><div><small>Tra un set e l’altro</small><b>'+esc(this.NOMI[st])+'</b></div></div>';
+      return h;
+    }
+    var fine=Match.vincitoreGara && Match.vincitoreGara();
+    h+='<div class="gp-chips">'+
+      '<button type="button" class="gp-chip" data-gpcampo="partita"><b>'+esc(Teams.breve('home',14))+' '+sh+'–'+sa+' '+esc(Teams.breve('away',14))+'</b></button>'+
+      '<button type="button" class="gp-chip" data-gpcampo="modo">'+esc(S.sModo)+'</button>'+
+      '<button type="button" class="gp-chip" data-gpcampo="dati">Dati della gara</button></div>';
+    h+='<div class="gp-ct2"><b>'+(fine ? 'Partita finita' : 'Chi va in campo nel '+(n+1)+'º set')+'</b><span>'+esc(fine ? '' : S.sForm)+'</span></div>';
+    return h;
+  },
+  piede:function(m, st, S){
+    if(m==='crea') return '';
+    var n=(Match.data.sets||[]).length, lab='Inizia il '+(n+1)+'º set';
+    var fine=Match.vincitoreGara && Match.vincitoreGara();
+    if(m==='campo'){
+      if(st!=='form') return '<button type="button" class="btn btn-primary gp-go" data-gpcampo="form">Torna al campo</button>';
+      if(fine) return '<span class="gp-manca">Partita finita: archiviala dal riquadro del punteggio</span>';
+      return '<button type="button" class="btn btn-ghost gp-ult" data-gpult="1">Come il set prima</button>'+
+        '<button type="button" class="btn '+(S.form?'btn-primary':'gp-off')+' gp-go" data-gpstart="1">'+(S.form?lab:lab+' · '+S.sForm.toLowerCase())+'</button>';
+    }
+    if(m==='chk'){
+      var manca=[]; if(!S.partita) manca.push('le squadre'); if(!S.form) manca.push(S.sForm.toLowerCase());
+      return '<span class="gp-serve">'+this.serve()+'</span>'+(manca.length?'<span class="gp-manca">Manca: '+esc(manca.join(' e '))+'</span>':'')+
+        '<button type="button" class="btn '+(manca.length?'gp-off':'btn-primary')+' gp-go" data-gpstart="1">'+lab+'</button>';
+    }
+    var i=this.ORDWIZ.indexOf(st), h='';
+    if(i>0) h+='<button type="button" class="btn btn-ghost gp-ind" data-gpgo="'+this.ORDWIZ[i-1]+'">‹</button>';
+    if(st==='via') return h+'<button type="button" class="btn '+(this.fatto('via',S)?'btn-primary':'gp-off')+' gp-go" data-gpstart="1">'+lab+'</button>';
+    var ok=this.fatto(st,S), nx=this.ORDWIZ[i+1];
+    var txt = ok ? 'Avanti: '+({modo:'come rilevi', form:'formazione', via:'riepilogo'}[nx]) : (st==='partita' ? S.sPartita : S.sForm);
+    return h+'<button type="button" class="btn '+(ok?'btn-primary':'gp-off')+' gp-go" data-gpgo="'+(ok?nx:'')+'">'+esc(txt)+'</button>';
+  },
+  serve:function(){
+    var chi=($('#serveChips .on')||{dataset:{serve:'home'}}).dataset.serve;
+    return '<span class="gp-sl">Batte</span>'+['home','away'].map(function(t){
+      return '<button type="button" class="gp-sb'+(chi===t?' on':'')+'" data-gpserve="'+t+'">'+esc(Teams.breve(t,14))+'</button>';
+    }).join('');
+  },
+  via:function(S){
+    var self=this;
+    var r=function(k, ok, t, s){ return '<div class="gp-vr">'+(ok?'<span class="gp-ok">✓</span>':(k==='dati'?'<span class="gp-n gp-fac">–</span>':'<span class="gp-n on">!</span>'))+'<div><b>'+t+'</b><span>'+esc(s)+'</span></div><button type="button" class="gp-cam" data-gpgo="'+(k==='dati'?'partita':k)+'">Cambia</button></div>'; };
+    return '<div class="body"><div class="gp-vlist">'+
+      r('partita', S.partita, 'Partita', S.sPartita)+
+      r('dati', S.dati, 'Dati della gara', S.sDati)+
+      r('modo', true, 'Come rilevi', S.sModo)+
+      r('form', S.form, 'Formazione', S.sForm)+
+      '</div><div class="gp-vserve">'+this.serve()+'</div>'+
+      '<p class="hint" style="margin:10px 0 0">Prima del fischio puoi fare la <button type="button" class="gp-lnk" data-gpgo="modo">prova tecnica</button> del tablet.</p></div>';
+  },
+  /* ---------- tocchi ---------- */
+  vai:function(k){
+    if(!k) return;
+    this.step=k;
+    this.render();
+    try{ window.scrollTo({top:0, behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
+  },
+  aggancia:function(sec){
+    var self=this;
+    sec.addEventListener('click', function(e){
+      var b=e.target.closest('[data-gpgo],[data-gpcampo],[data-gpstart],[data-gpult],[data-gpserve]');
+      if(!b){ setTimeout(function(){ self.aggiorna(); }, 30); return; }
+      if(b.dataset.gpserve){ var c=document.querySelector('#serveChips [data-serve="'+b.dataset.gpserve+'"]'); if(c) c.click(); self.aggiorna(); return; }
+      if(b.dataset.gpult){ var u=$('#btnUltimaForm'); if(u) u.click(); setTimeout(function(){ self.aggiorna(); }, 50); return; }
+      if(b.dataset.gpstart){
+        var S=self.stato();
+        if(!S.partita && self.modo()!=='campo'){ toast(S.sPartita,'err'); self.vai('partita'); return; }
+        if(!S.form){ toast(S.sForm,'err'); if(self.modo()==='campo'){ self.campoDet='form'; self.render(); } else self.vai('form'); return; }
+        var bs=$('#btnStartSet'); if(bs) bs.click();
+        return;
+      }
+      if(b.hasAttribute('data-gpcampo')){ self.campoDet=b.dataset.gpcampo==='form'?'':b.dataset.gpcampo; self.render(); try{ window.scrollTo(0,0); }catch(x){} return; }
+      if(b.dataset.gpgo) self.vai(b.dataset.gpgo);
+      else if(b.classList.contains('gp-go')){
+        var S2=self.stato(); toast(self.step==='partita' ? S2.sPartita : S2.sForm, 'err');
+      }
+    });
+    sec.addEventListener('change', function(){ setTimeout(function(){ self.aggiorna(); }, 30); });
+  },
+  /** dopo una modifica: ridisegno testa e piede, senza cambiare passo */
+  aggiorna:function(){
+    var sec=this.sec(); if(!sec || !sec.classList.contains('gp')) return;
+    var m=this.modo(); if(!m || !sec.classList.contains('gp-'+m)){ this.render(); return; }
+    var st=sec.getAttribute('data-gpstep'), S=this.stato();
+    $('#gpHead').innerHTML=this.testa(m, st, S);
+    $('#gpFoot').innerHTML=this.piede(m, st, S);
+    if(st==='via') $('#gpVia').innerHTML=this.via(S);
+  }
+};
+
+/* ---------- il passo 1 della gara nuova: "È nel calendario? Usa" ---------- */
+var GaraUsa = {
+  html:function(){
+    var G=null; try{ G=NuovaGara.gare()[0]; }catch(e){}
+    if(!G || !G.g || !G.g.data) return '';
+    var oggi=oggiLocale(); if(G.g.data<CalAll.piu(oggi,-1) || G.g.data>CalAll.piu(oggi,7)) return '';
+    return '<div class="gp-usa"><span class="gp-cal">📅</span><div><b>È nel calendario?</b><span>'+esc(G.g.data===oggi?'Oggi':CalAll.bello(G.g.data))+(G.g.ora?' alle '+esc(G.g.ora):'')+': '+esc(G.g.casa)+' – '+esc(G.g.ospite)+'. Prendo tutto da lì.</span></div>'+
+      '<button type="button" class="btn btn-primary" data-gpusa="'+esc(G.c.id)+'|'+esc(G.g.num)+'">Usa</button></div>';
+  },
+  metti:function(){
+    var box=$('#garaCrea'); if(!box || !box.firstChild) return;
+    var cur=box.querySelector('.gp-usa');
+    if(!cur){ var h=this.html(); if(h) box.insertAdjacentHTML('afterbegin', h); }
+    var b=$('#ngVai'); if(b) b.textContent='Avanti: come rilevi';
+  }
+};
+
+var V238 = {
+  avvia:function(){
+    var G=GaraPassi;
+    var mr=Match.render;
+    Match.render=function(){ var r=mr.apply(Match, arguments); try{ G.render(); GaraUsa.metti(); }catch(e){ if(window.console) console.error(e); } return r; };
+    var go=App.go;
+    App.go=function(v){ var r=go.apply(App, arguments); try{ if(App.view==='gara'){ G.render(); GaraUsa.metti(); } else document.body.classList.remove('gp-piede'); }catch(e){ if(window.console) console.error(e); } return r; };
+    var cr=GaraCrea.crea;
+    GaraCrea.crea=function(){
+      var r=cr.apply(GaraCrea, arguments);
+      G.visti={}; G.sess=String(Cfg.sessionCode||''); G.visti.partita=1; G.step='modo';
+      try{ G.render(); }catch(e){}
+      return r;
+    };
+    var cg=GaraCrea.render;
+    GaraCrea.render=function(){ var r=cg.apply(GaraCrea, arguments); try{ GaraUsa.metti(); }catch(e){} return r; };
+    var ss=Match.startSet;
+    Match.startSet=function(){ var r=ss.apply(Match, arguments); try{ G.campoDet=''; G.render(); }catch(e){} return r; };
+    document.addEventListener('click', function(e){
+      var b=e.target.closest && e.target.closest('[data-gpusa]'); if(!b) return;
+      var x=b.dataset.gpusa.split('|'), c=Fipav.trova(x[0]), g=c && (c.gare||[]).filter(function(y){ return String(y.num)===x[1]; })[0];
+      if(g){ Fipav.rileva(c, g); G.step=''; }
+    });
+    var t=null;
+    window.addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(function(){ if(App.view==='gara') G.render(); }, 150); });
+    try{ if(App.view==='gara'){ G.render(); GaraUsa.metti(); } }catch(e){}
+  }
+};
+
+try{ V238.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
