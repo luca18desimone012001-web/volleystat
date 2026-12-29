@@ -1,3 +1,3 @@
-VolleyStat Pro Cloud 2.38.0
+VolleyStat Pro Cloud 2.38.1
 costruita il 2026-12-29
-service worker: volleystat-2.38.0-3a4d59b3
+service worker: volleystat-2.38.1-e0d1e711
