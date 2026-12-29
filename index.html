@@ -542,6 +542,25 @@ section[data-view="gara"].gp > #gpFoot{ margin-top:auto !important }
 #garaDuo .gs-nuova input{ flex:1; min-width:0 }
 #garaDuo .gs-nuova .btn{ flex:0 0 auto; min-height:40px; padding:0 12px }
 
+/* ===== 2.38.2 · il passo Partita di una gara aperta, come la gara nuova ===== */
+#garaSquadreBox > #garaDuo, #garaSquadreBox > .body:not(#gsForm){ display:none !important }
+#gsForm{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 16px }
+#gsForm .gs-tutta{ grid-column:1 / -1 }
+#gsForm .gs-r select{ width:100% }
+#gsForm .gs-r label{ display:block; margin-bottom:6px }
+#gsForm .gs-due{ display:none }
+#gsForm.gs-isdue .gs-due{ display:block }
+#gsForm.gs-isdue .gs-mia{ display:none }
+#gsForm .gs-meta{ margin-top:6px; font-size:12.5px; color:var(--mut,#9aabc4) }
+#gsForm .gs-meta:empty{ display:none }
+#gsForm .gs-vuota{ color:#ffb38f }
+#gsForm .gs-nuova{ display:flex; gap:6px; margin-top:6px }
+#gsForm .gs-nuova input{ flex:1; min-width:0 }
+#gsForm .gs-nuova .btn{ flex:0 0 auto; min-height:40px; padding:0 12px }
+#gsForm .gc-nota{ margin:6px 0 0 }
+#gsForm #gsNota{ margin:0 }
+@media (max-width:640px){ #gsForm{ grid-template-columns:minmax(0,1fr) } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26662,7 +26681,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.38.1';
+var APP_VER = '2.38.2';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27912,6 +27931,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.38.2','29 dic 2026','Passo Partita di una gara già aperta rifatto come quello della gara nuova: Campionato, Chi rilevi, La tua squadra, Avversaria, Dove (in casa o in trasferta). Con “Due altre squadre” compaiono In casa e Ospite. Sotto ogni squadra c’è quante giocatrici ha in rosa, o un avviso se la rosa è vuota. Cambiando “Dove”, le due squadre si scambiano di posto.'],
   ['2.38.1','29 dic 2026','Scheda Gara, passo Partita: prima si sceglie il campionato, poi le squadre. Scelto il campionato, negli elenchi restano solo le sue squadre (anche quelle del calendario senza rosa in archivio); in fondo c’è sempre “Aggiungi squadra non in elenco”. Nella gara nuova, se le due squadre si incontrano nel calendario, casa o trasferta, data e ora si mettono da sole.'],
   ['2.38.0','29 dic 2026','Scheda Gara riprogettata. Sul telefono è un percorso in quattro passi: la partita, come rilevi, la formazione, poi il riepilogo con chi batte e “Inizia il 1º set”; il pulsante in fondo dice sempre cosa manca. Su tablet in orizzontale e computer è una lista di controllo con quattro voci (partita, dati della gara, come rilevi, formazione): quelle fatte restano su una riga con “Cambia”, si apre solo quella che manca. Se la gara è nel calendario dei prossimi giorni, nella gara nuova c’è “Usa” e si prende tutto da lì. Tra un set e l’altro la pagina è il campo: formazione del set dopo, “Come il set prima” e “Inizia il set”; squadre, modo di rilevare e dati si aprono dalle etichette in alto.'],
   ['2.37.0','29 dic 2026','Rilevazione: a schermo intero su telefono e tablet lo schermo si gira in orizzontale da solo (dove il sistema lo permette). Sul telefono in orizzontale la colonna di sinistra è una striscia stretta con le sole sigle, e le schede di Partita lasciano il posto al campo. Battuta FT (flot a terra), SF (salto flot), SP (salto spin) e zona 1, 6, 5. Pulsanti di valutazione più grandi. Rilevando una squadra sola, la battuta avversaria parte dalla zona scelta (1, 6 o 5) e non più dal centro. Le foto delle giocatrici si vedono anche nelle pedine della rilevazione approfondita.'],
@@ -35781,6 +35801,161 @@ var V2381 = {
 };
 
 try{ V2381.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   29 dicembre notte — 2.38.2
+   Passo "Partita" di una gara gia' aperta: lo stesso modulo della gara
+   nuova. In ordine: Campionato, Chi rilevi, La tua squadra, Avversaria,
+   Dove (in casa / in trasferta). Con "Due altre squadre": In casa e
+   Ospite. Il vecchio riquadro (le due meta' con i selettori e le
+   scelte sotto) resta nella pagina, nascosto: i suoi pulsanti sono
+   quelli che il modulo nuovo usa.
+   ========================================================= */
+var GaraForm = {
+  NUOVA:'__nuova',
+  lato:function(chi){
+    var mia=Cfg.miaSquadra==='away' ? 'away' : 'home';
+    if(chi==='mia') return mia;
+    if(chi==='avv') return mia==='home' ? 'away' : 'home';
+    return chi;
+  },
+  K:function(l){ return l==='home' ? {n:'homeName', c:'homeClubId', g:'homeGruppo'} : {n:'awayName', c:'awayClubId', g:'awayGruppo'}; },
+  costruisci:function(){
+    var box=$('#garaSquadreBox'); if(!box || $('#gsForm')) return;
+    box.insertAdjacentHTML('afterbegin',
+      '<div id="gsForm" class="body gc-f">'+
+        '<div class="gs-r gs-tutta"><label for="gsCampS">Campionato</label><select id="gsCampS"></select><p class="gc-nota">Scegli prima il campionato: negli elenchi qui sotto restano solo le sue squadre.</p></div>'+
+        '<div class="gs-r gs-tutta"><label>Chi rilevi</label><div class="chips" id="gsTipo"><button type="button" class="chip" data-gstipo="mia">Una mia squadra</button><button type="button" class="chip" data-gstipo="due">Due altre squadre</button></div></div>'+
+        '<div class="gs-r gs-mia"><label for="gsS_mia">La tua squadra</label><select id="gsS_mia" data-gs="mia"></select><div class="gs-meta" data-gsm="mia"></div></div>'+
+        '<div class="gs-r gs-mia"><label for="gsS_avv">Avversaria</label><select id="gsS_avv" data-gs="avv"></select><div class="gs-meta" data-gsm="avv"></div></div>'+
+        '<div class="gs-r gs-mia gs-tutta"><label>Dove</label><div class="chips" id="gsDove"><button type="button" class="chip" data-gsdove="home">In casa</button><button type="button" class="chip" data-gsdove="away">In trasferta</button></div></div>'+
+        '<div class="gs-r gs-due"><label for="gsS_home">In casa</label><select id="gsS_home" data-gs="home"></select><div class="gs-meta" data-gsm="home"></div></div>'+
+        '<div class="gs-r gs-due"><label for="gsS_away">Ospite</label><select id="gsS_away" data-gs="away"></select><div class="gs-meta" data-gsm="away"></div></div>'+
+        '<p class="gc-nota gs-tutta" id="gsNota"></p>'+
+      '</div>');
+    var self=this, f=$('#gsForm');
+    $('#gsCampS').addEventListener('change', function(){
+      Cfg.gsCamp={s:String(Cfg.sessionCode||''), c:this.value}; saveCfg();
+      var c=this.value ? Fipav.trova(this.value) : null, gc=$('#gaCamp');
+      if(c && gc && !gc.value){ gc.value=c.padre ? (Fipav.trova(c.padre)||c).nome : c.nome; gc.dispatchEvent(new Event('input',{bubbles:true})); gc.dispatchEvent(new Event('change',{bubbles:true})); }
+      self.render();
+    });
+    f.addEventListener('change', function(e){
+      var s=e.target.closest('select[data-gs]'); if(!s) return;
+      var l=self.lato(s.dataset.gs), v=s.value||'';
+      if(!v){ return; }
+      if(v===self.NUOVA){ self.chiedi(s, l); return; }
+      if(v.indexOf('n:')===0){ GaraCamp.metti(l, v.slice(2)); return; }
+      DbUI.assegna(l, v);
+    });
+    f.addEventListener('click', function(e){
+      var b;
+      if((b=e.target.closest('[data-gstipo]'))){ Teams.setTipo(b.dataset.gstipo); return; }
+      if((b=e.target.closest('[data-gsdove]'))){ self.dove(b.dataset.gsdove); return; }
+      if((b=e.target.closest('[data-gsok]'))){
+        var w=b.closest('.gs-nuova'), n=(w.querySelector('input').value||'').trim();
+        if(!n){ toast('Scrivi il nome della squadra','err'); return; }
+        GaraCamp.metti(b.dataset.gsok, n);
+      }
+    });
+    f.addEventListener('keydown', function(e){
+      if(e.key==='Enter' && e.target.closest('.gs-nuova')){ var b=e.target.closest('.gs-nuova').querySelector('[data-gsok]'); if(b) b.click(); }
+    });
+  },
+  /** la mia squadra gioca in casa o fuori: scambio le due meta' */
+  dove:function(lato){
+    var ora=Cfg.miaSquadra==='away' ? 'away' : 'home';
+    if(lato===ora) return;
+    if(Match.cur && Match.cur()){ toast('Set in corso: casa e trasferta si cambiano fra un set e l’altro','err'); return; }
+    var D=Teams.data, H=this.K('home'), A=this.K('away');
+    var h={r:D.home, n:D[H.n], c:D[H.c], g:D[H.g]}, a={r:D.away, n:D[A.n], c:D[A.c], g:D[A.g]};
+    D.home=a.r; D[H.n]=a.n; D[H.c]=a.c; D[H.g]=a.g;
+    D.away=h.r; D[A.n]=h.n; D[A.c]=h.c; D[A.g]=h.g;
+    Teams.save();
+    try{ Sistema.load(); Basi.load(); }catch(e){}
+    for(var i=1;i<=6;i++){ ['lu','la'].forEach(function(p){ var s=document.getElementById(p+i); if(s) s.value=''; }); }
+    Teams.setSide(Teams.side); Teams.syncRoster(); App.meta();
+    Teams.setMia(lato);
+    toast(lato==='home' ? 'Giochiamo in casa' : 'Giochiamo in trasferta','ok');
+  },
+  chiedi:function(sel, lato){
+    var p=sel.parentNode, w=p.querySelector('.gs-nuova');
+    if(!w){
+      p.insertAdjacentHTML('beforeend', '<div class="gs-nuova"><input maxlength="60" placeholder="Nome della squadra"><button type="button" class="btn btn-primary" data-gsok="'+lato+'">Aggiungi</button></div>');
+      w=p.querySelector('.gs-nuova');
+    }
+    var i=w.querySelector('input'); setTimeout(function(){ try{ i.focus(); }catch(e){} }, 30);
+  },
+  opzioni:function(lato, soloMie, nomi, escludi){
+    var G=GaraCamp, ord=DbTeams.list().slice().sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+    var k=this.K(lato), cur=Teams.data[k.c]||'', nm=Teams.data[k.n]||'';
+    if(!cur && nm){ ord.forEach(function(t){ if(!cur && G.sim(t.nome, nm)) cur=t.id; }); }
+    var mie=null; if(soloMie){ try{ mie=NuovaGara.mie().map(function(t){ return t.id; }); }catch(e){ mie=null; } if(mie && !mie.length) mie=null; }
+    var arch=ord.filter(function(t){
+      if(t.id===cur) return true;
+      if(escludi && G.sim(t.nome, escludi)) return false;
+      if(mie && mie.indexOf(t.id)<0) return false;
+      return !nomi || nomi.some(function(n){ return G.sim(n, t.nome); });
+    });
+    if(soloMie && nomi && !arch.length) arch=ord.filter(function(t){ return !mie || mie.indexOf(t.id)>=0; });
+    var senza=(!soloMie && nomi) ? nomi.filter(function(n){ return !ord.some(function(t){ return G.sim(n, t.nome); }) && !(escludi && G.sim(n, escludi)); }) : [];
+    var nomeFuori = nm && !cur && !senza.some(function(n){ return G.sim(n, nm); });
+    var sel=false;
+    var h='<option value="">'+(soloMie ? '— scegli la tua squadra —' : (nomi ? '— scegli tra le squadre del campionato —' : '— scegli la squadra —'))+'</option>';
+    if(nomeFuori){ h+='<option value="" selected>'+esc(nm)+((Teams.data[lato]||[]).length ? '' : ' (rosa da completare)')+'</option>'; sel=true; }
+    h+=arch.map(function(t){ return '<option value="'+esc(t.id)+'"'+(cur===t.id?' selected':'')+'>'+esc(t.nome)+'</option>'; }).join('');
+    if(senza.length) h+='<optgroup label="Dal calendario, senza rosa">'+senza.map(function(n){ return '<option value="n:'+esc(n)+'"'+(!cur && nm && G.sim(n,nm)?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</optgroup>';
+    h+='<option value="'+this.NUOVA+'">＋ Aggiungi squadra non in elenco</option>';
+    return h;
+  },
+  meta:function(lato){
+    var r=(Teams.data[lato]||[]).length, n=Teams.data[this.K(lato).n]||'';
+    if(!n) return '';
+    return r ? r+' in rosa' : '<span class="gs-vuota">Rosa vuota: aggiungi le giocatrici in <b>Squadre</b> o durante la gara</span>';
+  },
+  render:function(){
+    var box=$('#garaSquadreBox'); if(!box) return;
+    this.costruisci();
+    var f=$('#gsForm'), due=Cfg.tipoGara==='due', mia=Cfg.miaSquadra==='away' ? 'away' : 'home';
+    f.classList.toggle('gs-isdue', due);
+    [].forEach.call(f.querySelectorAll('[data-gstipo]'), function(b){ b.classList.toggle('on', b.dataset.gstipo===(due?'due':'mia')); });
+    [].forEach.call(f.querySelectorAll('[data-gsdove]'), function(b){ b.classList.toggle('on', b.dataset.gsdove===mia); });
+    /* il campionato */
+    var cs=$('#gsCampS'), C=GaraCamp.campi(), mem=Cfg.gsCamp && Cfg.gsCamp.s===String(Cfg.sessionCode||'') ? Cfg.gsCamp.c : null;
+    var val=(mem!==null && mem!==undefined) ? mem : GaraCamp.campGara();
+    cs.innerHTML='<option value="">Nessun campionato (tutte le squadre)</option>'+C.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(GaraCamp.etichetta(c))+'</option>'; }).join('');
+    cs.value=(val && C.some(function(c){ return c.id===val; })) ? val : '';
+    var nomi=GaraCamp.nomiDi(cs.value);
+    /* le squadre */
+    var self=this, nm=function(l){ return Teams.data[self.K(l).n]||''; };
+    if(due){
+      $('#gsS_home').innerHTML=this.opzioni('home', false, nomi, nm('away'));
+      $('#gsS_away').innerHTML=this.opzioni('away', false, nomi, nm('home'));
+    } else {
+      var lm=this.lato('mia'), la=this.lato('avv');
+      $('#gsS_mia').innerHTML=this.opzioni(lm, true, nomi, nm(la));
+      $('#gsS_avv').innerHTML=this.opzioni(la, false, nomi, nm(lm));
+    }
+    ['mia','avv','home','away'].forEach(function(k){ var m=f.querySelector('[data-gsm="'+k+'"]'); if(m) m.innerHTML=self.meta(self.lato(k)); });
+    [].forEach.call(f.querySelectorAll('.gs-nuova'), function(w){ w.parentNode.removeChild(w); });
+    $('#gsNota').textContent = due
+      ? 'Nessuna delle due è tua: in analisi e nel report restano una di fronte all’altra, senza un “noi”.'
+      : 'La tua squadra è quella da cui partono confronti, livello di categoria e archivio di stagione.';
+  }
+};
+
+var V2382 = {
+  avvia:function(){
+    /* il riquadro nuovo prende il posto dei filtri messi nella 2.38.1 */
+    GaraCamp.filtraBox=function(){ try{ GaraForm.render(); }catch(e){ if(window.console) console.error(e); } };
+    var st=Teams.setTipo, sm=Teams.setMia;
+    Teams.setTipo=function(){ var r=st.apply(Teams, arguments); try{ GaraForm.render(); }catch(e){} return r; };
+    Teams.setMia=function(){ var r=sm.apply(Teams, arguments); try{ GaraForm.render(); }catch(e){} return r; };
+    var vecchio=$('#gsCamp'); if(vecchio) vecchio.parentNode.removeChild(vecchio);
+    try{ GaraForm.render(); }catch(e){}
+  }
+};
+
+try{ V2382.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
