@@ -561,6 +561,57 @@ section[data-view="gara"].gp > #gpFoot{ margin-top:auto !important }
 #gsForm #gsNota{ margin:0 }
 @media (max-width:640px){ #gsForm{ grid-template-columns:minmax(0,1fr) } }
 
+/* ===== 2.39.0 · formazione in due riquadri, loghi, sette giocatrici base ===== */
+/* nel passo Formazione restano solo i riquadri (e chi batte, dove serve) */
+section[data-view="gara"].gp #setStart > .shead p{ display:none }
+section[data-view="gara"].gp #setStart .body > *:not(#gfCards):not(#startWarn):not(.gp-srv):not(#consiglioRot):not(.gfx){ display:none !important }
+section[data-view="gara"].gp-wiz #setStart .body > .gp-srv, section[data-view="gara"].gp-chk #setStart .body > .gp-srv{ display:none !important }
+#gfCards{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:12px }
+#gfCards #gfAppro{ grid-column:1 / -1; margin:0 }
+#gfCards #gfAppro:empty{ display:none }
+.gf-card{ border:1px solid var(--line,#233149); border-radius:18px; background:var(--bg2,#0f1626); padding:14px; display:flex; flex-direction:column; gap:12px; min-width:0 }
+.gf-card.gf-ok{ border-color:rgba(57,217,138,.55) }
+.gf-card.gf-fac{ opacity:.85; border-style:dashed }
+.gf-h{ display:flex; align-items:center; gap:10px; min-width:0 }
+.gf-h > div{ flex:1; min-width:0 }
+.gf-h b{ display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.gf-h small{ display:block; font-size:12.5px; color:var(--mut,#9aabc4) }
+.gf-st{ flex:0 0 auto; font-size:12.5px; font-weight:700; padding:5px 10px; border-radius:999px; background:var(--card,#141d30); color:var(--mut,#9aabc4); border:1px solid var(--line,#233149) }
+.gf-st.ok{ color:#39d98a; border-color:rgba(57,217,138,.5) }
+.gf-st.no{ color:#ffb38f; border-color:rgba(255,138,82,.5) }
+.gf-campo, .gf-num{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; position:relative }
+.gf-rete{ grid-column:1 / -1; order:-1; text-align:center; font-size:10.5px; letter-spacing:.2em; color:var(--mut,#9aabc4); border-bottom:2px solid rgba(255,255,255,.35); padding-bottom:3px }
+.gf-z{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:62px; border-radius:12px; background:var(--card,#141d30); border:1px dashed #3c5078; padding:4px; text-align:center; min-width:0 }
+.gf-z.ok{ border-style:solid; border-color:var(--line,#2d3e5c) }
+.gf-z i{ position:absolute; top:3px; left:6px; font-style:normal; font-size:10px; color:var(--mut,#9aabc4) }
+.gf-z b{ font-size:19px; line-height:1.1 }
+.gf-z span{ font-size:10.5px; color:var(--mut,#c9d4e5); max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.gf-z em{ position:absolute; top:3px; right:5px; font-style:normal; font-size:10px; font-weight:800; color:#111; background:#fde68a; border-radius:6px; padding:0 4px }
+.gf-az{ display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.gf-az .btn{ min-height:46px; width:100% }
+.gf-opz{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; border-top:1px solid var(--line,#233149); padding-top:12px }
+.gf-o label{ display:block; margin-bottom:6px; font-size:12.5px }
+.gf-o select{ width:100% }
+.gf-o.gf-vuoto{ display:none }
+.gf-rot{ grid-column:1 / -1 }
+.gf-rot .rotgira{ display:flex; gap:6px; align-items:center }
+.gf-rot .rotgira select{ flex:1 }
+.gf-rot .rotnota{ margin:6px 0 0 }
+/* "Scrivi i sei numeri" */
+.gf-num{ margin-bottom:14px }
+.gf-nz{ display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--mut,#9aabc4) }
+.gf-nz input{ width:100%; min-height:52px; font-size:22px; font-weight:800; text-align:center; box-sizing:border-box }
+.gf-nf .btn{ width:100%; min-height:50px }
+/* loghi accanto alle squadre */
+.gl-sel{ display:flex; align-items:center; gap:10px }
+.gl-sel select{ flex:1; min-width:0 }
+.gl-logo{ flex:0 0 auto; display:inline-flex }
+.gl-logo .so-st{ border-radius:50%; object-fit:contain; background:#fff }
+.gl-logo .so-ini{ display:inline-flex; align-items:center; justify-content:center; background:var(--card,#141d30); color:var(--mut,#c9d4e5); border:1px solid var(--line,#2d3e5c); font-weight:800 }
+.gf-h .so-st{ flex:0 0 auto; border-radius:50%; object-fit:contain; background:#fff }
+.gf-h .so-ini{ display:inline-flex; align-items:center; justify-content:center; background:var(--card,#141d30); color:var(--mut,#c9d4e5); border:1px solid var(--line,#2d3e5c); font-weight:800 }
+@media (max-width:760px){ #gfCards{ grid-template-columns:minmax(0,1fr) } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26681,7 +26732,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.38.2';
+var APP_VER = '2.39.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27931,6 +27982,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.39.0','29 dic 2026','Scheda Gara. Nel passo Partita, accanto a ogni squadra c’è il suo logo. Il passo Formazione ha un riquadro per squadra con il campo dei sei, “Formazione guidata” e “Scrivi i sei numeri” (la stessa scheda per le due squadre, con le sei zone); dentro ci sono anche sistema, libero e rotazione di partenza, letta dalla palleggiatrice e con le frecce per girarla. Se una rosa è vuota metto 7 giocatrici base, numeri da 1 a 7. In rilevazione approfondita non si parte senza i sei di tutte e due le squadre, anche se rilevi solo la tua.'],
   ['2.38.2','29 dic 2026','Passo Partita di una gara già aperta rifatto come quello della gara nuova: Campionato, Chi rilevi, La tua squadra, Avversaria, Dove (in casa o in trasferta). Con “Due altre squadre” compaiono In casa e Ospite. Sotto ogni squadra c’è quante giocatrici ha in rosa, o un avviso se la rosa è vuota. Cambiando “Dove”, le due squadre si scambiano di posto.'],
   ['2.38.1','29 dic 2026','Scheda Gara, passo Partita: prima si sceglie il campionato, poi le squadre. Scelto il campionato, negli elenchi restano solo le sue squadre (anche quelle del calendario senza rosa in archivio); in fondo c’è sempre “Aggiungi squadra non in elenco”. Nella gara nuova, se le due squadre si incontrano nel calendario, casa o trasferta, data e ora si mettono da sole.'],
   ['2.38.0','29 dic 2026','Scheda Gara riprogettata. Sul telefono è un percorso in quattro passi: la partita, come rilevi, la formazione, poi il riepilogo con chi batte e “Inizia il 1º set”; il pulsante in fondo dice sempre cosa manca. Su tablet in orizzontale e computer è una lista di controllo con quattro voci (partita, dati della gara, come rilevi, formazione): quelle fatte restano su una riga con “Cambia”, si apre solo quella che manca. Se la gara è nel calendario dei prossimi giorni, nella gara nuova c’è “Usa” e si prende tutto da lì. Tra un set e l’altro la pagina è il campo: formazione del set dopo, “Come il set prima” e “Inizia il set”; squadre, modo di rilevare e dati si aprono dalle etichette in alto.'],
@@ -35956,6 +36008,231 @@ var V2382 = {
 };
 
 try{ V2382.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   29 dicembre notte — 2.39.0
+   Scheda Gara.
+   - Passo Partita: accanto a ogni squadra il suo logo (o le iniziali).
+   - Passo Formazione: un riquadro per squadra. Dentro: il campo con i
+     sei (solo lettura), "Formazione guidata", "Scrivi i sei numeri"
+     (uguale per le due squadre, apre una scheda con le sei zone),
+     il sistema, il libero e la rotazione di partenza (letta dalla
+     palleggiatrice, si puo' girare). Spariscono le sei tendine e le
+     righe ripetute sotto.
+   - Rosa vuota: sette giocatrici "base" (1-7: P, S, S, C, C, O, L).
+   - Rilevazione approfondita: senza i due sestetti non si parte,
+     che si rilevi una squadra sola o tutte e due.
+   ========================================================= */
+var GaraFormaz = {
+  BASE:[['1','P','PALLEGGIATRICE'],['2','S','SCHIACCIATRICE 1'],['3','S','SCHIACCIATRICE 2'],['4','C','CENTRALE 1'],['5','C','CENTRALE 2'],['6','O','OPPOSTA'],['7','L','LIBERO']],
+  appro:function(){ return Cfg.modoRil!=='semplice'; },
+  /** quali squadre devono avere i sei in campo per partire */
+  servono:function(){
+    var mia=Teams.mia();
+    if(this.appro()) return ['home','away'];
+    return mia ? [mia] : [];
+  },
+  ordine:function(){
+    var mia=Teams.mia();
+    if(mia==='away') return ['away','home'];
+    return ['home','away'];
+  },
+  sei:function(l){ var p=l==='away'?'la':'lu', r=[]; for(var i=1;i<=6;i++){ var s=document.getElementById(p+i); r.push(s ? s.value : ''); } return r; },
+  quanti:function(l){ return this.sei(l).filter(Boolean).length; },
+  giocatrice:function(l, id){ return id ? (Teams.data[l]||[]).filter(function(p){ return p.id===id; })[0] : null; },
+  /** sette giocatrici base, se la rosa e' vuota */
+  base:function(l){
+    if((Teams.data[l]||[]).length) return false;
+    if(!Teams.data[l==='home'?'homeName':'awayName']) return false;
+    Teams.data[l]=this.BASE.map(function(b){ return {id:uid(), number:b[0], role:b[1], surname:b[2], firstName:''}; });
+    Teams.save();
+    try{ Teams.setSide(Teams.side); Teams.syncRoster(); App.meta(); }catch(e){}
+    toast('Rosa di '+Teams.breve(l,20)+' vuota: ho messo 7 giocatrici base (numeri 1–7). I nomi veri si cambiano in Squadre.','ok');
+    return true;
+  },
+  /* ---------- i riquadri ---------- */
+  costruisci:function(){
+    var b=$('#setStart .body'); if(!b) return false;
+    if(!$('#gfCards')){
+      var w=$('#startWarn');
+      var d=document.createElement('div'); d.id='gfCards';
+      d.innerHTML=['home','away'].map(function(l){
+        return '<div class="gf-card" data-gfl="'+l+'"><div class="gf-h"></div><div class="gf-campo"></div>'+
+          '<div class="gf-az"><button type="button" class="btn btn-primary" data-gfguid="'+l+'">Formazione guidata</button><button type="button" class="btn btn-ghost" data-gfnum="'+l+'">Scrivi i sei numeri</button></div>'+
+          '<div class="gf-opz"><div class="gf-o gf-sis"><label>Sistema</label></div><div class="gf-o gf-lib"><label>Libero</label></div><div class="gf-o gf-rot"><label>Rotazione di partenza</label></div></div></div>';
+      }).join('');
+      if(w && w.nextSibling) b.insertBefore(d, w.nextSibling); else b.insertBefore(d, b.firstChild);
+      var H=d.querySelector('[data-gfl="home"]'), A=d.querySelector('[data-gfl="away"]');
+      var muovi=function(sel, dove){ var e=$(sel); if(e) dove.appendChild(e); };
+      muovi('#mLibero', H.querySelector('.gf-lib'));
+      muovi('#mLiberoAway', A.querySelector('.gf-lib'));
+      var rh=$('#mHomeRot'), ra=$('#mAwayRot');
+      if(rh) H.querySelector('.gf-rot').appendChild(rh.closest('.rotgira'));
+      if(ra) A.querySelector('.gf-rot').appendChild(ra.closest('.rotgira'));
+      muovi('#rotHomeNota', H.querySelector('.gf-rot'));
+      muovi('#rotAwayNota', A.querySelector('.gf-rot'));
+      var self=this;
+      d.addEventListener('click', function(e){
+        var g=e.target.closest('[data-gfguid]'), n=e.target.closest('[data-gfnum]');
+        if(g){ self.base(g.dataset.gfguid); FormGuidata.apri(g.dataset.gfguid); return; }
+        if(n){ self.base(n.dataset.gfnum); self.numeri(n.dataset.gfnum); }
+      });
+    }
+    return true;
+  },
+  /** il sistema sta nel riquadro della mia squadra */
+  sistema:function(){
+    var ms=$('#mSystem'); if(!ms) return;
+    var l=Teams.mia()||'home', dove=document.querySelector('#gfCards [data-gfl="'+l+'"] .gf-sis');
+    if(dove && ms.parentNode!==dove) dove.appendChild(ms);
+    [].forEach.call(document.querySelectorAll('#gfCards .gf-sis'), function(x){ x.classList.toggle('gf-vuoto', !x.querySelector('select')); });
+  },
+  campo:function(l){
+    var self=this, S=this.sei(l), R=this.ruoli(l);
+    var z=function(n){
+      var p=self.giocatrice(l, S[n-1]);
+      return '<div class="gf-z'+(p?' ok':'')+'"><i>Z'+n+'</i>'+(p ? '<b>'+esc(p.number)+'</b><span>'+esc(p.surname||'')+'</span>'+(famiglia(p)==='P'?'<em>P</em>':'') : '<b>—</b><span>'+(R?esc(R[n-1]||''):'')+'</span>')+'</div>';
+    };
+    return '<div class="gf-rete">RETE</div>'+[4,3,2,5,6,1].map(z).join('');
+  },
+  ruoli:function(){ return null; },
+  render:function(){
+    if(!this.costruisci()) return;
+    this.sistema();
+    var self=this, servono=this.servono(), ord=this.ordine(), wrap=$('#gfCards');
+    ord.forEach(function(l){ wrap.appendChild(wrap.querySelector('[data-gfl="'+l+'"]')); });
+    ['home','away'].forEach(function(l){
+      var c=wrap.querySelector('[data-gfl="'+l+'"]'), n=self.quanti(l), serve=servono.indexOf(l)>=0, mia=Teams.mia()===l;
+      var nome=Teams.nome(l)||'Squadra', st;
+      if(n===6) st='<span class="gf-st ok">✓ Pronta</span>';
+      else if(serve) st='<span class="gf-st no">Mancano '+(6-n)+(6-n===1?' posto':' posti')+'</span>';
+      else st='<span class="gf-st">Facoltativa</span>';
+      c.querySelector('.gf-h').innerHTML=Societa.stemma(nome, 34)+'<div><b>'+esc(nome)+'</b><small>'+(mia?'La tua formazione':(Teams.mia()?'Formazione avversaria':(l==='home'?'In casa':'Ospite')))+((Teams.data[l]||[]).length?'':' · rosa vuota')+'</small></div>'+st;
+      c.querySelector('.gf-campo').innerHTML=self.campo(l);
+      c.classList.toggle('gf-ok', n===6);
+      c.classList.toggle('gf-fac', !serve && n<6);
+    });
+    var warn=$('#gfAppro');
+    if(!warn){ wrap.insertAdjacentHTML('afterbegin','<p class="gc-nota" id="gfAppro"></p>'); warn=$('#gfAppro'); }
+    warn.textContent = this.appro()
+      ? 'Rilevazione approfondita: servono i sei in campo di tutte e due le squadre, anche se rilevi solo la tua.'
+      : (Teams.mia() ? 'Rilevazione semplice: basta la tua formazione; quella avversaria è facoltativa.' : '');
+  },
+  /* ---------- "Scrivi i sei numeri": la stessa scheda per le due squadre ---------- */
+  numeri:function(l){
+    var self=this, S=this.sei(l);
+    var num=function(i){ var p=self.giocatrice(l, S[i-1]); return p ? p.number : ''; };
+    var h='<p class="sub" style="margin:0 0 10px">Il numero di maglia di chi parte in ogni zona. Se un numero non è in rosa lo aggiungo io.</p>'+
+      '<div class="gf-num"><div class="gf-rete">RETE</div>'+[4,3,2,5,6,1].map(function(z){
+        return '<label class="gf-nz"><span>Zona '+z+'</span><input type="number" inputmode="numeric" min="0" max="99" data-gfz="'+z+'" value="'+esc(num(z))+'"></label>'; }).join('')+'</div>'+
+      '<div class="gf-nf"><button type="button" class="btn btn-primary" id="gfNumOk" data-gfl="'+l+'">Metti in campo</button></div>';
+    Modale.apri('Scrivi i sei numeri · '+Teams.breve(l, 22), h);
+    var box=$('#modale');
+    var vai=function(){
+      var v=[]; for(var z=1;z<=6;z++){ var i=box.querySelector('[data-gfz="'+z+'"]'); v.push((i&&i.value||'').trim()); }
+      if(v.some(function(x){ return !x; })){ toast('Scrivi tutti e sei i numeri','err'); return; }
+      if(v.some(function(x,i){ return v.indexOf(x)!==i; })){ toast('Lo stesso numero è in due zone','err'); return; }
+      Modale.chiudi();
+      if(l==='away' && Match.awayDaNumeri) Match.awayDaNumeri(v.join(' ')); else Match.daNumeri(l, v.join(' '));
+      setTimeout(function(){ self.render(); try{ GaraPassi.aggiorna(); }catch(e){} }, 60);
+    };
+    $('#gfNumOk').addEventListener('click', vai);
+    box.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.matches('[data-gfz]')){ e.preventDefault(); var z=+e.target.dataset.gfz, nx=box.querySelector('[data-gfz="'+(z%6+1)+'"]'); if(z<6 && nx) nx.focus(); else vai(); } });
+    setTimeout(function(){ var i=box.querySelector('[data-gfz="1"]'); if(i) i.focus(); }, 60);
+  }
+};
+
+/* ---------- i loghi accanto alle squadre (passo Partita) ---------- */
+var GaraLoghi = {
+  metti:function(sel, nome){
+    if(!sel) return;
+    var w=sel.parentNode;
+    if(!w.classList.contains('gl-sel')){
+      w=document.createElement('div'); w.className='gl-sel';
+      sel.parentNode.insertBefore(w, sel); w.appendChild(sel);
+      var s=document.createElement('span'); s.className='gl-logo'; w.insertBefore(s, sel);
+    }
+    var lg=w.querySelector('.gl-logo');
+    lg.innerHTML = nome ? Societa.stemma(nome, 40) : '<span class="so-st so-ini gl-vuoto" style="width:40px;height:40px">?</span>';
+  },
+  box:function(){
+    var K=function(l){ return Teams.data[l==='home'?'homeName':'awayName']||''; };
+    var mia=Cfg.miaSquadra==='away'?'away':'home', avv=mia==='home'?'away':'home';
+    this.metti($('#gsS_mia'), K(mia)); this.metti($('#gsS_avv'), K(avv));
+    this.metti($('#gsS_home'), K('home')); this.metti($('#gsS_away'), K('away'));
+  },
+  crea:function(){
+    var ms=$('#ngMia'); if(!ms) return;
+    var t=ms.value ? DbTeams.trova(ms.value) : null, mia=t ? t.nome : (($('#ngMiaN')||{}).value||'');
+    this.metti(ms, mia);
+    var av=$('#ngAvvS'); if(av){ var v=av.value; this.metti(av, v && v!=='__nuova' ? v : (($('#ngAvv')||{}).value||'')); }
+  }
+};
+
+var V239 = {
+  avvia:function(){
+    var F=GaraFormaz, L=GaraLoghi;
+    /* il passo Formazione e' pronto solo con i sei che servono */
+    var st=GaraPassi.stato;
+    GaraPassi.stato=function(){
+      var S=st.apply(GaraPassi, arguments);
+      if(!F.appro()) return S;
+      var lu=F.quanti('home'), la=F.quanti('away');
+      S.form = lu===6 && la===6;
+      if(!S.form){
+        var parti=[]; ['home','away'].forEach(function(l){ var n=F.quanti(l); if(n<6) parti.push(Teams.breve(l,14)+' '+(6-n)); });
+        S.manca=(6-lu)+(6-la);
+        S.sForm='Mancano '+S.manca+' posti ('+parti.join(', ')+')';
+      }
+      return S;
+    };
+    /* rilevazione approfondita: senza i due sestetti non si parte */
+    var ss=Match.startSet;
+    Match.startSet=function(){
+      if(F.appro() && !(Match.cur && Match.cur())){
+        var manca=['home','away'].filter(function(l){ return F.quanti(l)<6; });
+        if(manca.length){
+          toast('Rilevazione approfondita: servono i sei in campo di '+manca.map(function(l){ return Teams.breve(l,20); }).join(' e '),'err');
+          try{ if(GaraPassi.modo()==='campo'){ GaraPassi.campoDet=''; GaraPassi.render(); } else GaraPassi.vai('form'); }catch(e){}
+          return;
+        }
+      }
+      return ss.apply(Match, arguments);
+    };
+    var gr=GaraPassi.render, ga=GaraPassi.aggiorna;
+    var dopo=function(){
+      try{
+        var sec=GaraPassi.sec(), stp=sec && sec.getAttribute('data-gpstep');
+        if(sec && sec.classList.contains('gp') && stp==='form'){
+          F.servono().forEach(function(l){ F.base(l); });
+          F.render();
+        }
+        if(stp==='partita') L.box();
+        if(sec && sec.classList.contains('gp-crea')) L.crea();
+      }catch(e){ if(window.console) console.error(e); }
+    };
+    GaraPassi.render=function(){ var r=gr.apply(GaraPassi, arguments); dopo(); return r; };
+    GaraPassi.aggiorna=function(){ var r=ga.apply(GaraPassi, arguments); try{ var sec=GaraPassi.sec(); if(sec && sec.getAttribute('data-gpstep')==='form') F.render(); }catch(e){} return r; };
+    var fr=GaraForm.render;
+    GaraForm.render=function(){ var r=fr.apply(GaraForm, arguments); try{ L.box(); }catch(e){} return r; };
+    var fc=GaraCamp.filtraCrea;
+    GaraCamp.filtraCrea=function(){ var r=fc.apply(GaraCamp, arguments); try{ L.crea(); }catch(e){} return r; };
+    document.addEventListener('change', function(e){
+      var id=e.target && e.target.id;
+      if(id==='ngAvvS' || id==='ngMia') L.crea();
+      if(/^l[ua][1-6]$/.test(id||'') || id==='mHomeRot' || id==='mAwayRot') setTimeout(function(){ try{ F.render(); GaraPassi.aggiorna(); }catch(x){} }, 40);
+    });
+    document.addEventListener('input', function(e){ if(e.target && e.target.id==='ngAvv'){ L.crea(); } });
+    document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-rgira]')) setTimeout(function(){ try{ F.render(); }catch(x){} }, 60); });
+    /* quando la formazione guidata ha finito, aggiorno i riquadri */
+    var fa=FormGuidata.applica;
+    if(fa) FormGuidata.applica=function(){ var r=fa.apply(FormGuidata, arguments); setTimeout(function(){ try{ F.render(); GaraPassi.aggiorna(); }catch(x){} }, 60); return r; };
+    var dn=Match.daNumeri;
+    if(dn) Match.daNumeri=function(){ var r=dn.apply(Match, arguments); setTimeout(function(){ try{ F.render(); GaraPassi.aggiorna(); }catch(x){} }, 60); return r; };
+    try{ if(App.view==='gara') GaraPassi.render(); }catch(e){}
+  }
+};
+
+try{ V239.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
