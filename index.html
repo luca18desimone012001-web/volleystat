@@ -653,6 +653,26 @@ section[data-view="stagione"][data-stz="tabellini"] > [data-stsez="squadre"],
 section[data-view="stagione"][data-stz="tabellini"] > [data-stsez="atlete"]{ display:none !important }
 section[data-view="stagione"].senza-dati > .stag-sez{ display:none !important }
 
+/* ===== 2.40.1 · storico battute e attacchi sul telefono in orizzontale ===== */
+@media (orientation:landscape) and (max-height:560px){
+  #modale{ padding:6px }
+  #modale .mdbox{ max-height:calc(100dvh - 12px) }
+  #modale .mdbox > header{ padding:6px 12px }
+  #modale .mdbox > header .btn{ min-height:34px }
+  #modale .mdbody{ padding:8px 12px 10px }
+  .sto-mod{ display:grid; grid-template-columns:minmax(150px,210px) minmax(0,1fr); gap:6px 14px; align-items:start }
+  .sto-mod > .stats{ grid-column:1; grid-row:1 / span 3; grid-template-columns:1fr 1fr; gap:6px; margin:0 !important }
+  .sto-mod .stat{ padding:6px 8px }
+  .sto-mod .stat b{ font-size:18px }
+  .sto-mod .stat .fine{ display:none }
+  .sto-mod > .viz{ grid-column:2; width:100%; height:auto; max-height:calc(100dvh - 120px) }
+  .sto-mod > .leg, .sto-mod > .hint{ grid-column:2; margin:0 }
+  .sto-mod > .empty{ grid-column:1 / -1 }
+}
+/* a schermo intero le finestre avevano perso titolo e "Chiudi" (body.pieno header{display:none}) */
+body.pieno #modale .mdbox > header{ display:flex !important }
+
+.card.an-dir-via{ display:none !important }
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -8884,8 +8904,9 @@ var Match = {
     this.serveFirst='home'; this.rallyCorrente='';
     var g=Store.get('vsp.gara.v1', {})||{};
     /* 28 dicembre: niente campionato o impianto della gara di prima (sembrava sempre Serie C) */
-    Store.set('vsp.gara.v1', Object.assign({gaCamp:'', gaGior:'', gaData:'', gaOra:'',
-      gaLuogo:'', gaFase:'', gaArb1:'', gaArb2:'', gaSpett:'', gaNote:'', gaNum:''}, pre ? pre.gara : {}));
+    /* 30 dicembre: tutti i campi vuoti (citta', allenatori, spettatori restavano quelli di prima) */
+    var vuoti={gaOra:'', gaTipo:''}; this.GA_CAMPI.forEach(function(k){ vuoti[k]=''; });
+    Store.set('vsp.gara.v1', Object.assign(vuoti, pre ? pre.gara : {}));
     if(pre) this.squadreDa(pre);
     this.caricaDati && this.caricaDati();
 
@@ -9029,7 +9050,7 @@ var Match = {
     var d=this.datiGara();
     this.GA_CAMPI.forEach(function(k){
       var e=document.getElementById(k);
-      if(e && d[k]!=null) e.value=d[k];
+      if(e) e.value = d[k]!=null ? d[k] : '';
     });
     this.renderDati();
   },
@@ -11923,7 +11944,7 @@ var Scout = {
           '.</p>' : '')
       : '<div class="empty">Nessuna battuta registrata per '+esc(nome)+' in questa partita.</div>';
 
-    Modale.apri('Storico battute \u00b7 '+nome, corpo);
+    Modale.apri('Storico battute \u00b7 '+nome, '<div class="sto-mod">'+corpo+'</div>');
   },
 
   /* Lo stesso servizio, per l'attacco: prima di tracciare sai gi\u00e0 dove
@@ -11991,7 +12012,7 @@ var Scout = {
           ck.slice(0,4).map(function(k){ return esc(k)+' '+colpi[k]; }).join(' \u00b7 ')+'</p>' : '')
       : '<div class="empty">Nessun attacco registrato per '+esc(nome)+' in questa partita.</div>';
 
-    Modale.apri('Storico attacchi \u00b7 '+nome, corpo);
+    Modale.apri('Storico attacchi \u00b7 '+nome, '<div class="sto-mod">'+corpo+'</div>');
   },
 
   /* ---------- tocchi sul campo ---------- */
@@ -26774,7 +26795,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.40.0';
+var APP_VER = '2.40.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28024,6 +28045,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.40.1','30 dic 2026','I dati della gara partono vuoti: si compilano da soli solo con “Scoutizza la gara” dal calendario (prima restavano città, allenatori e spettatori della partita precedente, e la data era già quella di oggi). Storico battute e storico attacchi sul telefono in orizzontale: numeri a sinistra e campo a destra, tutto in uno schermo. In Analisi tolta la sezione Direzioni, che mostrava gli stessi palloni delle Traiettorie; resta Direzioni per rotazione.'],
   ['2.40.0','30 dic 2026','La partita aperta su un dispositivo si vede anche sugli altri: dove c’è una gara in corso compare “Partita in corso su un altro dispositivo · Segui”, e da lì la scheda Gara, la Rilevazione e il Tabellino si aggiornano da soli ogni pochi secondi (si guarda soltanto; “Smetti di seguire” riporta il dispositivo com’era). Nella scheda Gara ci sono i loghi veri delle società e, nella formazione, le foto delle atlete. Una gara nuova può essere di campionato, un’amichevole o un torneo. Le partite con tabellino passano da Campionati e squadre a Stagione, che ora ha tre sezioni (Squadre, Atlete, Tabellini) e dove tutto segue i filtri, anche il testa a testa. Per l’allenatore Panchina e Tabellino sono una voce sola.'],
   ['2.39.0','29 dic 2026','Scheda Gara. Nel passo Partita, accanto a ogni squadra c’è il suo logo. Il passo Formazione ha un riquadro per squadra con il campo dei sei, “Formazione guidata” e “Scrivi i sei numeri” (la stessa scheda per le due squadre, con le sei zone); dentro ci sono anche sistema, libero e rotazione di partenza, letta dalla palleggiatrice e con le frecce per girarla. Se una rosa è vuota metto 7 giocatrici base, numeri da 1 a 7. In rilevazione approfondita non si parte senza i sei di tutte e due le squadre, anche se rilevi solo la tua.'],
   ['2.38.2','29 dic 2026','Passo Partita di una gara già aperta rifatto come quello della gara nuova: Campionato, Chi rilevi, La tua squadra, Avversaria, Dove (in casa o in trasferta). Con “Due altre squadre” compaiono In casa e Ospite. Sotto ogni squadra c’è quante giocatrici ha in rosa, o un avviso se la rosa è vuota. Cambiando “Dove”, le due squadre si scambiano di posto.'],
@@ -34263,7 +34285,7 @@ var NuovaGara = {
         '<input id="ngMiaN" class="hide" maxlength="60" placeholder="Nome della tua squadra" style="margin-top:6px"></div>'+
       '<div><label for="ngAvv">Avversaria</label><input id="ngAvv" maxlength="60" list="ngAvvL" placeholder="Nome della squadra avversaria" autocomplete="off"><datalist id="ngAvvL">'+Object.keys(nomi).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist></div>'+
       '<div><label>Dove</label><div class="chips" id="ngDove"><button type="button" class="chip chip-sm on" data-ngd="casa">In casa</button><button type="button" class="chip chip-sm" data-ngd="trasferta">In trasferta</button></div></div>'+
-      '<div class="ng-2"><div><label for="ngData">Data</label><input id="ngData" type="date" value="'+esc(oggi)+'"></div><div><label for="ngOra">Ora</label><input id="ngOra" type="time"></div></div>'+
+      '<div class="ng-2"><div><label for="ngData">Data</label><input id="ngData" type="date" value=""></div><div><label for="ngOra">Ora</label><input id="ngOra" type="time"></div></div>'+
       '<div><label for="ngCamp">Campionato</label><select id="ngCamp"><option value="">Nessuno (amichevole, torneo…)</option>'+C.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(self.nomeCamp(c))+'</option>'; }).join('')+'</select></div>'+
       '<div><label for="ngLuogo">Impianto</label><input id="ngLuogo" maxlength="60" placeholder="Palestra"></div>'+
       '</div><div class="askb"><button class="btn" id="ngIndietro" type="button">Indietro</button><button class="btn btn-acc" id="ngVai" type="button">Apri la partita</button></div></div>';
@@ -34288,7 +34310,7 @@ var NuovaGara = {
       if(campN){ var lv=livelloDa(campN); if(lv){ Cfg.livello=lv; saveCfg(); } }
       Match.nuova({code:code, auto:true, provvisoria:true, casa:casa?mia:avv, ospite:casa?avv:mia, mia:casa?'home':'away',
         club:{home:casa?(t?t.id:''):(av?av.id:''), away:casa?(av?av.id:''):(t?t.id:'')},
-        gara:{gaCamp:campN, gaFase:c&&c.fase?c.fase:'', gaData:data+(ora?'T'+ora:''), gaLuogo:rec.luogo, gaNote:'Gara provvisoria: si collega al calendario quando viene pubblicata'}});
+        gara:{}});
       setTimeout(function(){ self.collega(); }, 300);
     });
   },
@@ -34319,7 +34341,7 @@ var NuovaGara = {
         Stagione.list().forEach(function(m){ if(m.sessione===r.code){ m.fipav={c:c.id, num:g.num}; m.campionato=nomeC; m.agg=nowIso(); } });
         Stagione.save();
       }catch(e){}
-      if(Cfg.sessionCode===r.code){
+      if(false && Cfg.sessionCode===r.code){
         var d=Store.get('vsp.gara.v1', {})||{};
         d.gaNum=g.num; d.gaCamp=nomeC; if(g.g) d.gaGior=g.g+'ª giornata'; if(c.fase) d.gaFase=c.fase;
         if(!d.gaLuogo && g.palestra) d.gaLuogo=g.palestra; if(!d.gaCitta && g.citta) d.gaCitta=g.citta;
@@ -35051,7 +35073,7 @@ var GaraCrea = {
         '<input id="ngMiaN" class="'+(M.length?'hide':'')+'" maxlength="60" placeholder="Nome della tua squadra" style="margin-top:6px"></div>'+
       '<div><label for="ngAvv">Avversaria</label><input id="ngAvv" maxlength="60" list="ngAvvL" placeholder="Nome della squadra avversaria" autocomplete="off"><datalist id="ngAvvL">'+Object.keys(nomi).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist></div>'+
       '<div><label>Dove</label><div class="chips" id="ngDove"><button type="button" class="chip on" data-ngd="casa">In casa</button><button type="button" class="chip" data-ngd="trasferta">In trasferta</button></div></div>'+
-      '<div class="ng-2"><div><label for="ngData">Data</label><input id="ngData" type="date" value="'+esc(oggi)+'"></div><div><label for="ngOra">Ora</label><input id="ngOra" type="time"></div></div>'+
+      '<div class="ng-2"><div><label for="ngData">Data</label><input id="ngData" type="date" value=""></div><div><label for="ngOra">Ora</label><input id="ngOra" type="time"></div></div>'+
       '<div><label for="ngCamp">Campionato</label><select id="ngCamp"><option value="">Nessuno (amichevole, torneo…)</option>'+C.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(N.nomeCamp(c))+'</option>'; }).join('')+'</select></div>'+
       '<div><label for="ngLuogo">Impianto</label><input id="ngLuogo" maxlength="60" placeholder="Palestra"></div>'+
       '</div><div class="gc-az"><button class="btn btn-primary gc-go" id="ngVai" type="button">Crea la gara</button>'+
@@ -35096,7 +35118,7 @@ var GaraCrea = {
     if(campN){ var lv=livelloDa(campN); if(lv){ Cfg.livello=lv; saveCfg(); } }
     Match.nuova({code:code, auto:true, provvisoria:true, casa:casa?mia:avv, ospite:casa?avv:mia, mia:casa?'home':'away',
       club:{home:casa?(t?t.id:''):(av?av.id:''), away:casa?(av?av.id:''):(t?t.id:'')},
-      gara:{gaCamp:campN, gaFase:c&&c.fase?c.fase:'', gaData:data+(ora?'T'+ora:''), gaLuogo:rec.luogo, gaNote:'Gara provvisoria: si collega al calendario quando viene pubblicata'}});
+      gara:{}});
     setTimeout(function(){ try{ N.collega(); }catch(e){} }, 300);
   }
 };
@@ -35793,7 +35815,7 @@ var GaraCamp = {
       $('#gsCampS').addEventListener('change', function(){
         Cfg.gsCamp={s:String(Cfg.sessionCode||''), c:this.value}; saveCfg();
         var c=this.value ? Fipav.trova(this.value) : null, gc=$('#gaCamp');
-        if(c && gc && !gc.value){ gc.value=c.padre ? (Fipav.trova(c.padre)||c).nome : c.nome; gc.dispatchEvent(new Event('input',{bubbles:true})); gc.dispatchEvent(new Event('change',{bubbles:true})); }
+        
         DbUI.render();
       });
       duo.addEventListener('change', function(e){
@@ -35931,7 +35953,7 @@ var GaraForm = {
     $('#gsCampS').addEventListener('change', function(){
       Cfg.gsCamp={s:String(Cfg.sessionCode||''), c:this.value}; saveCfg();
       var c=this.value ? Fipav.trova(this.value) : null, gc=$('#gaCamp');
-      if(c && gc && !gc.value){ gc.value=c.padre ? (Fipav.trova(c.padre)||c).nome : c.nome; gc.dispatchEvent(new Event('input',{bubbles:true})); gc.dispatchEvent(new Event('change',{bubbles:true})); }
+      
       self.render();
     });
     f.addEventListener('change', function(e){
@@ -36585,8 +36607,7 @@ var GaraTipo = {
   dopo:function(){
     if(this.tipo==='camp') return;
     var nome=this.tipo==='amichevole' ? 'Amichevole' : ('Torneo'+(($('#gcTorneo')||{}).value ? ' '+$('#gcTorneo').value.trim() : ''));
-    var g=Store.get('vsp.gara.v1', {})||{}; g.gaCamp=nome; g.gaTipo=this.tipo; Store.set('vsp.gara.v1', g);
-    var gc=$('#gaCamp'); if(gc){ gc.value=nome; gc.dispatchEvent(new Event('change',{bubbles:true})); }
+    var g=Store.get('vsp.gara.v1', {})||{}; g.gaTipo=this.tipo; Store.set('vsp.gara.v1', g);
     try{ Match.caricaDati && Match.caricaDati(); }catch(e){}
   }
 };
@@ -36821,6 +36842,10 @@ var V240 = {
 };
 
 try{ V240.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
+   battute da zona a zona). Resta "Direzioni per rotazione". */
+try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
+
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
