@@ -612,6 +612,47 @@ section[data-view="gara"].gp-wiz #setStart .body > .gp-srv, section[data-view="g
 .gf-h .so-ini{ display:inline-flex; align-items:center; justify-content:center; background:var(--card,#141d30); color:var(--mut,#c9d4e5); border:1px solid var(--line,#2d3e5c); font-weight:800 }
 @media (max-width:760px){ #gfCards{ grid-template-columns:minmax(0,1fr) } }
 
+/* ===== 2.40.0 ===== */
+/* Diretta */
+#dirBox{ display:flex; flex-direction:column; gap:8px; margin:0 0 12px }
+#dirBox.hide{ display:none }
+.dir-bar{ display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px; background:rgba(46,134,240,.12); border:1px solid rgba(90,166,255,.5); flex-wrap:wrap }
+.dir-bar > div{ flex:1 1 200px; min-width:0 }
+.dir-bar b{ display:block; font-size:15px }
+.dir-bar span{ display:block; font-size:13px; color:var(--mut,#c9d4e5) }
+.dir-bar em{ font-style:normal; color:#ffb38f }
+.dir-bar .btn{ flex:0 0 auto }
+.dir-bar.dir-on{ background:rgba(57,217,138,.1); border-color:rgba(57,217,138,.5) }
+.dir-pt{ width:12px !important; height:12px; flex:0 0 auto; border-radius:50%; background:#ff4d4d; box-shadow:0 0 0 0 rgba(255,77,77,.6); animation:dirPulse 1.6s infinite; display:inline-block !important }
+.dir-on .dir-pt{ background:#39d98a; box-shadow:0 0 0 0 rgba(57,217,138,.6) }
+@keyframes dirPulse{ 0%{ box-shadow:0 0 0 0 rgba(255,77,77,.55) } 70%{ box-shadow:0 0 0 10px rgba(255,77,77,0) } 100%{ box-shadow:0 0 0 0 rgba(255,77,77,0) } }
+/* chi segue guarda soltanto */
+body.vs-segue section[data-view="gara"] *, body.vs-segue section[data-view="rilevazione"] *{ pointer-events:none !important }
+body.vs-segue section[data-view="gara"] #gpHead [data-gpgo], body.vs-segue section[data-view="gara"] #gpHead [data-gpcampo],
+body.vs-segue section[data-view="gara"] #gpFoot [data-gpgo], body.vs-segue section[data-view="gara"] #gpFoot [data-gpcampo]{ pointer-events:auto !important }
+body.vs-segue section[data-view="gara"] #gpFoot [data-gpstart], body.vs-segue section[data-view="gara"] #gpFoot [data-gpult]{ opacity:.45 }
+body.vs-segue section[data-view="gara"] .gf-az, body.vs-segue section[data-view="gara"] .gp-usa{ display:none !important }
+/* tipo di gara */
+#garaCrea .gc-f > .gc-tipo{ grid-column:1 / -1 }
+#garaCrea .gc-f > .gc-campo.hide{ display:none !important }
+#gcTorneo{ width:100%; box-sizing:border-box }
+/* foto nel campo della formazione */
+.gf-z.gf-fz{ padding-top:6px }
+.gf-ft{ width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid var(--line,#2d3e5c); margin-bottom:2px }
+.gf-z.gf-fz b{ font-size:15px }
+/* Stagione in sezioni */
+.stag-sez{ display:flex; gap:6px; margin:0 0 14px; padding:4px; border-radius:14px; background:var(--card,#141d30); border:1px solid var(--line,#233149) }
+.stag-sez button{ flex:1; min-height:42px; border:0; border-radius:10px; background:transparent; color:var(--mut,#9aabc4); font:inherit; font-weight:700; font-size:14px; cursor:pointer }
+.stag-sez button.on{ background:var(--acc,#ff6b2c); color:#111 }
+section[data-view="stagione"] > [data-stsez="mai"]{ display:none !important }
+section[data-view="stagione"][data-stz="squadre"] > [data-stsez="atlete"],
+section[data-view="stagione"][data-stz="squadre"] > [data-stsez="tabellini"],
+section[data-view="stagione"][data-stz="atlete"] > [data-stsez="squadre"],
+section[data-view="stagione"][data-stz="atlete"] > [data-stsez="tabellini"],
+section[data-view="stagione"][data-stz="tabellini"] > [data-stsez="squadre"],
+section[data-view="stagione"][data-stz="tabellini"] > [data-stsez="atlete"]{ display:none !important }
+section[data-view="stagione"].senza-dati > .stag-sez{ display:none !important }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -19704,7 +19745,8 @@ var Stagione = {
     var serie=l.map(function(m){
       var g=Stagione.giocMiei(m).filter(function(x){
         return Stagione.chiaveG(x)===self.gioc; })[0];
-      return {avv:Stagione.avvDi(m), v:g?ind[2](g):null, g:g};
+      var vv=g?ind[2](g):null; if(vv!=null && !isFinite(vv)) vv=null;
+      return {avv:Stagione.avvDi(m), v:vv, g:g};
     });
     var ok=serie.filter(function(x){ return x.v!=null; });
     if(!ok.length) return testa(Analisi.vuoto(
@@ -26732,7 +26774,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.39.0';
+var APP_VER = '2.40.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -27982,6 +28024,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.40.0','30 dic 2026','La partita aperta su un dispositivo si vede anche sugli altri: dove c’è una gara in corso compare “Partita in corso su un altro dispositivo · Segui”, e da lì la scheda Gara, la Rilevazione e il Tabellino si aggiornano da soli ogni pochi secondi (si guarda soltanto; “Smetti di seguire” riporta il dispositivo com’era). Nella scheda Gara ci sono i loghi veri delle società e, nella formazione, le foto delle atlete. Una gara nuova può essere di campionato, un’amichevole o un torneo. Le partite con tabellino passano da Campionati e squadre a Stagione, che ora ha tre sezioni (Squadre, Atlete, Tabellini) e dove tutto segue i filtri, anche il testa a testa. Per l’allenatore Panchina e Tabellino sono una voce sola.'],
   ['2.39.0','29 dic 2026','Scheda Gara. Nel passo Partita, accanto a ogni squadra c’è il suo logo. Il passo Formazione ha un riquadro per squadra con il campo dei sei, “Formazione guidata” e “Scrivi i sei numeri” (la stessa scheda per le due squadre, con le sei zone); dentro ci sono anche sistema, libero e rotazione di partenza, letta dalla palleggiatrice e con le frecce per girarla. Se una rosa è vuota metto 7 giocatrici base, numeri da 1 a 7. In rilevazione approfondita non si parte senza i sei di tutte e due le squadre, anche se rilevi solo la tua.'],
   ['2.38.2','29 dic 2026','Passo Partita di una gara già aperta rifatto come quello della gara nuova: Campionato, Chi rilevi, La tua squadra, Avversaria, Dove (in casa o in trasferta). Con “Due altre squadre” compaiono In casa e Ospite. Sotto ogni squadra c’è quante giocatrici ha in rosa, o un avviso se la rosa è vuota. Cambiando “Dove”, le due squadre si scambiano di posto.'],
   ['2.38.1','29 dic 2026','Scheda Gara, passo Partita: prima si sceglie il campionato, poi le squadre. Scelto il campionato, negli elenchi restano solo le sue squadre (anche quelle del calendario senza rosa in archivio); in fondo c’è sempre “Aggiungi squadra non in elenco”. Nella gara nuova, se le due squadre si incontrano nel calendario, casa o trasferta, data e ora si mettono da sole.'],
@@ -36233,6 +36276,551 @@ var V239 = {
 };
 
 try{ V239.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   30 dicembre — 2.40.0
+   1. Diretta: la partita aperta su un dispositivo si vede sugli altri.
+      Chi la prepara o la rileva manda al foglio, ogni pochi secondi,
+      una fotografia della gara (squadre, rose, dati, formazioni,
+      set e punteggio) nella riga "set 0" della sessione. Gli altri
+      dispositivi la trovano tra le sessioni in corso e con "Segui"
+      la guardano dal vivo, in sola lettura: scheda Gara, Rilevazione,
+      Tabellino. Lo script del foglio non cambia.
+   2. Loghi veri delle societa' nella scheda Gara.
+   3. Gara nuova: tipo Campionato, Amichevole o Torneo.
+   4. Foto delle atlete nel campo della formazione.
+   5. Le partite con tabellino passano da Campionati e squadre a
+      Stagione; la Stagione si divide in Squadre, Atlete, Tabellini e
+      tutto segue i filtri (anche il testa a testa).
+   6. Allenatore: Panchina e Tabellino sono una voce sola.
+   ========================================================= */
+
+/* ---------------- 1. Diretta ---------------- */
+var Diretta = {
+  RIGA:0, CERCA_MS:25000, VIVO_MS:5000, CALMO_MS:15000, FRESCA_MS:3*3600*1000,
+  segue:null, altre:[], ultimaFoto:'', ultimoTs:'', ultimoCfg:0, timerPub:null, timerTick:null, timerCerca:null,
+  errore:'', vista:'',
+  K_BACK:'vsp.diretta.copia', K_PUB:'vsp.diretta.pub',
+  /* --- chi pubblica --- */
+  stato:function(){
+    try{
+      if(Match.finita && Match.finita()) return 'fine';
+      if(Match.cur && Match.cur()) return 'live';
+      if((Match.data.sets||[]).length) return 'pausa';
+    }catch(e){}
+    return 'prep';
+  },
+  puoPubblicare:function(){
+    if(this.segue || !Cfg.scriptUrl || !Cfg.sessionCode) return false;
+    if(window.Rivedi && Rivedi.attivo) return false;
+    try{ if(!Ruoli.puo('gara')) return false; }catch(e){ return false; }
+    if(!(Teams.data.homeName || Teams.data.awayName)) return false;
+    try{ if(GaraCrea.attiva()) return false; }catch(e){}
+    return true;
+  },
+  rosa:function(l){
+    return (Teams.data[l]||[]).map(function(p){
+      return {id:p.id, number:p.number, role:p.role, surname:p.surname||'', firstName:p.firstName||'', stato:p.stato||'', foto:(p.foto && p.foto.length<1500) ? p.foto : ''};
+    });
+  },
+  val:function(id){ var e=document.getElementById(id); return e ? e.value : ''; },
+  sei:function(pre){ var r=[]; for(var i=1;i<=6;i++) r.push(this.val(pre+i)); return r; },
+  foto:function(){
+    var D=Teams.data, m=JSON.parse(JSON.stringify(Match.data||{sets:[], cur:-1}));
+    var s={v:1, ts:nowIso(), da:Cfg.operator||'', code:Cfg.sessionCode, stato:this.stato(),
+      teams:{homeName:D.homeName||'', awayName:D.awayName||'', homeClubId:D.homeClubId||'', awayClubId:D.awayClubId||'', homeGruppo:D.homeGruppo||'', awayGruppo:D.awayGruppo||'', home:this.rosa('home'), away:this.rosa('away')},
+      mia:Cfg.miaSquadra||'home', tipo:Cfg.tipoGara||'mia', modo:Cfg.modoRil||'', lati:Cfg.rilLati||'due',
+      gara:Store.get('vsp.gara.v1', {})||{},
+      lu:this.sei('lu'), la:this.sei('la'), lib:this.val('mLibero'), libA:this.val('mLiberoAway'), sis:this.val('mSystem'),
+      rotH:this.val('mHomeRot'), rotA:this.val('mAwayRot'), serve:Match.serveFirst||'home', match:m};
+    var j=JSON.stringify(s);
+    if(j.length>45000){ (m.sets||[]).forEach(function(x, i){ if(i!==m.cur) x.points=[]; }); j=JSON.stringify(s); }
+    if(j.length>45000){ (m.sets||[]).forEach(function(x){ x.points=[]; }); s.teams.home.forEach(function(p){ p.foto=''; }); s.teams.away.forEach(function(p){ p.foto=''; }); j=JSON.stringify(s); }
+    return {s:s, j:j};
+  },
+  presto:function(){
+    var self=this;
+    if(!this.puoPubblicare()) return;
+    clearTimeout(this.timerPub);
+    this.timerPub=setTimeout(function(){ self.pubblica(); }, 2500);
+  },
+  pubblica:function(forza){
+    if(!this.puoPubblicare()) return;
+    var F=this.foto(), conf=F.j.replace(/"ts":"[^"]*"/,'');
+    var P=Store.get(this.K_PUB, {})||{};
+    /* una partita nuova: la vecchia la segno finita, cosi' sparisce dagli altri */
+    if(P.code && P.code!==F.s.code && P.stato!=='fine'){
+      Sync.pushReplace('config', {sessionCode:P.code, status:'finita', lastOperator:Cfg.operator||''}, function(i){ return i.data && i.data.sessionCode===P.code; });
+    }
+    if(!forza && conf===this.ultimaFoto) return;
+    this.ultimaFoto=conf;
+    var code=F.s.code;
+    Sync.pushReplace('set', {sessionCode:code, setNumber:this.RIGA, system:'diretta', lineupHome:F.j, startedAt:F.s.ts},
+      function(i){ return i.data && String(i.data.setNumber)===String(Diretta.RIGA) && i.data.sessionCode===code; });
+    var g=F.s.gara, ora=Date.now();
+    if(P.code!==code || P.stato!==F.s.stato || ora-this.ultimoCfg>120000){
+      this.ultimoCfg=ora;
+      Sync.pushReplace('config', {sessionCode:code, season:Cfg.season||'', homeTeam:F.s.teams.homeName, awayTeam:F.s.teams.awayName,
+        matchDate:g.gaData||'', matchTime:g.gaOra||'', venue:g.gaLuogo||'', competition:g.gaCamp||'',
+        status:F.s.stato==='fine' ? 'finita' : 'in corso', lastOperator:Cfg.operator||''},
+        function(i){ return i.data && i.data.sessionCode===code; });
+    }
+    Store.set(this.K_PUB, {code:code, stato:F.s.stato});
+    try{ if(Sync.flush) Sync.flush(); }catch(e){}
+  },
+
+  /* --- chi guarda: trovare le partite in corso --- */
+  vistaOk:function(){ return ['home','gara','rilevazione','tabellino','panchina','analisi'].indexOf(App.view)>=0; },
+  mia:function(){ try{ return !!(Match.cur() || ((Match.data.sets||[]).length && !Match.finita())); }catch(e){ return false; } },
+  cerca:function(){
+    var self=this;
+    clearTimeout(this.timerCerca);
+    this.timerCerca=setTimeout(function(){ self.cerca(); }, this.CERCA_MS);
+    if(this.segue || !Cfg.scriptUrl || document.hidden || !this.vistaOk()) return;
+    Api.get({op:'sessions'}).then(function(d){
+      if(!d || !d.ok) return;
+      var ora=Date.now();
+      self.altre=(d.sessions||[]).filter(function(r){
+        if(!r || !r.sessionCode || String(r.sessionCode)===String(Cfg.sessionCode||'')) return false;
+        if(String(r.status)!=='in corso') return false;
+        var t=Date.parse(r.updatedAt||''); return t && ora-t<self.FRESCA_MS;
+      }).sort(function(a,b){ return String(b.updatedAt).localeCompare(String(a.updatedAt)); });
+      self.disegna();
+    }).catch(function(){});
+  },
+  quando:function(iso){
+    var t=Date.parse(iso||''); if(!t) return '';
+    var m=Math.round((Date.now()-t)/60000);
+    return m<1 ? 'adesso' : (m<60 ? m+' min fa' : Math.round(m/60)+' h fa');
+  },
+  box:function(){
+    var b=$('#dirBox');
+    if(!b){
+      var main=document.querySelector('main'), sec=main && main.querySelector('section[data-view]');
+      if(!sec) return null;
+      b=document.createElement('div'); b.id='dirBox'; main.insertBefore(b, sec);
+      var self=this;
+      b.addEventListener('click', function(e){
+        var s=e.target.closest('[data-dirsegui]'); if(s){ self.segui(s.dataset.dirsegui); return; }
+        if(e.target.closest('[data-dirstop]')) self.smetti();
+        if(e.target.closest('[data-dirora]')) self.tick(true);
+      });
+    }
+    return b;
+  },
+  disegna:function(){
+    var b=this.box(); if(!b) return;
+    var v=App.view, h='';
+    if(this.segue){
+      var S=this.segue;
+      h='<div class="dir-bar dir-on"><span class="dir-pt"></span><div><b>Stai seguendo dal vivo</b><span>'+esc(S.nome||S.code)+(S.da?' · da '+esc(S.da):'')+
+        (this.errore ? ' · <em>'+esc(this.errore)+'</em>' : (S.agg ? ' · aggiornata alle '+esc(S.agg) : ' · in collegamento…'))+'</span></div>'+
+        '<button type="button" class="btn btn-sm btn-ghost" data-dirora="1">Aggiorna</button><button type="button" class="btn btn-sm btn-ghost" data-dirstop="1">Smetti di seguire</button></div>';
+    } else if(this.altre.length && !this.mia() && this.vistaOk()){
+      h=this.altre.slice(0,2).map(function(r){
+        var nome=(r.homeTeam||'?')+' – '+(r.awayTeam||'?');
+        return '<div class="dir-bar"><span class="dir-pt"></span><div><b>Partita in corso su un altro dispositivo</b><span>'+esc(nome)+(r.lastOperator?' · '+esc(r.lastOperator):'')+' · '+esc(Diretta.quando(r.updatedAt))+'</span></div>'+
+          '<button type="button" class="btn btn-sm btn-primary" data-dirsegui="'+esc(r.sessionCode)+'">Segui</button></div>';
+      }).join('');
+    }
+    b.innerHTML=h;
+    b.classList.toggle('hide', !h);
+  },
+
+  /* --- seguire --- */
+  segui:function(code){
+    if(!code) return;
+    var r=this.altre.filter(function(x){ return String(x.sessionCode)===String(code); })[0]||{};
+    /* la partita di questo dispositivo resta da parte e torna quando smetti */
+    if(!Store.get(this.K_BACK, null)){
+      Store.set(this.K_BACK, {code:Cfg.sessionCode||'', mia:Cfg.miaSquadra, tipo:Cfg.tipoGara, modo:Cfg.modoRil, lati:Cfg.rilLati,
+        teams:JSON.parse(JSON.stringify(Teams.data)), match:JSON.parse(JSON.stringify(Match.data)), acts:Store.get(ACT_KEY, []), rally:Store.get(RALLY_KEY, []),
+        gara:Store.get('vsp.gara.v1', {}), serve:Match.serveFirst||'home'});
+    }
+    this.segue={code:String(code), da:r.lastOperator||'', nome:(r.homeTeam||'')+(r.awayTeam?' – '+r.awayTeam:''), agg:''};
+    Cfg.diretta=this.segue; Cfg.sessionCode=String(code); saveCfg();
+    this.ultimoTs=''; this.errore='';
+    document.body.classList.add('vs-segue');
+    this.disegna();
+    toast('Segui la partita: la vedi in Gara, Rilevazione e Tabellino','ok');
+    this.tick(true);
+    if(App.view==='home'){ try{ if(Ruoli.vedeScheda('gara')) App.go('gara'); else if(Ruoli.vedeScheda('panchina')) App.go('panchina'); }catch(e){} }
+  },
+  smetti:function(silenzio){
+    var B=Store.get(this.K_BACK, null);
+    this.segue=null; Cfg.diretta=null;
+    clearTimeout(this.timerTick);
+    document.body.classList.remove('vs-segue');
+    if(B){
+      Cfg.sessionCode=B.code; Cfg.miaSquadra=B.mia; Cfg.tipoGara=B.tipo; Cfg.modoRil=B.modo; Cfg.rilLati=B.lati;
+      Teams.data=B.teams; Teams.save();
+      Match.data=B.match; Store.set(MATCH_KEY, B.match); Match.serveFirst=B.serve||'home';
+      Store.set(ACT_KEY, B.acts||[]); Acts.list=(B.acts||[]).slice(); Store.set(RALLY_KEY, B.rally||[]);
+      Store.set('vsp.gara.v1', B.gara||{});
+      Store.set(this.K_BACK, null);
+    }
+    saveCfg();
+    this.ridisegna();
+    this.disegna();
+    if(!silenzio) toast('Non segui più la partita: questo dispositivo è tornato com’era');
+    this.cerca();
+  },
+  tick:function(subito){
+    var self=this;
+    clearTimeout(this.timerTick);
+    if(!this.segue) return;
+    var dopo=function(){ if(self.segue) self.timerTick=setTimeout(function(){ self.tick(); }, ['gara','rilevazione','tabellino','panchina'].indexOf(App.view)>=0 ? self.VIVO_MS : self.CALMO_MS); };
+    if(document.hidden && !subito){ dopo(); return; }
+    var code=this.segue.code;
+    Api.get({op:'match', sessionCode:code}).then(function(d){
+      if(!self.segue || self.segue.code!==code) return;
+      if(!d || !d.ok) throw new Error((d && d.error) || 'risposta vuota');
+      self.errore='';
+      var riga=(d.sets||[]).filter(function(s){ return String(s.setNumber)===String(self.RIGA); })[0], snap=null;
+      if(riga && riga.lineupHome){ try{ snap=typeof riga.lineupHome==='string' ? JSON.parse(riga.lineupHome) : riga.lineupHome; }catch(e){ snap=null; } }
+      var acts=(d.actions||[]).filter(function(a){ return a && a.fundamental; });
+      if(snap && snap.stato==='fine'){ self.smetti(true); toast('La partita che seguivi è finita','ok'); return; }
+      if(snap) self.applica(snap, acts);
+      self.segue.agg=hhmmss(Date.now()).slice(0,8);
+      self.disegna();
+      dopo();
+    }).catch(function(e){ self.errore='collegamento non riuscito'; self.disegna(); dopo(); });
+  },
+  applica:function(s, acts){
+    var cambia=s.ts!==this.ultimoTs || acts.length!==Acts.list.length;
+    if(!cambia) return;
+    this.ultimoTs=s.ts;
+    var T=s.teams||{}, foto=function(l){
+      /* le foto non viaggiano: le prendo dall'archivio squadre di questo dispositivo */
+      var club=DbTeams.trova(T[l==='home'?'homeClubId':'awayClubId']||'');
+      return (T[l]||[]).map(function(p){
+        if(!p.foto && club){ var q=(club.rosa||[]).filter(function(x){ return x.id===p.id || String(x.number)===String(p.number); })[0]; if(q && q.foto) p=Object.assign({}, p, {foto:q.foto}); }
+        return p;
+      });
+    };
+    Teams.data=Object.assign({}, Teams.data, {homeName:T.homeName, awayName:T.awayName, homeClubId:T.homeClubId||'', awayClubId:T.awayClubId||'',
+      homeGruppo:T.homeGruppo||'', awayGruppo:T.awayGruppo||'', home:foto('home'), away:foto('away')});
+    Teams.save();
+    Cfg.miaSquadra=s.mia; Cfg.tipoGara=s.tipo; if(s.modo) Cfg.modoRil=s.modo; Cfg.rilLati=s.lati; saveCfg();
+    Store.set('vsp.gara.v1', s.gara||{});
+    Match.data=s.match||{sets:[], cur:-1};
+    (Match.data.sets||[]).forEach(function(x){ if(!x.subs) x.subs=[]; if(!x.timeouts) x.timeouts=[]; if(!x.points) x.points=[]; });
+    Store.set(MATCH_KEY, Match.data);
+    Match.serveFirst=s.serve||'home';
+    Acts.list=acts.slice(); Acts.save();
+    this.segue.nome=(T.homeName||'')+' – '+(T.awayName||''); this.segue.da=s.da||this.segue.da;
+    this.ridisegna(s);
+  },
+  /** dopo un cambio di dati, ogni pezzo aperto si ridisegna */
+  ridisegna:function(s){
+    var self=this;
+    try{ Teams.setSide && Teams.setSide(Teams.side); }catch(e){}
+    try{ Match.caricaDati && Match.caricaDati(); }catch(e){}
+    try{ Match.render(); }catch(e){ if(window.console) console.error(e); }
+    if(s){
+      var metti=function(id, v){ var e=document.getElementById(id); if(e && v!==undefined && v!==null) e.value=v; };
+      for(var i=1;i<=6;i++){ metti('lu'+i, (s.lu||[])[i-1]||''); metti('la'+i, (s.la||[])[i-1]||''); }
+      metti('mLibero', s.lib); metti('mLiberoAway', s.libA); if(s.sis) metti('mSystem', s.sis);
+      metti('mHomeRot', s.rotH); metti('mAwayRot', s.rotA);
+      try{ Match.segnaServizio && Match.segnaServizio(); }catch(e){}
+    }
+    try{ if(window.GaraFormaz) GaraFormaz.render(); }catch(e){}
+    try{ if(window.GaraPassi && App.view==='gara') GaraPassi.render(); }catch(e){}
+    try{ App.meta(); App.punteggio(); }catch(e){}
+    try{ if(window.Scout && Scout.inited) Scout.render(); }catch(e){}
+    try{ if(window.Semp && Semp.inited && Semp.render) Semp.render(); }catch(e){}
+    try{ if(window.Tab && Tab.inited) Tab.render(); }catch(e){}
+    try{ if(window.Panchina && Panchina.inited && Panchina.render) Panchina.render(); }catch(e){}
+  },
+  avvia:function(){
+    var self=this;
+    if(Cfg.diretta && Cfg.diretta.code){
+      this.segue=Cfg.diretta; document.body.classList.add('vs-segue'); this.tick(true);
+    }
+    setTimeout(function(){ self.cerca(); }, 4000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden){ if(self.segue) self.tick(true); else self.cerca(); } });
+  }
+};
+
+/* ---------------- 2. loghi veri delle societa' ---------------- */
+var LogoGara = {
+  html:function(nome, clubId, px){
+    px=px||40; nome=String(nome||'').trim();
+    if(!nome) return '<span class="so-st so-ini gl-vuoto" style="width:'+px+'px;height:'+px+'px">?</span>';
+    try{
+      var t=clubId ? DbTeams.trova(clubId) : null;
+      if(!t) DbTeams.list().some(function(x){ if(Fipav.somiglia(x.nome, nome)>=0.75){ t=x; return true; } });
+      var soc=t ? Societa.diSquadra(t) : Societa.di(nome, null);
+      if(soc && Societa.logo(soc)) return Societa.stemma(soc, px);
+      var h='';
+      Fipav.list().some(function(c){
+        if(!Fipav.squadre(c).some(function(s){ return Fipav.somiglia(s, nome)>=0.75; })) return false;
+        h=Societa.stemmaSq(nome, c, px, true); return !!h;
+      });
+      if(h) return h;
+      return Societa.stemma(soc||nome, px);
+    }catch(e){ return Societa.stemma(nome, px); }
+  }
+};
+
+/* ---------------- 3. amichevoli e tornei ---------------- */
+var GaraTipo = {
+  tipo:'camp',
+  metti:function(){
+    var f=document.querySelector('#garaCrea .gc-f'); if(!f || $('#gcTipo')) return;
+    f.insertAdjacentHTML('afterbegin', '<div class="gc-tipo"><label>Che gara è</label><div class="chips" id="gcTipo">'+
+      '<button type="button" class="chip on" data-gct="camp">Campionato</button><button type="button" class="chip" data-gct="amichevole">Amichevole</button><button type="button" class="chip" data-gct="torneo">Torneo</button></div>'+
+      '<input id="gcTorneo" class="hide" maxlength="60" placeholder="Nome del torneo (facoltativo)" style="margin-top:8px"></div>');
+    this.tipo='camp';
+    var self=this;
+    $('#gcTipo').addEventListener('click', function(e){ var b=e.target.closest('[data-gct]'); if(b) self.scegli(b.dataset.gct); });
+  },
+  scegli:function(t){
+    this.tipo=t;
+    [].forEach.call(document.querySelectorAll('#gcTipo [data-gct]'), function(b){ b.classList.toggle('on', b.dataset.gct===t); });
+    var cd=document.querySelector('#garaCrea .gc-campo'), cs=$('#ngCamp');
+    if(cd) cd.classList.toggle('hide', t!=='camp');
+    $('#gcTorneo').classList.toggle('hide', t!=='torneo');
+    if(t!=='camp' && cs && cs.value){ cs.value=''; cs.dispatchEvent(new Event('change',{bubbles:true})); }
+  },
+  dopo:function(){
+    if(this.tipo==='camp') return;
+    var nome=this.tipo==='amichevole' ? 'Amichevole' : ('Torneo'+(($('#gcTorneo')||{}).value ? ' '+$('#gcTorneo').value.trim() : ''));
+    var g=Store.get('vsp.gara.v1', {})||{}; g.gaCamp=nome; g.gaTipo=this.tipo; Store.set('vsp.gara.v1', g);
+    var gc=$('#gaCamp'); if(gc){ gc.value=nome; gc.dispatchEvent(new Event('change',{bubbles:true})); }
+    try{ Match.caricaDati && Match.caricaDati(); }catch(e){}
+  }
+};
+
+/* ---------------- 5. Stagione in sezioni ---------------- */
+var StagSez = {
+  K:'vsp.stagione.sez', sez:'squadre',
+  NOMI:[['squadre','Squadre'],['atlete','Atlete'],['tabellini','Tabellini']],
+  prepara:function(){
+    var sec=document.querySelector('section[data-view="stagione"]'); if(!sec || $('#stagSez')) return;
+    var cards=[].slice.call(sec.children).filter(function(x){ return x.classList.contains('card'); });
+    cards.forEach(function(c, i){
+      var dove='';
+      if(i===0) dove='tutte';
+      else if(c.classList.contains('stag-sposta')) dove='mai';
+      else if(c.querySelector('#stagTrend,#stagList,#stagAvv,#stagTt')) dove='squadre';
+      else if(c.querySelector('#stagGiocBox,#stagPres,#stagAtlete')) dove='atlete';
+      else dove='squadre';
+      c.setAttribute('data-stsez', dove);
+    });
+    var rc=$('#raccCard');
+    if(rc){ rc.setAttribute('data-stsez','tabellini'); sec.appendChild(rc); rc.classList.remove('hide'); }
+    var bar=document.createElement('div'); bar.id='stagSez'; bar.className='stag-sez no-print';
+    bar.innerHTML=this.NOMI.map(function(x){ return '<button type="button" data-stz="'+x[0]+'">'+x[1]+'</button>'; }).join('');
+    if(cards[0] && cards[0].nextSibling) sec.insertBefore(bar, cards[0].nextSibling); else sec.appendChild(bar);
+    var self=this;
+    bar.addEventListener('click', function(e){ var b=e.target.closest('[data-stz]'); if(b) self.vai(b.dataset.stz); });
+    var s=Store.get(this.K, ''); if(s && this.NOMI.some(function(x){ return x[0]===s; })) this.sez=s;
+    this.vai(this.sez, true);
+  },
+  vai:function(s, zitto){
+    this.sez=s; Store.set(this.K, s);
+    var sec=document.querySelector('section[data-view="stagione"]'); if(!sec) return;
+    sec.setAttribute('data-stz', s);
+    [].forEach.call(document.querySelectorAll('#stagSez [data-stz]'), function(b){ var on=b.dataset.stz===s; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var rc=$('#raccCard'); if(rc) rc.classList.remove('hide');
+    if(!zitto) try{ window.scrollTo(0,0); }catch(e){}
+  },
+  /** il filtro dell'archivio, anche per le partite di altre squadre (senza "la nostra squadra") */
+  passa:function(m){
+    var f=Stagione.filtro;
+    if(f.st && Stagione.stagioneDi(m)!==f.st) return false;
+    if(f.camp && Stagione.campDi(m)!==f.camp) return false;
+    if(f.soc && Stagione.socDi(m).map(function(x){ return Societa.chiave(x); }).indexOf(f.soc)<0) return false;
+    if(f.sq){ var ok=[m.casa, m.ospite].some(function(n){ return Societa.chiave(String(n||'').trim())===f.sq; }); if(!ok) return false; }
+    return true;
+  }
+};
+
+/* ---------------- 6. Allenatore: Panchina e Tabellino insieme ---------------- */
+var NavPanca = {
+  gruppo:function(){
+    var m=Nav.perMe(), P=Nav.PARTITA.filter(function(k){ return m[k]; });
+    if(P.indexOf('gara')>=0 || P.indexOf('rilevazione')>=0) return P;
+    if(m.panchina && m.tabellino) return ['panchina','tabellino'];
+    return [];
+  }
+};
+
+var V240 = {
+  avvia:function(){
+    /* --- Diretta --- */
+    var D=Diretta;
+    var sp=Sync.push;
+    Sync.push=function(){ if(D.segue) return; return sp.apply(Sync, arguments); };
+    var mr=Match.render;
+    Match.render=function(){ var r=mr.apply(Match, arguments); try{ D.presto(); }catch(e){} return r; };
+    var ts=Teams.save;
+    Teams.save=function(){ var r=ts.apply(Teams, arguments); try{ D.presto(); }catch(e){} return r; };
+    if(window.GaraPassi){ var ga=GaraPassi.aggiorna; GaraPassi.aggiorna=function(){ var r=ga.apply(GaraPassi, arguments); try{ D.presto(); }catch(e){} return r; }; }
+    document.addEventListener('change', function(e){ if(e.target && e.target.closest && e.target.closest('section[data-view="gara"]')) D.presto(); });
+    /* chi segue guarda soltanto */
+    var nego2=function(){ toast('Stai seguendo una partita di un altro dispositivo: qui si guarda soltanto. Tocca “Smetti di seguire” per lavorare su questo.','err'); };
+    ['nuova','annulla','startSet','closeSet','point','undo'].forEach(function(k){
+      var f=Match[k]; if(typeof f!=='function') return;
+      Match[k]=function(){ if(D.segue){ nego2(); return; } return f.apply(Match, arguments); };
+    });
+    if(window.Stagione){ var ar=Stagione.archivia; if(ar) Stagione.archivia=function(){ if(D.segue){ nego2(); return; } return ar.apply(Stagione, arguments); }; }
+    var at=GaraCrea.attiva;
+    GaraCrea.attiva=function(){ if(D.segue) return false; return at.apply(GaraCrea, arguments); };
+    if(window.GaraFormaz){ var gb=GaraFormaz.base; GaraFormaz.base=function(){ if(D.segue) return false; return gb.apply(GaraFormaz, arguments); }; }
+    var go=App.go;
+    App.go=function(){ var r=go.apply(App, arguments); try{ D.disegna(); if(!D.segue && D.vistaOk() && !D.altre.length) D.cerca(); }catch(e){} return r; };
+    D.avvia();
+
+    /* --- loghi --- */
+    if(window.GaraLoghi){
+      GaraLoghi.metti=function(sel, nome, club){
+        if(!sel) return;
+        var w=sel.parentNode;
+        if(!w.classList.contains('gl-sel')){
+          w=document.createElement('div'); w.className='gl-sel';
+          sel.parentNode.insertBefore(w, sel); w.appendChild(sel);
+          var s=document.createElement('span'); s.className='gl-logo'; w.insertBefore(s, sel);
+        }
+        w.querySelector('.gl-logo').innerHTML=LogoGara.html(nome, club, 40);
+      };
+      GaraLoghi.box=function(){
+        var K=function(l){ return Teams.data[l==='home'?'homeName':'awayName']||''; }, C=function(l){ return Teams.data[l==='home'?'homeClubId':'awayClubId']||''; };
+        var mia=Cfg.miaSquadra==='away'?'away':'home', avv=mia==='home'?'away':'home';
+        this.metti($('#gsS_mia'), K(mia), C(mia)); this.metti($('#gsS_avv'), K(avv), C(avv));
+        this.metti($('#gsS_home'), K('home'), C('home')); this.metti($('#gsS_away'), K('away'), C('away'));
+      };
+      GaraLoghi.crea=function(){
+        var ms=$('#ngMia'); if(!ms) return;
+        var t=ms.value ? DbTeams.trova(ms.value) : null, mia=t ? t.nome : (($('#ngMiaN')||{}).value||'');
+        this.metti(ms, mia, ms.value);
+        var av=$('#ngAvvS'); if(av){ var v=av.value; this.metti(av, v && v!=='__nuova' ? v : (($('#ngAvv')||{}).value||''), ''); }
+      };
+    }
+    /* --- foto e loghi nel campo della formazione --- */
+    if(window.GaraFormaz){
+      var gfc=GaraFormaz.campo;
+      GaraFormaz.campo=function(l){
+        var self=this, S=this.sei(l);
+        var z=function(n){
+          var p=self.giocatrice(l, S[n-1]), f=p && p.foto && /^data:image\/|^https?:/.test(p.foto) ? p.foto : '';
+          if(!p) return '<div class="gf-z"><i>Z'+n+'</i><b>—</b><span></span></div>';
+          return '<div class="gf-z ok'+(f?' gf-fz':'')+'"><i>Z'+n+'</i>'+(f?'<img class="gf-ft" src="'+esc(f)+'" alt="">':'')+'<b>'+esc(p.number)+'</b><span>'+esc(p.surname||'')+'</span>'+(famiglia(p)==='P'?'<em>P</em>':'')+'</div>';
+        };
+        return '<div class="gf-rete">RETE</div>'+[4,3,2,5,6,1].map(z).join('');
+      };
+      var gfr=GaraFormaz.render;
+      GaraFormaz.render=function(){
+        var r=gfr.apply(GaraFormaz, arguments);
+        try{
+          ['home','away'].forEach(function(l){
+            var h=document.querySelector('#gfCards [data-gfl="'+l+'"] .gf-h');
+            if(!h) return;
+            var vec=h.querySelector('.so-st'); if(!vec) return;
+            var tmp=document.createElement('div'); tmp.innerHTML=LogoGara.html(Teams.nome(l), Teams.data[l==='home'?'homeClubId':'awayClubId']||'', 34);
+            if(tmp.firstChild) h.replaceChild(tmp.firstChild, vec);
+          });
+        }catch(e){}
+        return r;
+      };
+    }
+    /* --- amichevoli e tornei --- */
+    var cg=GaraCrea.render;
+    GaraCrea.render=function(){ var r=cg.apply(GaraCrea, arguments); try{ GaraTipo.metti(); }catch(e){ if(window.console) console.error(e); } return r; };
+    var cr=GaraCrea.crea;
+    GaraCrea.crea=function(){
+      var prima=Cfg.sessionCode;
+      var r=cr.apply(GaraCrea, arguments);
+      try{ if(Cfg.sessionCode!==prima) GaraTipo.dopo(); }catch(e){}
+      return r;
+    };
+    try{ GaraTipo.metti(); }catch(e){}
+
+    /* --- Stagione: sezioni, partite con tabellino, filtri ovunque --- */
+    if(window.Stagione){
+      var si=Stagione.init;
+      Stagione.init=function(){ var r=si.apply(Stagione, arguments); try{ StagSez.prepara(); }catch(e){ if(window.console) console.error(e); } return r; };
+      var sr=Stagione.render;
+      Stagione.render=function(){ var r=sr.apply(Stagione, arguments); try{ StagSez.prepara(); var rc=$('#raccCard'); if(rc) rc.classList.remove('hide'); }catch(e){} return r; };
+    }
+    if(window.TestaATesta){
+      TestaATesta.partite=function(){
+        var L=[];
+        (Stagione.elenco()||[]).forEach(function(m){ L.push(m); });
+        (window.Raccolta ? Raccolta.list() : []).forEach(function(m){ if(StagSez.passa(m)) L.push(m); });
+        return L.filter(function(m){ return m && m.casa && m.ospite; });
+      };
+    }
+    if(window.Vetrina){
+      var vr=Vetrina.render;
+      Vetrina.render=function(){
+        if(Vetrina.vista==='tab') Vetrina.vista='pano';
+        var r=vr.apply(Vetrina, arguments);
+        try{
+          var tb=document.querySelector('#vtVista [data-vv="tab"]'); if(tb) tb.classList.add('hide');
+          var rc=$('#raccCard'); if(rc && rc.closest('section[data-view="stagione"]')) rc.classList.remove('hide');
+        }catch(e){}
+        return r;
+      };
+    }
+    try{ StagSez.prepara(); }catch(e){}
+
+    /* --- Allenatore: Panchina e Tabellino insieme --- */
+    Nav.partitaDi=function(){ return NavPanca.gruppo(); };
+    Nav.sotto=function(){
+      var bar=document.getElementById('subPartita'); if(!bar) return;
+      var P=NavPanca.gruppo(), v=App.view, dentro=P.length>1 && P.indexOf(v)>=0;
+      bar.classList.toggle('hide', !dentro);
+      if(!dentro) return;
+      this.ultimaP=v;
+      var m=this.perMe();
+      bar.innerHTML=P.map(function(k){ return '<button type="button" data-subp="'+k+'"'+(k===v?' class="on" aria-current="page"':'')+'>'+esc(k==='gara'?'Gara':m[k])+'</button>'; }).join('');
+      if(!bar.__l){ bar.__l=1; bar.addEventListener('click', function(e){ var b=e.target.closest('[data-subp]'); if(b) App.go(b.dataset.subp); }); }
+    };
+    Nav.voci=function(){
+      var self=this, v=App.view;
+      var ordine=tabsPerMe();
+      if(!this.CORTO) this.CORTO={storicoall:'Storico', campionati:'Campionati', impostazioni:'Opzioni'};
+      var m={}; ordine.forEach(function(t){ m[t[0]]=t[1]; });
+      var P=NavPanca.gruppo(), uniti=P.length>1, panca=uniti && P.indexOf('gara')<0 && P.indexOf('rilevazione')<0;
+      var lavoro=[], servizio=[];
+      ordine.forEach(function(t){
+        if(uniti && P.indexOf(t[0])>=0){ if(lavoro.indexOf('__partita')<0) lavoro.push('__partita'); return; }
+        (self.SERVIZIO.indexOf(t[0])>=0 ? servizio : lavoro).push(t[0]);
+      });
+      var nB=uniti ? this.IN_BARRA : this.IN_BARRA+1;
+      var inBarra=lavoro.slice(0, nB), sotto=lavoro.slice(nB).concat(servizio);
+      var out=inBarra.map(function(k){
+        if(k==='__partita') return {k:'__partita', et:'Partita', ico:panca ? self.ICO.panchina : self.ICO.gara, on:P.indexOf(v)>=0, gruppo:P};
+        return {k:k, et:(self.CORTO[k]||m[k]), ico:self.ICO[k]||self.ICO.piu, on:(v===k)};
+      });
+      if(sotto.length) out.push({k:'__altro', et:'Altro', ico:this.ICO.piu, on:sotto.indexOf(v)>=0, gruppo:sotto});
+      return out;
+    };
+    /* la barra in alto del computer era gia' fatta con le voci di prima */
+    try{
+      var nav=$('#tabs');
+      if(nav && nav.children.length){
+        nav.innerHTML='';
+        Nav.voci().forEach(function(x){
+          var b=document.createElement('button');
+          b.className='tab'; b.type='button'; b.dataset.view=x.k;
+          b.innerHTML='<span class="ic" aria-hidden="true">'+(x.ico||'')+'</span>'+esc(x.et);
+          b.addEventListener('click', function(){
+            if(x.k==='__altro') return Nav.apriAltro();
+            if(x.k==='__partita') return Nav.apriPartita();
+            App.go(x.k);
+          });
+          nav.appendChild(b);
+        });
+        if(App.segnaTab) App.segnaTab();
+      }
+    }catch(e){ if(window.console) console.error(e); }
+    try{ Nav.render(); Nav.sotto(); }catch(e){}
+  }
+};
+
+try{ V240.avvia(); }catch(e){ if(window.console) console.error(e); }
 try{ Versione.avvia(); }catch(e){}
 try{ if(App.view==='home') Oggi.render(); if(App.view==='allenamento') CalAll.render(); }catch(e){}
 setTimeout(function(){ try{ if(App.view==='home') Oggi.render(); }catch(e){} }, 1500);
