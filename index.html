@@ -673,6 +673,44 @@ section[data-view="stagione"].senza-dati > .stag-sez{ display:none !important }
 body.pieno #modale .mdbox > header{ display:flex !important }
 
 .card.an-dir-via{ display:none !important }
+/* ===== 2.41.0 ===== */
+/* schermo intero: gli avvisi in alto al centro, sopra la fascia del passo, al massimo due */
+body.pieno #toasts{
+  top:calc(env(safe-area-inset-top, 0px) + 6px); bottom:auto; left:50%; right:auto;
+  transform:translateX(-50%); align-items:center; width:max-content; max-width:min(62vw, 380px);
+}
+body.pieno #toasts > .toast:nth-last-child(n+3){ display:none }
+body.pieno #toasts .toast{ font-size:13px; padding:8px 13px; max-width:100% }
+body.pieno #toasts .toast.az{ pointer-events:auto }
+@media (max-width:719px) and (orientation:portrait){
+  body.pieno #toasts{ max-width:92vw }
+}
+/* telefono in verticale: la fascia del passo con i comandi su una riga sotto la frase */
+@media (max-width:719px) and (orientation:portrait){
+  .livehead .lh-main{ flex-wrap:wrap; align-items:center; row-gap:8px }
+  .livehead .lh-main > .lh-txt{ flex:1 1 100% }
+  .livehead .lh-main > .lh-cmd{ max-width:none; width:100%; flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; scrollbar-width:none }
+  .livehead .lh-main > .lh-cmd::-webkit-scrollbar{ display:none }
+  .livehead .lh-main > .lh-cmd .btn{ flex:0 0 auto; min-height:40px }
+  /* chi batte: sempre in vista, la riga va a capo invece di uscire a destra */
+  .livehead .lh-sotto{ flex-wrap:wrap; overflow-x:visible; row-gap:6px }
+}
+/* tablet a schermo intero: la rilevazione semplice sta nello schermo (sopra resta la barra Gara/Rilevazione) */
+@media (min-height:621px){
+  html body.pieno .smp{ min-height:calc(100vh - 84px); min-height:calc(100dvh - 84px) }
+}
+/* abbinare le giocatrici base */
+.ab-sq{ margin-bottom:14px }
+.ab-sq > b{ display:block; margin-bottom:8px; font-size:15px }
+.ab-r{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:10px; align-items:center; margin-bottom:8px; font-size:14px }
+.ab-r select{ width:100% }
+.ab-f{ display:flex; justify-content:flex-end; gap:8px; margin-top:6px }
+.ab-link{ all:unset; cursor:pointer; color:var(--acc2,#ff8a52); font-size:13px; font-weight:700; text-decoration:underline; align-self:flex-start }
+@media (orientation:landscape) and (max-height:620px){
+  body.pieno #toasts{ max-width:min(42vw, 320px) }
+  body.pieno #toasts .toast{ font-size:12px; padding:6px 11px }
+}
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -1043,7 +1081,7 @@ kbd,.kbd{display:inline-block; min-width:34px; text-align:center; padding:5px 9p
    classe: la regola non l'ha mai toccata, e a schermo intero restava
    su -- nascondeva solo la testata. Serve anche #navBasso, che e' la
    barra bassa del telefono. Il posto che tenevano torna al campo. */
-body.pieno header,body.pieno #tabs,body.pieno #navBasso{display:none}
+body.pieno #app > header,body.pieno #tabs,body.pieno #navBasso{display:none}
 body.pieno main{padding-top:8px; padding-bottom:10px; max-width:none}
 .avatar{width:42px; height:42px; border-radius:11px; overflow:hidden; display:inline-block;
   background:#0a1120; border:1px solid var(--line); flex:0 0 auto}
@@ -26795,7 +26833,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.40.1';
+var APP_VER = '2.41.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28045,6 +28083,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.41.0','30 dic 2026','Oggi: le cose da fare non si ripetono per ogni campionato (le avversarie senza rosa sono una voce sola, la prossima avversaria compare una volta). Formazione: il pulsante dice in breve cosa manca, per esempio “Mancano 6 posti all’avversaria”. Schermo intero: gli avvisi stanno in alto al centro e al massimo due, senza coprire il campo; sul telefono in verticale la fascia del passo è più bassa e chi batte resta in vista; sul tablet la rilevazione semplice sta tutta nello schermo; i pannelli con un titolo (squadre in Analisi, rotazioni, finestre) non lo perdono più. A fine gara, se si è giocato con le giocatrici base e la rosa vera c’è, si abbinano i numeri alle giocatrici vere (anche a mano dal riquadro della formazione).'],
   ['2.40.1','30 dic 2026','I dati della gara partono vuoti: si compilano da soli solo con “Scoutizza la gara” dal calendario (prima restavano città, allenatori e spettatori della partita precedente, e la data era già quella di oggi). Storico battute e storico attacchi sul telefono in orizzontale: numeri a sinistra e campo a destra, tutto in uno schermo. In Analisi tolta la sezione Direzioni, che mostrava gli stessi palloni delle Traiettorie; resta Direzioni per rotazione.'],
   ['2.40.0','30 dic 2026','La partita aperta su un dispositivo si vede anche sugli altri: dove c’è una gara in corso compare “Partita in corso su un altro dispositivo · Segui”, e da lì la scheda Gara, la Rilevazione e il Tabellino si aggiornano da soli ogni pochi secondi (si guarda soltanto; “Smetti di seguire” riporta il dispositivo com’era). Nella scheda Gara ci sono i loghi veri delle società e, nella formazione, le foto delle atlete. Una gara nuova può essere di campionato, un’amichevole o un torneo. Le partite con tabellino passano da Campionati e squadre a Stagione, che ora ha tre sezioni (Squadre, Atlete, Tabellini) e dove tutto segue i filtri, anche il testa a testa. Per l’allenatore Panchina e Tabellino sono una voce sola.'],
   ['2.39.0','29 dic 2026','Scheda Gara. Nel passo Partita, accanto a ogni squadra c’è il suo logo. Il passo Formazione ha un riquadro per squadra con il campo dei sei, “Formazione guidata” e “Scrivi i sei numeri” (la stessa scheda per le due squadre, con le sei zone); dentro ci sono anche sistema, libero e rotazione di partenza, letta dalla palleggiatrice e con le frecce per girarla. Se una rosa è vuota metto 7 giocatrici base, numeri da 1 a 7. In rilevazione approfondita non si parte senza i sei di tutte e due le squadre, anche se rilevi solo la tua.'],
@@ -36842,6 +36881,181 @@ var V240 = {
 };
 
 try{ V240.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* =========================================================
+   30 dicembre notte — 2.41.0
+   - Oggi: le cose da fare non si ripetono campionato per campionato
+     (le avversarie senza rosa diventano una voce sola).
+   - Scheda Gara: il pulsante della formazione dice in breve cosa manca.
+   - Schermo intero: avvisi in alto e al massimo due, fascia del passo
+     piu' bassa sul telefono in verticale, chi batte sempre visibile,
+     la rilevazione semplice sta nello schermo del tablet.
+   - Fine gara: le giocatrici base (1-7) si abbinano alla rosa vera.
+   ========================================================= */
+
+/* ---------------- Oggi: da fare senza doppioni ---------------- */
+var OggiFare = {
+  riunisci:function(L){
+    var out=[], visti={}, senza=[], senzaC={}, tab=[], urg=[];
+    var chiave=function(n){ try{ return Societa.chiave(String(n||'')); }catch(e){ return String(n||'').toLowerCase(); } };
+    L.forEach(function(y){
+      var x=y.x;
+      /* la prossima avversaria: una volta sola anche se e' in due campionati */
+      if(x.k==='sel' && x.urg){ var k=chiave(x.n); if(visti[k]) return; visti[k]=1; urg.push(y); return; }
+      if(x.k==='sel' && /senza rosa/.test(x.t||'')){
+        try{ Fipav.squadre(y.c).forEach(function(n){ if(n===Vetrina.mia(y.c) || Vetrina.rosaDi(y.c, n)) return; var k=chiave(n); if(senzaC[k]) return; senzaC[k]={n:n, c:y.c}; senza.push(senzaC[k]); }); }catch(e){}
+        return;
+      }
+      if(x.k==='tabg'){ tab.push(y); return; }
+      out.push(y);
+    });
+    /* le avversarie con la rosa gia' chiesta in alto non si contano due volte */
+    senza=senza.filter(function(s){ return !visti[chiave(s.n)]; });
+    var R=urg.concat(out);
+    if(tab.length===1) R.push(tab[0]);
+    else if(tab.length>1){
+      var n=0; tab.forEach(function(y){ var m=/^(\d+)/.exec(y.x.t); n+=m ? +m[1] : 1; });
+      var t0=tab[0];
+      R.push({c:{nome:tab.length+' campionati'}, x:{k:'tabg', t:n+' nostre gare senza dati', s:'In '+tab.length+' campionati: carica il tabellino o il file DataVolley.', b:'Inizia da '+String(t0.c.nome).slice(0,24),
+        vai:function(){ Vetrina.camp=t0.c.id; Vetrina.vista='pano'; App.go('squadre'); }}});
+    }
+    if(senza.length){
+      var s0=senza[0], camp={}; senza.forEach(function(s){ camp[s.c.id]=1; });
+      R.push({c:{nome:Object.keys(camp).length===1 ? s0.c.nome : 'Tutti i campionati'}, x:{k:'sel', n:s0.n, tab:'rosa',
+        t:senza.length+(senza.length===1?' avversaria senza rosa':' avversarie senza rosa'),
+        s:senza.slice(0,3).map(function(s){ return s.n; }).join(', ')+(senza.length>3?' e altre '+(senza.length-3):''),
+        b:'Inizia da '+s0.n,
+        vai:function(){ Vetrina.camp=s0.c.id; Vetrina.vista='pano'; Vetrina.sel=s0.n; Vetrina.tab='rosa'; App.go('squadre'); }}});
+    }
+    return R;
+  }
+};
+
+/* ---------------- fine gara: le giocatrici base e la rosa vera ---------------- */
+var Abbina = {
+  NOMI:['PALLEGGIATRICE','SCHIACCIATRICE 1','SCHIACCIATRICE 2','CENTRALE 1','CENTRALE 2','OPPOSTA','LIBERO'],
+  base:function(l){
+    var self=this;
+    return (Teams.data[l]||[]).filter(function(p){ return p.base || self.NOMI.indexOf(String(p.surname||'').toUpperCase())>=0; });
+  },
+  /** la rosa vera della squadra: archivio squadre, per codice o per nome */
+  vera:function(l){
+    var id=Teams.data[l==='home'?'homeClubId':'awayClubId']||'', nome=Teams.data[l==='home'?'homeName':'awayName']||'', self=this, t=id ? DbTeams.trova(id) : null;
+    if(!t || !(t.rosa||[]).length) DbTeams.list().some(function(x){ if((x.rosa||[]).length && Fipav.somiglia(x.nome, nome)>=0.75){ t=x; return true; } });
+    if(!t) return [];
+    return (t.rosa||[]).filter(function(p){ return p.stato!=='fuori' && self.NOMI.indexOf(String(p.surname||'').toUpperCase())<0; });
+  },
+  serve:function(l){ return this.base(l).length>0 && this.vera(l).length>0; },
+  lati:function(){ var self=this; return ['home','away'].filter(function(l){ return self.serve(l); }); },
+  /** per ogni giocatrice base la proposta: stesso ruolo, poi stesso numero */
+  proposta:function(l){
+    var V=this.vera(l), usati={}, out={};
+    this.base(l).forEach(function(b){
+      var fb=famiglia(b), cand=V.filter(function(p){ return !usati[p.id] && famiglia(p)===fb; });
+      var x=cand.filter(function(p){ return String(p.number)===String(b.number); })[0] || cand[0] || null;
+      if(x){ usati[x.id]=1; out[b.id]=x.id; }
+    });
+    return out;
+  },
+  apri:function(){
+    var L=this.lati(); if(!L.length){ toast('Non ci sono giocatrici base da abbinare, oppure manca la rosa vera'); return; }
+    var self=this, h='<p class="sub" style="margin:0 0 12px">In questa gara alcune giocatrici erano “base” (rosa vuota all’inizio). Ora la rosa vera c’è: abbina ogni numero alla giocatrice vera e statistiche, tabellino e archivio useranno i nomi giusti.</p>';
+    L.forEach(function(l){
+      var V=self.vera(l), P=self.proposta(l);
+      h+='<div class="ab-sq"><b>'+esc(Teams.nome(l))+'</b>'+self.base(l).map(function(b){
+        return '<label class="ab-r"><span><b>#'+esc(b.number)+'</b> '+esc(b.surname)+'</span><select data-abl="'+l+'" data-abid="'+esc(b.id)+'"><option value="">— lascia così —</option>'+
+          V.map(function(p){ return '<option value="'+esc(p.id)+'"'+(P[b.id]===p.id?' selected':'')+'>#'+esc(p.number)+' '+esc(p.surname||'')+(p.firstName?' '+esc(p.firstName.charAt(0))+'.':'')+' · '+esc(famiglia(p))+'</option>'; }).join('')+'</select></label>';
+      }).join('')+'</div>';
+    });
+    h+='<div class="ab-f"><button type="button" class="btn btn-ghost" id="abDopo">Più tardi</button><button type="button" class="btn btn-primary" id="abOk">Abbina</button></div>';
+    Modale.apri('Abbina le giocatrici base alla rosa vera', h);
+    $('#abDopo').addEventListener('click', function(){ Modale.chiudi(); });
+    $('#abOk').addEventListener('click', function(){
+      var S=[].slice.call(document.querySelectorAll('#modale select[data-abl]')), scelte=S.filter(function(s){ return s.value; });
+      var doppi={}; if(scelte.some(function(s){ var k=s.dataset.abl+'|'+s.value; if(doppi[k]) return true; doppi[k]=1; return false; })){ toast('La stessa giocatrice è abbinata due volte','err'); return; }
+      var n=self.applica(scelte.map(function(s){ return {l:s.dataset.abl, id:s.dataset.abid, vera:s.value}; }));
+      Modale.chiudi();
+      toast(n ? n+(n===1?' giocatrice abbinata':' giocatrici abbinate')+': ora hanno il nome vero' : 'Nessun abbinamento','ok');
+    });
+  },
+  applica:function(M){
+    var n=0, self=this;
+    M.forEach(function(m){
+      var p=(Teams.data[m.l]||[]).filter(function(x){ return x.id===m.id; })[0], v=self.vera(m.l).filter(function(x){ return x.id===m.vera; })[0];
+      if(!p || !v) return;
+      p.number=v.number; p.surname=v.surname||''; p.firstName=v.firstName||''; p.role=v.role; if(v.role2) p.role2=v.role2; if(v.foto) p.foto=v.foto;
+      p.base=false; p.vera=v.id; n++;
+      (Acts.list||[]).forEach(function(a){ if(a.playerId===p.id){ a.playerNumber=p.number; try{ a.playerRole=ruoloGara(p); }catch(e){} } });
+    });
+    if(n){
+      Teams.save(); Acts.save();
+      try{ Teams.setSide(Teams.side); App.meta(); Match.render(); if(window.Tab && Tab.inited) Tab.render(); if(window.Scout && Scout.inited) Scout.render(); }catch(e){}
+    }
+    Cfg.abbinaChiesto=Cfg.abbinaChiesto||{}; Cfg.abbinaChiesto[Cfg.sessionCode||'']=1; saveCfg();
+    return n;
+  },
+  /** a partita finita lo chiede una volta */
+  controlla:function(){
+    if(window.Diretta && Diretta.segue) return;
+    try{ if(!Ruoli.puo('gara')) return; }catch(e){ return; }
+    var fin=false; try{ fin=!!(Match.finita && Match.finita()); }catch(e){}
+    if(!fin) return;
+    var code=Cfg.sessionCode||''; if(Cfg.abbinaChiesto && Cfg.abbinaChiesto[code]) return;
+    if(!this.lati().length) return;
+    if(!$('#modale').classList.contains('hide')) return;
+    Cfg.abbinaChiesto=Cfg.abbinaChiesto||{}; Cfg.abbinaChiesto[code]=1; saveCfg();
+    this.apri();
+  }
+};
+
+var V241 = {
+  avvia:function(){
+    /* Oggi */
+    var od=Oggi.daFare;
+    Oggi.daFare=function(){ var L=od.apply(Oggi, arguments); try{ return OggiFare.riunisci(L); }catch(e){ if(window.console) console.error(e); return L; } };
+    try{ if(App.view==='home') Oggi.render(); }catch(e){}
+
+    /* il pulsante della formazione, in breve */
+    var st=GaraPassi.stato;
+    GaraPassi.stato=function(){
+      var S=st.apply(GaraPassi, arguments);
+      if(S.form) return S;
+      try{
+        var F=GaraFormaz, mia=Teams.mia();
+        var manca=(F.appro() ? ['home','away'] : (mia ? [mia] : ['home','away'])).filter(function(l){ return F.quanti(l)<6; });
+        if(!F.appro() && !mia) manca=F.quanti('home')>=F.quanti('away') ? ['home'] : ['away'];
+        var n=manca.reduce(function(a,l){ return a+6-F.quanti(l); }, 0), posti=n===1?'posto':'posti';
+        var chi=function(l){ return mia ? (l===mia ? 'alla tua squadra' : 'all’avversaria') : 'a '+Teams.breve(l,14); };
+        S.manca=n;
+        S.sForm = manca.length===2 ? 'Mancano '+n+' posti (due squadre)' : 'Mancano '+n+' '+posti+' '+chi(manca[0]);
+        if(!S.libOk) S.sForm+=' e il libero';
+      }catch(e){}
+      return S;
+    };
+
+    /* abbinare le giocatrici base */
+    var mr=Match.render;
+    Match.render=function(){ var r=mr.apply(Match, arguments); try{ clearTimeout(Abbina._t); Abbina._t=setTimeout(function(){ Abbina.controlla(); }, 600); }catch(e){} return r; };
+    var gb=GaraFormaz.base;
+    GaraFormaz.base=function(l){ var r=gb.apply(GaraFormaz, arguments); if(r){ (Teams.data[l]||[]).forEach(function(p){ p.base=true; }); Teams.save(); } return r; };
+    /* a mano: nei riquadri della formazione e nel tabellino */
+    var gfr=GaraFormaz.render;
+    GaraFormaz.render=function(){
+      var r=gfr.apply(GaraFormaz, arguments);
+      try{
+        ['home','away'].forEach(function(l){
+          var c=document.querySelector('#gfCards [data-gfl="'+l+'"]'); if(!c) return;
+          var b=c.querySelector('.ab-link');
+          if(Abbina.serve(l)){ if(!b){ c.querySelector('.gf-az').insertAdjacentHTML('afterend','<button type="button" class="ab-link" data-abbina="1">Abbina le giocatrici base alla rosa vera</button>'); } }
+          else if(b) b.parentNode.removeChild(b);
+        });
+      }catch(e){}
+      return r;
+    };
+    document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-abbina]')) Abbina.apri(); });
+  }
+};
+
+try{ V241.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
