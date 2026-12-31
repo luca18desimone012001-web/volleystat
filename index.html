@@ -711,6 +711,26 @@ body.pieno #toasts .toast.az{ pointer-events:auto }
   body.pieno #toasts .toast{ font-size:12px; padding:6px 11px }
 }
 
+/* 2.41.1 — Traiettorie: filtri e campo in un unico blocco */
+.card.traj-blocco .traj-top{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; align-items:start; margin-bottom:10px }
+.card.traj-blocco .traj-campo{ position:sticky; top:var(--traj-top,70px); z-index:6; background:var(--panel,#111827); border-radius:14px; padding:4px 0; box-shadow:0 8px 18px -12px rgba(0,0,0,.7) }
+.card.traj-blocco .traj-campo > svg{ display:block; width:100%; height:auto; max-height:46vh }
+.card.traj-blocco .traj-top.senza-campo .traj-campo{ display:none }
+.card.traj-blocco .traj-filtri{ min-width:0 }
+.card.traj-blocco .traj-filtri > .row{ margin-bottom:8px }
+.card.traj-blocco .traj-extra > *:last-child{ margin-bottom:0 }
+@media (min-width:1000px), (min-width:640px) and (orientation:landscape){
+  .card.traj-blocco .traj-top:not(.senza-campo){ grid-template-columns:minmax(280px,.85fr) minmax(0,1.3fr); gap:16px }
+  .card.traj-blocco .traj-top:not(.senza-campo) .traj-campo{ grid-column:2; grid-row:1; box-shadow:none }
+  .card.traj-blocco .traj-top:not(.senza-campo) .traj-filtri{ grid-column:1; grid-row:1 }
+  .card.traj-blocco .traj-campo > svg{ max-height:calc(100vh - var(--traj-top,70px) - 24px) }
+  .card.traj-blocco .traj-filtri .av-l{ flex-basis:100% }
+  .card.traj-blocco .traj-filtri .av-f{ flex-wrap:wrap }
+}
+@media (min-width:640px) and (orientation:landscape) and (max-height:500px){
+  .card.traj-blocco .traj-top:not(.senza-campo){ grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr) }
+}
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26833,7 +26853,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.41.0';
+var APP_VER = '2.41.1';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28083,6 +28103,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.41.1','31 dic 2026','Analisi, Traiettorie: filtri e campo sono un unico blocco. Su tablet e PC il campo sta accanto ai filtri; sul telefono sta sopra e resta in vista mentre scorri i filtri, così vedi subito cosa cambia.'],
   ['2.41.0','30 dic 2026','Oggi: le cose da fare non si ripetono per ogni campionato (le avversarie senza rosa sono una voce sola, la prossima avversaria compare una volta). Formazione: il pulsante dice in breve cosa manca, per esempio “Mancano 6 posti all’avversaria”. Schermo intero: gli avvisi stanno in alto al centro e al massimo due, senza coprire il campo; sul telefono in verticale la fascia del passo è più bassa e chi batte resta in vista; sul tablet la rilevazione semplice sta tutta nello schermo; i pannelli con un titolo (squadre in Analisi, rotazioni, finestre) non lo perdono più. A fine gara, se si è giocato con le giocatrici base e la rosa vera c’è, si abbinano i numeri alle giocatrici vere (anche a mano dal riquadro della formazione).'],
   ['2.40.1','30 dic 2026','I dati della gara partono vuoti: si compilano da soli solo con “Scoutizza la gara” dal calendario (prima restavano città, allenatori e spettatori della partita precedente, e la data era già quella di oggi). Storico battute e storico attacchi sul telefono in orizzontale: numeri a sinistra e campo a destra, tutto in uno schermo. In Analisi tolta la sezione Direzioni, che mostrava gli stessi palloni delle Traiettorie; resta Direzioni per rotazione.'],
   ['2.40.0','30 dic 2026','La partita aperta su un dispositivo si vede anche sugli altri: dove c’è una gara in corso compare “Partita in corso su un altro dispositivo · Segui”, e da lì la scheda Gara, la Rilevazione e il Tabellino si aggiornano da soli ogni pochi secondi (si guarda soltanto; “Smetti di seguire” riporta il dispositivo com’era). Nella scheda Gara ci sono i loghi veri delle società e, nella formazione, le foto delle atlete. Una gara nuova può essere di campionato, un’amichevole o un torneo. Le partite con tabellino passano da Campionati e squadre a Stagione, che ora ha tre sezioni (Squadre, Atlete, Tabellini) e dove tutto segue i filtri, anche il testa a testa. Per l’allenatore Panchina e Tabellino sono una voce sola.'],
@@ -37056,6 +37077,73 @@ var V241 = {
 };
 
 try{ V241.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.41.1 — Traiettorie in un unico blocco: filtri e campo insieme, il campo resta in vista mentre si cambiano i filtri */
+var TrajBlocco = {
+  pronto:false,
+  avvia:function(){
+    var traj=document.getElementById('anTraj'), av=document.getElementById('anAv');
+    if(!traj || !av || this.pronto) return;
+    var card=traj.closest('.card'); if(!card) return;
+    var riga=null;
+    for(var i=0;i<card.children.length;i++){ var c=card.children[i]; if(c.classList.contains('row') && c.querySelector('#anLato')){ riga=c; break; } }
+    var top=document.createElement('div'); top.className='traj-top senza-campo';
+    var fil=document.createElement('div'); fil.className='traj-filtri';
+    var extra=document.createElement('div'); extra.className='traj-extra';
+    var campo=document.createElement('div'); campo.className='traj-campo';
+    card.insertBefore(top, riga || av);
+    if(riga) fil.appendChild(riga);
+    fil.appendChild(av); fil.appendChild(extra);
+    top.appendChild(campo); top.appendChild(fil);
+    card.classList.add('traj-blocco');
+    /* i filtri spostati fuori da #anTraj continuano a funzionare */
+    top.addEventListener('click', function(e){
+      if(e.target.closest('#anAv')) return;
+      var b=e.target.closest('[data-av]'); if(!b || b.disabled || !window.AttaccoVista) return;
+      if(AttaccoVista.clic(b)) Analisi.disegnaTraj();
+    });
+    this.top=top; this.campo=campo; this.extra=extra; this.traj=traj;
+    this.pronto=true;
+    var self=this;
+    if(window.Analisi && Analisi.disegnaTraj && !Analisi.disegnaTraj._blocco){
+      var orig=Analisi.disegnaTraj;
+      Analisi.disegnaTraj=function(){ var r=orig.apply(this, arguments); try{ self.sposta(); }catch(e){} return r; };
+      Analisi.disegnaTraj._blocco=true;
+    }
+    new MutationObserver(function(){ self.sposta(); }).observe(traj, {childList:true});
+    window.addEventListener('resize', function(){ self.alto(); });
+    this.sposta();
+  },
+  /* porta il campo (e quello che c'è prima, cioè i filtri di battuta e il riepilogo) nel blocco in alto */
+  sposta:function(){
+    if(!this.pronto) return;
+    var traj=this.traj, kids=[].slice.call(traj.children), idx=-1;
+    for(var i=0;i<kids.length;i++){ if(kids[i].tagName.toLowerCase()==='svg'){ idx=i; break; } }
+    if(idx<0){
+      /* niente di nuovo: è solo quello che resta dopo lo spostamento */
+      if(kids.every(function(k){ return k._vist; }) && (kids.length || this.campo.children.length)) return;
+      kids.forEach(function(k){ k._vist=true; });
+      this.campo.innerHTML=''; this.extra.innerHTML='';
+      this.top.classList.add('senza-campo'); return;
+    }
+    this.extra.innerHTML=''; this.campo.innerHTML='';
+    for(var j=0;j<idx;j++) this.extra.appendChild(kids[j]);
+    this.campo.appendChild(kids[idx]);
+    for(var k=idx+1;k<kids.length;k++) kids[k]._vist=true;
+    this.top.classList.remove('senza-campo');
+    this.alto();
+  },
+  /* il campo si ferma sotto l'intestazione dell'app */
+  alto:function(){
+    var h=0, hd=document.querySelector('#app > header');
+    if(hd && hd.offsetParent!==null && /sticky|fixed/.test(getComputedStyle(hd).position)) h+=hd.offsetHeight;
+    var nav=document.getElementById('anNav');
+    if(nav && nav.offsetParent!==null && /sticky|fixed/.test(getComputedStyle(nav).position)) h+=nav.offsetHeight;
+    if(this.top) this.top.style.setProperty('--traj-top', (h+6)+'px');
+  }
+};
+var V2411 = { avvia:function(){ TrajBlocco.avvia(); } };
+
+try{ V2411.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
