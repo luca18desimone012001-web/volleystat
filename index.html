@@ -744,6 +744,67 @@ body.pieno #toasts .toast.az{ pointer-events:auto }
 /* i riquadri di squadra dentro le schede non restano appiccicati in alto sopra l intestazione */
 section .duopan > header{ position:static !important }
 
+/* 2.43.0 */
+/* numeri piccoli nelle tabelle: erano presi dalla regola dei campetti stampabili (blocco bianco) */
+.tbl span.mini{ display:inline; width:auto; max-width:none; height:auto; background:none; border-radius:0 }
+
+/* 1. Rotation Planner */
+.pl-leg{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12px; color:var(--muted); margin:0 0 8px }
+.pl-leg i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px }
+.pl-leg .pl-r{ background:var(--home,#f97316) } .pl-leg .pl-c{ background:var(--away,#3b82f6) }
+.pl-leg b{ color:var(--text,#e9eef6) }
+.tbl.planner th.pl-ang{ position:relative; min-width:46px; padding:4px 5px; font-size:10.5px; line-height:1.1; text-align:left; white-space:nowrap }
+.tbl.planner th.pl-ang span{ display:block } .tbl.planner th.pl-ang span:last-child{ text-align:right; color:var(--away,#3b82f6) } .tbl.planner th.pl-ang span:first-child{ color:var(--home,#f97316) }
+@media (max-width:560px){
+  .pl-wrap{ overflow-x:visible }
+  .tbl.planner{ table-layout:fixed; width:100%; min-width:0 }
+  .tbl.planner th, .tbl.planner td{ padding:5px 2px !important; font-size:11.5px; text-align:center }
+  .tbl.planner th.pl-ang, .tbl.planner td:first-child{ width:38px }
+  .tbl.planner th:last-child, .tbl.planner td:last-child{ width:44px }
+  .tbl.planner .mini{ font-size:9px }
+}
+
+/* 2. Traiettorie a schermo intero */
+.card.traj-blocco .traj-campo{ cursor:zoom-in }
+.traj-apri{ position:absolute; right:8px; bottom:8px; z-index:2; border:1px solid var(--line); background:rgba(10,14,24,.82); color:var(--text,#e9eef6);
+  border-radius:999px; padding:6px 11px; font:600 12px/1 inherit; display:inline-flex; gap:6px; align-items:center }
+.card.traj-blocco .traj-campo{ position:sticky }
+.card.traj-blocco .traj-campo > .traj-apri{ position:absolute }
+body.traj-aperto{ overflow:hidden }
+.traj-pieno{ position:fixed; inset:0; z-index:1200; background:var(--bg,#0a0e18); display:flex; flex-direction:column;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0) }
+.traj-pieno .tp-testa{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line) }
+.traj-pieno .tp-sub{ flex:1; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.traj-pieno .tp-corpo{ flex:1; min-height:0; padding:8px 10px 10px }
+.traj-pieno .traj-top{ height:100%; margin:0; display:grid !important; grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto minmax(0,1fr); gap:10px }
+.traj-pieno .traj-campo{ position:static !important; grid-row:1 !important; grid-column:1 !important; cursor:default; box-shadow:none }
+.traj-pieno .traj-campo > svg{ max-height:52vh !important; width:100% }
+.traj-pieno .traj-filtri{ grid-row:2 !important; grid-column:1 !important; overflow:auto; -webkit-overflow-scrolling:touch; padding-right:4px }
+.traj-pieno .traj-apri{ display:none }
+@media (orientation:landscape){
+  .traj-pieno .traj-top{ grid-template-columns:minmax(240px,.7fr) minmax(0,1.6fr) !important; grid-template-rows:minmax(0,1fr) }
+  .traj-pieno .traj-campo{ grid-column:2 !important; grid-row:1 !important; display:flex; align-items:center; height:100% }
+  .traj-pieno .traj-campo > svg{ max-height:100% !important }
+  .traj-pieno .traj-filtri{ grid-column:1 !important; grid-row:1 !important }
+  .traj-pieno .traj-filtri .av-l{ flex-basis:100% }
+}
+
+/* 4. Distribuzione alzate: entrambe */
+.da-due{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.da-due .da-col{ min-width:0 }
+.da-due .da-g{ max-width:none }
+.da-sq{ display:flex; align-items:center; gap:8px; font-size:14px; margin:0 0 8px }
+.da-sq i{ width:10px; height:10px; border-radius:3px; background:var(--home,#f97316) }
+.da-sq-away i{ background:var(--away,#3b82f6) }
+@media (max-width:760px){ .da-due{ grid-template-columns:minmax(0,1fr) } }
+
+/* 5. barre appiccicate */
+.card header{ position:static !important }
+.impnav{ top:var(--hd-h,0px) !important }
+.tp-gira{ display:none; text-align:center; margin:4px 0 0 }
+@media (orientation:portrait) and (max-width:700px){ .traj-pieno .tp-gira{ display:block } }
+body:not(.pieno) .al-voti{ top:var(--hd-h,0px) !important }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26866,7 +26927,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.42.0';
+var APP_VER = '2.43.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28116,6 +28177,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.43.0','31 dic 2026','Rotation Planner: i nomi delle squadre stanno sopra la tabella e sul telefono la tabella entra tutta, Totale compreso; i numeri piccoli non sono più in un riquadro bianco. Traiettorie: tocca il campo (o “Schermo intero”) per vederlo grande, con i filtri accanto o sotto. Battute: se in rilevazione non hai toccato il punto di arrivo, la traiettoria si disegna dal punto di ricezione (pallino vuoto) e l’app ti dice quante battute non hanno l’arrivo. Distribuzione alzate: nuova scelta “Entrambe”, le due squadre affiancate (anche nel PDF). Le barre dei titoli dentro i riquadri non restano più appiccicate sopra l’intestazione.'],
   ['2.42.0','31 dic 2026','Analisi senza doppioni. Tolta “Distribuzione di gioco” (stesse zone di Distribuzione alzate). Unite in un riquadro: distribuzione per fase e prevedibilità della palleggiatrice; chi servire e qualità di ricezione; side-out per rotazione e Rotation Planner. Nessun dato è stato tolto: ogni numero si trova ancora, in un posto solo.'],
   ['2.41.1','31 dic 2026','Analisi, Traiettorie: filtri e campo sono un unico blocco. Su tablet e PC il campo sta accanto ai filtri; sul telefono sta sopra e resta in vista mentre scorri i filtri, così vedi subito cosa cambia.'],
   ['2.41.0','30 dic 2026','Oggi: le cose da fare non si ripetono per ogni campionato (le avversarie senza rosa sono una voce sola, la prossima avversaria compare una volta). Formazione: il pulsante dice in breve cosa manca, per esempio “Mancano 6 posti all’avversaria”. Schermo intero: gli avvisi stanno in alto al centro e al massimo due, senza coprire il campo; sul telefono in verticale la fascia del passo è più bassa e chi batte resta in vista; sul tablet la rilevazione semplice sta tutta nello schermo; i pannelli con un titolo (squadre in Analisi, rotazioni, finestre) non lo perdono più. A fine gara, se si è giocato con le giocatrici base e la rosa vera c’è, si abbinano i numeri alle giocatrici vere (anche a mano dal riquadro della formazione).'],
@@ -37217,6 +37279,208 @@ var AnRiordino = {
 var V2412 = { avvia:function(){ AnRiordino.avvia(); } };
 
 try{ V2412.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.43.0 — Rotation Planner leggibile, traiettorie a schermo intero, battute con arrivo, alzate di entrambe, barre appiccicate */
+
+/* ---------- 1. Rotation Planner: nomi sopra, tabella stretta ---------- */
+var PlanStretto = {
+  avvia:function(){
+    if(!window.Analisi || !Analisi.planner || Analisi.planner._stretto) return;
+    var o=Analisi.planner;
+    Analisi.planner=function(){
+      var h=o.apply(this, arguments);
+      if(h.indexOf('tbl planner')<0) return h;
+      var noi=esc(this.nome('home')), loro=esc(this.nome('away'));
+      var leg='<div class="pl-leg"><span><i class="pl-r"></i>Righe: rotazioni di <b>'+noi+'</b></span>'+
+              '<span><i class="pl-c"></i>Colonne: rotazioni di <b>'+loro+'</b></span></div>';
+      h=h.replace(/<thead><tr><th>[\s\S]*?<\/th>/, '<thead><tr><th class="pl-ang" title="'+noi+' contro '+loro+'"><span>Noi</span><span>Loro</span></th>');
+      return h.replace('<div class="tblwrap"><table class="tbl planner">', leg+'<div class="tblwrap pl-wrap"><table class="tbl planner">');
+    };
+    Analisi.planner._stretto=true;
+  }
+};
+
+/* ---------- 2. Traiettorie a schermo intero, con i filtri ---------- */
+var TrajPieno = {
+  aperto:false,
+  avvia:function(){
+    var self=this;
+    if(!window.TrajBlocco || !TrajBlocco.top) return;
+    var top=TrajBlocco.top, campo=TrajBlocco.campo;
+    var b=document.createElement('button'); b.type='button'; b.className='traj-apri no-print'; b.setAttribute('aria-label','Campo a schermo intero');
+    b.innerHTML='<span aria-hidden="true">⤢</span> Schermo intero';
+    campo.appendChild(b);
+    campo.addEventListener('click', function(e){
+      if(e.target.closest('.traj-apri') || (!self.aperto && e.target.closest('svg'))){ e.stopPropagation(); self.apri(); }
+    });
+    /* il bottone deve restare in fondo anche quando il campo viene ridisegnato */
+    new MutationObserver(function(){ if(b.parentNode!==campo || campo.lastElementChild!==b) campo.appendChild(b); }).observe(campo, {childList:true});
+    document.addEventListener('keydown', function(e){ if(self.aperto && e.key==='Escape') self.chiudi(); });
+  },
+  apri:function(){
+    if(this.aperto) return;
+    var top=TrajBlocco.top; if(!top) return;
+    var ov=document.createElement('div'); ov.className='traj-pieno'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Traiettorie a schermo intero');
+    ov.innerHTML='<div class="tp-testa"><b>Traiettorie</b><span class="tp-sub"></span><button type="button" class="btn btn-sm tp-chiudi">✕ Chiudi</button></div><div class="tp-corpo"></div>';
+    var seg=document.createComment('traj-top'); top.parentNode.insertBefore(seg, top);
+    this.seg=seg; this.ov=ov;
+    ov.querySelector('.tp-corpo').appendChild(top);
+    var sub=document.querySelector('#anTraj .av-som'); if(sub) ov.querySelector('.tp-sub').textContent=sub.textContent;
+    document.body.appendChild(ov); document.body.classList.add('traj-aperto');
+    var self=this; ov.querySelector('.tp-chiudi').addEventListener('click', function(){ self.chiudi(); });
+    this.aperto=true;
+    /* sul telefono provo a girare lo schermo, come nella rilevazione a schermo intero */
+    var hint=document.createElement('p'); hint.className='hint tp-gira'; hint.textContent='Gira il telefono per vedere il campo più grande.'; top.querySelector('.traj-campo').appendChild(hint); this.hint=hint;
+    try{
+      if(window.matchMedia && matchMedia('(pointer:coarse)').matches && ov.requestFullscreen){
+        var pr=ov.requestFullscreen({navigationUI:'hide'});
+        if(pr && pr.then) pr.then(function(){ try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function(){}); }catch(e){} }).catch(function(){});
+      }
+    }catch(e){}
+    /* aggiorna il conteggio quando cambiano i filtri */
+    this.mo=new MutationObserver(function(){ var s=document.querySelector('.traj-pieno .av-som, #anTraj .av-som'); if(s && self.ov) self.ov.querySelector('.tp-sub').textContent=s.textContent; });
+    this.mo.observe(document.getElementById('anTraj'), {childList:true});
+    this.mo.observe(TrajBlocco.extra, {childList:true});
+  },
+  chiudi:function(){
+    if(!this.aperto) return;
+    var top=TrajBlocco.top;
+    if(this.seg && this.seg.parentNode){ this.seg.parentNode.insertBefore(top, this.seg); this.seg.parentNode.removeChild(this.seg); }
+    if(this.mo) this.mo.disconnect();
+    if(this.hint && this.hint.parentNode) this.hint.parentNode.removeChild(this.hint);
+    try{ if(document.fullscreenElement===this.ov && document.exitFullscreen) document.exitFullscreen().catch(function(){}); }catch(e){}
+    try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
+    if(this.ov && this.ov.parentNode) this.ov.parentNode.removeChild(this.ov);
+    document.body.classList.remove('traj-aperto');
+    this.aperto=false; this.ov=null;
+    TrajBlocco.alto();
+  }
+};
+
+/* ---------- 3. Battute: se manca il punto di arrivo lo prendo dalla ricezione ---------- */
+var SrvArrivo = {
+  avvia:function(){
+    if(!window.Analisi || Analisi._srvArr) return; Analisi._srvArr=true;
+    var self=this;
+    Analisi.righeTraiettoria=function(){ return self.righe(this); };
+    var oT=Analisi.traiettorie;
+    Analisi.traiettorie=function(){
+      var h=oT.apply(this, arguments);
+      if(this.tipo==='attacco') return h;
+      /* arrivo stimato: pallino vuoto */
+      h=h.replace(/fill="([^"]+)" opacity="\.9"><title>([^<]*arrivo dalla ricezione)/g, 'fill="none" stroke="$1" stroke-width=".7" opacity=".95"><title>$2');
+      var c=self.ultime || {tot:0, senza:0, stimate:0};
+      if(!c.tot) return h;
+      var nota='';
+      if(c.senza) nota='<p class="hint srv-nota">'+c.senza+' battut'+(c.senza===1?'a':'e')+' su '+c.tot+' senza punto di arrivo: in rilevazione approfondita, dopo la battuta tocca sul campo dove cade la palla (o il numero della zona) e qui compare la traiettoria.</p>';
+      if(c.stimate) nota+='<p class="hint">'+c.stimate+' battut'+(c.stimate===1?'a ha':'e hanno')+' l’arrivo preso dal punto di ricezione (pallino vuoto).</p>';
+      if(/class="empty"/.test(h) && h.length<200 && c.senza===c.tot)
+        return Analisi.vuoto('Le battute di questa partita non hanno il punto di arrivo.')+nota;
+      return h+nota;
+    };
+  },
+  punto:function(v){ var n=+v; return (v===''||v==null||isNaN(n)) ? null : n; },
+  righe:function(A){
+    var self=this, out=[], conta={tot:0, senza:0, stimate:0};
+    /* la ricezione di ogni rally, per stimare dove è caduta la battuta */
+    var ric={};
+    Acts.list.forEach(function(a){
+      if(a.fundamental!=='ricezione' || !a.rallyId || ric[a.rallyId]) return;
+      var e=A.extra(a), px=self.punto(e.px), py=self.punto(e.py), x=self.punto(e.x), y=self.punto(e.y);
+      if(px!=null && py!=null && !(px===0&&py===0)) ric[a.rallyId]=[px,py];
+      else if(x!=null && y!=null && !(x===0&&y===0)) ric[a.rallyId]=[x,y];
+      else if(a.zoneTo && window.ZONA_XY && ZONA_XY[a.zoneTo]) ric[a.rallyId]=xyTeam(a.team, ZONA_XY[a.zoneTo]);
+    });
+    ['home','away'].forEach(function(t){
+      if(A.lato && A.lato!==t) return;
+      A.azioniDi(t).forEach(function(a){
+        if(A.chi && a.playerId!==A.chi) return;
+        var e=A.extra(a);
+        if((a.fundamental==='attacco'||a.fundamental==='secondo tocco') &&
+           (A.tipo==='tutti'||A.tipo==='attacco') && e.x1!=null && e.x2!=null){
+          out.push({k:'atk', team:t, a:[+e.x1,+e.y1], b:[+e.x2,+e.y2], o:a.outcome,
+                    t2:A.nomeDi(a.playerId,a.playerNumber,t)+' · '+(a.type||'attacco')});
+        }
+        if(a.fundamental==='servizio' && (A.tipo==='tutti'||A.tipo==='servizio')){
+          conta.tot++;
+          var x=self.punto(e.x), y=self.punto(e.y), b=null, stima=false;
+          if(x!=null && y!=null && !(x===0&&y===0)) b=[x,y];
+          else if(a.zoneTo && window.ZONA_XY && ZONA_XY[a.zoneTo]){ b=xyTeam(t==='home'?'away':'home', ZONA_XY[a.zoneTo]); stima=true; }
+          else if(a.rallyId && ric[a.rallyId]){ b=ric[a.rallyId]; stima=true; }
+          if(!b){ conta.senza++; return; }
+          if(stima) conta.stimate++;
+          var x0=self.punto(e.x0), y0=self.punto(e.y0), a0;
+          if(x0!=null && y0!=null) a0=[x0,y0];
+          else {
+            var zy={'1':74,'6':45,'5':16}[String(a.zoneFrom||'')] || 45;
+            a0=xyTeam(t, [-7, zy]);
+          }
+          out.push({k:'srv', team:t, a:a0, b:b, o:a.outcome, stima:stima,
+                    t2:A.nomeDi(a.playerId,a.playerNumber,t)+' · '+(a.type||'servizio')+(stima?' · arrivo dalla ricezione':'')});
+        }
+      });
+    });
+    this.ultime=conta;
+    return out;
+  }
+};
+
+/* ---------- 4. Distribuzione alzate: tutte e due le squadre ---------- */
+var DistDue = {
+  avvia:function(){
+    if(!window.DistAlz || DistAlz._due) return; DistAlz._due=true;
+    var oHtml=DistAlz.html, oCorpo=DistAlz.corpo, oPdf=DistAlz.pdf;
+    DistAlz.corpo=function(team){
+      if(team!=='both') return oCorpo.call(this, team);
+      var self=this;
+      return '<div class="da-due">'+['home','away'].map(function(t){
+        var L=self.attacchi(t), C=self.conta(L), body;
+        if(!L.length) body=Analisi.vuoto(self.tipo ? 'Nessun attacco di questo tipo.' : 'Nessun attacco registrato.');
+        else if(!C.n) body=Analisi.vuoto('Gli attacchi non hanno la zona di partenza.');
+        else body=self.griglia(C, 'Tutte le rotazioni')+self.tabella(self.perGioc(L, t));
+        return '<div class="da-col"><h3 class="da-sq da-sq-'+t+'"><i></i>'+esc(Teams.nome(t))+'</h3>'+body+'</div>';
+      }).join('')+'</div>'+
+      '<p class="hint">Le due squadre una accanto all’altra. Bordo blu: la zona più servita; verde: la zona che rende. Per il dettaglio rotazione per rotazione scegli una squadra.</p>';
+    };
+    DistAlz.html=function(){
+      var h=oHtml.call(this), on=this.team==='both';
+      return h.replace('</div><label class="da-sel">', '<button type="button" class="chip chip-sm'+(on?' on':'')+'" data-dateam="both">Entrambe</button></div><label class="da-sel">');
+    };
+    DistAlz.pdf=function(){
+      if(this.team!=='both') return oPdf.call(this);
+      var self=this, tip=(this.TIPI.filter(function(x){ return x[0]===self.tipo; })[0]||this.TIPI[0])[1];
+      var css=(window.Resoconto && Resoconto.css ? Resoconto.css : '')+this.cssStampa()+'.da-due{display:block}.da-col{break-inside:avoid;margin-bottom:14px}.da-sq{font-size:14px;margin:6px 0}';
+      stampaPagina('Distribuzione alzate · '+Teams.nome('home')+' – '+Teams.nome('away'),
+        '<h1>Distribuzione alzate</h1><p>'+esc(Teams.nome('home'))+' – '+esc(Teams.nome('away'))+(Analisi.set?' · '+Analisi.set+'º set':' · tutta la gara')+' · attacchi: '+esc(tip)+'</p>'+
+        ['home','away'].map(function(t){ return '<div class="da"><h2>'+esc(Teams.nome(t))+'</h2>'+oCorpo.call(self, t)+'</div>'; }).join(''), css);
+    };
+  }
+};
+
+/* ---------- 5. barre appiccicate: si fermano sotto l'intestazione dell'app ---------- */
+var BarreAlte = {
+  avvia:function(){
+    var self=this; this.misura();
+    window.addEventListener('resize', function(){ self.misura(); });
+    setTimeout(function(){ self.misura(); }, 800);
+    var hd=document.querySelector('#app > header');
+    if(hd && window.ResizeObserver) new ResizeObserver(function(){ self.misura(); }).observe(hd);
+  },
+  misura:function(){
+    var hd=document.querySelector('#app > header');
+    var h=(hd && hd.offsetParent!==null && getComputedStyle(hd).display!=='none') ? hd.offsetHeight : 0;
+    document.documentElement.style.setProperty('--hd-h', h+'px');
+  }
+};
+
+var V243 = { avvia:function(){
+  try{ PlanStretto.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ TrajPieno.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ SrvArrivo.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ DistDue.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ BarreAlte.avvia(); }catch(e){ if(window.console) console.error(e); }
+} };
+
+try{ V243.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
