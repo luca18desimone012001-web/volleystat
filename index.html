@@ -731,6 +731,19 @@ body.pieno #toasts .toast.az{ pointer-events:auto }
   .card.traj-blocco .traj-top:not(.senza-campo){ grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr) }
 }
 
+/* 2.42.0 — sezioni unite in Analisi */
+.card .an-sez{ margin:16px 0 8px; padding-top:14px; border-top:1px solid var(--line) }
+.card .an-sez.an-sez-prima{ margin-top:6px; padding-top:0; border-top:0 }
+.card .an-sez > h3{ margin:0; font-size:14.5px; font-weight:800; letter-spacing:.01em }
+.card .an-sez > .sub{ margin:2px 0 10px }
+.card.an-pal.an-pal-vuota .an-sez-entro{ display:none }
+.card.an-pal.an-pal-vuota > .an-sez-prima{ display:none }
+.card.an-pal .an-pal-msg{ display:none }
+.card.an-pal.an-pal-vuota .an-pal-msg{ display:block }
+.card.an-pal.an-pal-vuota #anDist{ display:none }
+/* i riquadri di squadra dentro le schede non restano appiccicati in alto sopra l intestazione */
+section .duopan > header{ position:static !important }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26853,7 +26866,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.41.1';
+var APP_VER = '2.42.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28103,6 +28116,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.42.0','31 dic 2026','Analisi senza doppioni. Tolta “Distribuzione di gioco” (stesse zone di Distribuzione alzate). Unite in un riquadro: distribuzione per fase e prevedibilità della palleggiatrice; chi servire e qualità di ricezione; side-out per rotazione e Rotation Planner. Nessun dato è stato tolto: ogni numero si trova ancora, in un posto solo.'],
   ['2.41.1','31 dic 2026','Analisi, Traiettorie: filtri e campo sono un unico blocco. Su tablet e PC il campo sta accanto ai filtri; sul telefono sta sopra e resta in vista mentre scorri i filtri, così vedi subito cosa cambia.'],
   ['2.41.0','30 dic 2026','Oggi: le cose da fare non si ripetono per ogni campionato (le avversarie senza rosa sono una voce sola, la prossima avversaria compare una volta). Formazione: il pulsante dice in breve cosa manca, per esempio “Mancano 6 posti all’avversaria”. Schermo intero: gli avvisi stanno in alto al centro e al massimo due, senza coprire il campo; sul telefono in verticale la fascia del passo è più bassa e chi batte resta in vista; sul tablet la rilevazione semplice sta tutta nello schermo; i pannelli con un titolo (squadre in Analisi, rotazioni, finestre) non lo perdono più. A fine gara, se si è giocato con le giocatrici base e la rosa vera c’è, si abbinano i numeri alle giocatrici vere (anche a mano dal riquadro della formazione).'],
   ['2.40.1','30 dic 2026','I dati della gara partono vuoti: si compilano da soli solo con “Scoutizza la gara” dal calendario (prima restavano città, allenatori e spettatori della partita precedente, e la data era già quella di oggi). Storico battute e storico attacchi sul telefono in orizzontale: numeri a sinistra e campo a destra, tutto in uno schermo. In Analisi tolta la sezione Direzioni, che mostrava gli stessi palloni delle Traiettorie; resta Direzioni per rotazione.'],
@@ -37144,6 +37158,65 @@ var TrajBlocco = {
 var V2411 = { avvia:function(){ TrajBlocco.avvia(); } };
 
 try{ V2411.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.42.0 — Analisi senza doppioni: una sezione per ogni domanda */
+var AnRiordino = {
+  fatto:{},
+  avvia:function(){
+    var self=this;
+    if(window.AnNuovo && AnNuovo.prepara && !AnNuovo.prepara._riord){
+      var op=AnNuovo.prepara; AnNuovo.prepara=function(){ var r=op.apply(this, arguments); try{ self.unisci(); }catch(e){ if(window.console) console.error(e); } return r; }; AnNuovo.prepara._riord=true;
+    }
+    if(window.Analisi && Analisi.render && !Analisi.render._riord){
+      var o=Analisi.render; Analisi.render=function(){ var r=o.apply(this, arguments); try{ self.unisci(); self.vuoti(); }catch(e){} return r; }; Analisi.render._riord=true;
+    }
+    this.unisci(); this.vuoti();
+  },
+  unisci:function(){
+    var F=this.fatto;
+    function card(id){ var e=document.getElementById(id); return e ? e.closest('.card') : null; }
+    function via(c){ if(c){ c.classList.add('an-dir-via','an-unita'); c.setAttribute('aria-hidden','true'); } }
+    function sez(cls, titolo, sub){ var d=document.createElement('div'); d.className='an-sez '+cls; d.innerHTML='<h3>'+titolo+'</h3>'+(sub?'<p class="sub">'+sub+'</p>':''); return d; }
+    function testa(c, titolo, sub){ var h=c.querySelector(':scope > h2'), p=c.querySelector(':scope > p.sub'); if(h) h.textContent=titolo; if(p) p.textContent=sub; }
+    /* ① Distribuzione di gioco: stesse zone e stesse percentuali di Distribuzione alzate */
+    if(!F.z && card('anZone')){ via(card('anZone')); F.z=1; }
+    /* ②+③ la palleggiatrice in una sezione: per fase e prevedibilità */
+    var cD=card('anDist'), cE=card('anEntro'), eD=document.getElementById('anDist'), eE=document.getElementById('anEntro');
+    if(!F.p && cD && cE && cD!==cE){ F.p=1;
+      testa(cD, 'Palleggiatrice: fasi e prevedibilità', 'Come distribuisce nelle diverse fasi di gioco e quanto è leggibile. Servono le alzate rilevate (rilevazione approfondita).');
+      cD.insertBefore(sez('an-sez-prima','Per fase di gioco','Cambio palla, contrattacco, free ball e azioni lunghe.'), eD);
+      var s=sez('an-sez-entro','Prevedibilità','A chi alza, per rotazione e per qualità della palla.'); s.appendChild(eE); cD.appendChild(s);
+      var m=document.createElement('div'); m.className='empty an-pal-msg'; m.textContent='Nessuna alzata rilevata in questa partita: le distribuzioni per fase e la prevedibilità compaiono con la rilevazione approfondita.'; cD.insertBefore(m, cD.querySelector(':scope > .an-sez-prima'));
+      cD.classList.add('an-pal'); via(cE);
+    }
+    /* ④ chi servire e qualità di ricezione: le stesse ricezioni lette in due modi */
+    var cC=card('anChiSrv'), cR=card('anRic'), eC=document.getElementById('anChiSrv'), eR=document.getElementById('anRic');
+    if(!F.r && cC && cR && cC!==cR){ F.r=1;
+      testa(cC, 'Ricezione e chi servire', 'Le stesse ricezioni lette in due modi: quanto cambio palla concede ogni ricevente e con che qualità riceve.');
+      cC.insertBefore(sez('an-sez-prima','Chi servire','Le riceventi ordinate da quella che concede meno cambio palla.'), eC);
+      var s2=sez('','Qualità di ricezione','Positiva (# e +), perfetta (#) ed errori, giocatrice per giocatrice.'); s2.appendChild(eR); cC.appendChild(s2);
+      via(cR);
+    }
+    /* ⑥ side-out per rotazione insieme al Rotation Planner */
+    var cP=card('anPlan'), cS=card('anRot'), eP=document.getElementById('anPlan'), eS=document.getElementById('anRot');
+    if(!F.s && cP && cS && cP!==cS){ F.s=1;
+      testa(cP, 'Side-out e Rotation Planner', 'Prima il cambio palla rotazione per rotazione, poi ogni nostra rotazione contro ogni loro rotazione.');
+      var s3=sez('an-sez-prima','Side-out per rotazione','Quanto spesso il cambio palla riesce, rotazione per rotazione.'); s3.appendChild(eS);
+      cP.insertBefore(s3, cP.querySelector(':scope > p.sub').nextSibling);
+      cP.insertBefore(sez('','Rotation Planner','Percentuale di rally vinti per ogni incrocio di rotazioni.'), eP);
+      via(cS);
+    }
+  },
+  /* senza alzate rilevate la sezione palleggiatrice dice una cosa sola */
+  vuoti:function(){
+    var c=document.querySelector('.card.an-pal'); if(!c) return;
+    var eD=document.getElementById('anDist'), eE=document.getElementById('anEntro');
+    var piena=function(e){ return !!(e && e.querySelector('table, svg, .bar, .bars, [class*="bar"]')); };
+    c.classList.toggle('an-pal-vuota', !piena(eD) && !piena(eE));
+  }
+};
+var V2412 = { avvia:function(){ AnRiordino.avvia(); } };
+
+try{ V2412.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
