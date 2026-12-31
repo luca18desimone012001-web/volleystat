@@ -850,6 +850,26 @@ body:not(.pieno) .al-voti{ top:var(--hd-h,0px) !important }
 .ghost-tag .gh-leg i.p{ background:#22c55e } .ghost-tag .gh-leg i.e{ background:#ef4444 } .ghost-tag .gh-leg i.m{ background:#a855f7 }
 @media (max-width:560px){ .ghost-btn .gh-t{ display:none } .ghost-tag .gh-leg{ display:none } }
 
+/* 2.46.0 — rilevazione più semplice */
+.sug-tag{ position:relative; align-self:center; flex:0 0 auto; margin:3px auto 0; pointer-events:none; background:rgba(10,14,24,.78);
+  border:1px solid rgba(147,197,253,.45); border-radius:999px; padding:4px 10px; font-size:11.5px; color:var(--text,#e9eef6);
+  white-space:nowrap; max-width:94%; overflow:hidden; text-overflow:ellipsis }
+.alz-bar{ margin:0 0 8px; padding:8px; border:1px solid rgba(251,191,36,.5); border-radius:12px; background:rgba(251,191,36,.07) }
+.alz-bar .alz-t{ font-size:12px; font-weight:800; margin:0 0 6px } .alz-bar .alz-t span{ display:block; font-weight:600; color:var(--muted); font-size:11px }
+.alz-bar .chips{ gap:6px }
+#actList .prow-mod{ cursor:pointer } #actList .prow-mod:hover{ background:rgba(148,163,184,.08) }
+#actList .prow-mod .pname b::after{ content:' ✎'; color:var(--muted); font-weight:400 }
+.cr-lista{ display:grid; gap:6px; margin-top:8px }
+.cr-r{ display:grid; gap:2px; text-align:left; padding:9px 11px; border:1px solid var(--line); border-radius:12px; background:transparent; color:inherit; font:inherit; cursor:pointer }
+.cr-r .sub, .cr-ora .sub{ display:block; margin:0 }
+.cr-es{ display:inline-block; min-width:18px; text-align:center; margin-left:6px; padding:0 5px; border-radius:6px; background:rgba(148,163,184,.18); font-weight:800 }
+.cr-ora{ padding:9px 11px; border:1px dashed var(--line); border-radius:12px; margin:0 0 10px }
+.cr-l{ display:block; font-size:12px; color:var(--muted); margin:10px 0 6px }
+.cr-g, .cr-e{ gap:6px } .cr-g{ max-height:30vh; overflow:auto }
+.cr-cmd{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px }
+.avv-box{ margin-top:var(--s3) }
+@media (max-width:900px){ #btnCorreggi .cr-t{ display:none } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26972,7 +26992,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.45.0';
+var APP_VER = '2.46.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28222,6 +28242,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.46.0','31 dic 2026','Rilevazione approfondita più semplice. Ricevente proposta dal punto in cui cade la battuta (la palleggiatrice e i centrali davanti solo se nessun’altra è vicina) e difensora proposta dal punto in cui cade l’attacco: si tocca un’altra giocatrice per cambiare, una scritta sotto il campo dice chi è stata scelta. Alzata automatica alla palleggiatrice in campo; se la prima palla l’ha presa lei, compare “Chi alza?” con il libero o l’opposto già proposti. Correzione a posteriori: il pulsante ✎ (o un tocco su Ultime azioni) apre le ultime azioni, si cambia giocatrice o valutazione senza annullare quello che è venuto dopo. Rilevando una squadra sola si può scegliere l’altra squadra “Leggera”: di lei si tocca solo dove arriva la palla.'],
   ['2.45.0','31 dic 2026','Rilevazione approfondita: storico in trasparenza. Quando scegli chi batte o chi attacca, sul campo compaiono in trasparenza i suoi colpi precedenti (colore per esito). Il pulsante ◌ tra i comandi cambia: spento → solo questa gara → anche le gare prima (dalle partite archiviate sul dispositivo, tratteggiate). Una scritta sotto il campo dice quanti colpi si vedono.'],
   ['2.44.0','31 dic 2026','Analisi › Battuta e ricezione: nuovi “Incroci battuta-ricezione”, chi batte su chi con ace e ricezione positiva per ogni coppia, l’incrocio che rende e quello da evitare. Avversaria su più partite: da Analisi (Scheda avversaria › “Su più partite”) o da Stagione › Le avversarie scegli una squadra e le sue gare rilevate, e tutta l’Analisi lavora su quelle partite insieme (distribuzione, traiettorie, scheda per rotazione, chi servire, incroci, report).'],
   ['2.43.0','31 dic 2026','Rotation Planner: i nomi delle squadre stanno sopra la tabella e sul telefono la tabella entra tutta, Totale compreso; i numeri piccoli non sono più in un riquadro bianco. Traiettorie: tocca il campo (o “Schermo intero”) per vederlo grande, con i filtri accanto o sotto. Battute: se in rilevazione non hai toccato il punto di arrivo, la traiettoria si disegna dal punto di ricezione (pallino vuoto) e l’app ti dice quante battute non hanno l’arrivo. Distribuzione alzate: nuova scelta “Entrambe”, le due squadre affiancate (anche nel PDF). Le barre dei titoli dentro i riquadri non restano più appiccicate sopra l’intestazione.'],
@@ -37977,6 +37998,285 @@ var V245 = { avvia:function(){
 } };
 
 try{ V245.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.46.0 — rilevazione più semplice: ricevente e difensore proposti, alzata automatica,
+   correzione a posteriori, avversaria "leggera" quando si rileva una squadra sola */
+
+var RilFacile = {
+  avvia:function(){
+    if(!window.Scout || Scout._facile) return; Scout._facile=true;
+    var self=this;
+
+    /* ---------- tocco: ricevente e difensore proposti ---------- */
+    var oT=Scout.tocca;
+    Scout.tocca=function(x, y){
+      var st=this.st; if(!st) return oT.apply(this, arguments);
+      var prima=st.step, auto=st.atk && st.atk.selAuto;
+      /* toccata direttamente una ricevente: è lei, non la indovino */
+      var suTok=false; if(prima==='srvDest'){ var t0=this.hit(x, y, 45); suTok=!!(t0 && t0.p && t0.team===this.altra(st.serve)); }
+      /* un tocco su una giocatrice mentre è proposta una difensora: conferma o cambia */
+      if((prima==='atkEs'||prima==='difEs') && auto){
+        var tk=this.hit(x, y, 70);
+        if(tk && tk.p && tk.team===this.altra(st.atkTeam)){
+          st.atk.selAuto=false;
+          if(tk.p.id===st.atk.sel){ this.render(); return; }
+        }
+      }
+      var r=oT.apply(this, arguments);
+      st=this.st; if(!st) return r;
+      try{
+        if(prima==='srvDest' && st.step==='srvEs' && st.srv.to && !suTok){
+          var v=self.ricevente(this.altra(st.serve), st.srv.to[0], st.srv.to[1]);
+          if(v && v.p && v.p.id!==st.rec.player){ st.rec.player=v.p.id; this.render(); }
+        }
+        if(prima==='atkDest' && st.step==='atkEs' && !st.atk.sel && st.atk.to) self.proponiDif(st.atk.to);
+      }catch(e){}
+      return r;
+    };
+    /* dopo un muro toccato si continua con la difesa: anche lì propongo chi */
+    var oP=Scout.pick;
+    Scout.pick=function(k, v){
+      var st0=this.st;
+      if(st0 && k==='atkEs' && st0.atk && st0.atk.selAuto && ['MU','MT','MO'].indexOf(v)>=0){ st0.atk.sel=null; st0.atk.selAuto=false; }
+      var r=oP.apply(this, arguments);
+      var st=this.st;
+      try{ if(st && st.step==='difEs' && !st.atk.sel && st.atk.to && (k==='muroEs'||k==='atkEs')) self.proponiDif(st.atk.to); }catch(e){}
+      return r;
+    };
+
+    /* ---------- chi ha toccato la prima palla, e alzata automatica ---------- */
+    var oR=Scout.rec;
+    Scout.rec=function(team, f, o){
+      var st=this.st;
+      if(st && (f==='ricezione' || f==='difesa' || f==='free ball')) st.primoTocco={team:team, player:(o&&o.player)||null};
+      if(st && f==='alzata'){
+        var al=self.alzatrice(team);
+        var ex={}; try{ ex=JSON.parse(o.extra||'{}'); }catch(e){}
+        ex.alzatrice=al.id||''; if(al.altra) ex.alzataDa='non palleggiatrice';
+        o=Object.assign({}, o, {player:al.id||'', extra:JSON.stringify(ex)});
+      }
+      return oR.call(this, team, f, o);
+    };
+    var oN=Scout.newRally;
+    Scout.newRally=function(){ var r=oN.apply(this, arguments); if(this.st){ this.st.primoTocco=null; } return r; };
+
+    /* ---------- avversaria leggera: si salta chi attacca e come ---------- */
+    var oA=Scout.apriAtk;
+    Scout.apriAtk=function(){
+      var st=this.st;
+      if(st && self.leggera() && !latoAttivo(st.atkTeam)){
+        var t=st.atkTeam;
+        st.alz={base:'', combi:'Attacco', player:null, from:[t==='home'?80:100, 45], sec:false};
+        st.atk=Object.assign({to:null, sel:null, out:null, muri:null, colpo:''}, {muri:this.muroDefault()});
+        st.step='atkDest';
+        return this.render();
+      }
+      return oA.apply(this, arguments);
+    };
+
+    /* ---------- dopo ogni disegno: scritte, chi alza, azioni correggibili ---------- */
+    var oRen=Scout.render;
+    Scout.render=function(){ var r=oRen.apply(this, arguments); try{ self.dopo(); }catch(e){ if(window.console) console.error(e); } return r; };
+
+    /* pulsante Correggi tra i comandi */
+    var cmd=document.querySelector('.lh-cmd');
+    if(cmd && !document.getElementById('btnCorreggi')){
+      var b=document.createElement('button'); b.type='button'; b.id='btnCorreggi'; b.className='btn btn-sm btn-ghost';
+      b.title='Correggi un’azione già scritta (giocatrice o valutazione)'; b.setAttribute('aria-label', b.title); b.innerHTML='<span aria-hidden="true">✍</span><span class="cr-t"> Correggi</span>';
+      var ug=document.getElementById('btnGhost'); cmd.insertBefore(b, ug ? ug.nextSibling : cmd.firstChild);
+      b.addEventListener('click', function(){ Correggi.elenco(); });
+    }
+    var al=document.getElementById('actList');
+    if(al) al.addEventListener('click', function(e){ var r=e.target.closest('[data-aid]'); if(r) Correggi.apri(r.dataset.aid); });
+    document.addEventListener('click', function(e){
+      var c=e.target.closest('[data-alzchi]'); if(!c || !Scout.st) return;
+      Scout.st.alz.alzatrice=c.dataset.alzchi; Scout.render();
+    });
+    /* scelta "avversaria leggera" vicino a "Quali squadre rilevi" */
+    this.sceltaLati();
+  },
+  leggera:function(){ return (Cfg.rilLati||'due')!=='due' && Cfg.rilAvv==='leggera'; },
+
+  /* la ricevente: la più vicina al punto, ma la palleggiatrice e i centrali
+     davanti ricevono solo se nessun'altra è a portata */
+  ricevente:function(team, x, y){
+    var best=null, bd=1e9;
+    Scout.tokens().forEach(function(t){
+      if(t.team!==team || !t.p) return;
+      var d=(t.x-x)*(t.x-x)+(t.y-y)*(t.y-y), f=famiglia(t.p);
+      if(f==='P') d*=4;
+      else if(f==='C' && (t.pos===2||t.pos===3||t.pos===4)) d*=3;
+      if(d<bd){ bd=d; best=t; }
+    });
+    return best;
+  },
+  /* la difensora proposta: la più vicina a dove cade la palla */
+  proponiDif:function(pt){
+    var st=Scout.st, dif=Scout.altra(st.atkTeam);
+    if((Cfg.rilLati||'due')!=='due' && !latoAttivo(dif)) return;
+    var best=null, bd=1e9;
+    Scout.tokens().forEach(function(t){
+      if(t.team!==dif || !t.p) return;
+      var d=(t.x-pt[0])*(t.x-pt[0])+(t.y-pt[1])*(t.y-pt[1]);
+      if(d<bd){ bd=d; best=t; }
+    });
+    if(best && best.p){ st.atk.sel=best.p.id; st.atk.selAuto=true; Scout.render(); }
+  },
+  palleggiatrice:function(team){
+    var pal=null; Scout.tokens().forEach(function(t){ if(t.team===team && t.p && famiglia(t.p)==='P' && !pal) pal=t; });
+    return pal;
+  },
+  primaPal:function(team){
+    var st=Scout.st, pal=this.palleggiatrice(team);
+    return !!(st && pal && st.primoTocco && st.primoTocco.team===team && st.primoTocco.player===pal.p.id);
+  },
+  propostaAlz:function(team){
+    var pal=this.palleggiatrice(team), lib=null, opp=null;
+    Scout.tokens().forEach(function(t){
+      if(t.team!==team || !t.p || (pal && t.p.id===pal.p.id)) return;
+      var f=famiglia(t.p); if(f==='L' && !lib) lib=t; if(f==='O' && !opp) opp=t;
+    });
+    var x=lib||opp; return x ? x.p.id : '';
+  },
+  alzatrice:function(team){
+    var st=Scout.st, pal=this.palleggiatrice(team);
+    if(this.primaPal(team)){
+      var id=(st.alz && st.alz.alzatrice) || this.propostaAlz(team);
+      return {id:id, altra:true};
+    }
+    return {id:pal ? pal.p.id : '', altra:false};
+  },
+
+  dopo:function(){
+    var st=Scout.st; if(!st) return;
+    /* chi alza, quando la palleggiatrice ha preso la prima palla */
+    var box=document.getElementById('alzBar');
+    var serve=(st.step==='combi'||st.step==='tipoAtk'||st.step==='base') && st.alz && !st.alz.sec && this.primaPal(st.atkTeam);
+    if(serve){
+      if(!box){ box=document.createElement('div'); box.id='alzBar'; box.className='alz-bar'; var cb=document.getElementById('chooseBar'); if(cb) cb.parentNode.insertBefore(box, cb); }
+      var pal=this.palleggiatrice(st.atkTeam), cur=st.alz.alzatrice || this.propostaAlz(st.atkTeam);
+      box.innerHTML='<div class="alz-t">Chi alza? <span>la palleggiatrice ha preso la prima palla</span></div><div class="chips">'+
+        Scout.tokens().filter(function(t){ return t.team===st.atkTeam && t.p && !(pal && t.p.id===pal.p.id); }).map(function(t){
+          return '<button type="button" class="chip chip-sm'+(t.p.id===cur?' on':'')+'" data-alzchi="'+esc(t.p.id)+'">#'+esc(t.p.number)+' '+esc(String(t.p.surname||'').slice(0,10))+'</button>'; }).join('')+'</div>';
+    } else if(box) box.remove();
+    /* scritta sotto il campo: chi è stata proposta */
+    var lc=document.querySelector('.livecourt'), tg=document.getElementById('sugTag'), txt='';
+    if(st.step==='srvEs' && st.rec.player){ txt='Riceve <b>'+esc(Scout.lab(Scout.altra(st.serve), st.rec.player))+'</b> · tocca un’altra giocatrice per cambiare'; }
+    else if((st.step==='atkEs'||st.step==='difEs') && st.atk.sel && st.atk.selAuto){ txt='Difende <b>'+esc(Scout.lab(Scout.altra(st.atkTeam), st.atk.sel))+'</b> · tocca un’altra giocatrice per cambiare'; }
+    else if(st.step==='atkDest' && this.leggera() && !latoAttivo(st.atkTeam)){ txt='Attacca '+esc(Teams.breve(st.atkTeam,16))+' · tocca dove arriva la palla'; }
+    if(txt && lc){ if(!tg){ tg=document.createElement('div'); tg.id='sugTag'; tg.className='sug-tag'; lc.appendChild(tg); } tg.innerHTML=txt; }
+    else if(tg) tg.remove();
+    /* le ultime azioni si toccano per correggerle */
+    var L=document.getElementById('actList');
+    if(L){
+      var ult=Acts.list.slice(-8).reverse(), rows=L.querySelectorAll('.prow');
+      [].forEach.call(rows, function(r, i){ if(ult[i]){ r.setAttribute('data-aid', ult[i].id); r.classList.add('prow-mod'); r.setAttribute('title','Tocca per correggere'); } });
+    }
+  },
+
+  sceltaLati:function(){
+    var lc=document.getElementById('latiChips'); if(!lc || document.getElementById('avvChips')) return;
+    var w=document.createElement('div'); w.id='avvBox'; w.className='avv-box';
+    w.innerHTML='<label>L’altra squadra</label><div class="chips" id="avvChips">'+
+      '<button class="chip chip-sm" data-avv="completa" type="button">Completa</button>'+
+      '<button class="chip chip-sm" data-avv="leggera" type="button">Leggera</button></div>'+
+      '<p class="hint" id="avvHint"></p>';
+    var h=document.getElementById('latiHint'); (h||lc).parentNode.insertBefore(w, (h||lc).nextSibling);
+    var self=this;
+    w.addEventListener('click', function(e){ var c=e.target.closest('[data-avv]'); if(!c) return; Cfg.rilAvv=c.dataset.avv; saveCfg(); self.aggiornaLati(); try{ if(Scout.st) Scout.render(); }catch(x){} });
+    lc.addEventListener('click', function(){ setTimeout(function(){ self.aggiornaLati(); }, 0); });
+    if(window.Teams && Teams.modoUI && !Teams.modoUI._avv){ var o=Teams.modoUI; Teams.modoUI=function(){ var r=o.apply(this, arguments); try{ self.aggiornaLati(); }catch(e){} return r; }; Teams.modoUI._avv=true; }
+    this.aggiornaLati();
+  },
+  aggiornaLati:function(){
+    var w=document.getElementById('avvBox'); if(!w) return;
+    var l=Cfg.rilLati||'due', v=Cfg.rilAvv==='leggera'?'leggera':'completa';
+    w.classList.toggle('hide', l==='due');
+    [].forEach.call(w.querySelectorAll('[data-avv]'), function(c){ c.classList.toggle('on', c.dataset.avv===v); });
+    var altra=l==='home'?'away':'home';
+    var h=document.getElementById('avvHint');
+    if(h && l!=='due') h.textContent = v==='leggera'
+      ? 'Di '+Teams.breve(altra,18)+' non scegli chi attacca né come: tocchi solo dove arriva la palla, poi valuti muro e difesa di '+Teams.breve(l,18)+'. Meno scelte, rally più veloce.'
+      : 'Il rally di '+Teams.breve(altra,18)+' si ricostruisce per intero (chi attacca, colpo, zona), ma le sue righe non vanno nel database.';
+  }
+};
+
+/* =========================================================
+   Correggere un'azione già scritta
+   ========================================================= */
+var Correggi = {
+  ESITI:{
+    servizio:[['#','Ace'],['+','Positiva'],['!','Neutra'],['-','Negativa'],['/','Palla rigiocata'],['=','Errore']],
+    ricezione:[['#','Perfetta'],['+','Positiva'],['!','Neutra'],['-','Negativa'],['/','Palla di là'],['=','Errore']],
+    attacco:[['#','Punto'],['+','Positivo'],['!','Neutro'],['-','Negativo'],['/','Murato'],['=','Errore']],
+    'secondo tocco':[['#','Punto'],['+','Positivo'],['!','Neutro'],['-','Negativo'],['/','Murato'],['=','Errore']],
+    muro:[['#','Punto'],['+','Toccata buona'],['!','Neutra'],['-','Negativa/fuori'],['/','Invasione'],['=','Errore']],
+    difesa:[['#','Perfetta'],['+','Positiva'],['!','Neutra'],['-','Negativa'],['/','Palla di là'],['=','Errore']],
+    alzata:[['#','Perfetta'],['+','Positiva'],['!','Neutra'],['-','Negativa'],['/','Palla di là'],['=','Errore']],
+    'free ball':[['#','Perfetta'],['+','Positiva'],['!','Neutra'],['-','Negativa'],['/','Palla di là'],['=','Errore']]
+  },
+  trova:function(id){ return Acts.list.filter(function(a){ return a.id===id; })[0]||null; },
+  riga:function(a){
+    var chi=a.playerNumber!=='' && a.playerNumber!=null ? '#'+a.playerNumber+' ' : '';
+    var nome=''; try{ var p=Scout.find(a.team, a.playerId); if(p) nome=p.surname||''; }catch(e){}
+    return '<b>'+esc(chi+(nome?nome+' · ':'')+a.fundamental)+'</b> <span class="cr-es">'+esc(a.outcome||'·')+'</span><span class="sub">'+esc(Teams.breve(a.team,16))+(a.setNumber?' · '+a.setNumber+'º set':'')+(a.scoreHome!==''&&a.scoreHome!=null?' · '+a.scoreHome+'-'+a.scoreAway:'')+'</span>';
+  },
+  elenco:function(){
+    var L=Acts.list.filter(function(a){ return !a.sessionCode || !Cfg.sessionCode || a.sessionCode===Cfg.sessionCode; }).slice(-12).reverse();
+    if(!L.length){ toast('Nessuna azione da correggere'); return; }
+    Modale.apri('Correggi un’azione', '<p class="sub">Le ultime azioni scritte, dalla più recente. Tocca quella da sistemare.</p><div class="cr-lista">'+
+      L.map(function(a){ return '<button type="button" class="cr-r" data-craid="'+esc(a.id)+'">'+Correggi.riga(a)+'</button>'; }).join('')+'</div>');
+    var self=this, box=document.querySelector('#modale .mdbody');
+    box.addEventListener('click', function(e){ var r=e.target.closest('[data-craid]'); if(r) self.apri(r.dataset.craid); });
+  },
+  apri:function(id){
+    var a=this.trova(id); if(!a){ toast('Azione non trovata','err'); return; }
+    var self=this, E=this.ESITI[a.fundamental]||this.ESITI.ricezione;
+    var rosa=(a.team==='home'?Teams.data.home:Teams.data.away)||[];
+    var stato={player:a.playerId||'', out:a.outcome||''};
+    var html=function(){
+      return '<div class="cr-ora">'+self.riga(a)+'</div>'+
+        '<label class="cr-l">Giocatrice</label><div class="chips cr-g">'+
+        '<button type="button" class="chip chip-sm'+(!stato.player?' on':'')+'" data-crp="">nessuna</button>'+
+        rosa.slice().sort(function(x,y){ return (+x.number||99)-(+y.number||99); }).map(function(p){
+          return '<button type="button" class="chip chip-sm'+(p.id===stato.player?' on':'')+'" data-crp="'+esc(p.id)+'">#'+esc(p.number)+' '+esc(String(p.surname||'').slice(0,12))+'</button>'; }).join('')+'</div>'+
+        '<label class="cr-l">Valutazione</label><div class="chips cr-e">'+E.map(function(x){
+          return '<button type="button" class="chip chip-sm'+(x[0]===stato.out?' on':'')+'" data-cre="'+esc(x[0])+'"><b>'+esc(x[0])+'</b> '+esc(x[1])+'</button>'; }).join('')+'</div>'+
+        '<p class="hint">Il punteggio non cambia: se la correzione sposta il punto, sistemalo con i pulsanti Punto.</p>'+
+        '<div class="cr-cmd"><button type="button" class="btn btn-primary" id="crSalva">Salva la correzione</button><button type="button" class="btn btn-ghost" id="crTorna">Altre azioni</button></div>';
+    };
+    Modale.apri('Correggi l’azione', '<div id="crBox">'+html()+'</div>');
+    var box=document.getElementById('crBox');
+    box.addEventListener('click', function(e){
+      var p=e.target.closest('[data-crp]'); if(p){ stato.player=p.dataset.crp; box.innerHTML=html(); return; }
+      var o=e.target.closest('[data-cre]'); if(o){ stato.out=o.dataset.cre; box.innerHTML=html(); return; }
+      if(e.target.closest('#crTorna')){ self.elenco(); return; }
+      if(e.target.closest('#crSalva')){ self.salva(a, stato); }
+    });
+  },
+  salva:function(a, s){
+    var p=null; ((a.team==='home'?Teams.data.home:Teams.data.away)||[]).forEach(function(x){ if(x.id===s.player) p=x; });
+    var prima={playerId:a.playerId, playerNumber:a.playerNumber, playerRole:a.playerRole, outcome:a.outcome};
+    a.playerId=p?p.id:''; a.playerNumber=p?p.number:''; a.playerRole=p?ruoloGara(p):''; a.outcome=s.out;
+    a.corretta=1;
+    Acts.save();
+    try{ Idb.metti('azioni', a); }catch(e){}
+    /* se la riga è ancora in coda per il foglio parte già corretta */
+    var inCoda=false;
+    try{ (Sync.q||[]).forEach(function(i){ if(i.operation==='action' && i.data && i.data.id===a.id){ i.data=Object.assign({}, i.data, {playerId:a.playerId, playerNumber:a.playerNumber, playerRole:a.playerRole, outcome:a.outcome}); inCoda=true; } }); if(inCoda) Store.set(K.queue, Sync.q); }catch(e){}
+    Modale.chiudi();
+    try{ if(Scout.st) Scout.render(); }catch(e){}
+    fatto(inCoda || !Cfg.scriptUrl ? 'Azione corretta' : 'Azione corretta su questo dispositivo (sul foglio resta la riga già inviata)', function(){
+      a.playerId=prima.playerId; a.playerNumber=prima.playerNumber; a.playerRole=prima.playerRole; a.outcome=prima.outcome; delete a.corretta;
+      Acts.save(); try{ Idb.metti('azioni', a); }catch(e){} try{ if(Scout.st) Scout.render(); }catch(e){} toast('Correzione annullata');
+    });
+  }
+};
+
+var V246 = { avvia:function(){
+  try{ RilFacile.avvia(); }catch(e){ if(window.console) console.error(e); }
+} };
+
+try{ V246.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
