@@ -870,6 +870,22 @@ body:not(.pieno) .al-voti{ top:var(--hd-h,0px) !important }
 .avv-box{ margin-top:var(--s3) }
 @media (max-width:900px){ #btnCorreggi .cr-t{ display:none } }
 
+/* 2.47.0 — percorsi per età */
+.pc-box{ margin-top:14px }
+.pc-sub{ font-size:12px; color:var(--muted); margin:2px 0 10px }
+.pc-r{ margin:0 0 12px }
+.pc-n{ display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; margin-bottom:4px }
+.pc-st{ font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap }
+.pc-st.pc-sotto{ background:rgba(239,68,68,.18); color:#fca5a5 } .pc-st.pc-cresce{ background:rgba(234,179,8,.18); color:#fde047 }
+.pc-st.pc-linea{ background:rgba(34,197,94,.18); color:#86efac } .pc-st.pc-avanti{ background:rgba(56,189,248,.2); color:#7dd3fc }
+.pc-bar{ position:relative; height:12px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,.12) }
+.pc-z{ position:absolute; top:0; bottom:0 } .pc-z.z1{ background:rgba(239,68,68,.35) } .pc-z.z2{ background:rgba(234,179,8,.35) } .pc-z.z3{ background:rgba(34,197,94,.38) } .pc-z.z4{ background:rgba(56,189,248,.38) }
+.pc-v{ position:absolute; top:-2px; bottom:-2px; width:4px; margin-left:-2px; background:#fff; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.5) }
+.pc-s{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:3px }
+.pc-cats{ margin:0 0 6px }
+.pc-usa{ margin-top:12px; display:grid; gap:6px } .pc-usa .chips{ gap:6px } .pc-usa .pc-sug{ border-color:rgba(147,197,253,.7) }
+@media print{ .pc-bar{ -webkit-print-color-adjust:exact; print-color-adjust:exact } .pc-v{ background:#111 } }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26992,7 +27008,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.46.0';
+var APP_VER = '2.47.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28242,6 +28258,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.47.0','31 dic 2026','Percorsi di crescita per età: riferimenti per Under 12, 13, 14, 16 e 18 (modificabili in Impostazioni › Percorsi per età). Nella pagina dell’atleta, sotto la crescita, il confronto con la sua categoria (dall’anno di nascita, altrimenti dalla squadra): Da costruire, In crescita, In linea, Avanti, con il prossimo traguardo. Nelle soglie di una squadra si possono usare quelle di un percorso con un tocco. Correzioni: un’azione corretta dopo l’invio viene aggiornata anche sul foglio Google.'],
   ['2.46.0','31 dic 2026','Rilevazione approfondita più semplice. Ricevente proposta dal punto in cui cade la battuta (la palleggiatrice e i centrali davanti solo se nessun’altra è vicina) e difensora proposta dal punto in cui cade l’attacco: si tocca un’altra giocatrice per cambiare, una scritta sotto il campo dice chi è stata scelta. Alzata automatica alla palleggiatrice in campo; se la prima palla l’ha presa lei, compare “Chi alza?” con il libero o l’opposto già proposti. Correzione a posteriori: il pulsante ✎ (o un tocco su Ultime azioni) apre le ultime azioni, si cambia giocatrice o valutazione senza annullare quello che è venuto dopo. Rilevando una squadra sola si può scegliere l’altra squadra “Leggera”: di lei si tocca solo dove arriva la palla.'],
   ['2.45.0','31 dic 2026','Rilevazione approfondita: storico in trasparenza. Quando scegli chi batte o chi attacca, sul campo compaiono in trasparenza i suoi colpi precedenti (colore per esito). Il pulsante ◌ tra i comandi cambia: spento → solo questa gara → anche le gare prima (dalle partite archiviate sul dispositivo, tratteggiate). Una scritta sotto il campo dice quanti colpi si vedono.'],
   ['2.44.0','31 dic 2026','Analisi › Battuta e ricezione: nuovi “Incroci battuta-ricezione”, chi batte su chi con ace e ricezione positiva per ogni coppia, l’incrocio che rende e quello da evitare. Avversaria su più partite: da Analisi (Scheda avversaria › “Su più partite”) o da Stagione › Le avversarie scegli una squadra e le sue gare rilevate, e tutta l’Analisi lavora su quelle partite insieme (distribuzione, traiettorie, scheda per rotazione, chi servire, incroci, report).'],
@@ -38277,6 +38294,236 @@ var V246 = { avvia:function(){
 } };
 
 try{ V246.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.47.0 — Percorsi di crescita per età · correzioni anche sul foglio Google */
+
+/* =========================================================
+   Percorsi di crescita per età
+   ========================================================= */
+var Percorsi = {
+  K:'_percorsi',
+  CAT:[['U12','Under 12'],['U13','Under 13'],['U14','Under 14'],['U16','Under 16'],['U18','Under 18'],['SEN','Senior']],
+  /* valori di partenza indicativi: negativa / positiva / ottimale */
+  BASE:{
+    U12:{allena:{S:[15,30,45], R:[15,30,45], A:[10,25,40], P:[30,45,60], B:[5,15,25], D:[15,30,45]},
+         gara:{ric:[20,35,45], atkP:[15,25,35], eff:[-10,5,15], ace:[8,15,22], so:[35,45,55], bp:[35,45,55]}},
+    U13:{allena:{S:[18,33,48], R:[20,35,50], A:[15,30,45], P:[35,50,65], B:[10,20,30], D:[20,35,50]},
+         gara:{ric:[22,38,48], atkP:[18,28,38], eff:[-5,10,20], ace:[7,13,20], so:[38,48,58], bp:[32,42,52]}},
+    U14:{allena:{S:[20,35,50], R:[22,40,52], A:[20,35,50], P:[40,55,70], B:[12,25,38], D:[22,38,52]},
+         gara:{ric:[25,40,50], atkP:[22,32,42], eff:[0,15,25], ace:[6,11,17], so:[42,52,62], bp:[30,40,50]}},
+    U16:{allena:{S:[22,38,52], R:[25,45,55], A:[25,40,55], P:[45,60,75], B:[15,30,45], D:[25,42,55]},
+         gara:{ric:[30,45,55], atkP:[25,35,45], eff:[5,20,30], ace:[5,10,15], so:[45,55,65], bp:[28,38,48]}},
+    U18:{allena:{S:[25,40,55], R:[28,48,58], A:[28,43,58], P:[48,63,78], B:[18,33,48], D:[28,45,58]},
+         gara:{ric:[32,48,58], atkP:[28,38,48], eff:[8,22,32], ace:[4,9,13], so:[48,58,68], bp:[26,36,46]}},
+    SEN:null
+  },
+  scelta:'U14',
+  nomeCat:function(k){ var x=this.CAT.filter(function(c){ return c[0]===k; })[0]; return x?x[1]:k; },
+  tutto:function(){ var r=window.Parametri ? Parametri.di(this.K) : null; return (r && r.percorsi)||{}; },
+  base:function(k){ var b=this.BASE[k]; if(!b) return {allena:JSON.parse(JSON.stringify(Soglie.ALLENA)), gara:JSON.parse(JSON.stringify(Soglie.GARA))}; return JSON.parse(JSON.stringify(b)); },
+  dati:function(k){
+    var b=this.base(k), s=this.tutto()[k]||{};
+    ['allena','gara'].forEach(function(a){ Object.keys(b[a]).forEach(function(f){ if(s[a] && s[a][f]) b[a][f]=s[a][f].slice(); }); });
+    return b;
+  },
+  sue:function(k){ return !!this.tutto()[k]; },
+  salva:function(k, d){
+    var r=Parametri.di(this.K);
+    if(!r){ r={id:'par-_percorsi', k:this.K, misure:[]}; Parametri.list().push(r); }
+    var p=JSON.parse(JSON.stringify(r.percorsi||{}));
+    if(d) p[k]=d; else delete p[k];
+    r.percorsi=p; r.agg=nowIso(); Parametri.save();
+  },
+  /* la categoria dell'atleta dall'anno di nascita: età compiuta nell'anno in cui inizia la stagione */
+  annoStagione:function(data){ var d=data?new Date(String(data).slice(0,10)+'T12:00:00'):new Date(); if(isNaN(d)) d=new Date(); return d.getMonth()>=7 ? d.getFullYear() : d.getFullYear()-1; },
+  catEta:function(anno, data){
+    var a=parseInt(anno,10); if(!a || a<1950) return '';
+    var e=this.annoStagione(data)-a;
+    if(e<=11) return 'U12'; if(e===12) return 'U13'; if(e===13) return 'U14'; if(e<=15) return 'U16'; if(e<=17) return 'U18'; return 'SEN';
+  },
+  catSquadra:function(nome){
+    var m=/(?:under|u)\s*-?\s*(\d{2})/i.exec(String(nome||'')); if(!m) return '';
+    var n=+m[1]; if(n<=12) return 'U12'; if(n===13) return 'U13'; if(n===14) return 'U14'; if(n<=16) return 'U16'; if(n<=19) return 'U18'; return '';
+  },
+  /* chi è l'atleta delle sedute: anno di nascita dalla rosa della squadra */
+  atletaDi:function(S){
+    try{
+      var x=(S||[]).filter(function(q){ return q.T && q.T.length; })[0]; if(!x) return null;
+      var pid=x.T[0].a, t=DbTeams.trova(x.s.squadraId), p=null;
+      ((t && t.rosa)||[]).forEach(function(q){ if(q.id===pid) p=q; });
+      return {p:p, squadra:t};
+    }catch(e){ return null; }
+  },
+  stato:function(v, t){
+    if(v>=t[2]) return ['avanti','Avanti'];
+    if(v>=t[1]) return ['linea','In linea'];
+    if(v>=t[0]) return ['cresce','In crescita'];
+    return ['sotto','Da costruire'];
+  },
+  barra:function(nome, v, t, n){
+    var max=Math.max(100, t[2]+15), min=Math.min(0, t[0]-10), W=function(x){ return Math.max(0, Math.min(100, (x-min)/(max-min)*100)); };
+    var st=this.stato(v, t);
+    var obiettivo = st[0]==='sotto' ? 'traguardo: '+t[0]+'%' : (st[0]==='cresce' ? 'traguardo: '+t[1]+'%' : (st[0]==='linea' ? 'traguardo: '+t[2]+'%' : 'sopra l’ottimale della categoria'));
+    return '<div class="pc-r"><div class="pc-n"><b>'+esc(nome)+'</b><span class="pc-st pc-'+st[0]+'">'+st[1]+'</span></div>'+
+      '<div class="pc-bar" role="img" aria-label="'+esc(nome)+' '+v+'%: '+st[1]+'">'+
+        '<i class="pc-z z1" style="left:'+W(min)+'%;width:'+(W(t[0])-W(min))+'%"></i><i class="pc-z z2" style="left:'+W(t[0])+'%;width:'+(W(t[1])-W(t[0]))+'%"></i>'+
+        '<i class="pc-z z3" style="left:'+W(t[1])+'%;width:'+(W(t[2])-W(t[1]))+'%"></i><i class="pc-z z4" style="left:'+W(t[2])+'%;width:'+(100-W(t[2]))+'%"></i>'+
+        '<b class="pc-v" style="left:'+W(v)+'%"></b></div>'+
+      '<div class="pc-s"><span>'+v+'%'+(n?' su '+n:'')+'</span><span>'+obiettivo+'</span></div></div>';
+  },
+  /* la parte "percorso" dentro la crescita */
+  html:function(S, R, conAll, conGara){
+    var self=this, chi=this.atletaDi(conAll?S:[]), cat='', perche='';
+    var ultimaData=(S&&S.length)?S[S.length-1].s.data:'';
+    if(chi && chi.p && chi.p.birthYear){ cat=this.catEta(chi.p.birthYear, ultimaData); perche='classe '+chi.p.birthYear; }
+    if(!cat){ var nm=''; try{ var sq=Soglie.contesto(); var t=sq?DbTeams.trova(sq):null; nm=t?((t.nome||'')+' '+(t.gruppo||'')):''; }catch(e){} if(!nm && chi && chi.squadra) nm=(chi.squadra.nome||'')+' '+(chi.squadra.gruppo||''); cat=this.catSquadra(nm); if(cat) perche='categoria della squadra'; }
+    if(!cat) return '';
+    var ref=this.dati(cat), righe=[];
+    /* gli ultimi tre mesi con dati */
+    var mesi=[]; (S||[]).forEach(function(x){ var m=String(x.s.data||'').slice(0,7); if(mesi.indexOf(m)<0) mesi.push(m); });
+    var ult=mesi.slice(-3);
+    if(conAll){
+      var T=[]; (S||[]).forEach(function(x){ if(ult.indexOf(String(x.s.data||'').slice(0,7))>=0) T=T.concat(x.T); });
+      FOND_ALL.forEach(function(f){ var q=T.filter(function(t){ return t.f===f[0]; }), c=Allena.conta(q); if(c.n>=10 && ref.allena[f[0]]) righe.push(self.barra(f[1]+' · allenamento', c.pcPos, ref.allena[f[0]], c.n)); });
+    }
+    if(conGara && R && R.length){
+      var G=R.filter(function(x){ return !x.inCorso; }).slice(-6).map(function(x){ return x.g; });
+      if(G.length){ var g=SchedaAtleta.somma(G);
+        if(g.ricN>=5) righe.push(this.barra('Ricezione positiva · gara', Math.round(100*g.ric), ref.gara.ric, g.ricN));
+        if(g.atkN>=5) righe.push(this.barra('Attacco punto · gara', Math.round(100*g.atkP), ref.gara.atkP, g.atkN));
+      }
+    }
+    if(!righe.length) return '';
+    return '<div class="pc-box"><h4 class="at-h">Il percorso '+esc(this.nomeCat(cat))+' <span class="sub" style="text-transform:none;letter-spacing:0">· '+esc(perche)+'</span></h4>'+
+      '<p class="pc-sub">Confronto con il riferimento della sua età'+(conAll?' (allenamento: ultimi '+ult.length+' mes'+(ult.length===1?'e':'i')+')':'')+(conGara?' (gara: ultime partite)':'')+'. Il segno bianco è lei; i colori sono le fasce della categoria.</p>'+
+      righe.join('')+
+      '<p class="hint">Riferimenti indicativi per età, modificabili in Impostazioni › Percorsi per età. Da costruire · In crescita · In linea · Avanti.</p></div>';
+  },
+
+  /* ---------- Impostazioni ---------- */
+  pannello:function(){
+    var self=this, puo=Ruoli.puo('allena') || Ruoli.rilevaQualcosa(), k=this.scelta, d=this.dati(k);
+    var riga=function(amb, f, nome){
+      var t=d[amb][f]; if(!t) return '';
+      return '<tr><td>'+esc(nome)+'</td>'+[0,1,2].map(function(i){ return '<td class="n"><input class="sg-in pc-in" type="number" min="-100" max="100" step="1" data-amb="'+amb+'" data-k="'+f+'" data-i="'+i+'" value="'+t[i]+'"'+(puo&&k!=='SEN'?'':' disabled')+'></td>'; }).join('')+'</tr>';
+    };
+    var tab=function(amb, R){ return '<div class="tblwrap"><table class="tbl sg-t"><thead><tr><th></th><th class="n">Negativa</th><th class="n">Positiva</th><th class="n">Ottimale</th></tr></thead><tbody>'+R.map(function(r){ return riga(amb, r[0], r[1]); }).join('')+'</tbody></table></div>'; };
+    return '<div class="chips pc-cats">'+this.CAT.map(function(c){ return '<button type="button" class="chip chip-sm'+(c[0]===k?' on':'')+'" data-pccat="'+c[0]+'">'+c[1]+(self.sue(c[0])?' ✎':'')+'</button>'; }).join('')+'</div>'+
+      '<p class="hint">'+(k==='SEN' ? 'Senior usa le soglie della società (qui sopra).' :
+        'Categoria per età: conta l’anno di nascita, con l’età compiuta nell’anno in cui inizia la stagione (fino a 11 anni Under 12, 12 Under 13, 13 Under 14, 14–15 Under 16, 16–17 Under 18). Senza anno di nascita si usa la categoria nel nome della squadra.')+'</p>'+
+      (k==='SEN' ? '' : '<h3 class="sg-h">In allenamento <span class="sub">· positive (perfette e positive)</span></h3>'+tab('allena', FOND_ALL)+'<h3 class="sg-h">In partita</h3>'+tab('gara', Soglie.GARA_V)+
+      (puo ? '<div class="row" style="gap:8px;flex-wrap:wrap">'+(this.sue(k)?'<button type="button" class="btn btn-sm btn-ghost" id="pcDef">Torna ai valori di partenza</button>':'')+'</div>' : ''));
+  },
+  render:function(){ var b=document.getElementById('pcBox'); if(b) b.innerHTML=this.pannello(); },
+  avvia:function(){
+    var self=this;
+    /* la crescita mostra anche il percorso */
+    if(window.Crescita && !Crescita.html._pc){
+      var o=Crescita.html;
+      Crescita.html=function(S, R, conAll, conGara){ var h=o.apply(this, arguments)||''; var p=''; try{ p=self.html(S, R, conAll, conGara); }catch(e){ if(window.console) console.error(e); } return h+p; };
+      Crescita.html._pc=true;
+    }
+    /* il pannello in Impostazioni, dopo le soglie */
+    var sg=document.getElementById('sgBox'), card=sg && sg.closest('.card');
+    if(card && !document.getElementById('pcBox')){
+      var c=document.createElement('div'); c.className='card'; c.setAttribute('data-per','tec');
+      c.innerHTML='<h2>Percorsi di crescita per età</h2><p class="sub">I riferimenti per categoria: ogni atleta, nella sua pagina, si confronta con quelli della sua età, non con la prima squadra.</p><div id="pcBox"></div>';
+      card.parentNode.insertBefore(c, card.nextSibling);
+      var b=c.querySelector('#pcBox');
+      b.addEventListener('click', function(e){
+        var q=e.target.closest('[data-pccat]'); if(q){ self.scelta=q.dataset.pccat; self.render(); return; }
+        if(e.target.id==='pcDef'){ var k=self.scelta, prima=self.tutto()[k]; self.salva(k, null); self.render(); fatto('Valori di partenza per '+self.nomeCat(k), function(){ self.salva(k, prima); self.render(); }); }
+      });
+      b.addEventListener('change', function(e){
+        var i=e.target.closest('.pc-in'); if(!i) return;
+        var k=self.scelta, d=self.dati(k), t=d[i.dataset.amb][i.dataset.k].slice();
+        t[+i.dataset.i]=Math.round(+i.value||0);
+        if(!(t[0]<=t[1] && t[1]<=t[2])){ toast('Negativa ≤ positiva ≤ ottimale','err'); self.render(); return; }
+        d[i.dataset.amb][i.dataset.k]=t; self.salva(k, d); self.render();
+      });
+      this.render();
+    }
+    /* nelle soglie di una squadra: "usa il percorso Under X" */
+    if(window.Soglie && !Soglie.html._pc){
+      var oh=Soglie.html;
+      Soglie.html=function(){
+        var h=oh.apply(this, arguments);
+        if(!this.scelta) return h;
+        var puo=Ruoli.puo('allena') || Ruoli.rilevaQualcosa(); if(!puo) return h;
+        var t=null; try{ t=DbTeams.trova(this.scelta); }catch(e){}
+        var sug=self.catSquadra(t ? (t.nome||'')+' '+(t.gruppo||'') : '');
+        return h+'<div class="pc-usa"><span class="sub">Soglie di questa squadra uguali al percorso:</span><div class="chips">'+self.CAT.filter(function(c){ return c[0]!=='SEN'; }).map(function(c){
+          return '<button type="button" class="chip chip-sm'+(c[0]===sug?' pc-sug':'')+'" data-sgpc="'+c[0]+'">'+c[1]+'</button>'; }).join('')+'</div></div>';
+      };
+      Soglie.html._pc=true;
+      if(sg) sg.addEventListener('click', function(e){
+        var q=e.target.closest('[data-sgpc]'); if(!q) return;
+        var sq=Soglie.scelta, prima=Soglie.sue(sq) ? Soglie.dati(sq) : null;
+        Soglie.salva(self.dati(q.dataset.sgpc), sq); Soglie.render(); try{ ridisegnaSoglie(); }catch(x){}
+        fatto('Soglie '+self.nomeCat(q.dataset.sgpc)+' per questa squadra', function(){ Soglie.salva(prima, sq); Soglie.render(); try{ ridisegnaSoglie(); }catch(x){} });
+      });
+      try{ Soglie.render(); }catch(e){}
+    }
+  }
+};
+
+/* =========================================================
+   Correzioni anche sul foglio Google
+   ========================================================= */
+var FixFoglio = {
+  SCHEMA_MIN:'2026-12-31',
+  ok:null, chiesto:false,
+  /* il foglio sa correggere? lo chiedo una volta (ping), poi lo ricordo */
+  supporta:function(poi){
+    var self=this;
+    if(this.ok!==null){ poi(this.ok); return; }
+    var mem=Store.get('vsp.fixfoglio', null);
+    if(mem && mem.url===Cfg.scriptUrl && mem.ok){ this.ok=true; poi(true); return; }
+    if(!Cfg.scriptUrl || !window.Api){ poi(false); return; }
+    Api.get({op:'ping'}).then(function(r){
+      self.ok=!!(r && r.schema && String(r.schema)>=self.SCHEMA_MIN);
+      if(self.ok) Store.set('vsp.fixfoglio', {url:Cfg.scriptUrl, ok:true});
+      poi(self.ok);
+    }).catch(function(){ poi(false); });
+  },
+  manda:function(a){
+    var self=this;
+    this.supporta(function(ok){
+      if(!ok){ toast('Corretta su questo dispositivo: il foglio Google non accetta ancora le correzioni','err'); return; }
+      Sync.push('action_fix', {id:a.id, k:a.k||'', sessionCode:a.sessionCode||Cfg.sessionCode||'', playerId:a.playerId, playerNumber:a.playerNumber, playerRole:a.playerRole, outcome:a.outcome, correttaIl:nowIso(), da:Cfg.operator||''});
+    });
+  },
+  avvia:function(){
+    if(!window.Correggi || Correggi.salva._foglio) return;
+    Correggi.salva=function(a, s){
+      var p=null; ((a.team==='home'?Teams.data.home:Teams.data.away)||[]).forEach(function(x){ if(x.id===s.player) p=x; });
+      var prima={playerId:a.playerId, playerNumber:a.playerNumber, playerRole:a.playerRole, outcome:a.outcome};
+      a.playerId=p?p.id:''; a.playerNumber=p?p.number:''; a.playerRole=p?ruoloGara(p):''; a.outcome=s.out; a.corretta=1;
+      Acts.save(); try{ Idb.metti('azioni', a); }catch(e){}
+      /* ancora in coda: parte già corretta; già inviata: si manda la correzione */
+      var inCoda=false;
+      try{ (Sync.q||[]).forEach(function(i){ if(i.operation==='action' && i.data && i.data.id===a.id){ i.data=Object.assign({}, i.data, {playerId:a.playerId, playerNumber:a.playerNumber, playerRole:a.playerRole, outcome:a.outcome}); inCoda=true; } }); if(inCoda) Store.set(K.queue, Sync.q); }catch(e){}
+      var salta=a.saltata || !latoAttivo(a.team);
+      if(!inCoda && Cfg.scriptUrl && !salta) FixFoglio.manda(a);
+      Modale.chiudi();
+      try{ if(Scout.st) Scout.render(); }catch(e){}
+      fatto('Azione corretta', function(){
+        a.playerId=prima.playerId; a.playerNumber=prima.playerNumber; a.playerRole=prima.playerRole; a.outcome=prima.outcome; delete a.corretta;
+        Acts.save(); try{ Idb.metti('azioni', a); }catch(e){}
+        var inC=false; try{ (Sync.q||[]).forEach(function(i){ if(i.operation==='action' && i.data && i.data.id===a.id){ i.data=Object.assign({}, i.data, prima); inC=true; } }); if(inC) Store.set(K.queue, Sync.q); }catch(e){}
+        if(!inC && Cfg.scriptUrl && !salta) FixFoglio.manda(a);
+        try{ if(Scout.st) Scout.render(); }catch(e){} toast('Correzione annullata');
+      });
+    };
+    Correggi.salva._foglio=true;
+  }
+};
+
+var V247 = { avvia:function(){
+  try{ Percorsi.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ FixFoglio.avvia(); }catch(e){ if(window.console) console.error(e); }
+} };
+
+try{ V247.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
