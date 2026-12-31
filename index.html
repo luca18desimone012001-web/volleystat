@@ -805,6 +805,39 @@ body.traj-aperto{ overflow:hidden }
 @media (orientation:portrait) and (max-width:700px){ .traj-pieno .tp-gira{ display:block } }
 body:not(.pieno) .al-voti{ top:var(--hd-h,0px) !important }
 
+/* 2.44.0 — incroci battuta-ricezione */
+.inc-chips{ margin:0 0 10px }
+.inc-note{ list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px; font-size:13px }
+.inc-note li{ padding:8px 10px; border-radius:10px; border:1px solid var(--line) }
+.inc-note .inc-ok{ border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.08) }
+.inc-note .inc-no{ border-color:rgba(239,68,68,.45); background:rgba(239,68,68,.08) }
+.tbl.inc{ width:100% }
+.tbl.inc th, .tbl.inc td{ padding:6px 5px; line-height:1.15; text-align:center }
+.tbl.inc td.inc-b{ text-align:left; white-space:nowrap; font-weight:600; position:sticky; left:0; background:var(--panel,#111827); z-index:1 }
+.tbl.inc th.inc-ang{ text-align:left; font-size:10.5px; position:sticky; left:0; background:var(--panel,#111827); z-index:2 }
+.tbl.inc th.inc-ang span{ display:block } .tbl.inc th.inc-ang span:last-child{ text-align:right }
+.tbl.inc th.inc-r b{ display:block; font-size:13px } .tbl.inc th.inc-r span{ display:block; font-size:10px; font-weight:600; color:var(--muted) }
+.tbl.inc td b{ display:block }
+.inc-s{ display:block; font-size:10px; color:#94a3b8; font-weight:600 }
+.tbl.inc tr.inc-somma td{ border-top:2px solid var(--line); font-size:12px }
+.tbl.inc tr.inc-somma td:first-child{ text-align:left; font-weight:700; position:sticky; left:0; background:var(--panel,#111827) }
+.tbl.inc td.dim{ color:#334155 }
+@media (max-width:560px){ .tbl.inc th, .tbl.inc td{ padding:5px 3px; font-size:11.5px } .tbl.inc td.inc-b{ max-width:96px; overflow:hidden; text-overflow:ellipsis } }
+
+/* avversaria su più partite */
+.sa-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px }
+.sa-l{ display:grid; gap:4px; font-size:12px; color:var(--muted); margin:10px 0 }
+.sa-l select{ font-size:15px }
+.sa-gare{ display:grid; gap:6px; max-height:46vh; overflow:auto; margin:4px 0 12px }
+.sa-g{ display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border:1px solid var(--line); border-radius:12px; cursor:pointer }
+.sa-g input{ margin-top:3px; width:18px; height:18px; flex:0 0 auto }
+.sa-t{ display:grid; gap:2px } .sa-t .sub{ margin:0 }
+.sa-ris{ font-weight:800; margin-left:6px } .sa-ris.v{ color:#22c55e } .sa-ris.p{ color:#ef4444 }
+.sa-cmd{ display:flex; flex-wrap:wrap; gap:10px; align-items:center }
+/* sul telefono le .tbl diventano flessibili: questa resta una tabella */
+#anInc .tblwrap{ display:block; width:100%; overflow-x:auto }
+#anInc .tbl.inc{ display:table !important } #anInc .tbl.inc thead{ display:table-header-group } #anInc .tbl.inc tbody{ display:table-row-group }
+
 .hdarea{ display:inline-flex; gap:2px; padding:3px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); flex:0 0 auto; margin-left:8px }
 .hdarea button{ border:0; background:transparent; color:var(--muted); font:inherit; font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:9px; cursor:pointer; min-height:0 }
 .hdarea button.on{ background:var(--accent,#ff6b2c); color:#fff }
@@ -26927,7 +26960,7 @@ var Obiettivi = {
    foglio conosce gia': arrivano su tutti i dispositivi.
    ========================================================= */
 /* il numero della versione: sale a ogni consegna (1.0.1, 1.0.2... piccole correzioni; 1.1.0 funzioni nuove) */
-var APP_VER = '2.43.0';
+var APP_VER = '2.44.0';
 var APP_DATA = '2026-12-07';
 (function(){ try{ var v=document.getElementById('appVers'); if(v){ v.textContent='v'+APP_VER; v.title='Versione '+APP_VER+' del '+APP_DATA+' · tocca per le novità';
   v.addEventListener('click', function(){ if(window.apriNovita) apriNovita(); }); } }catch(e){} })();
@@ -28177,6 +28210,7 @@ var PianoGara = {
 
 /* ---------- le novità, versione per versione ---------- */
 var NOVITA = [
+  ['2.44.0','31 dic 2026','Analisi › Battuta e ricezione: nuovi “Incroci battuta-ricezione”, chi batte su chi con ace e ricezione positiva per ogni coppia, l’incrocio che rende e quello da evitare. Avversaria su più partite: da Analisi (Scheda avversaria › “Su più partite”) o da Stagione › Le avversarie scegli una squadra e le sue gare rilevate, e tutta l’Analisi lavora su quelle partite insieme (distribuzione, traiettorie, scheda per rotazione, chi servire, incroci, report).'],
   ['2.43.0','31 dic 2026','Rotation Planner: i nomi delle squadre stanno sopra la tabella e sul telefono la tabella entra tutta, Totale compreso; i numeri piccoli non sono più in un riquadro bianco. Traiettorie: tocca il campo (o “Schermo intero”) per vederlo grande, con i filtri accanto o sotto. Battute: se in rilevazione non hai toccato il punto di arrivo, la traiettoria si disegna dal punto di ricezione (pallino vuoto) e l’app ti dice quante battute non hanno l’arrivo. Distribuzione alzate: nuova scelta “Entrambe”, le due squadre affiancate (anche nel PDF). Le barre dei titoli dentro i riquadri non restano più appiccicate sopra l’intestazione.'],
   ['2.42.0','31 dic 2026','Analisi senza doppioni. Tolta “Distribuzione di gioco” (stesse zone di Distribuzione alzate). Unite in un riquadro: distribuzione per fase e prevedibilità della palleggiatrice; chi servire e qualità di ricezione; side-out per rotazione e Rotation Planner. Nessun dato è stato tolto: ogni numero si trova ancora, in un posto solo.'],
   ['2.41.1','31 dic 2026','Analisi, Traiettorie: filtri e campo sono un unico blocco. Su tablet e PC il campo sta accanto ai filtri; sul telefono sta sopra e resta in vista mentre scorri i filtri, così vedi subito cosa cambia.'],
@@ -37481,6 +37515,309 @@ var V243 = { avvia:function(){
 } };
 
 try{ V243.avvia(); }catch(e){ if(window.console) console.error(e); }
+/* 2.44.0 — Incroci battuta-ricezione · Avversaria su più partite */
+
+/* =========================================================
+   Incroci battuta-ricezione: chi batte su chi, e come va
+   ========================================================= */
+var Incroci = {
+  srv:'', pronto:false,
+  avvia:function(){
+    var self=this;
+    if(!window.Analisi || Analisi.render._incroci) return;
+    var o=Analisi.render;
+    Analisi.render=function(){ var r=o.apply(this, arguments); try{ self.prepara(); self.render(); }catch(e){ if(window.console) console.error(e); } return r; };
+    Analisi.render._incroci=true;
+  },
+  prepara:function(){
+    if(document.getElementById('anInc')) return;
+    var dopo=document.getElementById('anChiSrv'); dopo=dopo && dopo.closest('.card'); if(!dopo) return;
+    var c=document.createElement('div'); c.className='card'; c.setAttribute('data-ang','battuta');
+    c.innerHTML='<h2>Incroci battuta-ricezione</h2><p class="sub">Chi batte su chi, e come riceve: per ogni battitrice e ogni ricevente quante battute, ace e ricezione positiva.</p><div id="anInc"></div>';
+    dopo.parentNode.insertBefore(c, dopo.nextSibling);
+    var self=this;
+    c.addEventListener('click', function(e){ var b=e.target.closest('[data-incsrv]'); if(b){ self.srv=b.dataset.incsrv; self.render(); } });
+    if(Analisi.mostraGruppo) try{ Analisi.mostraGruppo(); }catch(e){}
+  },
+  squadra:function(){
+    /* di base batte la mia squadra: la domanda è su chi servire */
+    if(this.srv!=='home' && this.srv!=='away') this.srv=Cfg.miaSquadra==='away' ? 'away' : 'home';
+    return this.srv;
+  },
+  CAT:function(srvEsito, ric){
+    if(srvEsito==='#' ) return 'ace';
+    if(srvEsito==='=') return 'err';
+    if(!ric) return 'nr';
+    var o=ric.outcome;
+    if(o==='=') return 'ace';
+    if(o==='#'||o==='+') return 'pos';
+    if(o==='!') return 'neu';
+    return 'neg';
+  },
+  dati:function(S){
+    var R=S==='home'?'away':'home';
+    var ric={};
+    Analisi.azioniDi(R).forEach(function(a){ if(a.fundamental==='ricezione' && a.rallyId && !ric[a.rallyId]) ric[a.rallyId]=a; });
+    var righe={}, col={}, ord=[];
+    Analisi.azioniDi(S).forEach(function(a){
+      if(a.fundamental!=='servizio') return;
+      var kb=a.playerId||('n'+a.playerNumber);
+      if(!righe[kb]){ righe[kb]={id:a.playerId, num:a.playerNumber, c:{}, t:{n:0, ace:0, err:0, pos:0, neu:0, neg:0, nr:0, ric:0}}; ord.push(kb); }
+      var r=ric[a.rallyId], cat=Incroci.CAT(a.outcome, r);
+      var T=righe[kb].t; T.n++; T[cat]++;
+      if(cat==='err' || cat==='nr') return;
+      if(!r){ return; }
+      var kr=r.playerId||('n'+r.playerNumber);
+      if(!col[kr]) col[kr]={id:r.playerId, num:r.playerNumber, t:{n:0, ace:0, pos:0, neu:0, neg:0}};
+      var C=righe[kb].c[kr]||(righe[kb].c[kr]={n:0, ace:0, pos:0, neu:0, neg:0});
+      C.n++; C[cat]++; col[kr].t.n++; col[kr].t[cat]++; T.ric++;
+    });
+    /* ace senza ricevente: contano nella riga */
+    return {S:S, R:R, righe:righe, ord:ord, col:col};
+  },
+  pct:function(a, b){ return b ? Math.round(a/b*100) : null; },
+  tinta:function(c){
+    if(!c || c.n<3) return 'background:rgba(148,163,184,.08)';
+    /* dal punto di vista di chi batte: ricezione positiva bassa = bene */
+    var q=(c.pos)/c.n, danno=(c.ace+c.neg)/c.n;
+    var v=Math.max(0, Math.min(1, 0.5+(danno-q)*0.9));
+    return 'background:hsla('+Math.round(v*130)+',62%,42%,'+(0.22+Math.abs(v-0.5)*0.9).toFixed(2)+')';
+  },
+  html:function(){
+    var self=this, S=this.squadra(), D=this.dati(S);
+    var tasti='<div class="chips inc-chips">'+['home','away'].map(function(t){
+      return '<button type="button" class="chip chip-sm'+(t===S?' on':'')+'" data-incsrv="'+t+'">Batte '+esc(Teams.breve(t,18))+'</button>'; }).join('')+'</div>';
+    if(!D.ord.length) return tasti+Analisi.vuoto('Nessuna battuta di '+esc(Teams.nome(S))+' con questi filtri.');
+    var K=Object.keys(D.col).sort(function(a,b){ return D.col[b].t.n-D.col[a].t.n; });
+    var rows=D.ord.slice().sort(function(a,b){ return D.righe[b].t.n-D.righe[a].t.n; });
+    if(!K.length){
+      return tasti+Analisi.vuoto('Le battute di '+esc(Teams.nome(S))+' non hanno la ricevente: in rilevazione approfondita scegli chi riceve, e qui compaiono gli incroci.');
+    }
+    var nomeB=function(r){ return Analisi.nomeDi(r.id, r.num, S); }, nomeR=function(c){ return Analisi.nomeDi(c.id, c.num, D.R); };
+    var corto=function(n){ var m=/^#(\d+)\s+(.*)$/.exec(n); return m ? '<b>'+m[1]+'</b><span>'+esc(m[2].slice(0,9))+'</span>' : esc(n); };
+    var g='<div class="tblwrap inc-wrap"><table class="tbl inc"><thead><tr><th class="inc-ang"><span>Batte</span><span>Riceve</span></th>'+
+      K.map(function(k){ return '<th class="n inc-r" title="'+esc(nomeR(D.col[k]))+'">'+corto(nomeR(D.col[k]))+'</th>'; }).join('')+
+      '<th class="n" title="errori in battuta">Err</th><th class="n">Totale</th></tr></thead><tbody>';
+    var migliore=null, peggiore=null;
+    rows.forEach(function(kb){
+      var R=D.righe[kb];
+      g+='<tr><td class="inc-b">'+esc(nomeB(R))+'</td>'+K.map(function(kr){
+        var c=R.c[kr]; if(!c || !c.n) return '<td class="n dim">—</td>';
+        if(c.n>=3){
+          var pp=c.pos/c.n;
+          if(!migliore || pp<migliore.p || (pp===migliore.p && c.n>migliore.c.n)) migliore={p:pp, c:c, b:nomeB(R), r:nomeR(D.col[kr])};
+          if(!peggiore || pp>peggiore.p || (pp===peggiore.p && c.n>peggiore.c.n)) peggiore={p:pp, c:c, b:nomeB(R), r:nomeR(D.col[kr])};
+        }
+        return '<td class="n" style="'+self.tinta(c)+'" title="'+c.n+' battute · '+c.ace+' ace · '+c.pos+' positive · '+c.neg+' negative">'+
+          '<b>'+(c.n>=1?self.pct(c.pos,c.n)+'%':'')+'</b><span class="inc-s">'+c.n+(c.ace?' · '+c.ace+'A':'')+'</span></td>';
+      }).join('')+
+      '<td class="n">'+(R.t.err||'—')+'</td>'+
+      '<td class="n inc-tot"><b>'+R.t.n+'</b><span class="inc-s">'+(R.t.ace?R.t.ace+' ace · ':'')+(R.t.ric?'pos '+self.pct(R.t.pos,R.t.ric+R.t.ace)+'%':'')+'</span></td></tr>';
+    });
+    g+='<tr class="inc-somma"><td>Ricezione</td>'+K.map(function(kr){ var t=D.col[kr].t; return '<td class="n"><b>'+self.pct(t.pos,t.n)+'%</b><span class="inc-s">'+t.n+(t.ace?' · '+t.ace+'A':'')+'</span></td>'; }).join('')+'<td></td><td></td></tr>';
+    g+='</tbody></table></div>';
+    var note='';
+    if(migliore) note+='<li class="inc-ok"><b>Incrocio che rende:</b> '+esc(migliore.b)+' su '+esc(migliore.r)+' — ricezione positiva '+Math.round(migliore.p*100)+'% su '+migliore.c.n+' battute'+(migliore.c.ace?', '+migliore.c.ace+' ace':'')+'.</li>';
+    if(peggiore && migliore && peggiore.c!==migliore.c) note+='<li class="inc-no"><b>Da evitare:</b> '+esc(peggiore.b)+' su '+esc(peggiore.r)+' — ricezione positiva '+Math.round(peggiore.p*100)+'% su '+peggiore.c.n+' battute.</li>';
+    var nr=rows.reduce(function(s,k){ return s+D.righe[k].t.nr; },0);
+    return tasti+(note?'<ul class="inc-note">'+note+'</ul>':'')+g+
+      '<p class="hint">In ogni casella: ricezione positiva (# e +) e numero di battute, A = ace. Verde: la battitrice mette in difficoltà quella ricevente; rosso: la ricevente la gestisce bene. Con meno di tre battute la casella resta grigia.'+
+      (nr?' '+nr+' battut'+(nr===1?'a':'e')+' senza ricevente registrata non sono nella tabella.':'')+'</p>';
+  },
+  render:function(){ var b=document.getElementById('anInc'); if(b) b.innerHTML=this.html(); }
+};
+
+/* =========================================================
+   Avversaria su più partite: tutte le gare rilevate di una
+   squadra unite in una sola analisi
+   ========================================================= */
+var StudioAvv = {
+  /** le gare archiviate che si possono studiare (hanno le azioni) */
+  gare:function(){
+    var L=(window.Stagione ? Stagione.list() : []).filter(function(m){ return m && m.sessione && (TabEdit.rilevata(m) || m.fonte==='file DataVolley' || (window.Rivedi && Rivedi.ha[m.sessione])); });
+    return L;
+  },
+  squadre:function(){
+    var mie=[]; try{ mie=(window.ClickScout && ClickScout.mieiNomi) ? ClickScout.mieiNomi() : []; }catch(e){}
+    var mia=function(n){ return mie.some(function(x){ return ClickScout.stessoNome(x, n); }); };
+    var tot={};
+    this.gare().forEach(function(m){
+      var lato=Stagione.lat(m);
+      [['home',m.casa],['away',m.ospite]].forEach(function(x){
+        var n=String(x[1]||'').trim(); if(!n) return;
+        if(m.fonte!=='file DataVolley' && x[0]===lato) return;  /* quella eri tu */
+        if(mia(n)) return;
+        var k=Object.keys(tot).filter(function(q){ return ClickScout.stessoNome(q, n); })[0] || n;
+        tot[k]=(tot[k]||0)+1;
+      });
+    });
+    return Object.keys(tot).map(function(k){ return {nome:k, n:tot[k]}; }).sort(function(a,b){ return b.n-a.n || a.nome.localeCompare(b.nome); });
+  },
+  gareDi:function(nome){
+    return this.gare().filter(function(m){ return ClickScout.stessoNome(m.casa, nome) || ClickScout.stessoNome(m.ospite, nome); })
+      .sort(function(a,b){ return String(b.ts||'').localeCompare(String(a.ts||'')); });
+  },
+  data:function(m){ var d=String(m.ts||m.data||'').slice(0,10).split('-'); return d.length===3 ? d[2]+'/'+d[1]+'/'+d[0] : ''; },
+  apri:function(nome){
+    var self=this;
+    if(window.Rivedi && Rivedi.conta) Rivedi.conta(function(){ self.mostra(nome); }); else this.mostra(nome);
+  },
+  mostra:function(nome){
+    var S=this.squadre(), self=this;
+    if(!S.length){
+      Modale.apri('Avversaria su più partite', '<p>In archivio non ci sono ancora partite rilevate con le azioni.</p><p class="sub">Servono gare rilevate dal vivo (o file DataVolley importati). Le gare inserite solo dal tabellino non hanno le azioni.</p>');
+      return;
+    }
+    if(!nome || !S.some(function(x){ return ClickScout.stessoNome(x.nome, nome); })) nome=S[0].nome;
+    else nome=S.filter(function(x){ return ClickScout.stessoNome(x.nome, nome); })[0].nome;
+    var G=this.gareDi(nome);
+    var h='<p class="sub">Unisce tutte le partite rilevate di una squadra in una sola Analisi: distribuzione della palleggiatrice, traiettorie, scheda per rotazione, chi servire, incroci. Più partite, tendenze più affidabili.</p>'+
+      '<label class="sa-l">Squadra<select id="saSq">'+S.map(function(x){ return '<option value="'+esc(x.nome)+'"'+(x.nome===nome?' selected':'')+'>'+esc(x.nome)+' · '+x.n+' gar'+(x.n===1?'a':'e')+'</option>'; }).join('')+'</select></label>'+
+      '<div class="sa-gare">'+G.map(function(m){
+        var lato=ClickScout.stessoNome(m.casa, nome)?'home':'away', avv=lato==='home'?m.ospite:m.casa;
+        var sl=lato==='home'?m.setH:m.setA, so=lato==='home'?m.setA:m.setH;
+        var esito=(sl!=null && so!=null) ? '<span class="sa-ris '+(sl>so?'v':'p')+'">'+sl+'–'+so+'</span>' : '';
+        var dove=(window.Rivedi && Rivedi.ha[m.sessione]) ? 'sul dispositivo' : (Cfg.scriptUrl ? 'dal foglio' : 'non disponibile');
+        return '<label class="sa-g"><input type="checkbox" data-sag="'+esc(m.id)+'"'+(dove==='non disponibile'?' disabled':' checked')+'>'+
+          '<span class="sa-t"><b>'+esc(nome)+' – '+esc(avv)+'</b> '+esito+'<span class="sub">'+self.data(m)+' · azioni '+dove+'</span></span></label>';
+      }).join('')+'</div>'+
+      '<div class="sa-cmd"><button type="button" class="btn btn-primary" id="saVai">Apri lo studio in Analisi</button><span class="sub" id="saStato"></span></div>';
+    Modale.apri('Avversaria su più partite', h);
+    var box=document.querySelector('#modale .mdbody');
+    box.querySelector('#saSq').addEventListener('change', function(e){ self.mostra(e.target.value); });
+    box.querySelector('#saVai').addEventListener('click', function(){
+      var ids=[].slice.call(box.querySelectorAll('[data-sag]:checked')).map(function(x){ return x.dataset.sag; });
+      if(!ids.length){ toast('Scegli almeno una partita','err'); return; }
+      self.carica(nome, ids);
+    });
+  },
+  carica:function(nome, ids){
+    var self=this, G=this.gareDi(nome).filter(function(m){ return ids.indexOf(m.id)>=0; }), got=[], err=[];
+    var st=document.getElementById('saStato'), b=document.getElementById('saVai'); if(b) b.disabled=true;
+    if(window.Rivedi && Rivedi.attivo) Rivedi.esci(true);
+    var i=0;
+    var prossima=function(){
+      if(i>=G.length){ self.fine(nome, got, err); return; }
+      var m=G[i++]; if(st) st.textContent='Carico '+i+' di '+G.length+'…';
+      Rivedi.leggi(m.sessione, function(rec){
+        if(rec){ got.push({rec:rec, m:m}); prossima(); return; }
+        Rivedi.daFoglio(m, function(r, e){ if(r) got.push({rec:r, m:m}); else err.push(self.data(m)+': '+e); prossima(); });
+      });
+    };
+    prossima();
+  },
+  /* tutte le coordinate dal punto di vista opposto */
+  CAMPI_XY:[['x','y'],['x0','y0'],['x1','y1'],['x2','y2'],['px','py']],
+  specchiaExtra:function(ex){
+    if(!ex) return ex;
+    var e; try{ e=JSON.parse(ex); }catch(x){ return ex; }
+    this.CAMPI_XY.forEach(function(k){
+      var a=e[k[0]], b=e[k[1]];
+      if(a===''||a==null||b===''||b==null||isNaN(+a)||isNaN(+b)) return;
+      if(+a===0 && +b===0) return;
+      var p=specchia([+a,+b]); e[k[0]]=p[0]; e[k[1]]=p[1];
+    });
+    return JSON.stringify(e);
+  },
+  chiaveG:function(p){ var s=String(p.surname||'').trim().toUpperCase(); return s ? 'S:'+s.replace(/\s+/g,' ') : 'N:'+String(p.number||''); },
+  unisci:function(nome, lista){
+    var self=this, acts=[], ral=[], rosaT={}, ordT=[], altri=[], visti={};
+    lista.forEach(function(x, i){
+      var rec=x.rec, m=x.m, pre='m'+i+'_';
+      var t=Rivedi.rose(rec, m);
+      var lato=ClickScout.stessoNome(t.homeName||m.casa, nome) ? 'home' : 'away';
+      var sw=lato==='home', f=function(q){ return !sw ? q : (q==='home'?'away':(q==='away'?'home':q)); };
+      /* la rosa della squadra studiata, unita per cognome (o numero) */
+      var mapT={};
+      (t[lato]||[]).forEach(function(p){
+        var k=self.chiaveG(p), id='SA_'+k.replace(/[^A-Z0-9]/gi,'_');
+        if(!rosaT[k]){ rosaT[k]=Object.assign({}, p, {id:id}); ordT.push(k); }
+        mapT[p.id]=id;
+      });
+      var altro=lato==='home'?'away':'home', mapA={};
+      (t[altro]||[]).forEach(function(p){ var id=pre+p.id; mapA[p.id]=id; if(!visti[id]){ visti[id]=1; altri.push(Object.assign({}, p, {id:id})); } });
+      (rec.acts||[]).forEach(function(a){
+        var b=Object.assign({}, a);
+        b.team=f(a.team); b.sessionCode=''; b.rallyId=a.rallyId?pre+a.rallyId:''; b.id=pre+(a.id||''); if(a.k) b.k=pre+a.k;
+        if(sw){ var h=a.scoreHome; b.scoreHome=a.scoreAway; b.scoreAway=h; b.extra=self.specchiaExtra(a.extra); }
+        var mp = (a.team===lato) ? mapT : mapA;
+        if(a.playerId){
+          if(mp[a.playerId]) b.playerId=mp[a.playerId];
+          else if(a.team===lato){ var k=a.playerNumber?'N:'+a.playerNumber:''; var hit=ordT.filter(function(q){ return String(rosaT[q].number)===String(a.playerNumber); })[0]; b.playerId=hit?rosaT[hit].id:('SA_'+(k||a.playerId)); }
+          else b.playerId=pre+a.playerId;
+        }
+        b.studio=m.id;
+        acts.push(b);
+      });
+      (rec.rallies||[]).forEach(function(r){
+        var q=Object.assign({}, r, {sessionCode:'', rallyId:r.rallyId?pre+r.rallyId:''});
+        if(sw){
+          q.wonBy=f(r.wonBy); q.serve=f(r.serve); if(r.team) q.team=f(r.team);
+          var h=r.scoreHome; q.scoreHome=r.scoreAway; q.scoreAway=h;
+          var rh=r.rotHome; q.rotHome=r.rotAway; q.rotAway=rh;
+        }
+        ral.push(q);
+      });
+    });
+    var rosa=ordT.map(function(k){ return rosaT[k]; }).sort(function(a,b){ return (+a.number||99)-(+b.number||99); });
+    return {ses:'STUDIO', ts:nowIso(), acts:acts, rallies:ral, match:{sets:[], fine:true},
+            teams:{homeName:'Avversarie di '+nome, awayName:nome, home:altri, away:rosa, homeClubId:'', awayClubId:''},
+            mia:'home', tipo:'', fonte:'studio'};
+  },
+  fine:function(nome, got, err){
+    var b=document.getElementById('saVai'); if(b) b.disabled=false;
+    if(!got.length){ var st=document.getElementById('saStato'); if(st) st.textContent=''; toast(err[0]||'Nessuna partita caricata','err'); return; }
+    var rec=this.unisci(nome, got);
+    var m={id:'STUDIO', studio:true, casa:'Avversarie di '+nome, ospite:nome, mia:'home', n:got.length, date:got.map(function(x){ return StudioAvv.data(x.m); }), errori:err};
+    Modale.chiudi();
+    Rivedi.entra(rec, m);
+    Analisi.lato='away'; Analisi.schTeam='away'; Analisi.gruppo='rotazioni';
+    try{ Analisi.render(); if(Analisi.mostraGruppo) Analisi.mostraGruppo(); window.scrollTo(0,0); }catch(e){}
+    if(err.length) toast(err.length+' partit'+(err.length===1?'a non caricata':'e non caricate')+': '+err[0], 'err');
+    else toast('Studio di '+nome+' su '+got.length+' partit'+(got.length===1?'a':'e'));
+  },
+  avvia:function(){
+    var self=this;
+    /* la fascia in basso dice che è uno studio */
+    if(window.Rivedi && !Rivedi.fascia._studio){
+      var of=Rivedi.fascia;
+      Rivedi.fascia=function(){
+        var m=this.attivo && this.attivo.m;
+        if(!m || !m.studio) return of.apply(this, arguments);
+        var f=document.getElementById('rivFascia');
+        if(!f){ f=document.createElement('div'); f.id='rivFascia'; document.body.appendChild(f);
+          f.addEventListener('click', function(e){ if(e.target.closest('[data-rivesci]')){ var st=Rivedi.attivo && Rivedi.attivo.m && Rivedi.attivo.m.studio; Rivedi.esci(); if(!st) App.go('stagione'); } }); }
+        f.innerHTML='<span class="rv-ico" aria-hidden="true">🔎</span><span class="rv-t">Stai studiando <b>'+esc(m.ospite)+'</b> su '+m.n+' partit'+(m.n===1?'a':'e')+
+          '<span class="rv-sub">'+esc(m.date.join(' · '))+' · la partita in corso non si tocca</span></span>'+
+          '<button type="button" class="btn btn-sm btn-ghost" data-saaltra="1">Cambia</button><button type="button" class="btn btn-sm btn-primary" data-rivesci="1">Chiudi</button>';
+        var c=f.querySelector('[data-saaltra]'); if(c) c.addEventListener('click', function(){ StudioAvv.apri(m.ospite); });
+      };
+      Rivedi.fascia._studio=true;
+    }
+    /* i pulsanti: Analisi (scheda avversaria) e Stagione (le avversarie) */
+    var rs=document.getElementById('btnRepStor');
+    if(rs && !document.getElementById('btnStudioAvv')){
+      var b=document.createElement('button'); b.type='button'; b.id='btnStudioAvv'; b.className='btn btn-sm btn-ghost'; b.textContent='🔎 Su più partite';
+      b.title='Unisci tutte le partite rilevate di questa squadra'; rs.parentNode.insertBefore(b, rs.nextSibling);
+      b.addEventListener('click', function(){ var n=''; try{ n=Teams.nome(Analisi.schTeam||'away'); }catch(e){} self.apri(n); });
+    }
+    var av=document.getElementById('stagAvv');
+    if(av && !document.getElementById('btnStudioAvv2')){
+      var w=document.createElement('div'); w.className='sa-bar no-print';
+      w.innerHTML='<button type="button" class="btn btn-sm btn-acc" id="btnStudioAvv2">🔎 Studia un’avversaria su più partite</button><span class="sub">tutte le gare rilevate di una squadra in una sola Analisi</span>';
+      av.parentNode.insertBefore(w, av);
+      w.querySelector('button').addEventListener('click', function(){ self.apri(''); });
+    }
+    /* uscendo da Analisi lo studio si chiude come una partita rivista (lo fa già Rivedi) */
+  }
+};
+
+var V244 = { avvia:function(){
+  try{ Incroci.avvia(); }catch(e){ if(window.console) console.error(e); }
+  try{ StudioAvv.avvia(); }catch(e){ if(window.console) console.error(e); }
+} };
+
+try{ V244.avvia(); }catch(e){ if(window.console) console.error(e); }
 /* 2.40.1 — Analisi: "Direzioni" diceva lo stesso delle Traiettorie (attacchi e
    battute da zona a zona). Resta "Direzioni per rotazione". */
 try{ (function(){ var d=document.getElementById('anDir'), c=d && d.closest('.card'); if(c){ c.classList.add('an-dir-via'); c.removeAttribute('data-ang'); } })(); }catch(e){}
